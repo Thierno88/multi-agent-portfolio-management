@@ -1,0 +1,21 @@
+# Segredos
+.env
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dados e saídas geradas (logs de chamadas, cache de filings/preços)
+data/
+logs/
+cache/
+
+# Configurações locais
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
