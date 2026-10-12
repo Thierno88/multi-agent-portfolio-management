@@ -1,0 +1,33 @@
+import pytest
+
+from portfolio_agents.contract import AgentOutput, Evidence
+
+
+def make_output(**overrides):
+    base = dict(
+        ticker="PETR4",
+        as_of_date="2024-06-03",
+        signal="buy",
+        confidence=0.7,
+        rationale="Tendência de alta.",
+        evidence=[{"source": "rsi_14", "date": "2024-05-31", "content": "RSI=58"}],
+    )
+    return AgentOutput(**{**base, **overrides})
+
+
+def test_valid_output_converts_evidence():
+    out = make_output()
+    assert isinstance(out.evidence[0], Evidence)
+    assert out.to_dict()["evidence"][0]["source"] == "rsi_14"
+
+
+@pytest.mark.parametrize("signal", ["strong_buy", "BUY", ""])
+def test_invalid_signal(signal):
+    with pytest.raises(ValueError):
+        make_output(signal=signal)
+
+
+@pytest.mark.parametrize("confidence", [-0.1, 1.5])
+def test_invalid_confidence(confidence):
+    with pytest.raises(ValueError):
+        make_output(confidence=confidence)

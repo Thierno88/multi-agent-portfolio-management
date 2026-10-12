@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["network: testes que acessam a internet (rodar com -m network)"]
+addopts = "-m 'not network'"
