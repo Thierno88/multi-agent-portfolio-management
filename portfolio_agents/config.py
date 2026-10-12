@@ -10,7 +10,7 @@ LOG_DIR = ROOT_DIR / "logs"
 # o controle de variabilidade/custo é o effort.
 LLM_MODEL = "claude-haiku-5-5"
 LLM_EFFORT = "low"
-LLM_MAX_TOKENS = 4096
+LLM_MAX_TOKENS = 8000  # inclui tokens de raciocínio
 # US$ por milhão de tokens (prompts até 100K tokens), usado no log de custo.
 LLM_PRICE_INPUT_PER_MTOK = 0.10
 LLM_PRICE_OUTPUT_PER_MTOK = 0.50
