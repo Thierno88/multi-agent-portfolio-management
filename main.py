@@ -5,7 +5,7 @@ from datetime import date
 
 # ============================ EDITE AQUI ============================
 TICKER = "PETR4"
-AS_OF_DATE = date(2024, 6, 3)  # o agente só vê pregões ANTERIORES a esta data
+AS_OF_DATE = date(2026, 10, 14)  # o agente só vê pregões ANTERIORES a esta data
 
 PROMPT = """
 Analise o momento técnico da ação e diga se devo comprar, vender ou manter

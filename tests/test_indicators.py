@@ -1,3 +1,5 @@
+"""Testes dos indicadores técnicos (retornos, volatilidade, SMA, RSI, MACD, força relativa)."""
+
 import numpy as np
 import pandas as pd
 import pytest

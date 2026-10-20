@@ -1,3 +1,5 @@
+"""Testes dos preços (data/prices.py): reversão de splits do Yahoo e filtro point-in-time."""
+
 from datetime import date
 
 import pandas as pd

@@ -1,3 +1,5 @@
+"""Testes das ferramentas do agente técnico (snapshot, preços recentes, run_tool) com dados falsos."""
+
 import json
 from datetime import date
 

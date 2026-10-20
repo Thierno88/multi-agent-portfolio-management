@@ -1,3 +1,5 @@
+"""Testes do contrato de saída dos agentes (AgentOutput): validação de signal e confidence."""
+
 import pytest
 
 from portfolio_agents.contract import AgentOutput, Evidence

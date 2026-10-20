@@ -7,6 +7,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+tempCodeRunnerFile.py
 
 # Dados e saídas geradas (logs de chamadas, cache de filings/preços)
 /data/
