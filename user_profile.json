@@ -1,0 +1,6 @@
+{
+  "_help": "risk_profile: conservador | moderado | arrojado. objective: renda | crescimento | equilibrado. notes: texto livre opcional.",
+  "risk_profile": "conservador",
+  "objective": "equilibrado",
+  "notes": ""
+}

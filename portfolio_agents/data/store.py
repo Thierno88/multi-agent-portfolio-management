@@ -45,6 +45,24 @@ def universe_at(con: sqlite3.Connection, as_of_date: date) -> list[str]:
     return [r[0] for r in rows]
 
 
+def eligible_universe(con: sqlite3.Connection, as_of_date: date) -> list[str]:
+    """Universo do ano filtrado: só tickers com empresa mapeada e balanço visível.
+
+    Os demais são descartados (decisão do projeto: não tratar todos os casos).
+    O preço é checado depois, por ticker, em data/quotes.py.
+    """
+    rows = con.execute(
+        """SELECT u.ticker FROM universe u
+           JOIN tickers t ON t.ticker = u.ticker
+           WHERE u.year = ? AND EXISTS (
+               SELECT 1 FROM filings f WHERE f.cnpj = t.cnpj AND f.doc_type = 'DFP'
+               AND f.dt_receb < ?)
+           GROUP BY u.ticker ORDER BY MIN(u.rank)""",
+        (as_of_date.year, _iso(as_of_date)),
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
 def company_of(con: sqlite3.Connection, ticker: str) -> dict | None:
     """Empresa (CNPJ, nome, setor, is_financial) de um ticker."""
     row = con.execute(
@@ -109,6 +127,15 @@ def annual_shares(con: sqlite3.Connection, cnpj: str, as_of_date: date) -> pd.Da
     )
 
 
+def unit_composition(con: sqlite3.Connection, ticker: str) -> dict[str, int] | None:
+    """Composição de uma unit (ex.: {'ON': 1, 'PN': 2}); None se não for unit ou não houver."""
+    if eps.ticker_class(ticker) != "UNIT":
+        return None
+    row = con.execute("SELECT unit_composition FROM tickers WHERE ticker = ? "
+                      "AND unit_composition IS NOT NULL LIMIT 1", (ticker,)).fetchone()
+    return eps.parse_unit_composition(row[0] if row else None)
+
+
 def annual_eps(con: sqlite3.Connection, ticker: str, as_of_date: date) -> pd.DataFrame:
     """LPA básico anual da classe do ticker, visível em `as_of_date`.
 
@@ -124,11 +151,7 @@ def annual_eps(con: sqlite3.Connection, ticker: str, as_of_date: date) -> pd.Dat
         return pd.DataFrame(columns=columns)
     acc = annual_accounts(con, company["cnpj"], as_of_date)
     dre = acc[acc["statement"] == "DRE"]
-    unit = None
-    if eps.ticker_class(ticker) == "UNIT":
-        row = con.execute("SELECT unit_composition FROM tickers WHERE ticker = ? "
-                          "AND unit_composition IS NOT NULL LIMIT 1", (ticker,)).fetchone()
-        unit = eps.parse_unit_composition(row[0] if row else None)
+    unit = unit_composition(con, ticker)
 
     reported = eps.eps_for_class(eps.eps_by_class(dre), eps.ticker_class(ticker), unit)
     out = pd.DataFrame({"period_end": reported.index, "eps": reported.values, "source": "reported"})

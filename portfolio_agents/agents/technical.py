@@ -1,14 +1,18 @@
-"""Agente técnico: o LLM consulta as ferramentas de indicadores e emite um sinal."""
+"""Agente técnico: o LLM consulta as ferramentas de indicadores e emite um sinal.
 
-import json
+Só define o prompt e as ferramentas; o loop de conversa está em agents/base.py.
+"""
+
 from datetime import date
 
 from portfolio_agents import config
-from portfolio_agents.contract import AGENT_OUTPUT_SCHEMA, AgentOutput
+from portfolio_agents.agents import base
+from portfolio_agents.agents.base import build_user_message  # noqa: F401 (reexportado)
+from portfolio_agents.contract import AgentOutput
 from portfolio_agents.llm import LLMClient
 from portfolio_agents.tools import technical as tools
 
-MAX_TURNS = 6
+MAX_TURNS = base.MAX_TURNS
 
 SYSTEM_PROMPT = """You are the technical analyst in a multi-agent portfolio management team \
 covering Brazilian stocks (B3). A portfolio manager combines your view with fundamental and \
@@ -36,33 +40,6 @@ Output:
 date = the last_trading_date of the data, content = the value and what it indicates."""
 
 
-def _final_json(response) -> dict:
-    text = next(b.text for b in response.content if b.type == "text")
-    return json.loads(text)
-
-
-def _run_tools(response, as_of_date: date) -> list[dict]:
-    results = []
-    for block in response.content:
-        if block.type != "tool_use":
-            continue
-        try:
-            output = tools.run_tool(block.name, block.input, as_of_date)
-            results.append({"type": "tool_result", "tool_use_id": block.id,
-                            "content": json.dumps(output, ensure_ascii=False)})
-        except Exception as e:  # erro vira resultado para o LLM, não derruba o loop
-            results.append({"type": "tool_result", "tool_use_id": block.id,
-                            "content": f"Error: {e}", "is_error": True})
-    return results
-
-
-def build_user_message(ticker: str, as_of_date: date, request: str = "") -> str:
-    message = f"Ticker: {ticker}\nAnalysis date: {as_of_date.isoformat()}"
-    if request.strip():
-        message += f"\n\nRequest:\n{request.strip()}"
-    return message
-
-
 def analyze(
     ticker: str,
     as_of_date: date,
@@ -73,25 +50,13 @@ def analyze(
 
     `request` é um pedido livre do usuário (foco, horizonte, nível de detalhe).
     """
-    llm = llm or LLMClient("technical")
-    messages = [{"role": "user", "content": build_user_message(ticker, as_of_date, request)}]
-    for _ in range(MAX_TURNS):
-        response = llm.create(
-            SYSTEM_PROMPT,
-            messages,
-            tools=tools.TOOLS,
-            output_config={
-                "effort": config.LLM_EFFORT,
-                "format": {"type": "json_schema", "schema": AGENT_OUTPUT_SCHEMA},
-            },
-        )
-        if response.stop_reason in ("refusal", "max_tokens"):
-            raise RuntimeError(f"LLM parou com stop_reason={response.stop_reason}")
-        if response.stop_reason != "tool_use":
-            data = _final_json(response)
-            # Ticker e data vêm do orquestrador, não do LLM.
-            data.update(ticker=ticker, as_of_date=as_of_date.isoformat())
-            return AgentOutput(**data)
-        messages.append({"role": "assistant", "content": [b.to_dict() for b in response.content]})
-        messages.append({"role": "user", "content": _run_tools(response, as_of_date)})
-    raise RuntimeError(f"Agente não concluiu em {MAX_TURNS} chamadas")
+    return base.run_agent(
+        llm or LLMClient("technical"),
+        SYSTEM_PROMPT,
+        tools.TOOLS,
+        tools.run_tool,  # lido na hora da chamada: os testes podem substituí-lo
+        ticker,
+        as_of_date,
+        request=request,
+        effort=config.AGENT_LLM["technical"]["effort"],
+    )

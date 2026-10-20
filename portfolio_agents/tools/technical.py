@@ -4,13 +4,13 @@ O LLM nunca calcula números — tudo aqui é determinístico. `as_of_date` é
 injetado pelo orquestrador, nunca escolhido pelo LLM (evita look-ahead).
 """
 
-import math
 from datetime import date
 
 import pandas as pd
 
 from portfolio_agents import config, indicators as ind
 from portfolio_agents.data.prices import get_ohlcv
+from portfolio_agents.tools.common import num as _num
 
 # ~400 dias corridos cobrem 252 pregões (retorno 1 ano) e a SMA de 200.
 SNAPSHOT_LOOKBACK_DAYS = 400
@@ -19,14 +19,6 @@ RS_WINDOWS = {"21d": 21, "63d": 63, "126d": 126}
 VOL_WINDOWS = {"21d": 21, "63d": 63}
 SMA_WINDOWS = (20, 50, 200)
 MAX_RECENT_DAYS = 60
-
-
-def _num(x, digits: int = 4):
-    """Arredonda e troca NaN por None (JSON válido, menos tokens)."""
-    if x is None or (isinstance(x, float) and math.isnan(x)):
-        return None
-    return round(float(x), digits)
-
 
 def _load(ticker: str, as_of_date: date, lookback_days: int) -> pd.DataFrame:
     df = get_ohlcv(ticker, as_of_date, lookback_days)

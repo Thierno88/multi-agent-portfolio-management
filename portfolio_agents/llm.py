@@ -17,19 +17,20 @@ from portfolio_agents import config
 load_dotenv(config.ROOT_DIR / ".env")
 
 
-def call_cost(usage) -> float:
+def call_cost(usage, model: str) -> float:
     """Custo em US$ de uma chamada (tokens de raciocínio contam como saída)."""
-    return (
-        usage.input_tokens * config.LLM_PRICE_INPUT_PER_MTOK
-        + usage.output_tokens * config.LLM_PRICE_OUTPUT_PER_MTOK
-    ) / 1_000_000
+    price_in, price_out = config.MODEL_PRICES[model]
+    return (usage.input_tokens * price_in + usage.output_tokens * price_out) / 1_000_000
 
 
 class LLMClient:
-    def __init__(self, agent_name: str, model: str = config.LLM_MODEL):
+    """Cliente de um agente: usa o modelo e o effort de config.AGENT_LLM[agent_name]."""
+
+    def __init__(self, agent_name: str, model: str | None = None):
         self.client = anthropic.Anthropic()
         self.agent_name = agent_name
-        self.model = model
+        self.model = model or config.AGENT_LLM[agent_name]["model"]
+        self.effort = config.AGENT_LLM[agent_name]["effort"]
         self.run_id = f"{datetime.now():%H%M%S}_{agent_name}_{uuid.uuid4().hex[:6]}"
         self.log_path = config.LOG_DIR / f"{datetime.now():%Y-%m-%d}" / f"{self.run_id}.jsonl"
         self.total_cost = 0.0
@@ -48,7 +49,7 @@ class LLMClient:
             **kwargs,
         )
         latency = time.perf_counter() - start
-        cost = call_cost(response.usage)
+        cost = call_cost(response.usage, self.model)
         self.n_calls += 1
         self.total_cost += cost
         self.total_input_tokens += response.usage.input_tokens

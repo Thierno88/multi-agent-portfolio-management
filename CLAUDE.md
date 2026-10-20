@@ -9,18 +9,26 @@ Mercado: **ações brasileiras (B3)**.
 Referências principais: FinCon (arXiv 2407.06567), TradingAgents (arXiv 2412.20138),
 AlphaAgents/BlackRock (arXiv 2508.11152). Notas em `docs/papers/`.
 
+> **Migração de objetivo planejada (não executada):** o projeto vai deixar de ser um
+> otimizador de portfólio e virar um **time de agentes assistente de investimentos** — o
+> usuário informa as ações e o time diz comprar / vender / não fazer nada. Plano completo
+> em `docs/migracao_assistente.md`. Por ora, continuar construindo os agentes que faltam
+> (sentimento, risco, master) de forma compatível com os dois objetivos; não remover
+> universo/funil/backtest até a migração ser executada.
+
 ## Fase atual: exploratória
 Construir um agente por vez, depois a comunicação entre eles. Ordem:
 0. ✅ Base comum (estrutura do repo, cliente de LLM com log, contrato dos agentes)
 1. ✅ Agente técnico — snapshot de indicadores (retornos, volatilidade, SMA, RSI, MACD,
    força relativa vs. Ibovespa) via tool calling
-2. Agente fundamentalista — base curada da CVM + checklist de Graham adaptado;
-   depois texto dos relatórios (RAG por seção)
+2. ✅ Agente fundamentalista — base curada da CVM + checklist de Graham adaptado
+   (ver `docs/fundamental_agent.md`); depois texto dos relatórios (RAG por seção)
 3. Agente de sentimento — notícias + FinBERT (API Hugging Face) + agregação por LLM
 4. Comunicação — sequencial → debate → estado estruturado compartilhado
 5. Mini-backtest — poucos tickers, poucas semanas; medir custo, latência, consistência
 
-Fora do escopo agora: agente de risco, RAG histórico 2000–2020, reflexão do master.
+Fora do escopo agora: RAG histórico 2000–2020, reflexão do master.
+(O agente de risco entra no escopo com a migração para assistente.)
 
 ## Restrições de infraestrutura
 - Sem GPU e com pouco disco local: LLMs SEMPRE via API. Nunca baixar modelos localmente.
@@ -34,6 +42,8 @@ Fora do escopo agora: agente de risco, RAG histórico 2000–2020, reflexão do 
   informação disponível ANTES dessa data (pregões com data < as_of_date). Para filings,
   usar a data da PRIMEIRA entrega à CVM (`MIN(DT_RECEB)`), nunca a data de fim do período.
   Toda leitura da base passa por `data/store.py`. Nunca introduzir look-ahead bias.
+  Única exceção: o **preço de decisão** (`data/quotes.py`), observado durante o pregão do
+  próprio dia — abertura do dia em backtest, cotação do momento em live (`PRICE_MODE`).
 - **`as_of_date` é injetado pelo orquestrador** em `run_tool`; o LLM nunca escolhe a data.
 - **LLM não calcula números:** todo número vem de uma ferramenta determinística em Python.
   O LLM apenas interpreta. Comparações (ex.: distância do preço à média) já vêm calculadas.
@@ -79,27 +89,42 @@ Fora do escopo agora: agente de risco, RAG histórico 2000–2020, reflexão do 
 - A base de dados coleta a **união** de todas as listas anuais (inclui empresas que caíram
   ou saíram da bolsa); o universo investível em cada data é só a lista vigente.
 
-## Agente fundamentalista — checklist de Graham adaptado
+## Perfil do usuário
+`user_profile.json` (lido por `portfolio_agents/user_profile.py`): `risk_profile`
+(conservador | moderado | arrojado), `objective` (renda | crescimento | equilibrado), `notes`.
+O perfil de risco é **injetado** nas ferramentas (como `as_of_date`, o LLM não escolhe) e
+informado ao LLM na 1ª mensagem. Será usado também pelo agente master.
+
+## Agente fundamentalista — checklist de Graham por perfil
+Detalhes, origem dos limites e calibração em `docs/fundamental_agent.md`.
 Calculado em Python; cada critério retorna valor, limite, passou/falhou/dados insuficientes
-(falta de dado nunca reprova).
-| Critério | Regra |
-|---|---|
-| Tamanho | Atendido por estar no universo top 50 |
-| Liquidez corrente | Ativo circulante ≥ 2 × passivo circulante |
-| Endividamento | Empréstimos de longo prazo ≤ capital de giro líquido |
-| Estabilidade | Lucro positivo nos últimos 10 anos |
-| Dividendos | Pagos em todos os últimos 10 anos |
-| Crescimento | LPA +1/3 em 10 anos (média dos 3 primeiros vs. 3 últimos anos) |
-| P/L | P/L sobre lucro médio de 3 anos ≤ 1/Selic vigente (regra A pura); lucro médio ≤ 0 reprova |
-| P/VP | ≤ 1,5, ou P/L × P/VP ≤ 22,5 |
-- Financeiras (bancos, seguradoras): "Graham não aplicável".
+(falta de dado nunca reprova). Limites em `config.GRAHAM_PROFILES`:
+| Critério | Conservador (defensivo) | Moderado | Arrojado (empreendedor) |
+|---|---|---|---|
+| Tamanho | no universo top 50 | idem | idem |
+| Liquidez corrente | ≥ 2,0 | ≥ 1,75 | ≥ 1,5 |
+| Dívida LP / capital de giro | ≤ 100% | ≤ 105% | ≤ 110% |
+| Lucro positivo | 10 anos | 7 anos | 5 anos |
+| Dividendos | 10 anos | 5 anos | último ano |
+| Crescimento do LPA | +1/3 em 10 anos (médias 3a) | +20% em 7 anos (médias 2a) | último ano > 5 anos antes |
+| P/L (LPA médio 3 anos) | ≤ 1,0/Selic | ≤ 1,25/Selic | ≤ 1,5/Selic |
+| P/VP | ≤ 1,5 ou P/L×P/VP ≤ 1,5/Selic | ≤ 2,0 ou ≤ 2,5/Selic | ≤ 2,5 ou ≤ 3,75/Selic |
+- Base de LPA ≤ 0 no crescimento reprova; lucro médio ≤ 0 no P/L reprova.
+- Placar por grupo (quality / balance / price) e rubrica de decisão sobre os grupos no
+  prompt; o LLM segue a rubrica e só desvia com motivo explícito. Escala de confiança
+  explícita no prompt.
+- Financeiras (bancos, seguradoras): "Graham não aplicável"; o LLM as julga só por LPA,
+  P/L e dividendos. Não buscar precisão financeira além disso (foco do TCC é a arquitetura).
+- Tickers sem empresa, sem balanço ou sem preço são **descartados** (não tratar todos os casos).
+- O LLM decide o sinal seguindo a rubrica do prompt (não há regra fixa no código).
+- Patrimônio usado no P/VP: consolidado (inclui minoritários).
 - A ferramenta informa a Selic e sua posição nos últimos 10 anos (só passado), e o prompt
   traz uma regra genérica sobre juros em extremos. Nunca narrar eventos específicos
   (ex.: pandemia) no prompt — isso é look-ahead em texto.
 - Período 2020–2021 (Selic 2%) não é excluído; analisar separadamente.
 
 ## Execução e custo
-- Uma execução do agente por ticker.
+- Uma execução do agente por ticker. Modelo e effort por agente em `config.AGENT_LLM`.
 - **Funil semanal:** triagem 100% Python (checklist de Graham + score técnico, custo zero)
   → top 10 → agentes LLM → gestor. Pesos do score definidos ANTES de ver resultados.
   Comparar "só triagem" vs. "triagem + agentes" para medir o valor do LLM.
