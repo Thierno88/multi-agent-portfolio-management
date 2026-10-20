@@ -13,7 +13,8 @@ LOG_DIR = ROOT_DIR / "logs"
 AGENT_LLM = {
     "technical": {"model": "claude-haiku-5-5", "effort": "low"},
     "fundamental": {"model": "claude-haiku-5-5", "effort": "low"},
-    "sentiment": {"model": "claude-haiku-5-5", "effort": "low"},  # classificação + decisão
+    #"sentiment": {"model": "claude-haiku-5-5", "effort": "low"},  # classificação + decisão
+    "sentiment": {"model": "claude-sonnet-5-5", "effort": "low"},  # classificação + decisão
 }
 LLM_MAX_TOKENS = 8000  # inclui tokens de raciocínio
 # US$ por milhão de tokens (entrada, saída), usado no log de custo.

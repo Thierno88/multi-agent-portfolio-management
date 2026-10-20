@@ -11,7 +11,7 @@ from datetime import date
 
 # ============================ EDITE AQUI ============================
 AGENT = "sentiment"             # "technical", "fundamental" ou "sentiment"
-TICKERS = ["WEGE3", "PETR4"]      # um ou mais tickers (uma execução do agente por ticker)
+TICKERS = ["PETR4"]      # um ou mais tickers (uma execução do agente por ticker)
 AS_OF_DATE = date.today()         # dia da decisão; ex.: date(2024, 6, 3) para o passado
 # (o sentimento em modo live, config.NEWS_MODE, exige hoje; para o passado use "backtest")
 
