@@ -78,7 +78,7 @@ US$ 2–5/dia com Opus em todos; bem menos com Opus só no master.
 
 ```
 ✅ 0. Base comum   ✅ 1. Técnico   ✅ 2. Fundamentalista
-   3. Sentimento (notícias atuais + FinBERT)
+   ✅ 3. Sentimento (notícias atuais; rótulos pelo próprio LLM)
    4. Risco (novo no escopo)
    5. Master + contexto do usuário + comunicação (sequencial → debate)
    6. Rotina diária + registro de recomendações + ITR trimestral

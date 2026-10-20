@@ -23,7 +23,9 @@ Construir um agente por vez, depois a comunicação entre eles. Ordem:
    força relativa vs. Ibovespa) via tool calling
 2. ✅ Agente fundamentalista — base curada da CVM + checklist de Graham adaptado
    (ver `docs/fundamental_agent.md`); depois texto dos relatórios (RAG por seção)
-3. Agente de sentimento — notícias + FinBERT (API Hugging Face) + agregação por LLM
+3. ✅ Agente de sentimento — Google News RSS + rótulo por título feito pelo próprio LLM
+   (sem FinBERT) + agregação em Python (ver `docs/sentiment_agent.md`). Falta calibrar a
+   rubrica com execuções reais. Fatos relevantes da CVM (IPE) ficam para depois.
 4. Comunicação — sequencial → debate → estado estruturado compartilhado
 5. Mini-backtest — poucos tickers, poucas semanas; medir custo, latência, consistência
 
@@ -42,8 +44,10 @@ Fora do escopo agora: RAG histórico 2000–2020, reflexão do master.
   informação disponível ANTES dessa data (pregões com data < as_of_date). Para filings,
   usar a data da PRIMEIRA entrega à CVM (`MIN(DT_RECEB)`), nunca a data de fim do período.
   Toda leitura da base passa por `data/store.py`. Nunca introduzir look-ahead bias.
-  Única exceção: o **preço de decisão** (`data/quotes.py`), observado durante o pregão do
-  próprio dia — abertura do dia em backtest, cotação do momento em live (`PRICE_MODE`).
+  Única exceção: o **instante da decisão**, durante o pregão do próprio dia — o **preço de
+  decisão** (`data/quotes.py`: abertura em backtest, cotação do momento em live,
+  `PRICE_MODE`) e as **notícias** do agente de sentimento (`data/news.py`: até a abertura,
+  10h, em backtest; até o momento da execução em live, `NEWS_MODE`).
 - **`as_of_date` é injetado pelo orquestrador** em `run_tool`; o LLM nunca escolhe a data.
 - **LLM não calcula números:** todo número vem de uma ferramenta determinística em Python.
   O LLM apenas interpreta. Comparações (ex.: distância do preço à média) já vêm calculadas.
@@ -51,6 +55,8 @@ Fora do escopo agora: RAG histórico 2000–2020, reflexão do master.
   `{"ticker", "as_of_date", "signal": "buy|hold|sell", "confidence": 0-1,
     "rationale", "evidence": [{"source", "date", "content"}]}`
   Ticker e data são sobrescritos pelo orquestrador, não confiados ao LLM.
+  Campo opcional `details` (dict) com dados específicos do agente (ex.: notícias rotuladas
+  do sentimento): preenchido pelo código, fora do schema do LLM; o master poderá lê-lo.
 - **Reprodutibilidade:** ID de modelo fixo (nunca alias que muda sozinho), configuração em
   um único arquivo (`portfolio_agents/config.py`). O Haiku 5.5 não aceita temperatura
   customizada: o controle é `effort` fixo; a variação entre execuções deve ser medida.
@@ -123,6 +129,26 @@ Calculado em Python; cada critério retorna valor, limite, passou/falhou/dados i
   (ex.: pandemia) no prompt — isso é look-ahead em texto.
 - Período 2020–2021 (Selic 2%) não é excluído; analisar separadamente.
 
+## Agente de sentimento
+Detalhes em `docs/sentiment_agent.md`. Duas chamadas ao LLM por ticker:
+1. **classificação** (sem ferramentas): cada título recebe sentiment (positive/neutral/
+   negative) + relevance (company/market/irrelevant) + nota; rótulos gravados no cache por modelo;
+2. **decisão** (`base.run_agent`): ferramentas com o resumo agregado em Python
+   (`sentiment.py`); o LLM segue a rubrica (limites `config.SENTIMENT_*`).
+- **Uso: live, no meio do dia.** Notícias de **hoje** (00:00 até o corte, peso maior) +
+  **3 dias corridos anteriores** (peso menor): `NEWS_DAY_WEIGHTS` = hoje 1,0; −1 0,5;
+  −2 0,3; −3 0,2. Peso final = relevância (company 1,0; market 0,5) × dia.
+  Saldos `net_today`, `net_previous`, `net_weighted` (o da rubrica) e a virada
+  `shift_today_vs_previous`. Horizonte curto (dias, até ~2 semanas).
+- Corte (`NEWS_MODE`, padrão live): live = momento da execução (exige as_of_date = hoje);
+  backtest = abertura do pregão de as_of_date (10h), o mesmo instante do preço de decisão.
+- Notícias: Google News RSS (`intitle:` + `after:/before:`, uma busca por dia).
+  Nunca combinar `site:` com OR na busca: o Google passa a ignorar as datas. Veículos são
+  filtrados em Python (`config.NEWS_SOURCES`). Nomes de busca em `dataset/news_aliases.csv`.
+- Cache congelado em `cache/news/<ticker>/<as_of>_<HHMM>_<modo>.json`.
+- Sem notícia relevante: hold com confiança 0,2, sem a chamada de decisão.
+- Não usa o perfil do usuário; ticker sem notícia não é descartado.
+
 ## Execução e custo
 - Uma execução do agente por ticker. Modelo e effort por agente em `config.AGENT_LLM`.
 - **Funil semanal:** triagem 100% Python (checklist de Graham + score técnico, custo zero)
@@ -137,10 +163,12 @@ Calculado em Python; cada critério retorna valor, limite, passou/falhou/dados i
 - O LLM foi treinado com dados posteriores às datas do backtest e pode "lembrar" o que
   aconteceu, mesmo com dados point-in-time. Teste possível: anonimizar ticker e empresa.
 - Dividendos não descontados dos preços; universo é uma aproximação do IBrX-50 oficial.
+- Sentimento retroativo: cobertura do Google para datas antigas é incompleta, e o LLM
+  pode lembrar manchetes famosas.
 
 ## Estrutura do código
 `portfolio_agents/`: `config.py`, `contract.py`, `llm.py` (cliente + log),
-`data/` (fontes, point-in-time), `indicators.py` (matemática pura),
+`data/` (fontes, point-in-time, `news.py`), `indicators.py` / `sentiment.py` (matemática pura),
 `tools/` (snapshots + schemas de ferramentas + `run_tool`), `agents/` (prompt + loop).
 Rodar com o venv: `.\.venv\Scripts\python.exe main.py`; testes: `pytest` (`-m network`
 para os que acessam a internet).

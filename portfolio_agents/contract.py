@@ -1,4 +1,9 @@
-"""Contrato de saída comum a todos os agentes."""
+"""Contrato de saída comum a todos os agentes.
+
+`details` é opcional e específico de cada agente (ex.: notícias classificadas do
+agente de sentimento). É preenchido pelo código, nunca pelo LLM: fica fora do
+AGENT_OUTPUT_SCHEMA.
+"""
 
 from dataclasses import asdict, dataclass, field
 
@@ -20,6 +25,7 @@ class AgentOutput:
     confidence: float
     rationale: str
     evidence: list[Evidence] = field(default_factory=list)
+    details: dict = field(default_factory=dict)
 
     def __post_init__(self):
         if self.signal not in SIGNALS:

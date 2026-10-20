@@ -23,6 +23,13 @@ def test_valid_output_converts_evidence():
     assert out.to_dict()["evidence"][0]["source"] == "rsi_14"
 
 
+def test_details_is_optional_and_not_in_llm_schema():
+    from portfolio_agents.contract import AGENT_OUTPUT_SCHEMA
+    assert make_output().details == {}
+    assert make_output(details={"news": []}).to_dict()["details"] == {"news": []}
+    assert "details" not in AGENT_OUTPUT_SCHEMA["properties"]
+
+
 @pytest.mark.parametrize("signal", ["strong_buy", "BUY", ""])
 def test_invalid_signal(signal):
     with pytest.raises(ValueError):

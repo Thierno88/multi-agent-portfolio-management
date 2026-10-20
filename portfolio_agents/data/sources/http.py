@@ -31,14 +31,23 @@ def download(url: str, filename: str | None = None) -> Path:
     raise AssertionError("inalcançável")
 
 
-def get_json(url: str, params: dict) -> list | dict:
+def _get(url: str, params: dict) -> requests.Response:
     for attempt in range(1, RETRIES + 1):
         try:
             r = requests.get(url, params=params, timeout=TIMEOUT)
             r.raise_for_status()
-            return r.json()
+            return r
         except requests.RequestException:
             if attempt == RETRIES:
                 raise
             time.sleep(5 * attempt)
     raise AssertionError("inalcançável")
+
+
+def get_json(url: str, params: dict) -> list | dict:
+    return _get(url, params).json()
+
+
+def get_bytes(url: str, params: dict) -> bytes:
+    """Corpo da resposta em bytes (ex.: XML de um feed RSS)."""
+    return _get(url, params).content

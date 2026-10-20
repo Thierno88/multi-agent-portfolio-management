@@ -1,5 +1,6 @@
 """Configuração central do projeto. Toda constante ajustável fica aqui."""
 
+from datetime import time
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -12,6 +13,7 @@ LOG_DIR = ROOT_DIR / "logs"
 AGENT_LLM = {
     "technical": {"model": "claude-haiku-5-5", "effort": "low"},
     "fundamental": {"model": "claude-haiku-5-5", "effort": "low"},
+    "sentiment": {"model": "claude-haiku-5-5", "effort": "low"},  # classificação + decisão
 }
 LLM_MAX_TOKENS = 8000  # inclui tokens de raciocínio
 # US$ por milhão de tokens (entrada, saída), usado no log de custo.
@@ -68,6 +70,43 @@ CVM_PER_SHARE_PREFIX = "3.99"
 # backtest: abertura do dia da decisão (1º preço observável no pregão);
 # live: cotação do momento (Yahoo, ~15 min de atraso na B3).
 PRICE_MODE = "backtest"
+TIMEZONE = "America/Sao_Paulo"  # horário da B3; datas de notícias são convertidas para ele
+
+# ---------------------------------------------------------------------------
+# Notícias e agente de sentimento (ver data/news.py e docs/sentiment_agent.md)
+# ---------------------------------------------------------------------------
+# live: notícias até o momento da execução (uso diário: o usuário roda no meio do dia);
+# backtest: notícias até a abertura do pregão de as_of_date, o mesmo instante do preço de
+# decisão em backtest (abertura; data/quotes.py) — o agente vê a madrugada e a manhã.
+NEWS_MODE = "live"
+NEWS_BACKTEST_CUTOFF = time(10, 0)   # abertura da B3 (horário de Brasília)
+# Peso de cada dia, pela distância ao dia do corte (0 = hoje, desde 00:00). Hoje pesa mais:
+# a notícia nova tem mais chance de ainda não estar no preço. A janela de busca é esta:
+# hoje + os 3 dias corridos anteriores (na segunda-feira cobre sexta, sábado e domingo).
+NEWS_DAY_WEIGHTS = {0: 1.0, 1: 0.5, 2: 0.3, 3: 0.2}
+NEWS_PREVIOUS_DAYS = max(NEWS_DAY_WEIGHTS)
+NEWS_RSS_URL = "https://news.google.com/rss/search"
+NEWS_QUERY_WINDOW_DAYS = 1   # o RSS devolve no máx. 100 itens: uma busca por dia
+NEWS_MAX_HEADLINES = 150     # mais recentes enviadas ao classificador (limita custo)
+NEWS_ALIASES_PATH = DATASET_DIR / "news_aliases.csv"
+# Veículos aceitos (domínio do campo <source>). Ficam de fora páginas automáticas
+# de cotação (Investing.com, ADVFN, Investidor10) e veículos sem foco em economia
+# (o G1 traz muito noticiário local: "Vale do Paraíba" para VALE3).
+NEWS_SOURCES = {
+    "infomoney.com.br", "moneytimes.com.br", "valor.globo.com", "valorinveste.globo.com",
+    "exame.com", "seudinheiro.com", "einvestidor.estadao.com.br", "estadao.com.br",
+    "economia.uol.com.br", "cnnbrasil.com.br", "folha.uol.com.br", "oglobo.globo.com",
+    "bloomberglinea.com.br", "braziljournal.com", "neofeed.com.br",
+    "investnews.com.br", "suno.com.br", "forbes.com.br", "veja.abril.com.br",
+    "poder360.com.br", "agenciabrasil.ebc.com.br", "borainvestir.b3.com.br",
+}
+
+# Agregação dos rótulos do classificador (sentiment.py): peso = relevância x peso do dia
+SENTIMENT_RELEVANCE_WEIGHTS = {"company": 1.0, "market": 0.5, "irrelevant": 0.0}
+# Rubrica do prompt (definida antes de ver resultados; calibrar com sentiment.rubric_signal)
+SENTIMENT_MIN_NEWS = 2             # menos notícias relevantes na janela -> hold
+SENTIMENT_BUY_MIN = 0.25           # saldo ponderado >= +0,25 -> buy
+SENTIMENT_SELL_MAX = -0.25         # saldo ponderado <= -0,25 -> sell
 
 # ---------------------------------------------------------------------------
 # Checklist de Graham por perfil de investidor (ver graham.py e docs/fundamental_agent.md)
