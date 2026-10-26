@@ -64,9 +64,12 @@ def test_specialist_detail_drops_links_and_cache():
 
 
 def test_run_tool_injects_state_and_checks_ticker():
-    out = tools.run_tool("get_team_report", {"ticker": "PETR4"}, AS_OF, team=ctx())
-    assert out["as_of_date"] == "2024-06-03"
+    out = tools.run_tool("get_specialist_detail", {"ticker": "PETR4", "agent": "technical"},
+                         AS_OF, team=ctx())
+    assert out["signal"] == "buy"
     with pytest.raises(ValueError):
-        tools.run_tool("get_team_report", {"ticker": "VALE3"}, AS_OF, team=ctx())
-    with pytest.raises(ValueError):
-        tools.run_tool("get_prices", {}, AS_OF, team=ctx())
+        tools.run_tool("get_specialist_detail", {"ticker": "VALE3", "agent": "technical"},
+                       AS_OF, team=ctx())
+    with pytest.raises(ValueError):   # o relatório vai na mensagem; não é ferramenta
+        tools.run_tool("get_team_report", {"ticker": "PETR4"}, AS_OF, team=ctx())
+    assert [t["name"] for t in tools.TOOLS] == ["get_specialist_detail"]

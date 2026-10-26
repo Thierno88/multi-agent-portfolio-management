@@ -20,7 +20,7 @@ def output(ticker, signal, confidence=0.6):
 
 
 def runner(signal, fail=None, delay=0.0, seen=None):
-    def run(ticker, as_of_date, llm, profile, mode):
+    def run(ticker, as_of_date, llm, profile, mode, repetition=None):
         if seen is not None:
             seen.append(threading.current_thread().name)
         time.sleep(delay)

@@ -37,7 +37,8 @@ class FakeLLM:
 
 def tool_call():
     return NS(stop_reason="tool_use", content=[
-        Block(type="tool_use", id="t1", name="get_team_report", input={"ticker": "PETR4"})])
+        Block(type="tool_use", id="t1", name="get_specialist_detail",
+              input={"ticker": "PETR4", "agent": "technical"})])
 
 
 def final(data=FINAL):
@@ -58,13 +59,26 @@ def state(missing_fundamental=False):
     return s
 
 
+def test_team_report_goes_in_first_message_and_one_call_suffices():
+    st = state()
+    cons = consensus.compute(st.views(), "arrojado", "equilibrado")
+    llm = FakeLLM([final()])                       # sem nenhuma ferramenta
+    master.decide(st, cons, llm)
+    first = llm.calls[0]["messages"][0]["content"]
+    report = json.loads(first.split("Team report: ", 1)[1].split("\n")[0])
+    assert report["investor"]["risk_profile"] == "arrojado"
+    assert report["specialists"]["technical"]["signal"] == "buy"
+    assert report["consensus"]["weighted_score"] == cons["weighted_score"]
+    assert [t["name"] for t in llm.calls[0]["tools"]] == ["get_specialist_detail"]
+
+
 def test_decide_uses_master_contract_and_fills_code_fields():
     st = state()
     cons = consensus.compute(st.views(), "arrojado", "equilibrado")
     llm = FakeLLM([tool_call(), final()])
     d = master.decide(st, cons, llm)
     assert llm.calls[0]["output_config"]["format"]["schema"] is MASTER_OUTPUT_SCHEMA
-    assert "arrojado" in llm.calls[0]["system"] or "aggressive" in llm.calls[0]["messages"][0]["content"]
+    assert "aggressive" in llm.calls[0]["messages"][0]["content"]
     assert d.ticker == "PETR4" and d.as_of_date == "2024-06-03"
     assert d.action == "comprar" and d.horizon == "curto"
     views = {v["agent"]: v for v in d.agent_views}
@@ -73,9 +87,9 @@ def test_decide_uses_master_contract_and_fills_code_fields():
     assert d.details["rubric_signal"] == cons["rubric_signal"]
     assert d.details["agrees_with_rubric"] == (d.signal == cons["rubric_signal"])
     assert set(d.details["specialists"]) == {"technical", "fundamental", "sentiment"}
-    # o tool_result do report foi montado com o estado injetado
-    report = json.loads(llm.calls[1]["messages"][-1]["content"][0]["content"])
-    assert report["investor"]["risk_profile"] == "arrojado"
+    # o detalhe pedido pelo LLM foi montado com o estado injetado
+    detail = json.loads(llm.calls[1]["messages"][-1]["content"][0]["content"])
+    assert detail["agent"] == "technical" and detail["signal"] == "buy"
 
 
 def test_missing_specialist_caps_confidence():

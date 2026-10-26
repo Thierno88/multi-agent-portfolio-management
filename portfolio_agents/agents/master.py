@@ -1,9 +1,15 @@
 """Agente master: consolida os três especialistas na recomendação final do investidor.
 
 Recebe o estado do time (team.TeamState) e o consenso já calculado em Python
-(consensus.compute); o LLM lê o dossiê pelas ferramentas (tools/master.py), segue
-a rubrica do prompt e responde o contrato MasterDecision. Mesmo loop dos outros
+(consensus.compute). O **relatório do time vai na 1ª mensagem** (obrigatório); só o
+detalhe de um especialista fica como ferramenta (tools/master.py), sob demanda. O LLM
+segue a rubrica do prompt e responde o contrato MasterDecision. Mesmo loop dos outros
 agentes (agents/base.py), com outro schema.
+
+Por que o relatório na mensagem e não por ferramenta: no 1º teste de consistência
+(PETR4, 3 datas x 5 repetições), em 2 de 15 decisões o master respondeu sem chamar
+get_team_report — decidiu sem ler os pareceres. Com o dossiê na mensagem isso não
+acontece, e a decisão sai em 1 chamada em vez de 2 (mais barata e rápida).
 
 O perfil entra de duas formas, como no fundamentalista:
 - risk_profile + objective -> pesos do consenso (Python, o LLM não escolhe);
@@ -15,10 +21,12 @@ Com especialista ausente, a confiança é limitada em código a
 config.MASTER_MISSING_MAX_CONFIDENCE.
 """
 
+import json
+
 from portfolio_agents import config
 from portfolio_agents.agents import base
 from portfolio_agents.contract import MASTER_OUTPUT_SCHEMA, MasterDecision
-from portfolio_agents.llm import LLMClient
+from portfolio_agents.llm import LLMClient, effort_of
 from portfolio_agents.tools import master as tools
 
 SYSTEM_PROMPT = f"""You are the portfolio manager (master) of a multi-agent investment team \
@@ -32,9 +40,10 @@ Your job: give the final recommendation for this investor - buy, hold or sell - 
 account the investor's risk profile and objective (given in the first message).
 
 How to work:
-- Call get_team_report first. Use get_specialist_detail only to investigate a divergence or a \
-weak rationale.
-- Never compute new numbers. Quote only values returned by the tools.
+- The team report is in the first message ("Team report"): each specialist's signal, \
+confidence, horizon and rationale, and the consensus computed in Python. Base your decision \
+on it. Call get_specialist_detail only to investigate a divergence or a weak rationale.
+- Never compute new numbers. Quote only values from the team report or the tools.
 - The consensus numbers already reflect the investor: consensus.weights come from the risk \
 profile and objective. Do not re-weight the specialists yourself.
 - Judge each specialist by its rationale, not only by its signal: a low-confidence or \
@@ -73,8 +82,8 @@ the divergences, and how the decision fits the investor's profile and objective.
 - key_risks: 1 to 4 short items.
 - divergences: one short item per relevant divergence between specialists (empty if none).
 - profile_fit: one sentence on why this recommendation suits this investor.
-- evidence: 2 to 5 items. source = "get_team_report.specialists.<agent>" or \
-"get_team_report.consensus.<field>", date = the analysis date, content = the value or the \
+- evidence: 2 to 5 items. source = "team_report.specialists.<agent>" or \
+"team_report.consensus.<field>", date = the analysis date, content = the value or the \
 point taken from it."""
 
 
@@ -98,6 +107,8 @@ def decide(state, consensus: dict, llm: LLMClient | None = None,
            request: str = "") -> MasterDecision:
     """Decisão final para state.ticker em state.as_of_date, com o perfil de state.profile."""
     llm = llm or LLMClient("master")
+    team = tools.TeamContext(state, consensus)
+    report = tools.get_team_report(state.ticker, state.as_of_date, team)
     decision = base.run_agent(
         llm,
         SYSTEM_PROMPT,
@@ -106,9 +117,10 @@ def decide(state, consensus: dict, llm: LLMClient | None = None,
         state.ticker,
         state.as_of_date,
         request=request,
-        effort=config.AGENT_LLM["master"]["effort"],
-        user_context={**state.profile.as_prompt_lines(), "Run mode": state.mode},
-        tool_kwargs={"team": tools.TeamContext(state, consensus)},
+        effort=effort_of(llm, "master"),
+        user_context={**state.profile.as_prompt_lines(), "Run mode": state.mode,
+                      "Team report": json.dumps(report, ensure_ascii=False)},
+        tool_kwargs={"team": team},
         output_schema=MASTER_OUTPUT_SCHEMA,
         output_cls=MasterDecision,
     )

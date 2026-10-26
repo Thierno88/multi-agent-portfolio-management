@@ -96,13 +96,24 @@ def merge(items: list[dict], labels: list[dict]) -> list[dict]:
             for it in items if it["id"] in by_id]
 
 
-def classify(llm, batch: NewsBatch, effort: str = "low") -> list[dict]:
-    """Notícias do lote com sentiment, relevance e note (usa o cache, se houver)."""
-    model = getattr(llm, "model", "unknown")
-    if model not in batch.labels:
+def label_key(model: str, repetition: int | None = None) -> str:
+    """Chave dos rótulos no cache: o modelo, ou modelo#r<n> numa repetição de experimento."""
+    return model if repetition is None else f"{model}#r{repetition}"
+
+
+def classify(llm, batch: NewsBatch, effort: str = "low",
+             repetition: int | None = None) -> list[dict]:
+    """Notícias do lote com sentiment, relevance e note (usa o cache, se houver).
+
+    repetition: índice da repetição nos experimentos de avaliação. Cada índice tem
+    rótulos próprios no cache, para que repetir a análise chame o LLM de novo (sem ele,
+    a 2ª execução reaproveitaria os rótulos e a variação medida seria só a da decisão).
+    """
+    key = label_key(getattr(llm, "model", "unknown"), repetition)
+    if key not in batch.labels:
         labels = []
         for start in range(0, len(batch.items), BATCH_SIZE):
             labels += _call(llm, batch, batch.items[start:start + BATCH_SIZE], effort)
-        batch.labels[model] = labels
+        batch.labels[key] = labels
         batch.save()
-    return merge(batch.items, batch.labels[model])
+    return merge(batch.items, batch.labels[key])

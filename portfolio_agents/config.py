@@ -76,6 +76,19 @@ CVM_PER_SHARE_PREFIX = "3.99"
 # backtest: decisão na abertura do pregão de as_of_date (avaliação retroativa).
 RUN_MODE = "live"
 
+
+def set_run_mode(mode: str) -> None:
+    """Troca o modo do time inteiro em tempo de execução (ex.: a avaliação força backtest).
+
+    PRICE_MODE e NEWS_MODE são cópias de RUN_MODE feitas na importação; esta função
+    mantém os três iguais.
+    """
+    if mode not in ("live", "backtest"):
+        raise ValueError(f"modo inválido: {mode!r}")
+    global RUN_MODE, PRICE_MODE, NEWS_MODE
+    RUN_MODE = PRICE_MODE = NEWS_MODE = mode
+
+
 # Preço de decisão (ver data/quotes.py)
 # backtest: abertura do dia da decisão (1º preço observável no pregão);
 # live: cotação do momento (Yahoo, ~15 min de atraso na B3).

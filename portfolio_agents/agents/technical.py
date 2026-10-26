@@ -5,11 +5,10 @@ Só define o prompt e as ferramentas; o loop de conversa está em agents/base.py
 
 from datetime import date
 
-from portfolio_agents import config
 from portfolio_agents.agents import base
 from portfolio_agents.agents.base import build_user_message  # noqa: F401 (reexportado)
 from portfolio_agents.contract import AgentOutput
-from portfolio_agents.llm import LLMClient
+from portfolio_agents.llm import LLMClient, effort_of
 from portfolio_agents.tools import technical as tools
 
 MAX_TURNS = base.MAX_TURNS
@@ -50,13 +49,14 @@ def analyze(
 
     `request` é um pedido livre do usuário (foco, horizonte, nível de detalhe).
     """
+    llm = llm or LLMClient("technical")
     return base.run_agent(
-        llm or LLMClient("technical"),
+        llm,
         SYSTEM_PROMPT,
         tools.TOOLS,
         tools.run_tool,  # lido na hora da chamada: os testes podem substituí-lo
         ticker,
         as_of_date,
         request=request,
-        effort=config.AGENT_LLM["technical"]["effort"],
+        effort=effort_of(llm, "technical"),
     )

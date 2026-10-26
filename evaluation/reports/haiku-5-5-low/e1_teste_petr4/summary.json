@@ -1,0 +1,9 @@
+{
+  "scenarios": 3,
+  "executions": 15,
+  "modal_agreement_mean": 1.0,
+  "modal_agreement_sd": 0.0,
+  "k1_share_p_below_005": 0.0,
+  "k2_threshold": 0.2,
+  "k2_minimum_n": null
+}

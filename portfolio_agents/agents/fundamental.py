@@ -16,10 +16,10 @@ analyze_many() -> vários tickers, uma execução cada; tickers sem dados
 import logging
 from datetime import date
 
-from portfolio_agents import config, user_profile
+from portfolio_agents import user_profile
 from portfolio_agents.agents import base
 from portfolio_agents.contract import AgentOutput
-from portfolio_agents.llm import LLMClient
+from portfolio_agents.llm import LLMClient, effort_of
 from portfolio_agents.tools import fundamental as tools
 from portfolio_agents.user_profile import UserProfile
 
@@ -96,15 +96,16 @@ def analyze(
     `profile`: perfil do usuário; se None, lido de user_profile.json.
     """
     profile = profile or user_profile.load()
+    llm = llm or LLMClient("fundamental")
     return base.run_agent(
-        llm or LLMClient("fundamental"),
+        llm,
         SYSTEM_PROMPT,
         tools.TOOLS,
         tools.run_tool,  # lido na hora da chamada: os testes podem substituí-lo
         ticker,
         as_of_date,
         request=request,
-        effort=config.AGENT_LLM["fundamental"]["effort"],
+        effort=effort_of(llm, "fundamental"),
         user_context=profile.as_prompt_lines(),
         tool_kwargs={"profile": profile.risk_profile},
     )

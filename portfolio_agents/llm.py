@@ -5,6 +5,7 @@ resposta, tokens, custo e latência.
 """
 
 import json
+import threading
 import time
 import uuid
 from datetime import datetime
@@ -25,6 +26,11 @@ def call_cost(usage, model: str) -> float:
 
 def new_run_id() -> str:
     return f"{datetime.now():%H%M%S}_{uuid.uuid4().hex[:6]}"
+
+
+def effort_of(llm, agent_name: str) -> str:
+    """Effort do cliente (a avaliação pode usar outro); LLMs falsos caem no config do sistema."""
+    return getattr(llm, "effort", None) or config.AGENT_LLM[agent_name]["effort"]
 
 
 def usage(llm) -> dict:
@@ -48,20 +54,25 @@ class LLMClient:
     master); o arquivo fica logs/<data>/<run_id>_<agente>.jsonl.
     """
 
-    def __init__(self, agent_name: str, model: str | None = None, run_id: str | None = None):
+    def __init__(self, agent_name: str, model: str | None = None, run_id: str | None = None,
+                 effort: str | None = None):
         self.client = anthropic.Anthropic()
         self.agent_name = agent_name
         self.model = model or config.AGENT_LLM[agent_name]["model"]
-        self.effort = config.AGENT_LLM[agent_name]["effort"]
+        self.effort = effort or config.AGENT_LLM[agent_name]["effort"]
+        if self.model not in config.MODEL_PRICES:
+            raise ValueError(f"modelo sem preço em config.MODEL_PRICES: {self.model!r} "
+                             f"(use {', '.join(config.MODEL_PRICES)})")
         self.run_id = f"{run_id or new_run_id()}_{agent_name}"
         self.log_path = config.LOG_DIR / f"{datetime.now():%Y-%m-%d}" / f"{self.run_id}.jsonl"
         self.total_cost = 0.0
         self.total_input_tokens = 0
         self.total_output_tokens = 0
         self.n_calls = 0
+        self._lock = threading.Lock()  # o mesmo cliente pode servir várias threads (avaliação)
 
     def create(self, system: str, messages: list, **kwargs):
-        """Chama messages.create e registra a chamada no log."""
+        """Chama messages.create e registra a chamada no log (seguro entre threads)."""
         start = time.perf_counter()
         response = self.client.messages.create(
             model=self.model,
@@ -72,11 +83,12 @@ class LLMClient:
         )
         latency = time.perf_counter() - start
         cost = call_cost(response.usage, self.model)
-        self.n_calls += 1
-        self.total_cost += cost
-        self.total_input_tokens += response.usage.input_tokens
-        self.total_output_tokens += response.usage.output_tokens
-        self._log(system, messages, kwargs, response, cost, latency)
+        with self._lock:
+            self.n_calls += 1
+            self.total_cost += cost
+            self.total_input_tokens += response.usage.input_tokens
+            self.total_output_tokens += response.usage.output_tokens
+            self._log(system, messages, kwargs, response, cost, latency)
         return response
 
     def _log(self, system, messages, kwargs, response, cost, latency):

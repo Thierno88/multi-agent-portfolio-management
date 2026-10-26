@@ -1,0 +1,98 @@
+{
+  "profile": "moderado",
+  "scenarios": 3,
+  "rounds": 26,
+  "executions_used": 78,
+  "errors": 0,
+  "accuracy": {
+    "mean": 0.3333,
+    "sd": 0.0,
+    "ci95_scenarios": [
+      0.0,
+      1.0
+    ],
+    "permutation_p": 1.0
+  },
+  "balanced_accuracy": {
+    "mean": 0.5,
+    "sd": 0.0,
+    "ci95_scenarios": [
+      0.0,
+      1.0
+    ],
+    "permutation_p": 1.0
+  },
+  "kappa": {
+    "mean": 0.0,
+    "sd": 0.0
+  },
+  "modal_decision": {
+    "accuracy": 0.3333,
+    "balanced_accuracy": 0.5,
+    "kappa": 0.0
+  },
+  "chance": {
+    "uniform": 0.3333,
+    "stratified": 0.5556
+  },
+  "baselines": {
+    "majority": {
+      "accuracy": 0.6667,
+      "balanced_accuracy": 0.5,
+      "kappa": 0.0,
+      "n": 3,
+      "class": "buy"
+    },
+    "rubric_signal": {
+      "accuracy": 0.3333,
+      "balanced_accuracy": 0.5,
+      "kappa": 0.0,
+      "n": 3
+    },
+    "technical": {
+      "accuracy": 0.3333,
+      "balanced_accuracy": 0.5,
+      "kappa": 0.0,
+      "n": 3
+    },
+    "fundamental": {
+      "accuracy": 0.6667,
+      "balanced_accuracy": 0.75,
+      "kappa": 0.4,
+      "n": 3
+    },
+    "sentiment": {
+      "accuracy": 0.3333,
+      "balanced_accuracy": 0.5,
+      "kappa": 0.0,
+      "n": 3
+    }
+  },
+  "stability_between_seeds": {
+    "rounds_per_half": 13,
+    "accuracy_half_a": 0.3333,
+    "accuracy_half_b": 0.3333,
+    "ks_d": 0.0,
+    "ks_p": 1.0,
+    "wasserstein_accuracy": 0.0,
+    "js_signals": 0.0
+  },
+  "minimum_rounds": 2,
+  "tolerance": 0.02,
+  "scenarios_for_margin_5pct": 342,
+  "vs_analysts": {
+    "wasserstein_score": 0.3683,
+    "spearman_score": null,
+    "js_signal_distribution": 0.4591,
+    "system_distribution": {
+      "buy": 0.0,
+      "hold": 1.0,
+      "sell": 0.0
+    },
+    "analyst_distribution": {
+      "buy": 0.6667,
+      "hold": 0.3333,
+      "sell": 0.0
+    }
+  }
+}

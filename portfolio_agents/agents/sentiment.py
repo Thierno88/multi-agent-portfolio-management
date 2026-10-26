@@ -24,7 +24,7 @@ from portfolio_agents import config, sentiment
 from portfolio_agents.agents import base, sentiment_classifier as classifier
 from portfolio_agents.contract import AgentOutput, Evidence
 from portfolio_agents.data import news as news_data
-from portfolio_agents.llm import LLMClient, usage, usage_diff
+from portfolio_agents.llm import LLMClient, effort_of, usage, usage_diff
 from portfolio_agents.tools import sentiment as tools
 
 log = logging.getLogger(__name__)
@@ -141,17 +141,20 @@ def analyze(
     request: str = "",
     mode: str | None = None,
     now: datetime | None = None,
+    repetition: int | None = None,
 ) -> AgentOutput:
     """Roda o agente de sentimento para `ticker` com notícias anteriores ao corte.
 
     mode: "live" (corte = agora; as_of_date deve ser hoje) ou "backtest" (corte na
           abertura do pregão de as_of_date); padrão config.NEWS_MODE.
+    repetition: índice da repetição na avaliação (rótulos próprios no cache; ver
+                sentiment_classifier.classify). As notícias são as mesmas em todas.
     """
     llm = llm or LLMClient("sentiment")
-    effort = config.AGENT_LLM["sentiment"]["effort"]
+    effort = effort_of(llm, "sentiment")
     batch = news_data.get_news(ticker, as_of_date, mode, now)
     start = usage(llm)
-    ctx = news_context(batch, classifier.classify(llm, batch, effort))   # chamada 1
+    ctx = news_context(batch, classifier.classify(llm, batch, effort, repetition))  # chamada 1
     classified = usage(llm)
     if not sentiment.relevant(ctx.items):
         output = no_news_output(ticker, as_of_date, ctx)

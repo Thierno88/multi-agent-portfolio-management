@@ -1,0 +1,4 @@
+scenario_id,label,modal,correct_share,system_score,analyst_score
+ABEV3_2026-09,hold,hold,1.0,0.0,-0.0278
+ALOS3_2026-07,buy,hold,0.0,0.0,0.5385
+ALOS3_2026-08,buy,hold,0.0,0.0,0.5385

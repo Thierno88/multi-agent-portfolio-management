@@ -21,3 +21,6 @@ tempCodeRunnerFile.py
 .idea/
 .DS_Store
 Thumbs.db
+
+# Avaliação: execuções brutas (grandes; os relatórios em evaluation/reports/ são versionados)
+/evaluation/results/

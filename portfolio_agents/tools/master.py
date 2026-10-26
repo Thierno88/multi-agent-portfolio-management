@@ -1,12 +1,14 @@
-"""Ferramentas do agente master: o dossiê do time, pronto para o LLM interpretar.
+"""Dossiê do time para o agente master: o relatório (na 1ª mensagem) e a ferramenta de detalhe.
 
 O estado do time (saídas dos especialistas, consenso calculado em Python, perfil)
-é injetado por run_tool() como `team` — o LLM informa só o ticker (e o especialista,
-em get_specialist_detail); não escolhe data, perfil nem pesos.
+é injetado por run_tool() como `team` — o LLM informa só o ticker e o especialista;
+não escolhe data, perfil nem pesos.
 
   get_team_report       -> sinal, confiança, horizonte e justificativa de cada
-                           especialista + resumo do sentimento + consenso. Chamada primeiro.
-  get_specialist_detail -> evidências e details completos de um especialista.
+                           especialista + resumo do sentimento + consenso. Montado pelo
+                           código e enviado na 1ª mensagem do master (não é ferramenta:
+                           como ferramenta, o master às vezes decidia sem chamá-la).
+  get_specialist_detail -> evidências e details completos de um especialista (ferramenta).
 """
 
 from dataclasses import dataclass
@@ -92,21 +94,6 @@ _TICKER = {"type": "string", "description": "B3 ticker without suffix, e.g. PETR
 
 TOOLS = [
     {
-        "name": "get_team_report",
-        "description": (
-            "Returns the team report for a B3 stock: for each specialist (technical, "
-            "fundamental, sentiment) its signal, confidence, time horizon and rationale, or "
-            "status missing with the reason; for sentiment also its net sentiment numbers and "
-            "today's company headlines. Plus the consensus computed in Python: weights of each "
-            "specialist for this investor's profile and objective, votes, weighted_score (-1 to "
-            "+1), majority_signal, agreement, divergences (buy vs sell pairs), missing "
-            "specialists and rubric_signal (the rubric applied to the numbers only). Call this first."
-        ),
-        "input_schema": {"type": "object", "properties": {"ticker": _TICKER},
-                         "required": ["ticker"], "additionalProperties": False},
-        "strict": True,
-    },
-    {
         "name": "get_specialist_detail",
         "description": (
             "Returns one specialist's full evidence list and details (e.g. every labeled news "
@@ -123,10 +110,7 @@ TOOLS = [
     },
 ]
 
-_HANDLERS = {
-    "get_team_report": get_team_report,
-    "get_specialist_detail": get_specialist_detail,
-}
+_HANDLERS = {"get_specialist_detail": get_specialist_detail}
 
 
 def run_tool(name: str, tool_input: dict, as_of_date: date, team: TeamContext) -> dict:

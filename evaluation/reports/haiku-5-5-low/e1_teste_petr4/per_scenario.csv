@@ -1,0 +1,4 @@
+scenario_id,risk_profile,variant,n,label,modal_signal,modal_agreement,score_mean,score_sd,k1_d,k1_p
+PETR4_2026-07,moderado,master_only,5,buy,hold,1.0,0.0,0.0,0.0,1.0
+PETR4_2026-08,moderado,master_only,5,buy,hold,1.0,0.0,0.0,0.0,1.0
+PETR4_2026-09,moderado,master_only,5,buy,buy,1.0,0.6,0.0,0.0,1.0

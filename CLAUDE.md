@@ -58,8 +58,13 @@ Ordem:
 5. Cenários + gabarito — fonte escolhida: **consenso de analistas do Yahoo** (coletor ✅,
    `scripts/update_consensus.py`); falta montar os cenários (ticker × data da fotografia,
    sistema em backtest) — `docs/avaliacao.md`
-6. Executor de experimentos (cenário × variante × repetição → JSONL) + módulo estatístico
-   (acurácia, IC, KS, Wasserstein, JS, permutação, curva de convergência)
+6. ✅ Pasta `evaluation/` (separada do sistema): cenários + gabarito, executor retomável
+   (`master_only` com pareceres congelados / `full`), `stats.py` (KS por permutação, K1, K2).
+   E1 consistência pronto, **não executado** (~US$ 1,64; aprovar custo antes de `--run`).
+   E2 validade pronto (só análise, sem API): acurácia ± desvio entre rodadas, IC bootstrap,
+   kappa, permutação, baselines, KS/Wasserstein/JS entre metades de seeds, nº mínimo de rodadas.
+   Modelos dos experimentos em `evaluation/config.py` (independente do `main.py`).
+   Faltam: critérios de robustez fixados antes de rodar, relações metamórficas entre perfis
 7. Ablações (chaves no `config`) e RAG / injeções de conhecimento
 (O agente de risco entra depois do master.)
 
@@ -233,6 +238,8 @@ em paralelo (`TEAM_PARALLEL`) → `TeamState` (estado compartilhado; falha vira 
 `data/` (fontes, point-in-time, `news.py`), `indicators.py` / `sentiment.py` /
 `consensus.py` (matemática pura), `tools/` (snapshots + schemas de ferramentas +
 `run_tool`), `agents/` (prompt + loop), `team.py` (orquestrador do time).
+`evaluation/`: `labels.py`, `scenarios.py`, `runner.py`, `stats.py`, `experiments/`
+(rodar com `python -m evaluation.experiments.<nome>`); `results/` fora do Git, `reports/` versionado.
 Rodar com o venv: `.\.venv\Scripts\python.exe main.py`; testes: `pytest` (`-m network`
 para os que acessam a internet).
 

@@ -94,14 +94,20 @@ crescimento → técnico e fundamentalista × 1,15; equilibrado → sem ajuste.
 - especialista ausente: confiança ≤ 0,6 — **aplicado em código** (`details.confidence_capped`).
 O LLM pode desviar com motivo explícito; `details.agrees_with_rubric` registra se seguiu.
 
-## Ferramentas (`tools/master.py`)
+## Dossiê do time (`tools/master.py`)
 
-| Ferramenta | Retorna |
-|---|---|
-| `get_team_report(ticker)` | Por especialista: `signal`, `confidence`, horizonte, `rationale` (ou `missing` + motivo); do sentimento, também os saldos e até 3 notícias da empresa de hoje. Mais o perfil e o consenso inteiro |
-| `get_specialist_detail(ticker, agent)` | Evidências e `details` completos de um especialista (sem links, cache e custo) |
+| Item | Como chega ao master | Conteúdo |
+|---|---|---|
+| **Relatório do time** (`get_team_report`) | **Na 1ª mensagem**, montado pelo código (obrigatório) | Por especialista: `signal`, `confidence`, horizonte, `rationale` (ou `missing` + motivo); do sentimento, também os saldos e até 3 notícias da empresa de hoje. Mais o perfil e o consenso inteiro |
+| `get_specialist_detail(ticker, agent)` | Ferramenta, sob demanda | Evidências e `details` completos de um especialista (sem links, cache e custo) |
 
 Estado, perfil e data são injetados por `run_tool` (`tool_kwargs={"team": ...}`).
+
+**Por que o relatório deixou de ser ferramenta (26/10/2026):** no 1º teste de consistência
+(PETR4, 3 datas × 5 repetições), em **2 de 15 decisões o master respondeu sem chamar
+`get_team_report`** — decidiu sem ler os pareceres (identificado pelos logs: 1 chamada e
+custo ~4× menor). Com o relatório na 1ª mensagem, ler os dados deixa de depender do LLM, e a
+decisão sai em 1 chamada em vez de 2 (mais barata e rápida). O detalhe continua sob demanda.
 
 ## Contrato (`MasterDecision`)
 

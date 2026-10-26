@@ -58,6 +58,105 @@ adequação de produtos ao perfil, não compra/venda de ações.
 As opções abaixo (sintéticos, oráculo por regras, regressão) ficam como alternativas e
 complementos (ex.: testes metamórficos não precisam de rótulo).
 
+## Implementação (`evaluation/`, 26/10/2026)
+
+Pasta separada do sistema: `evaluation/` importa `portfolio_agents/`, nunca o contrário.
+
+| Arquivo | Papel |
+|---|---|
+| `evaluation/labels.py` | Gabarito: média das contagens (escala do Yahoo, 1–5) → buy (< 2,5) / hold / sell (≥ 3,5) — as faixas do próprio `recommendationKey` do Yahoo, agrupadas; e `analyst_score = (3 − média)/2` contínuo |
+| `evaluation/scenarios.py` | Um cenário por (ticker, mês **fechado**) da base de consenso; data de decisão = último dia útil do mês (sistema em backtest); `sample()` sorteia com seed, **estratificado** pelo gabarito |
+| `evaluation/runner.py` | Cenário × repetição → uma linha JSONL. `master_only`: especialistas rodam 1 vez (TeamState congelado em `results/frozen/`) e só o master repete; `full`: o time todo repete (`repetition=r` → o sentimento rotula de novo). Força backtest; **retomável** (pula execuções já gravadas) |
+| `evaluation/stats.py` | Matemática pura: `signal_score`, KS (estatística, **p-valor por permutação**, D crítico), metades sorteadas (K1), curva de convergência e nº mínimo (K2), concordância modal |
+| `evaluation/experiments/e1_consistency.py` | E1: sem argumentos só mostra plano e custo; `--run` executa; `--analyze` gera o relatório |
+| `evaluation/config.py` | **Modelos dos experimentos** (`EVAL_LLM`), independentes do `config.AGENT_LLM` do `main.py`; `model_tag()` dá o nome da pasta de cada combinação |
+| `evaluation/results/<modelos>/` (fora do Git) / `evaluation/reports/<modelos>/` (versionado) | Execuções brutas e pareceres congelados / tabelas finais — **uma pasta por combinação de modelos** (ex.: `haiku-5-5-low/`), para rodadas com modelos diferentes nunca se misturarem |
+
+A avaliação roda separada do `main.py` (`python -m evaluation.experiments.<nome>`): usa o mesmo
+código dos agentes, mas os próprios modelos e as próprias pastas. Opções do E1: `--tickers`,
+`--months` (escolher datas), `--scenarios`, `--reps`, `--variant`, `--profile`, `--workers`,
+`--name`; sem `--run`, só mostra plano e custo estimado (escalado pelo preço dos modelos).
+
+Mudanças no sistema para a avaliação: `config.set_run_mode()` (troca o modo do time em tempo
+de execução); `TeamState.to_dict/from_dict` (congelar pareceres; `from_dict` aceita outro
+perfil); `team.decide_on_state()` (master sobre um estado já montado); `repetition` nos
+especialistas → chave de rótulos `modelo#r<n>` no cache do sentimento.
+
+### Como o KS é usado
+
+- **Score contínuo:** `score = s × confiança` (s = +1 buy, 0 hold, −1 sell).
+- **p-valor por permutação** (`ks_permutation_test`): exato com empates — muitos aqui (todo
+  hold vale 0; as confianças se repetem) — ao contrário da fórmula assintótica do
+  `scipy.stats.ks_2samp`, que supõe distribuições contínuas. Reproduzível por seed.
+- **Poder:** com 30 × 30, só D > ~0,35 é detectável a 5% (`ks_critical_value`) — justifica N.
+- **K1 repetibilidade:** KS entre duas metades sorteadas das repetições de cada cenário;
+  modelo estável → ~5% dos cenários com p < 0,05 (o esperado por acaso).
+- **K2 nº mínimo de testes:** D entre subamostras de tamanho n e todas as repetições;
+  o mínimo é o menor n com D (percentil 95) ≤ limite (padrão 0,2).
+- **K3 ablação / K4 separação:** KS entre variantes / entre cenários buy e sell (próximos experimentos).
+
+### Métrica principal
+
+O resultado central é a **decisão final do master contra o gabarito** (concordância com os
+analistas) e a **consistência dessa decisão** nas repetições. Os sinais dos especialistas
+entram só como **ablação** (cada especialista sozinho e o consenso em Python contra o mesmo
+gabarito: o master agrega?) e como **diagnóstico** de erros.
+
+### E2 — validade contra o gabarito (`evaluation/experiments/e2_validity.py`)
+
+Só analisa execuções já gravadas (as do E1): **não chama a API**.
+`python -m evaluation.experiments.e2_validity [--name e1_consistency] [--profile moderado]`.
+
+- **Rodada** r = a repetição r de todos os cenários → R rodadas → R acurácias →
+  **média ± desvio** (ruído do modelo). **IC 95% por bootstrap sobre os cenários**
+  (generalização). São duas fontes de variação diferentes: repetições não substituem cenários.
+- **Concordância:** acurácia, **acurácia balanceada** (não premia "sempre comprar") e
+  **kappa de Cohen** (desconta o acaso), por rodada e da decisão modal de cada cenário.
+- **Contra o acaso:** teste de permutação (gabarito embaralhado entre cenários) e baselines
+  — classe majoritária, `rubric_signal` (consenso em Python) e cada especialista sozinho.
+- **Estabilidade entre seeds:** rodadas em duas metades sorteadas → **KS** por permutação e
+  **Wasserstein** entre as acurácias das metades; **Jensen-Shannon** entre os sinais.
+- **Quantos testes:** curva da acurácia média em função do nº de rodadas (subamostras com
+  seed) → nº mínimo de rodadas com desvio p95 ≤ `--tolerance` (2%); e nº de cenários para
+  margem ±5% (`n = 1,96² p(1−p) / 0,05²`).
+- **Sistema vs. analistas como distribuições:** Wasserstein e Spearman entre o score médio do
+  sistema e o score contínuo dos analistas; Jensen-Shannon entre as proporções de sinais.
+- Saída: frase-resumo no terminal + `reports/<modelos>/e2_validity/<execuções>/`
+  (`summary.json`, `per_round.csv`, `per_scenario.csv`, `convergence.csv`).
+
+Funções novas em `stats.py`: `wasserstein`, `distribution`, `js_divergence`, `accuracy`,
+`balanced_accuracy`, `cohen_kappa`, `spearman`, `bootstrap_ci`, `permutation_p_value`.
+
+Falta para a afirmação final: **critérios de robustez fixados antes de rodar** (decisão com o
+orientador) e **rodar** com cenários suficientes (~246 para ±5%; hoje 150 meses fechados).
+
+### Teste piloto (PETR4, 3 datas × 5 repetições, `master_only`, 26/10/2026, US$ 0,035)
+
+- Concordância modal 1,0 nos 3 cenários (mesmo sinal nas 5 repetições; confiança variou
+  0,40–0,45); K1: D = 0, p = 1.
+- Gabarito: 1 de 3 (set/26 buy = buy; jul e ago: sistema hold, analistas buy).
+- **Achado:** em 2 das 15 decisões o master não chamou `get_team_report` (decidiu sem ler
+  os pareceres). Corrigido: o relatório vai na 1ª mensagem (`docs/master_agent.md`).
+- Execuções do master em paralelo (`--workers`, pool de clientes para o custo por linha
+  continuar exato).
+
+### E1 — plano
+
+`python -m evaluation.experiments.e1_consistency` (26/10/2026): 40 cenários (estratificados:
+17 buy, 17 hold, 6 sell — todos os sells disponíveis; meses 2026-07 a 09) × 30 repetições,
+`master_only`, perfil moderado, master Haiku 5.5 → **~US$ 1,64**. Variante `full` com
+10 cenários × 30 → ~US$ 1,86.
+
+### Perfil do investidor vs. consenso (investidor médio)
+
+1. **Principal:** comparar o gabarito só com o sistema em perfil **moderado**.
+2. **Relações metamórficas entre perfis** (sem inventar rótulos): para o mesmo cenário,
+   P(comprar | conservador) ≤ P(comprar | moderado) ≤ P(comprar | arrojado) e o inverso para
+   vender; métrica = taxa de violação (lógica da CVM Res. 30: menor tolerância a risco →
+   mais evidência para comprar). `TeamState.from_dict(..., profile=...)` reaproveita os pareceres.
+3. **Opcional:** gabarito ajustado por perfil com regras fixadas antes (força do consenso,
+   divergência entre analistas, dispersão dos preços-alvo).
+
 ## Cenários e gabarito
 
 Um **cenário** = perfil do investidor (`risk_profile`, `objective`) + as entradas dos agentes
