@@ -4,20 +4,46 @@
 Trabalho de conclusão de curso (Ciência da Computação, PUC-Rio).
 Sistema multiagente em que agentes especialistas (fundamentalista, técnico,
 sentimento e, depois, risco) emitem análises para um agente gestor (master),
-que toma a decisão final de portfólio com base em princípios e restrições definidos.
+que gera a **recomendação** final para o perfil e o objetivo do investidor.
 Mercado: **ações brasileiras (B3)**.
+
+## Escopo (reunião com o orientador, 23/10/2026) — ver `docs/avaliacao.md`
+O TCC avalia se a recomendação do sistema multiagente é **estatisticamente robusta** e se
+essa robustez vem da **arquitetura**, não de acaso. **Retorno financeiro não é escopo.**
+Entregáveis: (1) modelo rodando com as recomendações (especialistas + master);
+(2) **gabarito** — dado um cenário (perfil + informações dos ativos), a resposta esperada;
+(3) **acurácia por técnicas estatísticas** (repetições, média ± desvio, KS, Wasserstein,
+Jensen-Shannon, teste de permutação) e o **número mínimo de testes** para um resultado robusto.
+Recomendado: **ablação** (isolar a contribuição de cada etapa do pipeline) e pequenos
+**RAGs / injeções de conhecimento**. Os agentes continuam os mesmos.
 Referências principais: FinCon (arXiv 2407.06567), TradingAgents (arXiv 2412.20138),
 AlphaAgents/BlackRock (arXiv 2508.11152). Notas em `docs/papers/`.
 
-> **Migração de objetivo planejada (não executada):** o projeto vai deixar de ser um
-> otimizador de portfólio e virar um **time de agentes assistente de investimentos** — o
-> usuário informa as ações e o time diz comprar / vender / não fazer nada. Plano completo
-> em `docs/migracao_assistente.md`. Por ora, continuar construindo os agentes que faltam
-> (sentimento, risco, master) de forma compatível com os dois objetivos; não remover
-> universo/funil/backtest até a migração ser executada.
+## Foco do TCC: computação, não finanças
+A banca é de Ciência da Computação: o que será avaliado é a **parte computacional**. Finanças
+é o domínio de aplicação, não a contribuição. Isso orienta código, documentação e apresentação:
+- **Documentar sempre** (em `docs/` e ao explicar decisões): arquitetura dos agentes, como
+  eles se comunicam (contrato JSON, `details`, padrões sequencial → debate → estado
+  compartilhado), técnicas usadas (tool calling, saída estruturada por JSON Schema,
+  pipeline em duas chamadas, separação "Python calcula / LLM interpreta", injeção de
+  parâmetros pelo orquestrador, point-in-time como controle de vazamento de dados, cache
+  para reprodutibilidade), escolha de modelos e `effort`, e métricas de engenharia
+  (custo, tokens, latência, consistência entre execuções, comparação de modelos).
+- Toda decisão de projeto deve ter o **porquê computacional** registrado (ex.: por que duas
+  chamadas e não uma; por que o LLM não calcula números; por que cache por modelo).
+- Regras financeiras (Graham, rubricas, pesos) entram como **configuração do domínio**:
+  explicadas o suficiente para se entender o sistema, sem buscar precisão financeira.
+- Preferir avaliações que a banca valoriza: comparação de arquiteturas e de modelos,
+  ablações (ex.: "só números" vs. LLM — `rubric_signal`), custo × qualidade, reprodutibilidade,
+  robustez estatística (o escopo atual — ver acima).
 
-## Fase atual: exploratória
-Construir um agente por vez, depois a comunicação entre eles. Ordem:
+> **Histórico:** `docs/migracao_assistente.md` (20/10/2026) planejava um assistente avaliado
+> por diário de recomendações. Foi **parcialmente substituído** pelo escopo acima: a ideia
+> de "usuário informa os tickers → comprar/vender/manter" continua; a avaliação passa a ser
+> por cenários com gabarito. O modo live fica como demonstração.
+
+## Fase atual
+Ordem:
 0. ✅ Base comum (estrutura do repo, cliente de LLM com log, contrato dos agentes)
 1. ✅ Agente técnico — snapshot de indicadores (retornos, volatilidade, SMA, RSI, MACD,
    força relativa vs. Ibovespa) via tool calling
@@ -26,11 +52,17 @@ Construir um agente por vez, depois a comunicação entre eles. Ordem:
 3. ✅ Agente de sentimento — Google News RSS + rótulo por título feito pelo próprio LLM
    (sem FinBERT) + agregação em Python (ver `docs/sentiment_agent.md`). Falta calibrar a
    rubrica com execuções reais. Fatos relevantes da CVM (IPE) ficam para depois.
-4. Comunicação — sequencial → debate → estado estruturado compartilhado
-5. Mini-backtest — poucos tickers, poucas semanas; medir custo, latência, consistência
+4. Master + orquestrador (`docs/master_agent.md`, planejado, decisões em aberto) —
+   comunicação v1 sequencial/hub-and-spoke com estado compartilhado; v2 agente como
+   ferramenta e v3 debate como experimentos
+5. Cenários + gabarito (começar por sintéticos controlados) — `docs/avaliacao.md`
+6. Executor de experimentos (cenário × variante × repetição → JSONL) + módulo estatístico
+   (acurácia, IC, KS, Wasserstein, JS, permutação, curva de convergência)
+7. Ablações (chaves no `config`) e RAG / injeções de conhecimento
+(O agente de risco entra depois do master.)
 
-Fora do escopo agora: RAG histórico 2000–2020, reflexão do master.
-(O agente de risco entra no escopo com a migração para assistente.)
+Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG histórico
+2000–2020, reflexão do master.
 
 ## Restrições de infraestrutura
 - Sem GPU e com pouco disco local: LLMs SEMPRE via API. Nunca baixar modelos localmente.
@@ -60,6 +92,9 @@ Fora do escopo agora: RAG histórico 2000–2020, reflexão do master.
 - **Reprodutibilidade:** ID de modelo fixo (nunca alias que muda sozinho), configuração em
   um único arquivo (`portfolio_agents/config.py`). O Haiku 5.5 não aceita temperatura
   customizada: o controle é `effort` fixo; a variação entre execuções deve ser medida.
+  A API **não tem `seed`**: nos experimentos, "seed" do LLM = índice da repetição sobre
+  entradas congeladas; seeds do Python só para sortear cenários, subamostras e bootstrap.
+  Cada repetição precisa poder forçar chamada nova (o cache de rótulos reaproveita por modelo).
 - **Logging:** salvar todo prompt, resposta, tokens e custo de cada chamada.
 - Chaves de API apenas em `.env` (nunca commitadas; nunca no `.env.example`).
 
@@ -151,13 +186,15 @@ Detalhes em `docs/sentiment_agent.md`. Duas chamadas ao LLM por ticker:
 
 ## Execução e custo
 - Uma execução do agente por ticker. Modelo e effort por agente em `config.AGENT_LLM`.
-- **Funil semanal:** triagem 100% Python (checklist de Graham + score técnico, custo zero)
-  → top 10 → agentes LLM → gestor. Pesos do score definidos ANTES de ver resultados.
-  Comparar "só triagem" vs. "triagem + agentes" para medir o valor do LLM.
-- Fundamentalista roda quando há balanço novo (`DT_RECEB`) ou mensalmente, não toda semana.
-- Para backtests: considerar Batch API (50% de desconto) e cache de resultados.
-- O campo de horizonte (técnico ~4 semanas vs. fundamentalista 6–12 meses) será tratado
-  no agente gestor.
+- Os tickers vêm do usuário (por ora, lista fixa no `main.py`).
+- **Experimentos** são o maior custo (ex.: 50 cenários × 30 repetições × 6 variantes ≈
+  9.000 execuções ≈ US$ 63 tudo em Haiku): usar Batch API (50% de desconto), reaproveitar
+  pareceres congelados e repetir só a etapa ablada, e a curva de convergência para não
+  rodar repetições além do necessário. Estimar o custo e pedir aprovação antes de rodar.
+- O horizonte (técnico ~4 semanas, fundamentalista 6–12 meses, sentimento dias–2 semanas)
+  é tratado no master.
+- Funil semanal (triagem Python → top 10 → agentes) perdeu prioridade com o novo escopo;
+  `graham.py` continua como ferramenta do fundamentalista.
 
 ## Limitações a documentar no TCC
 - O LLM foi treinado com dados posteriores às datas do backtest e pode "lembrar" o que
@@ -165,6 +202,9 @@ Detalhes em `docs/sentiment_agent.md`. Duas chamadas ao LLM por ticker:
 - Dividendos não descontados dos preços; universo é uma aproximação do IBrX-50 oficial.
 - Sentimento retroativo: cobertura do Google para datas antigas é incompleta, e o LLM
   pode lembrar manchetes famosas.
+- Gabarito por regras (oráculo) é parcialmente circular — o LLM recebe a mesma rubrica no
+  prompt; mede aderência, não "acerto". Cenários sintéticos têm gabarito inequívoco, mas
+  são artificiais.
 
 ## Estrutura do código
 `portfolio_agents/`: `config.py`, `contract.py`, `llm.py` (cliente + log),

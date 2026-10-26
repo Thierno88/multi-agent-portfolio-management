@@ -1,7 +1,16 @@
 # Migração planejada: de otimizador de portfólio para assistente de investimentos
 
-**Status:** decidida em 20/10/2026, **ainda não executada**. Por ora o foco é construir
-os agentes que faltam (sentimento, risco, master); a migração vem depois.
+**Status:** decidida em 20/10/2026; **parcialmente substituída** em 23/10/2026 pelo escopo
+definido com o orientador (`docs/avaliacao.md`).
+
+> **O que mudou em 23/10/2026:** continua valendo a ideia de o usuário informar os tickers
+> e o time recomendar comprar / vender / manter para o seu perfil, e continuam os agentes
+> (técnico, fundamentalista, sentimento, master; risco depois). **Deixa de valer a seção
+> "Nova avaliação"** (diário de recomendações com acerto após 5/21/63 dias, retorno vs.
+> Ibovespa): a avaliação agora é **robustez estatística contra um gabarito** em cenários
+> congelados, e retorno financeiro está fora do escopo. A rotina diária (`daily_run.py`)
+> perde prioridade e o modo live fica como demonstração. O restante deste documento é
+> mantido como histórico das decisões.
 
 ## O novo objetivo
 
