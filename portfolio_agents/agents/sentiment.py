@@ -24,7 +24,7 @@ from portfolio_agents import config, sentiment
 from portfolio_agents.agents import base, sentiment_classifier as classifier
 from portfolio_agents.contract import AgentOutput, Evidence
 from portfolio_agents.data import news as news_data
-from portfolio_agents.llm import LLMClient
+from portfolio_agents.llm import LLMClient, usage, usage_diff
 from portfolio_agents.tools import sentiment as tools
 
 log = logging.getLogger(__name__)
@@ -99,19 +99,6 @@ source = the field, date = the cutoff date, content = the value."""
 def news_context(batch: news_data.NewsBatch, items: list[dict]) -> tools.NewsContext:
     return tools.NewsContext(ticker=batch.ticker, cutoff=datetime.fromisoformat(batch.cutoff),
                              mode=batch.mode, n_fetched=len(batch.items), items=items)
-
-
-def usage(llm) -> dict:
-    """Contadores acumulados do cliente (o mesmo cliente serve vários tickers)."""
-    return {"usd": getattr(llm, "total_cost", 0.0), "calls": getattr(llm, "n_calls", 0),
-            "input_tokens": getattr(llm, "total_input_tokens", 0),
-            "output_tokens": getattr(llm, "total_output_tokens", 0)}
-
-
-def usage_diff(after: dict, before: dict) -> dict:
-    out = {k: after[k] - before[k] for k in after}
-    out["usd"] = round(out["usd"], 6)
-    return out
 
 
 def build_details(ctx: tools.NewsContext, batch: news_data.NewsBatch, cost: dict) -> dict:

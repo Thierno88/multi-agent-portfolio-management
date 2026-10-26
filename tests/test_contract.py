@@ -30,6 +30,19 @@ def test_details_is_optional_and_not_in_llm_schema():
     assert "details" not in AGENT_OUTPUT_SCHEMA["properties"]
 
 
+def test_master_decision_derives_action_and_validates_horizon():
+    from portfolio_agents.contract import MASTER_OUTPUT_SCHEMA, MasterDecision
+    base = dict(ticker="PETR4", as_of_date="2024-06-03", confidence=0.6, rationale="r",
+                horizon="medio", key_risks=["x"], divergences=[], profile_fit="ok")
+    assert MasterDecision(signal="buy", **base).action == "comprar"
+    assert MasterDecision(signal="hold", **base).action == "manter"
+    assert MasterDecision(signal="sell", **base).action == "vender"
+    with pytest.raises(ValueError):
+        MasterDecision(signal="buy", **{**base, "horizon": "eterno"})
+    assert {"horizon", "key_risks", "profile_fit"} <= set(MASTER_OUTPUT_SCHEMA["required"])
+    assert "action" not in MASTER_OUTPUT_SCHEMA["properties"]   # derivado pelo código
+
+
 @pytest.mark.parametrize("signal", ["strong_buy", "BUY", ""])
 def test_invalid_signal(signal):
     with pytest.raises(ValueError):

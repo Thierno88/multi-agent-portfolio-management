@@ -1,8 +1,9 @@
-"""Roda um agente especialista (técnico, fundamentalista ou sentimento). Edite e execute.
+"""Roda o time completo (master) ou um agente especialista. Edite as variáveis e execute.
 
-Os agentes só veem dados ANTERIORES a AS_OF_DATE; o fundamentalista também
-recebe o preço de decisão do próprio dia (abertura, em backtest), e o de
-sentimento, em modo live (config.PRICE_MODE), as notícias até o momento.
+AGENT = "master": os três especialistas + consenso + agente master (team.py), com
+recomendação final comprar / manter / vender para o perfil do investidor.
+Os agentes só veem dados ANTERIORES a AS_OF_DATE, exceto o instante da decisão
+(preço e notícias), conforme config.RUN_MODE (live: agora; backtest: abertura).
 O perfil do investidor vem de user_profile.json (ou de PROFILE_OVERRIDE abaixo).
 """
 
@@ -10,10 +11,10 @@ import json
 from datetime import date
 
 # ============================ EDITE AQUI ============================
-AGENT = "sentiment"             # "technical", "fundamental" ou "sentiment"
-TICKERS = ["PETR4"]      # um ou mais tickers (uma execução do agente por ticker)
+AGENT = "master"                  # "master" (time completo), "technical", "fundamental" ou "sentiment"
+TICKERS = ["PETR4"]               # um ou mais tickers (uma execução por ticker)
 AS_OF_DATE = date.today()         # dia da decisão; ex.: date(2024, 6, 3) para o passado
-# (o sentimento em modo live, config.NEWS_MODE, exige hoje; para o passado use "backtest")
+# (config.RUN_MODE = "live" exige hoje; para o passado use "backtest")
 
 PROMPT = """
 Analise a ação e diga se devo comprar, vender ou manter.
@@ -79,6 +80,56 @@ def print_news_details(details):
                   f"{n['title'][:85]}  ({n['source']})")
 
 
+def print_decision(d):
+    """Resumo de uma decisão do master: recomendação, especialistas, consenso, custo."""
+    det, c = d.details, d.details["consensus"]
+    p = det["profile"]
+    print(f"\n{'=' * 70}\n{d.ticker} em {d.as_of_date} ({det['mode']}) — "
+          f"perfil {p['risk_profile']} / {p['objective']}")
+    print(f"Recomendação: {d.action.upper()} ({d.signal})   Confiança: {d.confidence:.0%}"
+          f"{' (limitada: especialista ausente)' if det['confidence_capped'] else ''}"
+          f"   Horizonte: {d.horizon}")
+    print(f"\n  {'especialista':13} {'sinal':6} {'conf':>5} {'peso':>5}  concorda")
+    for v in d.agent_views:
+        if v["status"] != "ok":
+            print(f"  {v['agent']:13} ausente: {v['reason']}")
+            continue
+        print(f"  {v['agent']:13} {SIGNAL_LABEL[v['signal']]:6} {v['confidence']:>5.0%} "
+              f"{v['weight']:>5.2f}  {'sim' if v['agrees'] else 'não'}")
+    div = "; ".join(c["divergences"]) or "nenhuma"
+    print(f"Consenso (Python): score {c['weighted_score']} | acordo {c['agreement']} | "
+          f"rubrica: {c['rubric_signal']} | divergências: {div}")
+    print(f"\nExplicação:\n{d.rationale}")
+    print(f"Encaixe no perfil: {d.profile_fit}")
+    if d.key_risks:
+        print("Riscos:\n" + "\n".join(f"  - {r}" for r in d.key_risks))
+    cost, lat = det["cost"], det["latency_s"]
+    parts = ", ".join(f"{a} {cost[a]['usd']:.4f}" for a in (*SPECIALIST_ORDER, "master"))
+    print(f"\nCusto: US$ {cost['total']['usd']:.4f} ({parts})")
+    print(f"Latência: {lat['total']} s (especialistas {'em paralelo' if lat['parallel'] else 'em sequência'} "
+          f"{lat['specialists_wall']} s, master {lat['master']} s)")
+    if SHOW_JSON:
+        print(json.dumps(d.to_dict(), indent=2, ensure_ascii=False, default=str))
+
+
+SPECIALIST_ORDER = ("technical", "fundamental", "sentiment")
+
+
+def run_master(profile):
+    from portfolio_agents import team
+
+    run = team.run_team(TICKERS, AS_OF_DATE, profile, request=PROMPT)
+    total = sum(c.total_cost for c in run.clients.values())
+    calls = sum(c.n_calls for c in run.clients.values())
+    print(f"Execução {run.run_id} ({run.mode}) — custo total US$ {total:.4f} em {calls} chamadas")
+    for d in run.decisions.values():
+        print_decision(d)
+    for reason in run.skipped.values():
+        print(f"\nDescartado: {reason}")
+    if run.record_path:
+        print(f"\nRegistro: {run.record_path}")
+
+
 def print_snapshots(profile):
     for ticker in TICKERS:
         if AGENT == "sentiment":
@@ -102,6 +153,9 @@ def print_snapshots(profile):
 def main():
     profile = get_profile()
     print(f"Perfil: risco {profile.risk_profile}, objetivo {profile.objective}")
+    if AGENT == "master":
+        run_master(profile)
+        return
     if SNAPSHOT_ONLY:
         print_snapshots(profile)
         return

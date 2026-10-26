@@ -23,15 +23,37 @@ def call_cost(usage, model: str) -> float:
     return (usage.input_tokens * price_in + usage.output_tokens * price_out) / 1_000_000
 
 
-class LLMClient:
-    """Cliente de um agente: usa o modelo e o effort de config.AGENT_LLM[agent_name]."""
+def new_run_id() -> str:
+    return f"{datetime.now():%H%M%S}_{uuid.uuid4().hex[:6]}"
 
-    def __init__(self, agent_name: str, model: str | None = None):
+
+def usage(llm) -> dict:
+    """Contadores acumulados de um cliente (US$, chamadas, tokens). Funciona com LLMs falsos."""
+    return {"usd": getattr(llm, "total_cost", 0.0), "calls": getattr(llm, "n_calls", 0),
+            "input_tokens": getattr(llm, "total_input_tokens", 0),
+            "output_tokens": getattr(llm, "total_output_tokens", 0)}
+
+
+def usage_diff(after: dict, before: dict) -> dict:
+    """Uso entre dois instantes do mesmo cliente (o cliente pode servir vários tickers)."""
+    out = {k: after[k] - before[k] for k in after}
+    out["usd"] = round(out["usd"], 6)
+    return out
+
+
+class LLMClient:
+    """Cliente de um agente: usa o modelo e o effort de config.AGENT_LLM[agent_name].
+
+    run_id: agrupa os logs de vários agentes de uma mesma execução (ex.: o time do
+    master); o arquivo fica logs/<data>/<run_id>_<agente>.jsonl.
+    """
+
+    def __init__(self, agent_name: str, model: str | None = None, run_id: str | None = None):
         self.client = anthropic.Anthropic()
         self.agent_name = agent_name
         self.model = model or config.AGENT_LLM[agent_name]["model"]
         self.effort = config.AGENT_LLM[agent_name]["effort"]
-        self.run_id = f"{datetime.now():%H%M%S}_{agent_name}_{uuid.uuid4().hex[:6]}"
+        self.run_id = f"{run_id or new_run_id()}_{agent_name}"
         self.log_path = config.LOG_DIR / f"{datetime.now():%Y-%m-%d}" / f"{self.run_id}.jsonl"
         self.total_cost = 0.0
         self.total_input_tokens = 0

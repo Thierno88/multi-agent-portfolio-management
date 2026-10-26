@@ -8,6 +8,8 @@ a conversa com a API fica aqui:
      injetando as_of_date e devolve os resultados;
   3. repete até o LLM responder o JSON do contrato (forçado pelo schema);
   4. valida com AgentOutput, sobrescrevendo ticker e data com os do orquestrador.
+
+O master usa o mesmo loop com outro contrato (output_schema / output_cls).
 """
 
 import json
@@ -65,12 +67,15 @@ def run_agent(
     max_turns: int = MAX_TURNS,
     user_context: dict[str, str] | None = None,
     tool_kwargs: dict | None = None,
-) -> AgentOutput:
+    output_schema: dict = AGENT_OUTPUT_SCHEMA,
+    output_cls: type = AgentOutput,
+):
     """Conduz a conversa até o LLM devolver o contrato de saída.
 
     user_context: linhas extras na 1ª mensagem (ex.: perfil do investidor).
     tool_kwargs:  argumentos injetados em toda chamada de ferramenta, além de
                   as_of_date (ex.: perfil de risco) — o LLM não os escolhe.
+    output_schema / output_cls: contrato da resposta final (padrão: o dos especialistas).
     """
     tool_kwargs = tool_kwargs or {}
     messages = [{"role": "user",
@@ -82,7 +87,7 @@ def run_agent(
             tools=tools,
             output_config={
                 "effort": effort,
-                "format": {"type": "json_schema", "schema": AGENT_OUTPUT_SCHEMA},
+                "format": {"type": "json_schema", "schema": output_schema},
             },
         )
         if response.stop_reason in ("refusal", "max_tokens"):
@@ -91,7 +96,7 @@ def run_agent(
             data = _final_json(response)
             # Ticker e data vêm do orquestrador, não do LLM.
             data.update(ticker=ticker, as_of_date=as_of_date.isoformat())
-            return AgentOutput(**data)
+            return output_cls(**data)
         messages.append({"role": "assistant", "content": [b.to_dict() for b in response.content]})
         messages.append({"role": "user",
                          "content": _run_tools(response, run_tool, as_of_date, tool_kwargs)})

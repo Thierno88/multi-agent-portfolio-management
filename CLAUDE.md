@@ -52,10 +52,12 @@ Ordem:
 3. ✅ Agente de sentimento — Google News RSS + rótulo por título feito pelo próprio LLM
    (sem FinBERT) + agregação em Python (ver `docs/sentiment_agent.md`). Falta calibrar a
    rubrica com execuções reais. Fatos relevantes da CVM (IPE) ficam para depois.
-4. Master + orquestrador (`docs/master_agent.md`, planejado, decisões em aberto) —
-   comunicação v1 sequencial/hub-and-spoke com estado compartilhado; v2 agente como
-   ferramenta e v3 debate como experimentos
-5. Cenários + gabarito (começar por sintéticos controlados) — `docs/avaliacao.md`
+4. ✅ Master v1 + orquestrador (`docs/master_agent.md`) — comunicação sequencial /
+   hub-and-spoke com estado compartilhado; v2 (agente como ferramenta) e v3 (debate)
+   ficam como experimentos
+5. Cenários + gabarito — fonte escolhida: **consenso de analistas do Yahoo** (coletor ✅,
+   `scripts/update_consensus.py`); falta montar os cenários (ticker × data da fotografia,
+   sistema em backtest) — `docs/avaliacao.md`
 6. Executor de experimentos (cenário × variante × repetição → JSONL) + módulo estatístico
    (acurácia, IC, KS, Wasserstein, JS, permutação, curva de convergência)
 7. Ablações (chaves no `config`) e RAG / injeções de conhecimento
@@ -79,7 +81,8 @@ Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG hist
   Única exceção: o **instante da decisão**, durante o pregão do próprio dia — o **preço de
   decisão** (`data/quotes.py`: abertura em backtest, cotação do momento em live,
   `PRICE_MODE`) e as **notícias** do agente de sentimento (`data/news.py`: até a abertura,
-  10h, em backtest; até o momento da execução em live, `NEWS_MODE`).
+  10h, em backtest; até o momento da execução em live, `NEWS_MODE`). Os dois herdam de
+  `config.RUN_MODE` (um modo só para o time inteiro).
 - **`as_of_date` é injetado pelo orquestrador** em `run_tool`; o LLM nunca escolhe a data.
 - **LLM não calcula números:** todo número vem de uma ferramenta determinística em Python.
   O LLM apenas interpreta. Comparações (ex.: distância do preço à média) já vêm calculadas.
@@ -122,6 +125,11 @@ Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG hist
 - **Selic:** Banco Central SGS série 432 (meta Copom), valor vigente em `as_of_date`.
   A API limita séries diárias a janelas de 10 anos por consulta.
 - **Armazenamento da base curada:** SQLite.
+- **Consenso de analistas (gabarito da avaliação):** Yahoo via yfinance, em base separada
+  `dataset/analyst_consensus.db` (a fundamentalista fica congelada). Atualizar com
+  `python scripts/update_consensus.py` (compara com a base e grava só o novo; mês encerrado
+  nunca muda). O Yahoo só guarda 4 meses: o histórico é o que a base acumula. Ver
+  `docs/avaliacao.md`.
 
 ## Universo investível
 - IBrX-50 aproximado: **top 50 por volume financeiro médio nos 12 meses anteriores**,
@@ -134,7 +142,8 @@ Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG hist
 `user_profile.json` (lido por `portfolio_agents/user_profile.py`): `risk_profile`
 (conservador | moderado | arrojado), `objective` (renda | crescimento | equilibrado), `notes`.
 O perfil de risco é **injetado** nas ferramentas (como `as_of_date`, o LLM não escolhe) e
-informado ao LLM na 1ª mensagem. Será usado também pelo agente master.
+informado ao LLM na 1ª mensagem. No master, define os pesos do consenso (injetados) e
+também vai na 1ª mensagem.
 
 ## Agente fundamentalista — checklist de Graham por perfil
 Detalhes, origem dos limites e calibração em `docs/fundamental_agent.md`.
@@ -184,6 +193,19 @@ Detalhes em `docs/sentiment_agent.md`. Duas chamadas ao LLM por ticker:
 - Sem notícia relevante: hold com confiança 0,2, sem a chamada de decisão.
 - Não usa o perfil do usuário; ticker sem notícia não é descartado.
 
+## Agente master e orquestrador
+Detalhes em `docs/master_agent.md`. `team.run_team()` roda, por ticker, os três especialistas
+em paralelo (`TEAM_PARALLEL`) → `TeamState` (estado compartilhado; falha vira `missing`) →
+`consensus.compute()` (Python: pesos por perfil × objetivo, votos, `weighted_score =
+Σ peso × confiança × s / Σ peso`, acordo, divergências, `rubric_signal`) → `master.decide()`
+(LLM, `base.run_agent` com `MASTER_OUTPUT_SCHEMA`) → registro JSONL autocontido em
+`outputs/recommendations/<as_of>/<run_id>.jsonl`.
+- Ação final: **comprar / manter / vender** (= buy / hold / sell; sem posição do usuário).
+- Preenchido pelo código: `action`, `agent_views`, `details` (consenso, as três saídas,
+  custo e latência por agente); confiança ≤ 0,6 com especialista ausente, aplicado em código.
+- Pesos e limites em `config.MASTER_*`; modelo em `config.AGENT_LLM["master"]` (Haiku por ora).
+- Os quatro agentes de uma execução compartilham o `run_id` nos logs.
+
 ## Execução e custo
 - Uma execução do agente por ticker. Modelo e effort por agente em `config.AGENT_LLM`.
 - Os tickers vêm do usuário (por ora, lista fixa no `main.py`).
@@ -207,9 +229,10 @@ Detalhes em `docs/sentiment_agent.md`. Duas chamadas ao LLM por ticker:
   são artificiais.
 
 ## Estrutura do código
-`portfolio_agents/`: `config.py`, `contract.py`, `llm.py` (cliente + log),
-`data/` (fontes, point-in-time, `news.py`), `indicators.py` / `sentiment.py` (matemática pura),
-`tools/` (snapshots + schemas de ferramentas + `run_tool`), `agents/` (prompt + loop).
+`portfolio_agents/`: `config.py`, `contract.py`, `llm.py` (cliente + log + `usage`),
+`data/` (fontes, point-in-time, `news.py`), `indicators.py` / `sentiment.py` /
+`consensus.py` (matemática pura), `tools/` (snapshots + schemas de ferramentas +
+`run_tool`), `agents/` (prompt + loop), `team.py` (orquestrador do time).
 Rodar com o venv: `.\.venv\Scripts\python.exe main.py`; testes: `pytest` (`-m network`
 para os que acessam a internet).
 

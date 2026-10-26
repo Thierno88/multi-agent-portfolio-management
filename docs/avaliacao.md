@@ -32,6 +32,32 @@ robustez medida".
 Recomendado: **ablação** (isolar a contribuição de cada etapa do pipeline) e **pequenos RAGs /
 injeções de conhecimento** (no espírito de skills / CLAUDE.md / plugins).
 
+## Fonte do gabarito escolhida: consenso de analistas (Yahoo Finance) — 26/10/2026
+
+Pesquisa de fontes gratuitas (26/10/2026): o **Yahoo Finance (yfinance)** é a única testada
+que é gratuita, sem chave e cobre a B3. brapi.dev não traz campos de analistas; Finnhub e
+Financial Modeling Prep exigem plano pago para ações fora dos EUA (não confirmado);
+valueinvesting.io, MarketScreener, TipRanks e Investing.com não têm API. Simulados da ANBIMA
+(CPA-20/CEA) foram descartados: não são públicos (só o programa detalhado é) e cobrem
+adequação de produtos ao perfil, não compra/venda de ações.
+
+- **Coleta:** `scripts/update_consensus.py` (rodar periodicamente, ex.: toda semana) grava em
+  `dataset/analyst_consensus.db` as contagens mensais (strong buy … strong sell, últimos 4 meses)
+  e a fotografia do dia (`recommendation_key`, `recommendation_mean` 1–5, nº de analistas,
+  preços-alvo). Compara com o que já está na base e grava só o novo; meses encerrados nunca
+  mudam (point-in-time). Regras em `portfolio_agents/data/analyst_consensus.py`.
+- **1ª coleta (26/10/2026):** 49 dos 50 tickers do universo com cobertura (BBDC3 sem);
+  meses 2026-07 a 2026-10; 6 a 18 analistas por ação (média 13). Distribuição do consenso do
+  dia: buy 26, strong_buy 12, hold 9, underperform 3, sell 0.
+- **Limitações:** histórico de só 4 meses no Yahoo (a base acumula daqui em diante); fonte não
+  oficial; viés otimista dos analistas brasileiros (poucas vendas → classes desbalanceadas:
+  usar kappa de Cohen, acurácia balanceada, F1 macro); o consenso é para um investidor
+  genérico (comparar com o sistema em perfil moderado) e de horizonte ~12 meses.
+- **O que se afirma:** concordância com especialistas humanos, não "acerto".
+
+As opções abaixo (sintéticos, oráculo por regras, regressão) ficam como alternativas e
+complementos (ex.: testes metamórficos não precisam de rótulo).
+
 ## Cenários e gabarito
 
 Um **cenário** = perfil do investidor (`risk_profile`, `objective`) + as entradas dos agentes

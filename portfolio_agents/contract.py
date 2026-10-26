@@ -1,13 +1,19 @@
-"""Contrato de saída comum a todos os agentes.
+"""Contrato de saída comum a todos os agentes, e o do master (que o estende).
 
 `details` é opcional e específico de cada agente (ex.: notícias classificadas do
 agente de sentimento). É preenchido pelo código, nunca pelo LLM: fica fora do
 AGENT_OUTPUT_SCHEMA.
+
+MasterDecision é um AgentOutput com campos a mais (horizonte, riscos, divergências,
+encaixe no perfil); `action` (comprar / manter / vender) e `agent_views` são
+preenchidos pelo código.
 """
 
 from dataclasses import asdict, dataclass, field
 
 SIGNALS = ("buy", "hold", "sell")
+ACTIONS = {"buy": "comprar", "hold": "manter", "sell": "vender"}
+HORIZONS = ("curto", "medio", "longo")
 
 
 @dataclass
@@ -65,4 +71,33 @@ AGENT_OUTPUT_SCHEMA = {
     },
     "required": ["ticker", "as_of_date", "signal", "confidence", "rationale", "evidence"],
     "additionalProperties": False,
+}
+
+
+@dataclass
+class MasterDecision(AgentOutput):
+    horizon: str = "medio"
+    key_risks: list[str] = field(default_factory=list)
+    divergences: list[str] = field(default_factory=list)
+    profile_fit: str = ""
+    action: str = ""                                        # derivado de signal
+    agent_views: list[dict] = field(default_factory=list)   # preenchido pelo código
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.horizon not in HORIZONS:
+            raise ValueError(f"horizon inválido: {self.horizon!r}")
+        self.action = ACTIONS[self.signal]
+
+
+_MASTER_EXTRA = {
+    "horizon": {"type": "string", "enum": list(HORIZONS)},
+    "key_risks": {"type": "array", "items": {"type": "string"}},
+    "divergences": {"type": "array", "items": {"type": "string"}},
+    "profile_fit": {"type": "string"},
+}
+MASTER_OUTPUT_SCHEMA = {
+    **AGENT_OUTPUT_SCHEMA,
+    "properties": {**AGENT_OUTPUT_SCHEMA["properties"], **_MASTER_EXTRA},
+    "required": AGENT_OUTPUT_SCHEMA["required"] + list(_MASTER_EXTRA),
 }

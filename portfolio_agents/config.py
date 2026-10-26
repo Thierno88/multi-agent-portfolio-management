@@ -13,8 +13,9 @@ LOG_DIR = ROOT_DIR / "logs"
 AGENT_LLM = {
     "technical": {"model": "claude-haiku-5-5", "effort": "low"},
     "fundamental": {"model": "claude-haiku-5-5", "effort": "low"},
-    #"sentiment": {"model": "claude-haiku-5-5", "effort": "low"},  # classificação + decisão
-    "sentiment": {"model": "claude-sonnet-5-5", "effort": "low"},  # classificação + decisão
+    "sentiment": {"model": "claude-haiku-5-5", "effort": "low"},  # classificação + decisão
+    #"sentiment": {"model": "claude-sonnet-5-5", "effort": "low"},  # classificação + decisão
+    "master": {"model": "claude-haiku-5-5", "effort": "low"},  # decisão final (ver agents/master.py)
 }
 LLM_MAX_TOKENS = 8000  # inclui tokens de raciocínio
 # US$ por milhão de tokens (entrada, saída), usado no log de custo.
@@ -36,6 +37,9 @@ TICKERS = ["PETR4", "VALE3", "ITUB4", "BBDC4", "WEGE3"]
 # ---------------------------------------------------------------------------
 DATASET_DIR = ROOT_DIR / "dataset"
 DB_PATH = DATASET_DIR / "fundamentals.db"
+# Consenso de analistas (Yahoo): base separada, cresce a cada coleta
+# (scripts/update_consensus.py); a base fundamentalista continua congelada.
+CONSENSUS_DB_PATH = DATASET_DIR / "analyst_consensus.db"
 DOWNLOAD_DIR = CACHE_DIR / "downloads"  # ZIPs temporários, apagados após o uso
 
 CVM_BASE_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC"
@@ -66,11 +70,16 @@ CVM_ACCOUNTS = {
 CVM_PER_SHARE_PREFIX = "3.99"
 
 # ---------------------------------------------------------------------------
-# Preço de decisão (ver data/quotes.py)
+# Modo de execução: um só para o time inteiro (preço de decisão e notícias)
 # ---------------------------------------------------------------------------
+# live:     decisão agora, no meio do pregão (as_of_date = hoje);
+# backtest: decisão na abertura do pregão de as_of_date (avaliação retroativa).
+RUN_MODE = "live"
+
+# Preço de decisão (ver data/quotes.py)
 # backtest: abertura do dia da decisão (1º preço observável no pregão);
 # live: cotação do momento (Yahoo, ~15 min de atraso na B3).
-PRICE_MODE = "backtest"
+PRICE_MODE = RUN_MODE
 TIMEZONE = "America/Sao_Paulo"  # horário da B3; datas de notícias são convertidas para ele
 
 # ---------------------------------------------------------------------------
@@ -79,7 +88,7 @@ TIMEZONE = "America/Sao_Paulo"  # horário da B3; datas de notícias são conver
 # live: notícias até o momento da execução (uso diário: o usuário roda no meio do dia);
 # backtest: notícias até a abertura do pregão de as_of_date, o mesmo instante do preço de
 # decisão em backtest (abertura; data/quotes.py) — o agente vê a madrugada e a manhã.
-NEWS_MODE = "live"
+NEWS_MODE = RUN_MODE
 NEWS_BACKTEST_CUTOFF = time(10, 0)   # abertura da B3 (horário de Brasília)
 # Peso de cada dia, pela distância ao dia do corte (0 = hoje, desde 00:00). Hoje pesa mais:
 # a notícia nova tem mais chance de ainda não estar no preço. A janela de busca é esta:
@@ -108,6 +117,34 @@ SENTIMENT_RELEVANCE_WEIGHTS = {"company": 1.0, "market": 0.5, "irrelevant": 0.0}
 SENTIMENT_MIN_NEWS = 2             # menos notícias relevantes na janela -> hold
 SENTIMENT_BUY_MIN = 0.25           # saldo ponderado >= +0,25 -> buy
 SENTIMENT_SELL_MAX = -0.25         # saldo ponderado <= -0,25 -> sell
+
+# ---------------------------------------------------------------------------
+# Agente master e orquestrador (ver consensus.py, team.py e docs/master_agent.md)
+# ---------------------------------------------------------------------------
+SPECIALISTS = ("technical", "fundamental", "sentiment")
+# Horizonte de cada especialista, informado ao master (eles olham prazos diferentes).
+SPECIALIST_HORIZON = {"technical": "~4 weeks", "fundamental": "6-12 months",
+                      "sentiment": "days, up to ~2 weeks"}
+# Peso de cada especialista no consenso, por perfil (definidos antes de ver resultados).
+# Conservador confia mais nos fundamentos; arrojado, no momento (técnico + notícias).
+MASTER_AGENT_WEIGHTS = {
+    "conservador": {"technical": 0.25, "fundamental": 0.55, "sentiment": 0.20},
+    "moderado": {"technical": 0.33, "fundamental": 0.40, "sentiment": 0.27},
+    "arrojado": {"technical": 0.40, "fundamental": 0.25, "sentiment": 0.35},
+}
+# Ajuste multiplicativo pelo objetivo (os pesos são renormalizados depois).
+MASTER_OBJECTIVE_ADJUST = {
+    "renda": {"fundamental": 1.3},                       # dividendos vêm do fundamentalista
+    "crescimento": {"technical": 1.15, "fundamental": 1.15},
+    "equilibrado": {},
+}
+# Rubrica do master (prompt e consensus.rubric_signal)
+MASTER_BUY_MIN = 0.30              # score ponderado >= +0,30 -> buy
+MASTER_SELL_MAX = -0.30            # score ponderado <= -0,30 -> sell
+MASTER_CONSERVATIVE_MIN_AGREEMENT = 2 / 3   # conservador: buy só com 2 de 3 concordando
+MASTER_MISSING_MAX_CONFIDENCE = 0.6         # algum especialista ausente -> confiança limitada
+TEAM_PARALLEL = True               # especialistas em paralelo (False: em sequência, p/ comparar)
+RECOMMENDATIONS_DIR = ROOT_DIR / "outputs" / "recommendations"
 
 # ---------------------------------------------------------------------------
 # Checklist de Graham por perfil de investidor (ver graham.py e docs/fundamental_agent.md)
