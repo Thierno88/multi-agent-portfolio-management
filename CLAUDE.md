@@ -238,9 +238,12 @@ em paralelo (`TEAM_PARALLEL`) → `TeamState` (estado compartilhado; falha vira 
 `data/` (fontes, point-in-time, `news.py`), `indicators.py` / `sentiment.py` /
 `consensus.py` (matemática pura), `tools/` (snapshots + schemas de ferramentas +
 `run_tool`), `agents/` (prompt + loop), `team.py` (orquestrador do time).
+`app.py` (raiz): painel Streamlit — só entrada e exibição; chama `team.run_team()` com
+`on_progress` (andamento na thread principal); data de hoje = live, passada = backtest
+(`config.set_run_mode`).
 `evaluation/`: `labels.py`, `scenarios.py`, `runner.py`, `stats.py`, `experiments/`
 (rodar com `python -m evaluation.experiments.<nome>`); `results/` fora do Git, `reports/` versionado.
-Rodar com o venv: `.\.venv\Scripts\python.exe main.py`; testes: `pytest` (`-m network`
+Rodar com o venv: `.\.venv\Scripts\python.exe main.py` ou `.\.venv\Scripts\streamlit.exe run app.py`; testes: `pytest` (`-m network`
 para os que acessam a internet).
 
 ## Estilo

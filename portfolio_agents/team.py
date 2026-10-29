@@ -152,11 +152,18 @@ def make_clients(run_id: str) -> dict:
 
 def analyze_ticker(ticker: str, as_of_date: date, clients: dict, profile: UserProfile,
                    mode: str, request: str = "", parallel: bool = True,
-                   repetition: int | None = None) -> MasterDecision | None:
-    """Especialistas -> consenso -> master para um ticker; None se nenhum especialista respondeu."""
+                   repetition: int | None = None, on_progress=None) -> MasterDecision | None:
+    """Especialistas -> consenso -> master para um ticker; None se nenhum especialista respondeu.
+
+    on_progress(ticker, etapa, dados): opcional, chamado na thread principal (a interface
+    usa para mostrar o andamento). Etapas: "specialists" (antes), "master" (dados = TeamState).
+    """
+    notify = on_progress or (lambda *_: None)
     start = time.perf_counter()
+    notify(ticker, "specialists", None)
     state = run_specialists(ticker, as_of_date, clients, profile, mode, parallel, repetition)
     specialists_wall = time.perf_counter() - start
+    notify(ticker, "master", state)
     return decide_on_state(state, clients["master"], request, start, specialists_wall, parallel)
 
 
@@ -197,6 +204,7 @@ def run_team(
     clients: dict | None = None,
     parallel: bool | None = None,
     record: bool = True,
+    on_progress=None,
 ) -> TeamRun:
     """Roda o time para cada ticker. Devolve decisões, descartados e onde ficou o registro."""
     profile = profile or user_profile.load()
@@ -208,7 +216,8 @@ def run_team(
     decisions, skipped = {}, {}
     for ticker in tickers:
         try:
-            decision = analyze_ticker(ticker, as_of_date, clients, profile, mode, request, parallel)
+            decision = analyze_ticker(ticker, as_of_date, clients, profile, mode, request, parallel,
+                                      on_progress=on_progress)
         except Exception as e:  # falha do master num ticker não interrompe os demais
             skipped[ticker] = f"{ticker}: erro no master ({type(e).__name__}: {e})"
             log.warning(skipped[ticker])

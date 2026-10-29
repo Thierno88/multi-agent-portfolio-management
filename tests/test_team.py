@@ -109,3 +109,17 @@ def test_run_team_survives_master_error(monkeypatch, tmp_path):
     monkeypatch.setattr(team.master, "decide", broken)
     run = team.run_team(["PETR4"], AS_OF, UserProfile(), clients=clients())
     assert run.decisions == {} and "erro no master" in run.skipped["PETR4"]
+
+
+def test_on_progress_reports_stages_in_main_thread(monkeypatch, fake_master):
+    set_runners(monkeypatch, **{a: runner("buy") for a in config.SPECIALISTS})
+    events = []
+
+    def on_progress(ticker, stage, state):
+        events.append((ticker, stage, threading.current_thread() is threading.main_thread(),
+                       None if state is None else set(state.views())))
+
+    team.run_team(["PETR4"], AS_OF, UserProfile(), clients=clients(), record=False,
+                  on_progress=on_progress)
+    assert events == [("PETR4", "specialists", True, None),
+                      ("PETR4", "master", True, set(config.SPECIALISTS))]

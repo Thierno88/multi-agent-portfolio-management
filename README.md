@@ -30,7 +30,12 @@ copy .env.example .env   # e preencha ANTHROPIC_API_KEY
 
 ## Uso
 
-Edite as variáveis no topo de `main.py` (`AGENT`, `TICKERS`, `AS_OF_DATE`) e rode
+**Painel (Streamlit):** `streamlit run app.py` abre no navegador (http://localhost:8501).
+Informe os tickers, a data e o perfil; o painel mostra a decisão do master e, separados,
+o sinal, a confiança e a explicação de cada especialista (com notícias, custo e latência).
+Data de hoje roda em modo live; data passada, em backtest.
+
+**Terminal:** edite as variáveis no topo de `main.py` (`AGENT`, `TICKERS`, `AS_OF_DATE`) e rode
 `python main.py`. Modelos e parâmetros ficam em `portfolio_agents/config.py`.
 
 ## Testes
