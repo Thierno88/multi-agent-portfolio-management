@@ -65,7 +65,11 @@ Ordem:
    kappa, permutação, baselines, KS/Wasserstein/JS entre metades de seeds, nº mínimo de rodadas.
    Modelos dos experimentos em `evaluation/config.py` (independente do `main.py`).
    Faltam: critérios de robustez fixados antes de rodar, relações metamórficas entre perfis
-7. Ablações (chaves no `config`) e RAG / injeções de conhecimento
+7. Ablações (chaves no `config`) e RAG / injeções de conhecimento.
+   Em estudo (29/10/2026, `docs/avaliacao.md`): **H1** master hierárquico (ação pelo
+   fundamentalista, momento por técnico + sentimento) e **H2** régua do fundamentalista
+   mais próxima da dos analistas. Simulação sem API: só Graham (moderado) ≈ 22% de acurácia
+   vs. 13,5% do sistema, kappa ≈ 0 nos dois. Analistas dizem buy em 71%; Graham, em 10%.
 (O agente de risco entra depois do master.)
 
 Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG histórico

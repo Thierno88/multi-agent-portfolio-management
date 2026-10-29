@@ -146,6 +146,38 @@ Trocar o modelo do master: `config.AGENT_LLM["master"]` (ex.: `claude-sonnet-5-5
 | v2 | Agente como ferramenta | Master chama `ask_specialist(agent, pergunta)` (limite de N consultas) | +1–2 chamadas, só na dúvida |
 | v3 | Debate | Com divergência, cada especialista vê os outros e pode revisar em 1 rodada (inspirado no TradingAgents) | +3 chamadas por rodada |
 
+## Hipótese em estudo: master hierárquico (29/10/2026, não implementado)
+
+Hoje o master faz uma **média ponderada** dos três votos (o fundamentalista pesa 0,40 no
+moderado). A proposta separa duas perguntas:
+
+```
+Fundamentalista   ──► AÇÃO     comprar / manter / vender     ← comparada com o gabarito
+Técnico + Sentim. ──► MOMENTO  agora / aguardar              ← extra para o usuário
+                      (veto possível: notícia grave hoje rebaixa comprar → manter)
+```
+
+- **Porquê computacional:** os especialistas têm horizontes diferentes (fundamentalista
+  6–12 meses; técnico ~4 semanas; sentimento dias). Somar votos de horizontes diferentes
+  numa só nota mistura perguntas diferentes. Já o gabarito (consenso de analistas, 12 meses)
+  responde só à de longo prazo.
+- **O perfil** continua mudando os limites de Graham e passaria a definir o peso do momento
+  (o arrojado entra com momento neutro; o conservador espera momento favorável).
+- **O que mudaria:**
+  - `config.MASTER_ARCHITECTURE = "weighted" | "hierarchical"` (chave de ablação);
+  - em `consensus.py`, a ação pelo fundamentalista e um `timing_score` em Python;
+  - um campo `timing` no `MasterDecision`;
+  - a rubrica nova no prompt;
+  - exibir "ação" e "momento" no `app.py` e no `main.py`;
+  - a avaliação compara só a ação. Os especialistas não mudam.
+- **Evidência até agora** (`docs/avaliacao.md`, "Simulação: só o fundamentalista"): usar só
+  o fundamentalista melhora pouco a concordância com o gabarito (kappa ≈ 0). A distância
+  maior vem da régua de Graham, então esta hipótese deve andar junto com a H2 (régua do
+  fundamentalista).
+- Em aberto:
+  - o sentimento pode vetar um comprar, ou só afeta o momento?
+  - `timing` vira campo do contrato ou fica só no texto?
+
 ## Testes
 
 `test_consensus.py` (pesos, objetivo, redistribuição, score, maioria, divergência, rubrica

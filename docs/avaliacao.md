@@ -157,6 +157,62 @@ orientador) e **rodar** com cenários suficientes (~246 para ±5%; hoje 150 mese
 3. **Opcional:** gabarito ajustado por perfil com regras fixadas antes (força do consenso,
    divergência entre analistas, dispersão dos preços-alvo).
 
+### Simulação: só o fundamentalista (29/10/2026, sem API)
+
+**Pergunta:** se a decisão viesse só do fundamentalista (perfil moderado, objetivo
+equilibrado), o sistema chegaria mais perto do gabarito?
+
+**Como:** nos mesmos cenários das rodadas já avaliadas (`e2_validity/mensal_150` e
+`semana_2026-09-21`), o checklist de Graham foi recalculado em Python
+(`tools.fundamental.get_graham_checklist`, backtest) e a **rubrica dos grupos** do prompt do
+fundamentalista foi aplicada em código. Custo zero. Os pareceres originais do LLM
+(`evaluation/results/`, fora do Git) não estavam na máquina; a linha "fundamentalista (LLM)"
+vem dos baselines do relatório. Financeiras (Graham não aplicável) ficam de fora:
+24 cenários no mensal, 5 na semana.
+
+| Cenários | Graham em Python (moderado) | Fundamentalista (LLM, relatório) | Sistema completo (master) |
+|---|---|---|---|
+| Mensal, 126 | acurácia 22,2%, bal. 23,6%, kappa −0,01 | 18,7% | 13,5%, bal. 17,4%, kappa −0,09 |
+| Semana 21/09, 45 | acurácia 33,3%, bal. 25,0%, kappa 0,00 | 30,0% | 28,9%, bal. 21,7%, kappa −0,12 |
+| Mensal, Graham **arrojado** | acurácia 32,5%, kappa 0,01 | — | — |
+| Semana, Graham **arrojado** | acurácia 44,4%, kappa 0,06 | — | — |
+
+Distribuição dos sinais (mensal, 150 cenários):
+
+| | buy | hold | sell |
+|---|---|---|---|
+| Analistas (gabarito) | 71% | 25% | 4% |
+| Graham moderado (126 não financeiras) | 10% | 61% | 29% |
+| Sistema completo | 2% | 81% | 17% |
+
+**Leitura:**
+- Usar só o fundamentalista melhora pouco e não passa do acaso (kappa ≈ 0). Técnico e
+  sentimento puxam o sistema ainda mais para hold: misturar horizontes curtos com um
+  gabarito de 12 meses atrapalha um pouco, mas **não é a causa principal**.
+- **A distância principal está na régua do fundamentalista.** Graham (valor, defensivo)
+  quase nunca diz buy, enquanto os analistas dizem buy em 71% dos casos. Nos 107 cenários
+  com gabarito buy, Graham moderado disse hold em 56 e sell em 27. Afrouxar a régua
+  (arrojado) melhora a acurácia, mas o kappa continua ≈ 0.
+- Conclusão para a arquitetura: com este gabarito, **trocar como o master combina os
+  votos tem efeito pequeno**; o que domina é a régua do especialista principal. Essa é a
+  primeira ablação "especialista sozinho vs. time".
+
+### Hipóteses em estudo (29/10/2026)
+
+- **H1 — master hierárquico:** a **ação** (comprar / manter / vender) vem do fundamentalista;
+  técnico e sentimento só indicam o **momento** (agora / aguardar). Motivo computacional:
+  descasamento de horizonte. O gabarito é de 12 meses, o técnico olha ~4 semanas e o
+  sentimento olha dias. Detalhes em `docs/master_agent.md`.
+  A combinação ponderada atual continua como variante de comparação.
+- **H2 — a régua do fundamentalista explica a discordância:** testar lentes mais próximas
+  das dos analistas, como valuation contra o histórico da empresa ou do setor (em vez da
+  Selic), peso para crescimento e ROE, e ITR trimestral (o balanço anual tem até 14 meses).
+- **Cuidado (circularidade):** regras e pesos novos precisam ser justificados e fixados
+  **antes** de medir contra o gabarito. Escolhê-los olhando a acurácia é sobreajuste ao
+  gabarito. Reportar todas as variantes, inclusive as piores.
+- Próximo passo: transformar a simulação num experimento versionado em
+  `evaluation/experiments/` e repeti-la com os sinais do LLM (pareceres congelados).
+
 ## Cenários e gabarito
 
 Um **cenário** = perfil do investidor (`risk_profile`, `objective`) + as entradas dos agentes
@@ -218,7 +274,9 @@ Cada variante liga/desliga uma etapa por configuração (sem mudar o código dos
 | LLM **sem pré-processamento** (dados crus) vs. **com** (snapshots calculados) | "Python calcula, LLM interpreta" |
 | Sentimento em **uma** chamada vs. **duas** (rotular → agregar → decidir) | O pipeline em duas etapas |
 | Master com vs. sem métricas de consenso | O consenso calculado |
-| Especialista sozinho vs. time + master | O valor do multiagente |
+| Especialista sozinho vs. time + master | O valor do multiagente (1ª simulação: só fundamentalista, ver acima) |
+| Master ponderado (atual) vs. **hierárquico** (ação pelo fundamentalista, momento por técnico + sentimento) | A forma de combinar especialistas de horizontes diferentes |
+| Régua do fundamentalista: Graham vs. lente "de analista" | Se a discordância com o gabarito vem do especialista principal |
 | Com vs. sem perfil do investidor | Se o perfil muda a decisão como deveria |
 | Com vs. sem conhecimento injetado (RAG) | O valor da injeção |
 | Haiku vs. Sonnet vs. Opus; `effort` low vs. medium | O efeito do modelo |
