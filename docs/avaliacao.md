@@ -213,6 +213,91 @@ Distribuição dos sinais (mensal, 150 cenários):
 - Próximo passo: transformar a simulação num experimento versionado em
   `evaluation/experiments/` e repeti-la com os sinais do LLM (pareceres congelados).
 
+### Estratégia em estudo: gabarito pelas recomendações datadas dos ADRs (06/11/2026)
+
+**Problema do gabarito atual:** o consenso do Yahoo para ações da B3 (`.recommendations`)
+é **mensal** e só cobre os **últimos 4 meses**. O histórico é só o que a base acumula
+desde a 1ª coleta (out/2026), então hoje há 4 meses fechados.
+
+**A fonte nova:** `yf.Ticker(<ADR>).upgrades_downgrades` traz cada evento de rating com
+**data e hora**, corretora, nota nova e anterior, ação (up / down / main) e preço-alvo,
+**desde 2012**. Para os tickers `.SA` vem vazio; para os ADRs (ações brasileiras
+negociadas em Nova York) vem completo. É a mesma API não oficial do Yahoo usada no
+resto do projeto.
+
+**Reconstrução point-in-time do consenso numa data d** (regras fixadas antes de medir):
+1. para cada corretora, vale a **última nota dada antes de d**, se tiver sido dada nos
+   12 meses anteriores (nota mais antiga é considerada abandonada);
+2. notas → escala de 1 a 5: Strong Buy 1; Buy / Overweight / Outperform / Sector
+   Outperform 2; Neutral / Hold / Equal-Weight / Sector, Market e Peer Perform 3;
+   Underperform / Underweight / Reduce 4; Sell 5;
+3. média → buy / hold / sell com as mesmas faixas de `labels.py` (< 2,5; ≥ 3,5);
+4. menos de **2 corretoras ativas**: sem gabarito (cenário fora).
+
+**Que empresas valem a pena** (universo de 2026; levantamento de 06/11/2026). Das 50
+ações, 33 têm ADR, 20 têm algum evento de rating, e só **12 tickers (11 empresas)** têm
+≥ 2 corretoras ativas:
+
+| Ticker | ADR | Eventos (2012–2026) | Corretoras ativas (out/26) | Observação |
+|---|---|---|---|---|
+| VALE3 | VALE | 238 | 11 | melhor cobertura |
+| PETR4 (e PETR3) | PBR-A + PBR | 122 | 5 | mesma empresa: usar só PETR4, juntando os eventos dos dois ADRs |
+| UGPA3 | UGP | 40 | 6 | |
+| ABEV3 | ABEV | 54 | 5 | |
+| TIMS3 | TIMB | 42 | 5 | |
+| ITUB4 | ITUB | 50 | 3 | financeira (Graham não aplicável) |
+| BBDC4 | BBD | 51 | 3 | financeira; buraco de cobertura em 2025 |
+| VIVT3 | VIV | 35 | 3 | |
+| SANB11 | BSBR | 27 | 3 | financeira |
+| GGBR4 | GGB | 31 | 2 | buracos de cobertura em 2024–25 |
+| CSAN3 | CSAN | 10 | 2 | só a partir de meados de 2025 |
+
+Por que as outras ficam de fora:
+- **ADR na NYSE com cobertura fraca** (0–1 corretora em 12 meses): SBSP3, SUZB3, CMIG4,
+  CSNA3, BBDC3;
+- **ADR de balcão (OTC, nível 1):** BBAS3, B3SA3, WEGE3, PRIO3, EQTL3, MGLU3, RADL3, HAPV3,
+  BBSE3, ASAI3, CYRE3, TOTS3, ENGI11, MULT3, COGN3, KLBN11, HYPE3. É negociado, mas as
+  corretoras americanas quase não publicam ratings;
+- **sem ADR:** BPAC11, RENT3, ITSA4, LREN3, RAIL3, VBBR3, RDOR3, BRAV3, ENEV3, SMFT3,
+  PSSA3, ALOS3, POMO4, VIVA3, AZZA3, BEEF3.
+
+**Validação contra o gabarito atual** (jul–set/2026, 8 empresas, 24 cenários):
+- as duas fontes **ordenam as ações quase igual** (Spearman 0,83 entre os scores contínuos);
+- mas **discordam no rótulo** (50% de acordo, kappa 0,23): os analistas dos ADRs são mais
+  pessimistas (média 0,3–0,9 ponto acima). Os cortes das faixas mudam o gabarito tanto
+  quanto a fonte, o que reforça o score contínuo (Spearman) ou um gabarito relativo;
+- o sistema acertou 46% contra o gabarito ADR (IC por ação 25–67%, permutação por ação
+  p = 0,22) e 33% contra o Yahoo B3 (p = 0,82). A diferença vem de o ADR ter mais
+  hold/sell, como o sistema. **Não** é motivo para trocar de gabarito: escolher o gabarito
+  em que o sistema vai melhor é sobreajuste.
+
+**O que a fonte nova permite:** um gabarito **diário e de vários anos** para ~11 empresas,
+em vez de 4 meses mensais. Os rótulos mensais desde 2024 trocam a cada 1–2 anos por
+empresa (~23 trocas em ~300 meses), então **datas mensais bastam**: rodar todo dia
+repetiria quase o mesmo cenário. Pela mesma razão, **várias empresas em poucas datas**
+valem mais que poucas empresas em muitas datas: a amostra efetiva é ≈ o nº de empresas.
+
+**Limitações:**
+1. só ~11 empresas, grandes e com ADR (não representa o universo);
+2. analistas de Nova York, que avaliam o ADR em dólar (podem não ser as mesmas casas da B3);
+3. o mapeamento de notas é uma escolha do projeto;
+4. histórico do Yahoo possivelmente incompleto;
+5. **memória do LLM:** datas de 2024–25 provavelmente estão no treino do modelo. Teste:
+   comparar o acerto em 2024–25 com o de 2026.
+
+**Teste de 2 anos (06/11/2026, concluído):** relatório completo em
+`evaluation/reports/haiku-5-5-low/adr_2anos/README.md`.
+- Desenho: 11 empresas × último dia útil de cada mês, nov/2024 a out/2026 → 215 cenários
+  com gabarito (214 válidos). Tudo em Haiku, `master_only` com 1 repetição, perfil
+  moderado/equilibrado. 4 threads, 18 min, **US$ 0,85**.
+- **Acurácia de 46,7%** (IC por ação 29–63%), igual a "sempre hold" (47,2%); kappa 0,06.
+- **Ordenação na direção certa:** Spearman 0,33; score médio buy +0,01 > hold −0,08 >
+  sell −0,24; KS buy × sell D = 0,39. Quase nenhum erro oposto (buy ↔ sell).
+- O sistema diz hold em 88% dos casos (os analistas, buy em 45%). O erro dominante é
+  buy → hold: problema de calibração e limiar, não de direção.
+- `rubric_signal` (Python) ≈ master (LLM). Sem indício de memória do LLM: 2024–25 vai pior
+  que 2026. O sentimento fica sem notícia relevante em 50–72% das datas antigas.
+
 ## Cenários e gabarito
 
 Um **cenário** = perfil do investidor (`risk_profile`, `objective`) + as entradas dos agentes

@@ -12,6 +12,7 @@ arquitetura (ablações).
 | Documento | Conteúdo |
 |---|---|
 | `CLAUDE.md` | Visão geral, escopo, regras de implementação |
+| `docs/explicacao_geral/fluxo_completo.md` | O fluxo inteiro, passo a passo, com arquivos e funções |
 | `docs/avaliacao.md` | Escopo e desenho da avaliação (gabarito, métricas, ablação) |
 | `docs/master_agent.md` | Agente master e orquestrador (planejado) |
 | `docs/fundamental_agent.md` | Agente fundamentalista (checklist de Graham por perfil) |

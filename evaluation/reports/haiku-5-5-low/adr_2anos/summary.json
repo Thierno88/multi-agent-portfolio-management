@@ -1,0 +1,76 @@
+{
+  "experiment": "adr_2anos",
+  "date": "2026-11-06",
+  "models": "haiku-5-5-low (todos os agentes)",
+  "variant": "master_only, 1 repetição",
+  "profile": "moderado/equilibrado",
+  "gabarito": "consenso reconstruído dos ratings datados dos ADRs (última nota por corretora, 12 meses, >= 2 corretoras)",
+  "scenarios": 215,
+  "valid": 214,
+  "errors": 1,
+  "tickers": 11,
+  "period": "2024-11 a 2026-10 (último dia útil do mês)",
+  "cost_usd": 0.8518,
+  "wall_time_min": 18,
+  "label_distribution": {
+    "hold": 101,
+    "sell": 17,
+    "buy": 96
+  },
+  "system_distribution": {
+    "hold": 189,
+    "sell": 21,
+    "buy": 4
+  },
+  "metrics": {
+    "system": {
+      "accuracy": 0.4673,
+      "balanced_accuracy": 0.4449,
+      "kappa": 0.0605
+    },
+    "rubric_signal": {
+      "accuracy": 0.4766,
+      "balanced_accuracy": 0.4515,
+      "kappa": 0.0709
+    },
+    "technical": {
+      "accuracy": 0.4112,
+      "balanced_accuracy": 0.374,
+      "kappa": 0.0212
+    },
+    "fundamental": {
+      "accuracy": 0.4206,
+      "balanced_accuracy": 0.4287,
+      "kappa": 0.0379
+    },
+    "sentiment": {
+      "accuracy": 0.4673,
+      "balanced_accuracy": 0.3335,
+      "kappa": 0.0352
+    },
+    "majority_hold": {
+      "accuracy": 0.472,
+      "balanced_accuracy": 0.3333,
+      "kappa": 0.0
+    }
+  },
+  "system_ci95_by_ticker": [
+    0.29,
+    0.63
+  ],
+  "system_permutation_p_by_ticker": 0.04,
+  "spearman_score_vs_analysts": 0.3277,
+  "events_frozen": {
+    "VALE3": 238,
+    "PETR4": 122,
+    "ITUB4": 50,
+    "BBDC4": 51,
+    "ABEV3": 54,
+    "GGBR4": 31,
+    "CSAN3": 10,
+    "VIVT3": 35,
+    "TIMS3": 42,
+    "UGPA3": 40,
+    "SANB11": 27
+  }
+}

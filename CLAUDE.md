@@ -139,6 +139,11 @@ Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG hist
   `python scripts/update_consensus.py` (compara com a base e grava só o novo; mês encerrado
   nunca muda). O Yahoo só guarda 4 meses: o histórico é o que a base acumula. Ver
   `docs/avaliacao.md`.
+- **Gabarito alternativo em estudo — ratings datados dos ADRs** (`upgrades_downgrades`,
+  desde 2012; vazio para `.SA`): consenso reconstruído point-in-time (última nota de cada
+  corretora nos 12 meses anteriores, ≥ 2 corretoras). Só 11 empresas valem a pena (VALE3,
+  PETR4, UGPA3, ABEV3, TIMS3, ITUB4, BBDC4, VIVT3, SANB11, GGBR4, CSAN3). Regras, cobertura e
+  limitações em `docs/avaliacao.md` ("Estratégia em estudo: gabarito pelos ADRs").
 
 ## Universo investível
 - IBrX-50 aproximado: **top 50 por volume financeiro médio nos 12 meses anteriores**,
