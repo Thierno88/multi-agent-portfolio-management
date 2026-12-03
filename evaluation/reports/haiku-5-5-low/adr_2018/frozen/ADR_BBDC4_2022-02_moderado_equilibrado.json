@@ -1,0 +1,235 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-02-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 20,35) está abaixo das médias móveis de 20, 50 e 200 dias (R$ 21,61, R$ 20,88 e R$ 22,50), com estrutura de tendência de baixa de médio prazo. O MACD (-0,1961) está abaixo da linha de sinal (0,0042) e o histograma (-0,2004) segue negativo e mais profundo que há 5 pregões, sem cruzamento recente de alta. O RSI de 37,29 está em zona de fraqueza, mas ainda não sobrevendido, o que sugere espaço para novas quedas antes de um possível repique. A força relativa contra o Ibovespa é negativa em 21 e 63 dias (-9,4% e -11,0%), e o volume não confirma ruptura (-1,25% vs. média de 20 dias). Sinais majoritariamente negativos, com o papel ainda próximo da mínima de 52 semanas, o que sustenta a recomendação de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-02-25",
+      "content": "Preço de R$ 20,35 está 9,56% abaixo da SMA 200 (R$ 22,50), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-02-25",
+      "content": "MACD de -0,1961 abaixo da linha de sinal de 0,0042; histograma de -0,2004 vs. -0,1827 há 5 pregões, sem cruzamento recente de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-02-25",
+      "content": "RSI(14) de 37,29, em zona de enfraquecimento momentum, porém ainda acima de 30 (não sobrevendido)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-02-25",
+      "content": "Retorno relativo ao Ibovespa de -9,40% em 21 dias e -11,02% em 63 dias, indicando underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_low",
+      "date": "2022-02-25",
+      "content": "Preço 7,44% acima da mínima de 52 semanas (R$ 18,94) e 29,41% abaixo da máxima (R$ 28,83), próximo do piso do range anual."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 936
+   },
+   "latency_s": 6.97
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-02-28",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como BBDC4 é empresa financeira, o checklist de Graham está como não aplicável em todos os critérios (qualidade, balanço e preço ficam sem avaliação), então a decisão se baseia só em valuation por lucro, dividendos e tendência de lucros. O P/L sobre a média de 3 anos é 9,43, abaixo do limite de 11,6 ligado à Selic, e o dividend yield de 12 meses é 4,91%. O lucro por ação se recuperou para 2,50 em 2021, após 1,71 em 2020, o que indica tendência de recuperação, embora 2021 ainda fique abaixo de 2019 (2,26 é menor que 2,50, mas o histórico é curto e volátil). A Selic em 10,75% (percentil 0,68 da faixa de 10 anos) torna o limite de P/L mais frouxo e eleva o custo de oportunidade, o que limita a confiança. Sinal de compra com confiança moderada, por ser financeira e sem critérios de Graham aplicáveis.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2022-02-28",
+      "content": "Todos os 8 critérios não aplicáveis (empresa financeira); nenhum critério de qualidade, balanço ou preço pôde ser avaliado pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-02-25",
+      "content": "P/L sobre o lucro médio de 3 anos = 9,43, abaixo do limite de P/L de 11,6 fixado pela Selic de 10,75%, indicando preço razoável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-02-25",
+      "content": "Dividend yield de 12 meses = 0,0491 (4,91%), remuneração relevante ao acionista."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA: 2,26 em 2019, 1,71 em 2020 e 2,50 em 2021, mostrando recuperação do lucro no último exercício."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-02-28",
+      "content": "Selic de 10,75%, percentil 0,68 na faixa de 10 anos (mín. 2%, máx. 14,25%); limite de P/L 11,6 e limite de P/L x P/VP 23,3."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001428,
+    "calls": 2,
+    "input_tokens": 7109,
+    "output_tokens": 1435
+   },
+   "latency_s": 8.71
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-02-28",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 0,0 e há apenas 2 notícias relevantes, ambas de três dias atrás (25/02), sem nenhuma notícia relevante hoje até o corte das 10h. A notícia negativa (compra da SulAmérica pela Rede D'Or, ameaça à Bradesco Saúde) e a positiva (conclusão da aquisição do Banco Digio) se anulam, com peso igual de 0,2 cada. Não há notícia séria negativa da companhia hoje, mas também não há sinal positivo ou negativo que justifique compra ou venda. Pela regra, o caso é hold, com confiança limitada pela escassez de notícias recentes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-02-28",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-02-25",
+      "content": "Após Rede D'Or comprar SulAmérica, quais as opções da Bradesco Saúde? (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2022-02-25",
+      "content": "Bradesco conclui aquisição de participação do Banco Digio e assume controle indireto (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000272,
+       "calls": 1,
+       "input_tokens": 1068,
+       "output_tokens": 330
+      },
+      "decision": {
+       "usd": 0.000853,
+       "calls": 2,
+       "input_tokens": 5624,
+       "output_tokens": 582
+      },
+      "total": {
+       "usd": 0.001125,
+       "calls": 3,
+       "input_tokens": 6692,
+       "output_tokens": 912
+      }
+     },
+     "news_cutoff": "2022-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-02-25T20:13-03:00",
+       "source": "InfoMoney",
+       "title": "BBDC3 (BRADESCO ON EJ N1)",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título é apenas um código de ativo (BBDC3, ON do Bradesco), sem informação sobre o efeito no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE04aC1vbnpDUWFwTjVBaDZONUQ1QW1aQk9EVlN1Tl83dUxLNkY5YkNHdlhuYU9tT3FPVTByM3JlQ0dya0Q5YkNtTEJJcWVPWnN0NURnLU80S3JQX3NfMHpUN1FiclY4LWxic1puTGlR?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-02-25T05:00-03:00",
+       "source": "Brazil Journal",
+       "title": "‘Com o ouvido nos trilhos’, Bradesco BBI lidera emissão de dívida internacional",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Bradesco BBI aparece como coordenador de emissão de dívida, notícia sobre a unidade de investment banking sem impacto claro na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdmF5cE12LTEtQ1phbXBtTldkNjlacGxNYzMzQTB5SWRuRWhSeGtzQzhkSHo1Z3dERkVPZWNENUV4enI1aTRWWWRFV0RoeGRZS09uQ2xwbll6QXFzVHl4c2kzU2lUd1dHSzBmSDZOY3FlQmRNRWtZUVlDNzFsRDRRZ2s3WHpnSER2VXVwcjh4cWQzMldoSjhjdWdhbFRDeWs1V1huTHNlUTN2Z1AyVzJzeEJsT1JtbkZVaHc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-02-25T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Após Rede D'Or comprar SulAmérica, quais as opções da Bradesco Saúde?",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Compra da SulAmérica pela Rede D'Or ameaça a posição da Bradesco Saúde no mercado de planos de saúde, o que pesa sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQaEhIbmMtaFFrMXJDbktjYVJ1VUFONTVjNDVSbTZTaC1FZDNpcnByOVY3cnhfc3AtcklQcVpVWXNtWDRkR3V5akYyd2xGdnVBc2ladm5kMVM4bl95b1hYaHNrY2NnbTdVeTRKRlpMYmJSSEVoVXAzRm5Xd0prQ2M1aXVJQldFU2NsTTdJOEFkUHNOQUhiRjNnME41WHVuOUFQZFE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-02-25T05:00-03:00",
+       "source": "Estadão",
+       "title": "Bradesco conclui aquisição de participação do Banco Digio e assume controle indireto",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Conclusão da aquisição do controle do Banco Digio amplia a atuação digital do Bradesco, fato relevante para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42bHZFc3dydkE0cE1CSldvS0tZVEhHZWxMMlNVWF9XaHJhR0N3U0oyT21rbk9vU1Y3SU5yM2dQQ0hTR2dWRzhyQlAwZEJ1TUcweFRNcTc3SHhjTXMxbXVGWVdlNWdyeG9zTUNWdFBhZVZRNXBwRnpXZXpwR2tNUdIBgwFBVV95cUxQOXhOZXU3bW5Fd25uQW5DVlhyLXAyMFcydnhYa2VYcEJKeDZMaElDS19CQm9JSFktcjFxTF9yRXRvc3dRYzVjeks3MWFPM2Y0OTRfNkR2X1NVLV92ZnNLeW5JbllTajFVN3Z2c0hPYU5QZDR1ZGxfckc3SFlPNW5sSExUWQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001125,
+    "calls": 3,
+    "input_tokens": 6692,
+    "output_tokens": 912
+   },
+   "latency_s": 17.61
+  }
+ }
+}

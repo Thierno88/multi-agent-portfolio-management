@@ -1,0 +1,185 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das SMAs 20, 50 e 200 dias, e a SMA 50 está acima da SMA 200. O RSI em 55 indica momentum neutro-positivo, sem sobrecompra. Porém, o MACD está abaixo da linha de sinal com histograma negativo e ampliando a queda, sinalizando perda de força de curto prazo. O volume de ontem ficou abaixo da média de 20 dias e o preço está a apenas 3,6% da máxima de 52 semanas, o que limita o potencial de alta imediata. Sinais mistos levam a manter a posição com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-03-28",
+      "content": "Fechamento de 34,64 está 0,98% acima da SMA 20 (34,30), 2,04% acima da SMA 50 (33,95) e 14,35% acima da SMA 200 (30,29): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-03-28",
+      "content": "RSI(14) em 55,15, zona neutro-positiva, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-03-28",
+      "content": "MACD 0,0994 abaixo da linha de sinal 0,1248; histograma em -0,0254, mais negativo que -0,0049 de 5 dias atrás, sem cruzamento nos últimos 5 pregões: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-03-28",
+      "content": "Fechamento 34,64 a 3,64% da máxima de 52 semanas (35,95); volume de 16,69 milhões, 16,15% abaixo da média de 20 dias (19,91 milhões)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-03-28",
+      "content": "Retorno em 21 dias de -0,46% contra alpha de +1,11% vs. Ibovespa; em 63 dias alpha de +7,01%: força relativa positiva."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000847,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 867
+   },
+   "latency_s": 5.37
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como ITUB4 é uma empresa financeira, o checklist de Graham retornou not_applicable em todos os critérios, então os grupos qualidade, balanço e preço ficam sem avaliação (0 de 3, 0 de 2 e 0 de 2) e as regras de compra e venda não podem ser aplicadas formalmente. A análise se apoia no P/L sobre o LPA médio de 3 anos (11,36), levemente abaixo do limite de 11,6 implícito na Selic de 10,75% (percentil 48 da década, portanto neutro), no LPA crescente de 2,74 para 3,03 e 3,38 entre 2021 e 2023 e no dividend yield de 12 meses de 6,82%. Esses dados sustentam uma leitura positiva, mas a margem de segurança no preço é pequena e não há critérios aprovados que permitam um sinal de compra pela regra. Por isso, a recomendação é manter, com confiança limitada a 0,45 por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-03-29",
+      "content": "Quality, balance e price com 0 critérios avaliáveis (n/a), porque ITUB4 é empresa financeira e o checklist não se aplica; a regra formal de compra/venda não pode ser executada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-02-05",
+      "content": "P/L sobre o LPA médio de 3 anos = 11,36 no preço de decisão de R$ 34,64 (fechamento de 2024-03-28), levemente abaixo do limite de 11,6 implícito na Selic, indicando preço razoável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-03-29",
+      "content": "Selic de 10,75%, percentil 0,48 da faixa de 10 anos (mín. 2%, máx. 14,25%); o limite de P/L de 11,6 é neutro, sem o afrouxamento ou aperto extremo que mudaria a leitura de valuation."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA de 2,74 (2021), 3,03 (2022) e 3,38 (2023): tendência de crescimento consistente, mas sem dados do checklist para a estabilidade formal dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-02-05",
+      "content": "Dividend yield de 12 meses de 6,82%, com peso relevante para o objetivo de renda do perfil equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.earnings_yield_3y",
+      "date": "2024-02-05",
+      "content": "Earnings yield de 3 anos de 8,8%, que cobre a remuneração de forma sólida frente à Selic de 10,75%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001526,
+    "calls": 2,
+    "input_tokens": 7123,
+    "output_tokens": 1628
+   },
+   "latency_s": 12.19
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-03-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.24
+  }
+ }
+}

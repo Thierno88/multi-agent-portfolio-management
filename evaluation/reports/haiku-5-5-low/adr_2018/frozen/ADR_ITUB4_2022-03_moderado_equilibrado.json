@@ -1,0 +1,223 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-03-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência de curto e médio prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 sessões, e o retorno de 63 dias supera o Ibovespa em 14,88%. O MACD (0,7266) permanece acima da linha de sinal (0,5473), embora o histograma tenha recuado de 0,2287 para 0,1794, sinalizando perda de fôlego. O RSI de 71,22 está em região de sobrecompra, o que aumenta o risco de correção de curto prazo. O preço ainda está 18,96% abaixo da máxima de 52 semanas, com volume 15,04% abaixo da média de 20 sessões, o que indica participação mais fraca nos últimos pregões. Em conjunto, o quadro favorece compra com confiança moderada, mas exige gestão de risco por causa do sobrecomprado.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-03-30",
+      "content": "Fechamento de 27,83 está 5,46% acima da SMA 200 (26,39), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / close_vs_sma_50",
+      "date": "2022-03-30",
+      "content": "Preço 9,28% acima da SMA 50 (25,47), confirmando tendência de médio prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-03-30",
+      "content": "RSI de 71,22 indica sobrecompra, com risco de consolidação ou correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-03-30",
+      "content": "MACD 0,7266 acima da linha de sinal 0,5473, mas histograma caiu de 0,2287 (5 dias atrás) para 0,1794, perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-03-30",
+      "content": "Retorno de 63 dias supera o Ibovespa em 14,88% e o de 21 dias em 2,97%, mas o de 126 dias está 7,85% abaixo do índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2022-03-30",
+      "content": "Volume 15,04% abaixo da média de 20 sessões, sem confirmação de volume na alta recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 937
+   },
+   "latency_s": 5.44
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado, objetivo equilibrado. O checklist de Graham não se aplica a bancos: os oito critérios saíram como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação e as regras de compra e venda não podem ser acionadas; por isso o sinal é hold por padrão. A avaliação se apoia no EPS e nos dividendos. O P/L sobre a média de 3 anos (0,03) não é confiável, pois o EPS de 2019 (2780,00) parece não ajustado a desdobramentos; sem essa métrica não há base sólida para julgar o preço. Os dados disponíveis mostram crescimento do lucro por ação de 1,93 em 2020 para 2,74 em 2021 e um dividend yield de 12 meses de 0,0244, que são sinais positivos, porém modestos. Com o Selic em 0,1175 (percentil 0,78 em 10 anos), o limite de P/L fica apertado, o que reforça a cautela.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-03-31",
+      "content": "Empresa financeira (Bancos): todos os critérios de Graham são not_applicable; grupos sem pontuação."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-03-31",
+      "content": "Selic 0,1175, percentil 0,78 em 10 anos; limite de P/L 10,6 e limite de P/L x P/VP 21,3, indicando juros altos e valuation exigente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-03-31",
+      "content": "P/L sobre média de 3 anos de 0,03, valor implausível que decorre do EPS de 2019 (2780,00) aparentemente não ajustado; não utilizado na decisão."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "LPA: 1,93 em 2020 e 2,74 em 2021, com crescimento de lucro por ação no último exercício publicado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-03-31",
+      "content": "Dividend yield de 12 meses de 0,0244 (2,44%) sobre o preço de decisão de 27,88."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-10",
+      "content": "Último balanço publicado: exercício 2021-12-31, publicado há 49 dias, portanto dentro da janela de informação disponível."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001389,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1354
+   },
+   "latency_s": 10.28
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted do ITUB4 é 0.0 e há apenas 2 notícias relevantes, ambas de hoje e classificadas como neutras (troca de executivo no Itaú USA e Private e estratégia tech do Itaú BBA), sem impacto financeiro direto. Não há notícias de dias anteriores (relevant_previous = 0), portanto não há virada de sentimento (shift_today_vs_previous é nulo). Nenhuma notícia negativa de empresa foi identificada hoje, então não há gatilho de venda. Com sentimento neutro e pouco volume de notícias, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-03-31",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 2; relevant_previous = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-03-31",
+      "content": "Itaú: Percy Moreira é o novo head do Itaú USA e Private internacional (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-03-31",
+      "content": "No Itaú BBA, uma atuação cada vez mais focada no mundo tech (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000176,
+       "calls": 1,
+       "input_tokens": 972,
+       "output_tokens": 158
+      },
+      "decision": {
+       "usd": 0.000849,
+       "calls": 2,
+       "input_tokens": 5606,
+       "output_tokens": 577
+      },
+      "total": {
+       "usd": 0.001025,
+       "calls": 3,
+       "input_tokens": 6578,
+       "output_tokens": 735
+      }
+     },
+     "news_cutoff": "2022-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Itaú: Percy Moreira é o novo head do Itaú USA e Private internacional",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de executivo para o Itaú USA e Private é uma mudança de gestão com efeito pouco relevante no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORDI5WWFhOUFhQm9oaW5scmI4RTZBcUZPR1BIVy12NnR4dkdZRkoxckdGbC1uTTNEQXpSR1Q3U25FX0ZFWm16aEFYMGU1SGRWZFQ3eUlRd0pLUHNoSTBEMWg0LXR2blA0dnhDcnpjeC1Razd0bnNwWlJGQ29BUGlrVTZ6MmtUSFhaNkdrX1paVUgxcEJFX3JMMkJR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "No Itaú BBA, uma atuação cada vez mais focada no mundo tech",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre a estratégia de atuação do Itaú BBA em tecnologia, sem impacto financeiro direto anunciado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQU2tyZk14X1NFcnBwdmJVYzVZZ0xWUlpObmtyNlEydG11eG5NLXMySy1WLWtLUE5GMXBGaTEtWm1hVmVzekN0eWgtUGRNUFpzV1FYZFhqSG9UdUxfcTFkVzJuZjJBLVoxVUFwOC1LdWVOVkhIcmwyWHJUekkxbFRGSTN5Z01HQlB6VzFTNXpKWWZIV0x1OFJr?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001025,
+    "calls": 3,
+    "input_tokens": 6578,
+    "output_tokens": 735
+   },
+   "latency_s": 13.48
+  }
+ }
+}

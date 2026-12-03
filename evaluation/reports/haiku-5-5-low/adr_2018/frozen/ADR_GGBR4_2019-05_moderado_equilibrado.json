@@ -1,0 +1,185 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2019-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 13,95) está abaixo das médias móveis de 50 e 200 dias (R$ 14,69 e R$ 15,44), o que mantém a tendência de médio prazo negativa, e a força relativa contra o Ibovespa é fraca em todos os horizontes de 21, 63 e 126 dias. Por outro lado, o preço está praticamente sobre a SMA de 20 dias (R$ 14,03), o RSI de 43,91 está neutro-baixo sem sinal de sobrevenda, e o histograma do MACD é positivo e ligeiramente crescente, sugerindo que a queda perde força no curto prazo. O volume do último pregão ficou 43,9% abaixo da média de 20 dias, indicando pouca convicção nos movimentos recentes. Como os sinais estão em conflito, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-05-30",
+      "content": "Fechamento R$ 13,95 está 9,63% abaixo da SMA 200 (R$ 15,44), 5,04% abaixo da SMA 50 (R$ 14,69) e 0,61% abaixo da SMA 20 (R$ 14,03): tendência de médio prazo negativa, com preço próximo da média de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-05-30",
+      "content": "Desempenho relativo ao Ibovespa de -2,56% (21d), -9,73% (63d) e -20,71% (126d): ações mostram fraqueza frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-05-30",
+      "content": "RSI(14) em 43,91: momentum neutro-baixo, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-05-30",
+      "content": "MACD -0,183 abaixo da linha de sinal -0,2296, histograma positivo de 0,0466 (vs. 0,0443 há 5 pregões), sem cruzamento recente: melhora marginal do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-05-30",
+      "content": "Volume de 6,49 milhões contra média de 20 dias de 11,57 milhões (-43,9%): participação fraca no último pregão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000887,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 948
+   },
+   "latency_s": 5.74
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados e a regra resulta em manter. O grupo de qualidade tem 1/3 (estabilidade de lucros e crescimento do LPA falharam por prejuízos em 2015-2017 e queda de LPA de -35,6%; o histórico de dividendos passou com 5/5 anos). O grupo de balanço tem 1/2 (liquidez corrente de 2,06 passou; dívida de longo prazo de R$ 13.081,8 milhões excedeu o limite de R$ 9.448,8 milhões pelo capital de giro). O grupo de preço tem 1/2: P/VP de 0,92 passou, mas o P/L não pôde ser calculado porque o LPA médio de 3 anos é negativo, o que impede a compra. A compra exigiria o critério de P/L, e a venda não se aplica porque há um critério de preço aprovado e um de balanço aprovado. A recuperação recente do lucro em 2018 (LPA de 1,35) e o dividend yield de 3,16% sustentam a tese de manter a posição, mas ainda sem sinal de compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-05-31",
+      "content": "Status fail: LPA médio de 3 anos <= 0 (prejuízo); limite de P/L com Selic de 6,5% é 19,23. Impede sinal de compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-21",
+      "content": "Status fail: 4 de 7 exercícios com lucro; prejuízos em 2015, 2016 e 2017, o que indica instabilidade de resultados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-21",
+      "content": "Status fail: dívida de longo prazo de R$ 13.081,8 milhões contra limite de R$ 9.448,8 milhões pelo capital de giro."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-05-31",
+      "content": "Status pass: P/VP de 0,92 com preço de R$ 13,92, abaixo do limite de 2,0; principal ponto de preço favorável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-21",
+      "content": "Dividend yield 12 meses de 3,16%; LPA 2018 de 1,35 após -1,70 em 2016 e -0,21 em 2017; ROE de 9,25%; dívida líquida / EBITDA de 1,95."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-21",
+      "content": "Fluxo de caixa livre de R$ 737,4 milhões sobre lucro líquido de R$ 2.303,9 milhões (conversão de caixa de 0,87); receita cresceu 25,03% no ano, mas a CAGR de 3 anos é de apenas 1,93%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001426,
+    "calls": 2,
+    "input_tokens": 7613,
+    "output_tokens": 1329
+   },
+   "latency_s": 7.83
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre GGBR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-05-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2019-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.88
+  }
+ }
+}

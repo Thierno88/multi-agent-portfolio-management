@@ -1,0 +1,344 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-10-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-10-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 23,90) está praticamente em cima das médias de 20 e 50 dias (SMA20 em R$ 23,86 e SMA50 em R$ 23,79), o que indica neutralidade de curto prazo, mas segue 8,39% abaixo da SMA200 (R$ 26,09), mantendo a tendência de longo prazo negativa. O MACD (0,2745) está acima da linha de sinal (0,213), porém o histograma caiu de 0,2893 para 0,0615 em cinco pregões, sinalizando perda de momentum. O RSI de 48,89 é neutro, e a força relativa frente ao Ibovespa é positiva em 21 dias (3,49%) mas negativa em 63 dias (-6,03%) e 126 dias (-15,01%). Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-10-29",
+      "content": "Fechamento de R$ 23,90 com preço 0,17% acima da SMA20 (R$ 23,86) e 0,46% acima da SMA50 (R$ 23,79), mas 8,39% abaixo da SMA200 (R$ 26,09): neutro no curto prazo, tendência de longo prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-10-29",
+      "content": "MACD 0,2745 acima da linha de sinal 0,213, histograma 0,0615 ante 0,2893 há cinco pregões: cruzamento positivo antigo, com perda acentuada de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-10-29",
+      "content": "RSI(14) de 48,89, zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-10-29",
+      "content": "Retorno relativo ao Ibovespa de +3,49% em 21 dias, mas -6,03% em 63 dias e -15,01% em 126 dias: desempenho recente melhor, médio prazo ainda inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-10-29",
+      "content": "Volatilidade anualizada de 37,7% em 21 dias contra 33,2% em 63 dias: risco elevado e em alta recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000887,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 949
+   },
+   "latency_s": 6.87
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-10-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. ITUB4 é banco, então todos os critérios do checklist de Graham ficam como não aplicáveis: os grupos qualidade, balanço e preço têm 0 critérios avaliáveis e não há pontuação do rubrico. A decisão se apoia só em valuation por LPA, dividendos e tendência de resultados. O dividend_yield_12m de 0.054 e o histórico de dividendos pagos crescendo de 7766 para 26142 (R$ milhões, 2016 a 2019) são favoráveis ao objetivo de renda. Porém, o LPA de 2019 retornado como 2780.0 (contra 2.45 e 2.56 em 2017 e 2018) é claramente um erro de unidade ou de dado, o que torna o P/L sobre LPA médio de 3 anos (0.03) e o rendimento de lucros não confiáveis. Sem uma tendência de LPA verificada, não há base para compra, então mantenho hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-10-30",
+      "content": "Quality, balance e price com 0 critérios avaliáveis de 3, 2 e 2; todos os 8 critérios como not_applicable por ser empresa financeira."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-10-30",
+      "content": "Dividend yield de 12 meses de 0.054 (5,4%) sobre o preço de decisão de 23.65, indicando renda relevante para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-10",
+      "content": "LPA de 2017 de 2.45 e de 2018 de 2.56, mas 2019 aparece como 2780.0, valor implausível que sugere erro de dado; por isso o pe_ratio sobre LPA médio de 3 anos (0.03) não é confiável."
+     },
+     {
+      "source": "get_financial_history.years (dividends_paid)",
+      "date": "2020-02-10",
+      "content": "Dividendos pagos de 7766 em 2016, 10727 em 2017, 20247 em 2018 e 26142 em 2019 (R$ milhões), crescimento consistente."
+     },
+     {
+      "source": "get_financial_history.years (equity, revenue)",
+      "date": "2020-02-10",
+      "content": "Patrimônio líquido subiu de 910300 para 1159830 e receita de 174319 para 193037 (R$ milhões) de 2016 a 2019, com lucro líquido ausente nos dados, então a qualidade do lucro não pôde ser checada."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-10",
+      "content": "Demonstrações do exercício de 2019 publicadas em 2020-02-10, 263 dias antes da data de análise; dado pode estar defasado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002091,
+    "calls": 3,
+    "input_tokens": 12398,
+    "output_tokens": 1702
+   },
+   "latency_s": 10.0
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-10-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,0 e todas as 12 notícias relevantes são neutras, sem nenhuma positiva ou negativa de empresa; net_today e net_previous também são 0,0, portanto não há virada de sentimento. Hoje há 5 notícias relevantes, todas sobre a sucessão de Candido Bracher por Milton Maluhy Filho na presidência do Itaú, tratadas pelas fontes como mudança de gestão sem efeito financeiro explícito. Os dias anteriores repetem o mesmo tema com 7 notícias, algumas com n_sources de 4, o que mostra cobertura ampla mas sem conteúdo direcional. Sem notícia de empresa positiva ou negativa, a regra leva a manter a posição, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-10-30",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = 0.0; relevant_news = 12; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-10-30",
+      "content": "Maluhy Filho será o novo presidente do Itaú Unibanco (neutral, company): anúncio de sucessor sem efeito claro sobre o resultado"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2020-10-30",
+      "content": "Milton Maluhy será o novo CEO do Itaú Unibanco (ITUB4) (neutral, company): sem impacto financeiro explícito"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=10]",
+      "date": "2020-10-29",
+      "content": "Milton Maluhy Filho será o novo presidente do Itaú Unibanco (neutral, company, n_sources=4): sem impacto financeiro explícito"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000542,
+       "calls": 1,
+       "input_tokens": 1546,
+       "output_tokens": 774
+      },
+      "decision": {
+       "usd": 0.001102,
+       "calls": 2,
+       "input_tokens": 7238,
+       "output_tokens": 757
+      },
+      "total": {
+       "usd": 0.001644,
+       "calls": 3,
+       "input_tokens": 8784,
+       "output_tokens": 1531
+      }
+     },
+     "news_cutoff": "2020-10-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 13,
+      "n_classified": 13,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 12,
+      "relevant_today": 5,
+      "relevant_previous": 7,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 5,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 7,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-10-30T04:00-03:00",
+       "source": "Money Times",
+       "title": "Maluhy Filho será o novo presidente do Itaú Unibanco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de sucessor na presidência do Itaú; mudança de gestão sem efeito claro sobre o resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMlFzT1B5aEpmUlBtMl84Wkw5VDZoY2x0aURoa1h6U0kyTERscmNodDNuZHJEWk8zWnBDeUtWUzBCNzJpb2VTbjlMRUtDUDJic2FxX3JjMnVBcHgzZE9ldlgwQ1d6MlhNX3RZMVBfa21wNXhkWDUwZGFUVDR2d0RMWXpTWDVmakVmVGdB?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-10-30T04:00-03:00",
+       "source": "Exame",
+       "title": "A regra dos 62 anos na troca de presidente do Itaú faz sentido?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Opinião sobre a regra etária da troca de presidente; tema de governança sem impacto direto nítido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM2FqUVV0UlJDZS1fZ3ZPcGwyZjNrTDBycjFjaDJRLThlMV8tbFpCeExjZTQ0QnhTSlQtSkptX2oxVjg3OHBjZEV5cng2cUdTODJnY2t6TUdEbDFKWUhKcDF4ZjRyemZKWU9wTnRMeFVfYTc4WEw4NjJCTlVJX0ZrZ2FYSG9DTEdtc0JoaUdjZTVYdDd5?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-10-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Milton Maluhy Filho é o novo presidente do Itaú Unibanco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Confirma a escolha de Maluhy Filho como novo presidente, sem indicação de efeito financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNOXRLUS1CZU5WYnNZRlRmN1JBeFliVnUwaUhIZGg5dk9lbVFfazFVbXpUckwyak9TMXFFSVhMNlk4cXhZeUN6RFZjYTdjOG1MQ2R0N3NsaU9HeC1SdndNVlJHZUxfX2g5SkVSSmJMcVliSThIWkIxaGRSejZFSzlfekYyZzJRZlBibUV0Q2pwUGEyWFI4NW9fSTF3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-10-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Milton Maluhy será o novo CEO do Itaú Unibanco (ITUB4)",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia de sucessão no comando do banco, sem impacto financeiro explícito.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcmp3NUszVEphZG5SY1dEX3ZPZlFpMURrTC1INDZ5MW83bjE1emtrTFBMYzM4SzRVTm1VazlTelhJT2VNa0Z0X3dteDU3ZGxwY18tdEVsYmNLaTJ2d0l2WG12bFB0Y0d5UzduamJYM18tck1OZGlrWk1lQmRpSTM5TllFOThVQ0V4QjdDcjdZXzJyZ3A1YndfNXp30gGfAUFVX3lxTE9LVVpPSHdVUkZzUmRwYjFHUFU1NFg2YTBGQVg1RXhvTHpOODRwYlctYWVmTDJWZ2xsVDhKcVphT01sTlp5eHRqWEtoTmJuLUhNbzJxcFFObE5fdHE5STdIOGI0ZC1UcVplQW9HaVRmaTNtNW92R1ZpVnRiQWZqSk1EUkJVOWhBX1BMdVBsYVcxYTQ2ZGw1TGxtYWpBcGtTMA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-10-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Milton Maluhy Filho: quem é o futuro CEO do Itaú e quais os desafios à frente do maior banco privado do Brasil",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Perfil do novo CEO e seus desafios; informativo, sem efeito direto anunciado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORmRjNHZLQ2xOY0FYT2hzSm9kclBSZlkzN2o4UHNWSUp1dkgzbEswcjF3S3RfekRSd2owV3YzM19GUUlsN082emY4UEEwb3QyM1AteElKYVc5MjVuZnFiWUpmMW50Y1ZaZTJ3SEJ4SVlPRnhvUzFScUc1OXdSd291OS01Q2VhY0FRaFpEaFYtZkZaYmFXdXlDUGV2UldvSG44R2lwclQyS1VfX3VjRGw1amR6aFNhcmpOMTh5Z29kMjJyaEZGTlFyaERiSU9CVFNZd3pCWWhtd0ZHdTBBZ1YxbTVB0gHnAUFVX3lxTFB2cnBSajduTmh1V3BkdzRmYm1RWGFOT0xEQ2ZDZmc3ODJPZy16eThtRXI3U3RldzdhS3pkeHoxdDlGN1JuZ18wYXVoU3ZMTFFXLXVxam5qay1UcnlJVTRWM0RWcV9ZS1NoOG1fQkFVaWNkeS05ZkJtcHEzZG8zcy1IVi0tQzZsM0x3RlVmY0VaTXhUNEZOR01NcC1aODJuOW9yV3hDZExUX183X0JMYmNkazFJWi1oRjhzNXZVNGhaRkkyTGFGQWt2VHhwT0htNHpROUZoazhKQkJhaXF6X3I3b2VFT2xhVQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Candido Bracher deixa presidência do Itaú e será substituído por Milton Maluhy Filho",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Saída de Bracher e substituição por Maluhy; mudança de gestão sem efeito claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNVctbVFZeDFhUHJlQU1yc3lUYW4ya3g0RWF2ZTRXc3hpWTAza1k4Uno0NDlPNmhGWlJRZVQ0b294ZDhfVVcxeldjMFp0dy1NNzFpNW03OUU4WXFzTUtkZ3VVR2QzSE9CY1RvTFo3STZMSjlTRVJ0UU10TTVON0RjbDZfYjFoSFNucnhnYjBTZlVHYkNRRUVLcUY5dk5wUElRT1RIV1UzTWZLRmw5OHRObU1oRXZlbnQ3MDZtQ3lsdzJwczDSAdIBQVVfeXFMTXBiX1lKX1MxdkpKMG9DQVNOMTEzN2FGN0Q5MXFhckpqNEpMUm1EMmd2a3h6WWNXZkFaX2E5c0ZoeTJTUlU0Rml6YW9Cc2dsanlRd2txMlFNYmU5bklsU1lGMFhtN3JNdVBEZzkyOE9YempBR3NvVXZHNF9mcVZTSHFqdzBiWFI5dU1FTDNMN2M5SEJWTWVCNy00RTZ1OF9YNldLWXNSbDR3bWllZWF3ZDJHQ19UWEVlUEgzNTlJMi1YYzNVWE9zT1B6U0loWU1kRUhR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Milton Maluhy Filho é escolhido como novo presidente do Itaú",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Escolha de novo presidente, notícia de governança sem impacto direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOX0JVUGRPdFN4NENLbGhIcGZubUJNaTVHYXNUWFhZdGhPb1hfYmRkWUM4UV9jWTNxcUFmMXpDbElwVHdEZFNKUXV1bjY0T21rRjZ0eHRjTS1sUVUwblJYd3lWcE9BQk1XWXhRQmZIYmcxTzBPLXpoaW5DWm5pbWpwa0xXdkVXV0p3SGp1WU1SRGU1bTk4Q25vajZRNC3SAaIBQVVfeXFMTVROSGkyc1h5UWpndEE3SDhXUHVVUVlROXRuSnBOWkY0NHNqNWNFcWlYYS03S05Jck1kMnRCNlBiRXF1NjlHbEN5LTlLRFpsSEREYUlFRGdWQ18tbzF6R2NtR3gwS3M3cVFpeVZ3bjhwdWF5QWJLXzZkRlQ0MzRRamVlYmE3XzZmSHhfWmlmWWZyQnhfOUZwdFlydW1MRkZCVUZR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Itaú Unibanco escolhe Milton Maluhy Filho para suceder a Candido Bracher",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Sucessão na presidência do banco, sem efeito financeiro explícito.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYnoxcWFYdjdZU3E5QXhnNExSV2R2aEpycVI5ZW1jTmFjcXVEczROaGxHTjBldzFBeEU2R0RUZHVWN29URG5ESjQ4ZXRLN2RMWEtJd1laWmFBazZBYWVINlhZNDNMb21URWczXzRQdzRnekFocmJMSGpHV0FyRVRfZ251U1draTVrZ2tCd1JEZ1R3Z0MxRG92V0pUdUZOM0s0bmwyemxnZGpSZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "BREAKING: Itaú nomeia Milton Maluhy CEO",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Nomeação de novo CEO, informação de governança sem efeito direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Oc0RXN21RVjBqM0Vob0xBX3pTTkRkelN0T2dYY0laNVRnSlRia2VGVVN2eXpZZGVBN1gwOE5LV3FiOFdzcFpnWUJzUUZ1RnZNZFdtUEdlNzIxNFFrSlY4NElmRlYyVkwzZzdlRVJJaHhDZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Milton Maluhy Filho será o novo presidente do Itaú Unibanco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de novo presidente, sem impacto financeiro explícito.",
+       "n_sources": 4,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVEFDZnJWazhqYzZuVWJRbWhhY3VCYnludmpzODkxazJYUnJzSFFBWG04Qmd4Q1Y1MXgwWVZWZm1zOGRqM1lFdTZDUVZiREhwRndaRjhLZlJyVHh2cjFnTjRCejdFODRLdmFUbnphaXhfNy16YW1LS09WbWVUMjZsanBkd2FpdjFHa3h1M19LTWQ2LXFqYy01NNIBngFBVV95cUxQSk0yVzBnSWxlc3o5NEFSNWMtYVlFQWVpM01BT21HTDlHUTQ0Q3FoOGhQcGlfTDhQazlxaUdRcW14VVZaR2FnRGNxRkdBdzVQQmZQNWpoTFJXUVZud0plQjVYdmJBVFhKRExPN3FfU0N2cFhUNjltWEhZRG13Z1lzU1djOVVuRk8yUXRQck16Wk9hMUNHQkpMalZWRU1hdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Itaú Unibanco anuncia Milton Maluhy Filho como novo presidente da instituição",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Comunicado oficial de novo presidente, sem efeito financeiro claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMHRXZF85LWpTMENFVmI3OWlsN0ppcENBS1dNT0ZwcWY1QzhBd3N6cjVCQzlpZTVCTHBoemZOLVFRTW9ncTh2YXJHVjROd1Z5WXZUS0RJaWVkQ05LUTVuSmNJZ0dfaHNqdWZWQjhraUhGaVUtUHFOOUl4QUJueGVVcDBfdnlFTW44WUpleHBveW5hQXZLNzF0SFJ1UjJURFlzaFRDQkk5UWloLURYcnVwMEk5ck1ucmd5Z3ByeEdKd0c1ZWYzLVVmb9IBzgFBVV95cUxQakxid1ZUbk1ZczhYdk9JMUtMTjhqT2lxZTdTTjhuR3ZEa2xaRjljd19aMEcxa2dITFhSRXJ0NHJhVTFlOXhBUUFXV2RDMHNnLVJqVVR0blM2bTZlejZBelgwSXZUMElrRTZ0QTRBVWR2YW5ud2ZvS2RHUDlzSXZaLUJLUi1Td3ZTeVpzM3Jxc1lZTHExeEZrSlBHM0FyLXBmaVBkZktRRVBLRFVMOE1CcFFGbzNnbUM4YUF4eFJ5NVNHOHV0cGE1aGhKZkFrQQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Milton Maluhy Filho é escolhido novo presidente do Itaú Unibanco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Escolha de novo presidente do banco, notícia de gestão neutra.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMlV5Q3UxNndrUTVUdnVtMTA4M2RUX1Z0ejBLTkVsVHpBYkNPU2YxajdMcVYtQnRTbXA3TXJKNzh6bG5aQWxUTXpmaU5iMmp0UE1XZ1pxcFhBNUtSdWoyemdTcWh3WVhreU5tazhMVnpMa3JzbUNqMENudFNXQzRRSzJDMURlR0dsR1NZNjByQUdka25PVXNJdTVWS0RFeGc5M3Q2WXJ4REhFc3h1TFlLb0tqTF9jM2pIUDBj0gHKAUFVX3lxTE9JUmRPeG9NLVozM3BBeHUxaFdXNUtoQ3ZXT0duelVWOWZIbWw4UzZYM0hfWVZlYkxoYWRUZlVnOVhBbUE0TnBQTkRyMWhDV25tOF9jeGdsejVmZ090YXZ5VEJzdHNzWjM2eGxqcmNrUklCN005NjJUNVBLOUlJeFI4c1JiLXlza3AyZng2cFhGM0lqRldmMG9nQVRKR3BoVzVPRFF3aF9FTi1tMWZWeUhUeHlmQkVSbTJkQ2hqRkNrQ0lxajFWTnJxZWc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Azul (AZUL4) lança cartão com Itaú e Visa para estimular viagens",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre a Azul; Itaú é apenas parceiro citado no cartão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9pNFdGN3lkdG00SEdSSXUtVTA0VGRaODZVNWFvb0dRcUJNeFQ3SzkzVFhxYVFyQjFobVBIcXk5ZDBTeVVjRlpQQndUSEJCcFoxZDVoLUVhcUgycmJJVXkteXlSYWZIcmRqbDYxU3k2aTHSAXZBVV95cUxNMXJkQzhQcFdrNzQ1clo3WlZCaVBJZ1RTNm8xTFdiSG43eElpSm9aWVZLWnczajJ5d2xDWkJCejdtenZQWDZZWjdjRm9oUWlQWFRxS2piM1RYNjByYVdrclpDSTF4NVVaQmplZ0JYb0tsTzNaS0RB?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-10-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001644,
+    "calls": 3,
+    "input_tokens": 8784,
+    "output_tokens": 1531
+   },
+   "latency_s": 18.3
+  }
+ }
+}

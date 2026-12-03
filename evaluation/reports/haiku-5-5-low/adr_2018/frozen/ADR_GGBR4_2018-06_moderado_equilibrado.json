@@ -1,0 +1,212 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2018-06-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (13,93) está abaixo das médias de 20 e 50 dias (SMA20 14,50 e SMA50 15,89), o que indica tendência de curto e médio prazo fraca, mas coincide exatamente com a SMA de 200 dias (13,92), que funciona como suporte relevante. O RSI de 40,74 está na zona neutra-baixa e o MACD permanece abaixo da linha de sinal, com histograma negativo mas se aproximando de zero (de -0,0363 para -0,0042 em 5 dias), sugerindo perda de força vendedora. A força relativa de 21 dias contra o Ibovespa é negativa (-1,97%), enquanto no prazo de 126 dias é positiva (+16,53%), e a volatilidade anualizada de 21 dias (47,98%) é alta. Sinais mistos, sem confirmação clara de rompimento em nenhuma direção, levam a manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-06-28",
+      "content": "Fechamento de 13,93 está 3,93% abaixo da SMA20 (14,50) e 12,33% abaixo da SMA50 (15,89), indicando tendência de curto e médio prazo enfraquecida; preço praticamente em cima da SMA200 (13,92, distância de 0,08%)."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-06-28",
+      "content": "RSI(14) de 40,74: momentum neutro-baixo, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-06-28",
+      "content": "MACD -0,6122 abaixo da linha de sinal -0,608; histograma -0,0042 ante -0,0363 há 5 pregões, contração do viés baixista; sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-06-28",
+      "content": "Força relativa de 21 dias de -1,97% e de 126 dias de +16,53% frente ao Ibovespa: desempenho recente inferior, médio prazo superior."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-06-28",
+      "content": "Volatilidade anualizada de 21 dias de 47,98% (63 dias 42,87%), elevada, o que amplia a amplitude esperada de movimentos no horizonte de 4 semanas."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-06-28",
+      "content": "Volume de 11,62 milhões versus média de 20 dias de 12,33 milhões (-5,78%); fechamento de 13,93 com alta de 2,73% no dia, faixa de 52 semanas entre 9,95 e 18,53."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000955,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 1084
+   },
+   "latency_s": 6.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados, com grupos qualidade 1/3, balanço 1/2 e preço 1/2. O P/L não pode ser avaliado porque o LPA médio de 3 anos é negativo (prejuízos em 2015, 2016 e 2017), e por isso a regra de compra não se cumpre. A aprovação no P/VP (1,01) e a liquidez corrente (2,33) não bastam para compra, porque a dívida de longo prazo (14.505 contra limite de 10.781) reprova e a estabilidade de lucros também reprova. A regra de venda também não se aplica, pois há um critério de preço e um de balanço aprovados. Por isso a recomendação é manter, com confiança moderada: o preço está barato sobre o patrimônio e o dividendo foi pago nos últimos 5 anos, mas o lucro segue negativo e a alavancagem é alta (dívida líquida/EBITDA de 4,11).",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-02-28",
+      "content": "Reprovado: LPA médio dos últimos 3 anos é negativo (prejuízo), não é possível calcular P/L; limite pela Selic é 19,23 (Selic 6,5%, percentil 3% da faixa de 10 anos)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-02-28",
+      "content": "Reprovado: 4 de 7 exercícios com lucro; prejuízos em 2015, 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-02-28",
+      "content": "Reprovado: dívida de longo prazo de R$ 14.505,2 milhões contra limite de R$ 10.781,4 milhões pelo capital de giro."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-02-28",
+      "content": "P/VP de 1,01 com preço de decisão R$ 14,12 e valor patrimonial por ação de R$ 13,96; dividend yield 12 meses de 1,13%."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-02-28",
+      "content": "Margem líquida de -0,97%, ROE de -1,49%, margem EBIT de 2,98%; receita caiu 1,95% no ano e CAGR de 3 anos de -4,62%."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2018-02-28",
+      "content": "Dívida líquida/EBITDA de 4,11 e dívida líquida/patrimônio de 0,55; liquidez corrente de 2,33, com geração de caixa operacional de R$ 2.076,1 milhões e FCF de R$ 1.164,9 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001416,
+    "calls": 2,
+    "input_tokens": 7612,
+    "output_tokens": 1310
+   },
+   "latency_s": 8.64
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de hoje, o que é pouca informação para leitura de sentimento. A única notícia é a conclusão da venda de ativos da Gerdau no Chile, classificada como neutra porque não indica efeito positivo ou negativo no resultado. Não há notícias dos dias anteriores nem notícia negativa da empresa hoje, então o sinal é hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-06-29",
+      "content": "Gerdau conclui venda de ativos no Chile (Forbes Brasil) - neutral, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-06-29",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-06-29",
+      "content": "relevant_news = 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 904,
+       "output_tokens": 92
+      },
+      "decision": {
+       "usd": 0.000764,
+       "calls": 2,
+       "input_tokens": 5425,
+       "output_tokens": 442
+      },
+      "total": {
+       "usd": 0.0009,
+       "calls": 3,
+       "input_tokens": 6329,
+       "output_tokens": 534
+      }
+     },
+     "news_cutoff": "2018-06-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-06-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Gerdau conclui venda de ativos no Chile",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre a conclusão de uma venda de ativos da própria Gerdau, sem indicar se o efeito no resultado é positivo ou negativo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUHZ1aGtUTUY5WWg3UERTU28yS3FrdjcxVG0xZDlZYWpmVU8yRDA3T1FuNjcxRlhQTUJIbmNxdnc4eFhuU2RuOWlYNmh5SzFzaVZmMmdpWnRCTkh4dG9ZcHB5NF8xMU4ybEs3Z3BXdlItT2ZrRHdkbm9DNFBJS0s5YWFhdmFKZw?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2018-06-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0009,
+    "calls": 3,
+    "input_tokens": 6329,
+    "output_tokens": 534
+   },
+   "latency_s": 14.89
+  }
+ }
+}

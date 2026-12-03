@@ -1,0 +1,233 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias de 20, 50 e 200 dias e o MACD segue acima da linha de sinal. Porém, o RSI em 68,87 indica território de sobrecompra próximo, o histograma do MACD perdeu força em relação a cinco pregões atrás e a volatilidade de 21 dias está elevada (56,87% anualizada). O volume recente está 41,36% abaixo da média de 20 dias, o que sugere menor convicção nas altas. A combinação de força de tendência com sinais de esgotamento de momentum e volatilidade alta justifica manutenção, com viés neutro para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-11-27",
+      "content": "Fechamento de 25,50 está 12,68% acima da SMA20 (22,63), 20,60% acima da SMA50 (21,14) e 22,58% acima da SMA200 (20,80), indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-11-27",
+      "content": "RSI(14) de 68,87, próximo da zona de sobrecompra (70), sinalizando momentum forte mas com risco de correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-11-27",
+      "content": "MACD 1,4405 acima da linha de sinal 1,0742; histograma em 0,3664 contra 0,3795 cinco pregões antes, indicando perda leve de força sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-11-27",
+      "content": "Volatilidade anualizada de 21 dias em 56,87% contra 44,51% em 63 dias, indicando aumento recente da volatilidade."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2020-11-27",
+      "content": "Volume de 49,86 milhões contra média de 20 dias de 85,03 milhões (-41,36%), sugerindo menor participação na última sessão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-11-27",
+      "content": "Retorno relativo vs. Ibovespa de 17,26% em 21 dias e 4,88% em 63 dias, mostrando força superior ao índice no curto prazo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000886,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 945
+   },
+   "latency_s": 5.74
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil moderado e objetivo equilibrado. Scores do checklist: qualidade 1/3, balanço 0/2, preço 2/2. O P/L sobre a média de 3 anos (15,07, limite 62,5 com Selic de 2%) e o P/VP (1,10) passam, mas a regra de venda foi acionada: nenhum critério de balanço passa (liquidez corrente 0,97 e dívida LP de R$ 310.022 milhões acima do limite pelo capital de giro) e a estabilidade de lucros falha (3 de 7 anos com lucro). O crescimento do LPA passou, mas não basta para compensar. O snapshot traz fluxo de caixa operacional forte (conversão 2,54), porém o dividend yield de 1,67% é baixo, a receita caiu 13,6% e o balanço segue alavancado (dívida líquida/EBITDA 2,19). O balanço usado é de 2019, publicado há 285 dias e anterior ao choque de 2020, o que aumenta a incerteza sobre a análise.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-11-30",
+      "content": "Qualidade 1/3 (apenas eps_growth passa), balanço 0/2, preço 2/2. Regra de venda: nenhum critério de balanço passa e earnings_stability falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Liquidez corrente de 0,9652 contra mínimo de 1,75 (exercício 2019): falha, indicando pouca folga de curto prazo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de R$ 310.022 milhões contra limite de -R$ 4.248 milhões pelo capital de giro: falha, pois o capital de giro é negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2014 a 2017): falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-11-30",
+      "content": "P/L sobre média de 3 anos de 15,07 contra limite de 62,5 (Selic 2%, no mínimo da década): passa, mas o limite folgado reflete juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation and cash_flow",
+      "date": "2020-02-19",
+      "content": "Dividend yield 12m de 1,67%, receita em queda de 13,6% no ano, dívida líquida/EBITDA de 2,19 e conversão de caixa de 2,54 (FCO de 101.766 contra lucro líquido de 40.137 milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001465,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1399
+   },
+   "latency_s": 9.12
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-11-30",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em 0.667, acima do limiar de 0.25 para compra, e não há notícia negativa de empresa hoje, então a regra aponta para compra. Há 2 notícias relevantes: 1 de hoje, positiva, sobre o plano de desinvestimentos de até US$ 35 bi até 2025, que pode reduzir dívida e melhorar a alocação de capital; e 1 de três dias atrás, negativa, sobre a previsão de produção menor no novo plano estratégico. O net_today (1.0) é positivo e o net_previous (-1.0) é negativo, então houve virada de sentimento e a notícia de hoje é que puxa a leitura para compra. Como são só duas notícias, a confiança fica moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-11-30",
+      "content": "Petrobras vê até US$ 35 bi em desinvestimentos até 2025 (positive, company, hoje, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-11-27",
+      "content": "Petrobras prevê produção menor ao divulgar novo plano estratégico (negative, company, 3 dias atrás, peso 0.2)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-11-30",
+      "content": "net_weighted = 0.667"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-11-30",
+      "content": "net_today = 1.0; net_previous = -1.0; shift_today_vs_previous = 2.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-11-30",
+      "content": "relevant_news = 2; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000172,
+       "calls": 1,
+       "input_tokens": 959,
+       "output_tokens": 153
+      },
+      "decision": {
+       "usd": 0.00104,
+       "calls": 2,
+       "input_tokens": 5600,
+       "output_tokens": 960
+      },
+      "total": {
+       "usd": 0.001212,
+       "calls": 3,
+       "input_tokens": 6559,
+       "output_tokens": 1113
+      }
+     },
+     "news_cutoff": "2020-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.667,
+      "net_today": 1.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 2.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-11-30T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras vê até US$ 35 bi em desinvestimentos até 2025",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Plano de desinvestimentos de até US$ 35 bi pode reduzir dívida e melhorar a alocação de capital da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYzV4UGk0TEpka2NRRW1ocUdzZzN1blBOVnJweEJNcWZmRFFnZkhSQjQ5MEZwZnVaUGVZbWZ4c3ljLURkRGRmdk1hQUtkMXdFT19lOHcwbFhNcGc5b3RESVVpazByeFZkMERPX1d0S0FWNE9GTnY2VlhnZHl3dHZiTGkxU0hZenduc1p6aWl2VEtPLUNDbnFTend5d3praUFrQzlDWlBuZVFVQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-11-27T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras prevê produção menor ao divulgar novo plano estratégico",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Previsão de produção menor no novo plano estratégico sinaliza receita futura mais fraca para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZUNOQWJRQ1Q2eEdVSzlpWWdKYzY2T2k3OGpVMXFfcC1pLVl4Q25CRWJTZ3VnV0Z0MkJXd3lNZ3JJdDBYNHhNMUl3X2dvMmk1TVZzdUM2ZVNlQk51djh0XzJxNWx0WThwR0RhZnoyc3hfaUNPRjFGdTMxdGl4VTRCcHFBSDM1eWxCRWN6TU5vOFRwb01JNUd5YTNqczR4RV9UaVNNZExMWFN4WlFfYWEzZ0NqS0JKTGpjT0Ffcko4WmXSAc8BQVVfeXFMUDBaTDRMbUJkaXFSRnpSOVZlRHIyeDd3ZkpkbjlDcHZaaDhPV0RQUmJiLVpiN3VlUDdrQ252MnFGSTlNOXRDS0h2UTFxTnVLaTMybVR0ald2NWUyM0gyQzgyLWYwMmd5UjJ0U2FaOG1HaDM0MEMzRG1mN1dZSU03RDlzdklyTGRkWHV4UXdNSDE1WWQzRElrZHlpTHUxQlhLWW9lNlJwaHVzWGlPZ2l0aWJfU19hblE2QmplYy1TcEJrMUdvZ0F4ajk1WkxoVDhZ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001212,
+    "calls": 3,
+    "input_tokens": 6559,
+    "output_tokens": 1113
+   },
+   "latency_s": 15.54
+  }
+ }
+}

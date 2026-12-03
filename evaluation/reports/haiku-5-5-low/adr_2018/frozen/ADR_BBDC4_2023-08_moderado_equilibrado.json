@@ -1,0 +1,272 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 15,16) está abaixo das médias de 20 e 50 dias (SMA20 R$ 15,33; SMA50 R$ 16,03), mas ainda acima da SMA200 (R$ 14,89), indicando tendência de médio prazo ainda positiva porém enfraquecida no curto prazo. O MACD cruzou para cima nos últimos 5 pregões e o histograma está positivo, sinal de melhora de momentum, mas o RSI em 42,72 é neutro-fraco e o papel teve queda de 8,78% em 21 dias com desempenho inferior ao Ibovespa (-5,72% no mesmo período). O volume do último pregão ficou 36,97% abaixo da média de 20 dias, sem confirmação de compradores. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-08-30",
+      "content": "Fechamento R$ 15,16 está 1,08% abaixo da SMA20 (R$ 15,33), 5,41% abaixo da SMA50 (R$ 16,03) e 1,81% acima da SMA200 (R$ 14,89): tendência de curto e médio prazo enfraquecida, mas suporte de longo prazo mantido."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-08-30",
+      "content": "MACD -0,257 abaixo da linha de sinal -0,2912, histograma 0,0342 (vs -0,0181 cinco pregões atrás) com cruzamento altista recente: melhora de momentum ainda dentro de território negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-08-30",
+      "content": "RSI(14) em 42,72, abaixo de 50, indicando momentum fraco mas sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-08-30",
+      "content": "Retorno de 21d de -8,78% contra desvio de -5,72% vs Ibovespa (63d: -10,23%); desempenho relativo recente negativo, apenas 126d positivo (+4,2%)."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-08-30",
+      "content": "Volume de 24,6 milhões no último pregão, 36,97% abaixo da média de 20 dias (38,98 milhões): falta de confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 971
+   },
+   "latency_s": 6.85
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-08-31",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O Bradesco é empresa financeira, então todos os critérios do checklist de Graham ficaram not_applicable e os grupos qualidade, balanço e preço têm 0 critérios avaliados; por isso a regra formal de compra não pôde ser aplicada e a decisão se baseia na valoração por lucro, nos dividendos e na tendência de lucros, como manda a regra para financeiras. O P/L sobre o lucro médio de 3 anos é 7,7, abaixo do limite de 9,4 imposto pela Selic (percentil 74 da década, juros altos), o que indica preço razoável. O dividend yield de 6,66% em 12 meses reforça o componente de renda. O lucro por ação ficou positivo nos três anos (1,55; 2,27; 2,06), mas caiu cerca de 9% em 2022, o que pede cautela. A confiança é limitada a 0,4 pela ausência de critérios avaliáveis e pelo balanço defasado (demonstrações de 2022, publicadas em 09/02/2023).",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-08-31",
+      "content": "Quality, balance e price com 0 critérios avaliados (todos not_applicable, pois a empresa é financeira); a regra formal de compra não pôde ser verificada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-08-31",
+      "content": "Selic em 13,25%, percentil 74 da década; limite de P/L de 9,4 (juros altos tornam o limite mais estrito)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-08-31",
+      "content": "P/L sobre lucro médio de 3 anos de 7,7 (rendimento de lucros de 0,1298), abaixo do limite de 9,4 e portanto atrativo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-08-31",
+      "content": "Dividend yield de 12 meses de 6,66%, que sustenta o componente de renda do objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA de 1,55 (2020), 2,27 (2021) e 2,06 (2022): lucros positivos, mas queda de cerca de 9% em 2022."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-09",
+      "content": "Último balanço anual publicado há 203 dias (exercício de 2022-12-31), dado relativamente defasado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0016,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1779
+   },
+   "latency_s": 11.32
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.036, abaixo do limiar de compra (0.25) e muito acima do de venda (-0.25), o que enquadra a leitura como hold. Hoje há 4 notícias relevantes, todas da empresa e neutras (aquisição de 20% do Hospital Santa Lúcia / Grupo Santa pela controlada Atlântica/Bradesco Seguros, por cerca de R$ 1 bi segundo fontes, ainda não confirmado), sem nenhuma negativa; net_today é 0.0 contra net_previous de 1.0, uma virada de direção, mas sem peso suficiente para mudar a decisão. O único item anterior é positivo de mercado (expectativa de mudança em JCP, 29/08), com peso baixo de 0.15. Não há notícia negativa de empresa hoje, então não há gatilho de venda; o sinal de compra exigiria net positivo mais forte.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "net_weighted = 0.036"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "net_today = 0.0, net_previous = 1.0, shift_today_vs_previous = -1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-08-31",
+      "content": "Bradesco Seguros compra 20% do Grupo Santa por R$ 1 bilhão, segundo fontes (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-08-31",
+      "content": "Bradesco (BBDC4): controlada Atlântica adquire 20% do Hospital Santa Lúcia (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-08-29",
+      "content": "Ações de Itaú e Bradesco saltam com expectativa de mudança em JCP (positive, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000346,
+       "calls": 1,
+       "input_tokens": 1228,
+       "output_tokens": 447
+      },
+      "decision": {
+       "usd": 0.00102,
+       "calls": 2,
+       "input_tokens": 6196,
+       "output_tokens": 800
+      },
+      "total": {
+       "usd": 0.001366,
+       "calls": 3,
+       "input_tokens": 7424,
+       "output_tokens": 1247
+      }
+     },
+     "news_cutoff": "2023-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.036,
+      "net_today": 0.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -1.0,
+      "relevant_news": 5,
+      "relevant_today": 4,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 4,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Bradesco (BBDC4): controlada Atlântica adquire 20% do Hospital Santa Lúcia",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Aquisição de fatia de hospital por controlada do Bradesco; impacto relevante mas sem efeito claro para o preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdjdna2ladUFUVkpRTV94STBiWXpuZi1JbzJhaDFpY3FhYWZEQktqQ0JpTXRIQkxfT1Y2V2R0Q2wzRWp4eVVBajl4S3Fwams4Z0xsdUVJalJzM1ZSXzFjdl9FQ3pKS2U2NG9EdFBVT1AyVDlwYnhYV0FpMDc3ZnlNZEotT0Q2bkNnY3ZzWC1FMURrUlFtTVU1TjR2VkhiVVRCc1IwNWluZm02Q0Q4V1HSAbMBQVVfeXFMTnB3MGpmQzVkdkQxNVMzcmlxQkx0VWtaWktQcnl6RXNKR210d1piN183VW13RFlHYXZnLTNHX0xQWC1oLTJCN2dHMUN5RFBqU1dWNWZld3h2S0VYaHJlQkdwNFN1dldjX3g3VkNZdjBranJiS1EzNHR5cmN1cF9KR3U4U09Tek94VWM4NThRZDNjOXhrMGhiaWF4RjN1SlpsQ2VjUFdWYnJzV1ZwcmpHZkJEdTg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Bradesco anuncia aquisição de 20% do Hospital Santa Lúcia por controlada - InvestNews",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de compra de 20% do Hospital Santa Lúcia por controlada; efeito incerto sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWTk0NkZ6QlNVZWRCMFJQNTNCaC1hb1lTX1pZZDNXZFpLSmlPb1VPQVVlZmtBLXU1VjVOQWFOTkg5UFlMSFZFQzJ2YWlyR3dyTlFHNWZrYTloRVA5bm9oMlRQYkVqWUpxQzdWSXZZNWpOSlVNcXhUdGhHN29qVXlGSnRvMndXNE5DNDUtUThmTTRUVUVMb3g3dl93U3dyQV8zMkxFbldJVVhHckHSAbABQVVfeXFMT0F4MFlxd19NWlNkVEhnbThBY2tRNmswN1ZraGR0NGxVUWthNFVpcTVFUXlBbEdTT3NkWS1Xd3Q1cWxiaFdvX1F2TEE0YWZDZjNwUlJoMWxBNUxaNEtCR2RBeTMwNXNUUHZ1dVNwaVdsRU9uWS1QSW8zcFVvVzk1ak9hRVFyMm9BdUcySGhKOUJiTGZabUVXSDZFTWxQVmxtZGcxVzhNLTdGaDlZOXVENlo?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "Money Times",
+       "title": "Empresa de saúde do Bradesco (BBDC4) compra fatia em rede de hospital no Centro-Oeste",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Empresa de saúde do Bradesco compra participação em rede hospitalar; notícia corporativa de impacto pequeno.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaC1kYmhjakhmVzhjUG96T20xRWoxdDd4M0p4Z1dNNTJYYmwzSDVkZDlmVGtiLXl1dFBpSEFrTHQ2Uk9GUEV3bk8wQWdIZzdQeW1tUFpDcUdpZG9KU0dVZVZBZVNEcmV3YkI5NjNiYTFjUlhYRE4yVjRyc3dBcXJfV0dBbmhGLTFRNDNsc0hEVy1ydENrc0g5WmRfeFRMdlpMV2ZoTFNZcUVTWjQ3R1U3dDJLZ00?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bradesco Seguros compra 20% do Grupo Santa por R$ 1 bilhão, segundo fontes",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Compra de 20% do Grupo Santa por R$ 1 bi segundo fontes; negócio relevante, mas não confirmado e sem sinal claro de valor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQb3hiaENmeTF5MUdzTkRVeVpfZGFLazNURXRXdUhIUlZwT2ROaG0wUUc4c3FYTktmN1BFd1VKc196ZzV5VEtsZERTUHJNY2dyajNDX3l1NmtkMUEwMlhrVTQ4bm9XWFNFTVo1RXVXcTh6bm93SDl2U3VkSmV2djhtdnVWbng5X0NHNlNWRnpQVGtLdFk2X0NoM1NmVWZfbXhrZXZNbVRyc2RsV2FoMnVreEhxVlFTSHVtekRtMFN6R2w2Y0Q2bk5rcll4cHNwS2JxZEtEdHY2RVNiNzliSF9BWNIB7wFBVV95cUxPWld6Nm9OOTVhdWFacTNHRnQ1YlI3ZjZTdEZQc2RZekplSndBNXdScExnbFN0TjhMdjZOY1JmVjF3dE10U2I4TzN0Ni10ZnBjMkR4N1VoUzBvY1o4LXRzOEd5ejRmQ3hzVlV2YmhEVDVUUTdibVQxbEg4ZmdJTUpSY2MzN05zNEN5bTZwQ0Z4ZkdFVWZZU0ptdGRQUHlGZGc3cDNRSHVlNGFUTlBCelUyVlUtcWxONktSNDFfdUtzRnpkemEwVEU3RHdoa1NRWHl6b1pPRjNBRW9aWU8tc0tmOUR1ZEF1QlEtclV6eXVTRQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-30T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Caixa, Banco do Brasil e Bradesco liberam listas de imóveis com até 70% de desconto; não é preciso ser correntista para comprar",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Bradesco é citado apenas como um dos bancos que liberam listas de imóveis.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQNG1WVUdRVDBEODZQSUgtY1ZFV3RiOGVJeFg4RmVqQVhSLXphaFVxR29ja25XMzh6a0ZxTWh2bWY1U2tSNkhQMkJqRV9NRXBlUkRtYzRXMUJUQktiTmxtRFI5bWpfS1BKSkItUGdDLVRBSkRNdlRONm9uaThObFZDZGJGb25vMlRHQzdJT2kxVDNGTHZGTFJsYmNfWDQ4SjFhdUZQZkQ2ZmtHUHFzRmdXMHdjZjVjNW9odG9QSmtJOU44SWdra3NkS1VqdXJMVnFJZG16SmxRemxJYU9yRDJfbEZLXzVFdVZVYkpRY0d4VHZudldmR3RXRm1YbENvY2YxQ3BHTFZMVFJabmV2RWdrZkpBTnVnZ0Eybnc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-08-29T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Ações de Itaú e Bradesco saltam com expectativa de mudança em JCP",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Alta das ações de Itaú e Bradesco com expectativa de mudança em JCP, que tende a aumentar proventos aos acionistas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbnRIVnFNQ1JIS19uSEVndTZBc1ZPdUtlUE9MMUdKRFVFS3ZLZmtXaWlJaUFoOFdCeGs0Nm0ya3gxM0pVaXlhSjBSMWpOTkZpYWoyV1hmLWdYMTMycV95a0xJeXNIQnR5ZHp0MEhSbllIZ0h3ZXNXa2pzb1lycVFHanJHV3pfTFZKX1FxUEgtb1VuMVpyTUhoRGs2VVFlLUw1Nkxn0gGoAUFVX3lxTE5ZUU96RkhJZ2pUdjdtaUl1VFF2dHVlaVZjSUt6djdOR3lvLWdIME5HdGhUektvQWM1T2o0R1lza1cyWFJCQU0tZk5mcC1fajRpN3ltMEpnZXU5bDNGQ2ZzTFhXLWljbFdjVkJtMDFlbmxaWjF4MGtjcFJaQnE0NWZsWDJsSWtZYWxuZ3JFMWdEUTNyNmE5T0JEYU9XLVlpeWJmdERLRDdaXw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001366,
+    "calls": 3,
+    "input_tokens": 7424,
+    "output_tokens": 1247
+   },
+   "latency_s": 15.53
+  }
+ }
+}

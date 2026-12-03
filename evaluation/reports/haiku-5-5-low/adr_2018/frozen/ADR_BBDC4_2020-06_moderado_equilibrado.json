@@ -1,0 +1,190 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2020-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-06-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço está abaixo da SMA 20 (-1,3%) e da SMA 200 (-19,7%), o que mantém a tendência de longo prazo negativa, mas acima da SMA 50 (+7,9%), indicando recuperação de curto/médio prazo. O RSI em 52,79 é neutro e o MACD segue abaixo da linha de sinal, com histograma negativo (-0,1987) e piorando frente a 5 pregões atrás, sugerindo perda de momentum. A força relativa vs. Ibovespa é positiva em 21 dias (+1,99%), mas negativa em 63 e 126 dias, e a volatilidade anualizada é elevada (48,5% em 21 dias). Sinais mistos levam a recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-06-29",
+      "content": "Fechamento de 21,41 está 19,7% abaixo da SMA 200 (26,66), indicando tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-06-29",
+      "content": "Fechamento 7,9% acima da SMA 50 (19,85), sinal de recuperação de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-06-29",
+      "content": "MACD 0,3839 abaixo da linha de sinal 0,5826; histograma em -0,1987 contra -0,0051 há 5 pregões, sem cruzamento recente, sinal de perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-06-29",
+      "content": "RSI(14) em 52,79, zona neutra sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-06-29",
+      "content": "Retorno relativo de +1,99% em 21 dias, mas -17,63% em 63 dias e -17,17% em 126 dias frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-06-29",
+      "content": "Volatilidade anualizada de 48,5% (21d) e 60,9% (63d), alta para horizonte de 4 semanas."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000872,
+    "calls": 2,
+    "input_tokens": 4147,
+    "output_tokens": 914
+   },
+   "latency_s": 5.15
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-06-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a Bradesco por ser empresa financeira: os oito critérios estão como não aplicáveis, então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada. A avaliação se apoia só em lucro por ação, dividendos e Selic. Pelo lado positivo, o P/L sobre a média de 3 anos é 10,1 e o dividend yield de 12 meses é 8,91%, com o LPA de 2019 (2,49) acima dos anos anteriores. Pelo lado negativo, o LPA oscilou (2,02 em 2017, 1,79 em 2018), o balanço de 2019 foi publicado há 146 dias e a Selic de 2,25% está no mínimo de 10 anos, o que afrouxa o limite de P/L e tende a inflar o preço de ações de dividendos. Diante de incerteza elevada e sem checklist aplicável, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-06-30",
+      "content": "quality, balance e price com 0 critérios avaliáveis (n/a): empresa financeira, regra de decisão não aplicável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-06-30",
+      "content": "Selic 2,25%, percentil 0 nos últimos 10 anos (mínimo 2,25%, máximo 14,25%); limite de P/L 55,6, o que é muito frouxo por causa da taxa baixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-06-30",
+      "content": "P/L sobre a média de LPA de 3 anos de 10,1 (rendimento de lucros de 9,9%) a preço de 21,22."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-06-30",
+      "content": "Dividend yield de 12 meses de 8,91%, atrativo para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-05",
+      "content": "LPA 2017 de 2,02, 2018 de 1,79 e 2019 de 2,49: tendência recente de alta, mas com oscilação entre anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-05",
+      "content": "Demonstrações de 31/12/2019 publicadas há 146 dias; não há balanço mais recente no momento da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001414,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1407
+   },
+   "latency_s": 10.65
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-06-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2020-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2020-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.64
+  }
+ }
+}

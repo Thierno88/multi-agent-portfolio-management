@@ -1,0 +1,250 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-04-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento (R$ 27,37) está acima da SMA 200 (23,90) e a tendência de longo prazo segue positiva, mas o preço está abaixo das SMAs 20 (27,71) e 50 (27,60), sinalizando fraqueza de curto prazo. O RSI de 48,42 é neutro e o MACD permanece abaixo da linha de sinal, com histograma negativo, embora em recuperação em relação a cinco pregões atrás. A força relativa frente ao Ibovespa é negativa em 21 dias (-4,36%) e em 126 dias (-8,22%), e o volume do último pregão ficou 60% abaixo da média de 20 dias. Os sinais estão mistos, por isso a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-04-29",
+      "content": "Fechamento 14,54% acima da SMA 200 (23,90): tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2019-04-29",
+      "content": "Fechamento 1,23% abaixo da SMA 20 (27,71): fraqueza de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-04-29",
+      "content": "RSI de 48,42: momentum neutro, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-04-29",
+      "content": "MACD -0,0757 abaixo da linha de sinal -0,0362; histograma -0,0394 contra -0,1631 cinco pregões antes, indicando melhora gradual sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-04-29",
+      "content": "Força relativa de -4,36% em 21 dias e -8,22% em 126 dias frente ao Ibovespa, mas +8,69% em 63 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-04-29",
+      "content": "Volume do último pregão 60,3% abaixo da média de 20 dias: participação reduzida no último pregão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00086,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 893
+   },
+   "latency_s": 6.54
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-04-30",
+    "signal": "sell",
+    "confidence": 0.8,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, o checklist de Graham reprova a PETR4 em 2 de 8 critérios avaliados. Os grupos ficaram em qualidade 0/3, equilíbrio 0/2 e preço 1/2. O P/L sobre a média de 3 anos de LPA é 101.93, contra o limite de 19.23 com a Selic em 6.5%, o que reprova o critério de preço principal. O P/VP de 1.26 passa, mas isso não basta para compensar. A regra de venda se aplica porque nenhum critério de equilíbrio passa e a estabilidade dos lucros falha, com prejuízo em 2014 a 2017. O lucro de 2018 (EPS de 1.98) e o dividend yield de 3.4% são pontos positivos, mas não mudam a leitura defensiva. A confiança é alta porque o snapshot confirma a fraqueza de lucros e a alavancagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-04-30",
+      "content": "P/L sobre média de 3 anos do LPA = 101.93 contra limite de 19.23 (Selic 6.5%, no mínimo de 10 anos). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014, 2015, 2016 e 2017. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida de longo prazo de R$ 312,580 milhões contra limite de R$ 48,865 milhões pelo capital de giro. Critério reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2019-02-27",
+      "content": "Current ratio 1.48 e net debt/EBITDA 2.48; liquidez e alavancagem fracas para o padrão defensivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-04-30",
+      "content": "P/VP 1.26 (critério passa), dividend yield 12m de 3.4%, ROE de 9.32%. Pontos positivos, mas insuficientes para compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2019-02-27",
+      "content": "Média de LPA 2017-2018 de 0.97 contra 1.72 em 2012-2013, variação de -43.15%. Crescimento ausente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001351,
+    "calls": 2,
+    "input_tokens": 7655,
+    "output_tokens": 1171
+   },
+   "latency_s": 7.82
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-04-30",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,286, acima do limiar de 0,25 para compra, e não há notícia negativa de empresa hoje. Não há notícias relevantes hoje (relevant_today = 0), então o sinal vem somente de notícias de 1 a 3 dias atrás, sem nenhum dado de hoje. As três notícias relevantes são de empresa: a venda de 8 refinarias com expectativa de até US$20 bi (positiva, 3 dias atrás) e duas neutras (pedido de Força Nacional para dutos e debate sobre privatização). Como o net vem apenas de notícias antigas e de uma única notícia positiva, a confiança fica moderada, em 0,50. Não há virada de dia, pois net_today é nulo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-04-30",
+      "content": "net_weighted = 0.286; relevant_news = 3; relevant_today = 0; company_negative_today = 0; net_previous = 0.286"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-04-27",
+      "content": "Petrobras espera obter até US$20 bi com venda de 8 refinarias, diz fonte (positive, company, peso 0.2)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-04-28",
+      "content": "Petrobras pede Força Nacional para vigiar dutos na Baixada Fluminense (neutral, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-04-27",
+      "content": "A Petrobras deve ser privatizada? (neutral, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000255,
+       "calls": 1,
+       "input_tokens": 1058,
+       "output_tokens": 298
+      },
+      "decision": {
+       "usd": 0.001031,
+       "calls": 2,
+       "input_tokens": 5759,
+       "output_tokens": 910
+      },
+      "total": {
+       "usd": 0.001286,
+       "calls": 3,
+       "input_tokens": 6817,
+       "output_tokens": 1208
+      }
+     },
+     "news_cutoff": "2019-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.286,
+      "net_today": null,
+      "net_previous": 0.286,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-04-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Juiz americano que liderou ação contra Petrobras diz que EUA podem aprender com o Brasil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Manchete trata de opinião de um juiz americano sobre os EUA e o Brasil, sem efeito direto relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRmdMV1VQWnRrRzVBQXo4VDhXX3VkNmRxYnRudDZrRTNSM2gyTS13VUk3WTlNYzliaUJvSk9jYXNkV1JaQlJCM0lrSjl1dFRYeXJjRDd6TUtEbnQ3VW5QX1kyY2V2N0RlZkotV2gyVGp3blZtdUhlMmZ1QldWTkY3VmFnS3V6UWQ2SFY4M2JnUEJvYXdvT0UyaGVHbW0wOWdIV1k5VWoxRVZFZ2w4TEx1eWVWdDQ4c0pGal9oTS12bXRsa0RnWWh5d9IB1wFBVV95cUxPQ0RYaVF1OWdHM3JPblFsdUtsSkxOUDBWLTA4amMyQ203NjFONElQWmFCUXE0MXNkajdFZ25QblRmV0EyNTEtUC1STllta3czRVhZc2lnbWxtS0hxREw5aW1jS25yYk9OeF9UeG9HNXlGNy1hZUp2QzRZZi1Lb210NXVybmM4VlFTMVZrVHNaXzBSRjlfY1NxeXJCNVV6X0xERVJ4RU1KaFFud0Q2cHl5czNKY2g0TGN4d0ZaSW1LZzhhZ1FUbWh1OVYtWDZkTUlRZi1MdFY1Yw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-04-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras pede Força Nacional para vigiar dutos na Baixada Fluminense",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Pedido de força federal para vigiar dutos é uma medida operacional de segurança, sem impacto financeiro claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOW9jWjFORFRGVUhQVzRJeW81ZXBtOHlXQmZvemRrQ3ZHR0ZJTE5LMXd1UDlDektJdkVuX1UyRGMyQURfV0o1dmVrclFzc1p4OFh1cC1MZjdtQ3dvN2Z4WWhNVWNqQWdSdEMydVZGazFmYXhrNDhLU1Itb1Z6QXpFR2l6LWFoYldpT0E1c3ZNLUhmS0VPb2V0bVNhSkZXUU9SRnU4RXVDXzBYRm_SAboBQVVfeXFMTnlnZC1sNjF1YWR1QU1UekFtckFFMWV6elc1QmR1eGRwcDUyblFQVW5fUFBpcU9pRUwtb0wycVVzNExwaVNYUmd2WE1ZYWV0amwtUW5vSUNfbHpmQ3RaaTFDaE1Wd2FfVlI2YlBiX1pjcXpGS29oNkk0RnEtUXVfTU9INzE4OVZJdDBFcm8wSjlmcWxidHlNNk16cFFzOXlXTkhFUHpsTFBhTnZDM0VzVDRsQVVsdnpUbkNn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-04-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "A Petrobras deve ser privatizada?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Pergunta de opinião sobre privatização, sem fato novo que altere a perspectiva da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9IdS15UXFJSDNrS3J0ejFwOXB6d29XV09YSlI3cFluaUJKTy01TDJNeEx0SEhmVmdVOHdrREdESndDTkMwLWNndFhZS2drTWxIb1YxZFBoSXhhTnN6QjZEeXNQVFdCZ0lMUzFqTjNXakUzVEZrYjlUTUFPcWdIQ1HSAY4BQVVfeXFMTmVLNnJHTHNoaV9LbDJTRHpkUmZRRENzaEZ5aHlNN3RaX25vbUpyMTZXVzV0Ync0emNuWjBuN1pOcXZCcnpmRjBoQWdsN1R3N29aQ3pSOE1DdGhoODloTjh4MjVYT0NJX1hJd09ZanJNOTlSQ1JObDRyckRBZC11QVFTdmFjME8ydGkyTzhQQQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-04-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras espera obter até US$20 bi com venda de 8 refinarias, diz fonte",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de refinarias com expectativa de até US$20 bi pode gerar caixa e reduzir dívida, fato relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM2hpZjc5M3NaSnVISzVjU2JfQlFaN3hkc1dWZktCdUcwVmxLUG1hbGxnLWtZeGVJQktrRTMyNi0zaGwtT0stOXpVRHZxUXFfbFVzQ0U2UjJ6X1MwMGc4WThxWm1DUUdEZTVxcWRiYUg0Q1U4OFk0MXFpSW5IQWhRTWY1bVotbndILVJqVzRoUzZVSV8tTHUyYkQ5QmtQNC11bXluNFd0akx6VnFnN2Nfd3g3SdIBwgFBVV95cUxQWHVVZmcwX2VjSGNxWW5yb2JhSHFaVjNONEFpTW1fZExLNWl3bnlSMFhmTXhSNnV2cDVBVENTUXAzWms0VkNBVGZnSWhWMGxTVHVuclVlN184NFVwaHo2Q3J1Q3h5SXdLSDJfN29HelBoS05pNzFud3NEaXhqZGpaOExlaGtTM1lsTzRXeUV3YU5xMUFIYUV6Sk94RXNDMm9tNy02VXJZU2lDT0lyQlZiRTlzVUJoWEttUWROOHljV1BfUQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001286,
+    "calls": 3,
+    "input_tokens": 6817,
+    "output_tokens": 1208
+   },
+   "latency_s": 16.78
+  }
+ }
+}

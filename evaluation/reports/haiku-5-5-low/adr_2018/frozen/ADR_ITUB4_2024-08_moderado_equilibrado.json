@@ -1,0 +1,213 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 sessões e o retorno de 252 dias é forte. Porém, o RSI em 65,56 se aproxima de território de sobrecompra e o histograma do MACD caiu de 0,2142 para 0,0224, indicando perda de força do momentum de curto prazo. O preço fechou a 36,96, a apenas 1,41% da máxima de 52 semanas (37,49), o que sugere resistência próxima. O volume do último pregão ficou 14,74% abaixo da média de 20 dias, sem confirmação vendedora ou compradora clara. Diante desses sinais mistos, a recomendação é manter a posição, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-08-29",
+      "content": "Fechamento 36,96 está 3,54% acima da SMA20 (35,70), 7,78% acima da SMA50 (34,29) e 11,49% acima da SMA200 (33,15), indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) em 65,56, em zona de força mas ainda abaixo de 70 (sobrecompra), sem sinal de exaustão extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD 0,8595 acima da linha de sinal 0,8371, mas histograma recuou de 0,2142 (5 sessões atrás) para 0,0224, sinal de desaceleração do momentum; sem cruzamento recente nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-08-29",
+      "content": "Fechamento 36,96 a 1,41% da máxima de 52 semanas (37,49); volume 14,74% abaixo da média de 20 dias, com queda de 1,10% no dia."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Retorno relativo ao Ibovespa de +2,52% em 21 dias, +6,04% em 63 dias e +3,17% em 126 dias, indicando força relativa persistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000868,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 909
+   },
+   "latency_s": 8.51
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então a regra de decisão não pode ser aplicada e o sinal é hold por falta de critério avaliável. Pela análise de EPS e dividendos, o lado positivo é o lucro crescente (EPS de 2,74 em 2021 para 3,38 em 2023) e o dividend yield de 6,37% em 12 meses, o que atende ao componente de renda. O lado negativo é o P/L sobre a média de 3 anos de 12,08, um pouco acima do limite de 11,9 implícito na Selic de 10,5% (percentil 50 da década), o que deixa a ação sem margem de segurança clara pelo critério de preço. O último balanço (exercício 2023) foi publicado há 207 dias, dentro de um prazo aceitável, mas o dado está defasado. A confiança é baixa por se tratar de instituição financeira com critérios não avaliáveis.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2024-08-30",
+      "content": "8 critérios not_applicable (empresa financeira); grupos quality, balance e price sem critérios avaliáveis; regra de decisão não aplicável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-08-30",
+      "content": "Selic 10,5%, percentil 50 da faixa de 10 anos; pe_limit 11,9 e pe_times_pb_limit 23,8, em nível intermediário, sem afrouxamento ou aperto extremo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-05",
+      "content": "P/L sobre média de 3 anos de EPS = 12,08 (earnings yield 8,28%) no preço de decisão de 36,83, ligeiramente acima do limite de 11,9."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "EPS de 2,74 (2021), 3,03 (2022) e 3,38 (2023): tendência de crescimento consistente de lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-08-30",
+      "content": "Dividend yield em 12 meses de 6,37%, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2024-02-05",
+      "content": "Exercício encerrado em 31/12/2023, publicado há 207 dias; dado mais recente disponível para a análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001352,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1281
+   },
+   "latency_s": 7.72
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted ficou em 0.0, com apenas 1 notícia relevante (abaixo do mínimo de 2) e nenhuma notícia negativa de empresa hoje. Hoje há só uma notícia, de tom neutro, sobre a comparação de formas de investir no Itaú via Itaúsa segundo o UBS BB, sem fato novo para o ITUB4. Não há notícias dos dias anteriores para comparar, então net_today e net_previous não indicam virada de sentimento. Com pouca informação, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-08-30",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = null; relevant_news = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-08-30",
+      "content": "Por que Itaúsa (ITSA4) é melhor forma para investir no Itaú (ITUB4), segundo o UBS BB - neutral, company (nota: análise comparando formas de investir no Itaú via Itaúsa; sem fato novo relevante para ITUB4)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000181,
+       "calls": 1,
+       "input_tokens": 996,
+       "output_tokens": 163
+      },
+      "decision": {
+       "usd": 0.000848,
+       "calls": 2,
+       "input_tokens": 5441,
+       "output_tokens": 608
+      },
+      "total": {
+       "usd": 0.001029,
+       "calls": 3,
+       "input_tokens": 6437,
+       "output_tokens": 771
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Por que Itaúsa (ITSA4) é melhor forma para investir no Itaú (ITUB4), segundo o UBS BB",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise comparando formas de investir no Itaú via Itaúsa; não traz fato novo relevante para a ação ITUB4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM3VnV1JjTDdUajQ3WC1GRDY0TGtoTW9qbnlUdXZtdGF4MVhfZngtcXBYT042WGNjbXFEaTBueS0ybTJUSWRSQ2UzRXk3UTNTVE9ZMVhmMUtleGZFM0Nab3NXdGlFc3FGWHBNVUZqcjVsZS15bU50ZzctM29MOVFHYm5qSVpFV1NTUnRPc3Jrb3l5c3JSRE1YTUQ0MUtwTi1NU0lGWGQ4NmM4VXhDV3VfVVNIZEFyckwwbERN0gHAAUFVX3lxTFBIek9LNVROQm9zSlE3cnNPbWhJd2xEWDdxeVpJeHhpU0dYamNMajVnM0o1RjR4TkJaWWVlQnRkNnVtWllSRE9YRVNjOEZKaFdiUnVVekgtUHpFMnBCX2tEZC15WDFjYUdEUFE5eEtrMjNNUFlzOHJYblhEemZNZ1Q1SFVZU0MweW1pMFRtRURrN2FsdjBvVGNoNjdVcXZJRkg4dzVqSnRqdU5RRUxsdEpDajZLUzQyTmlSVnBZQzVmSA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Money Times",
+       "title": "Nubank (NU): Itaú BBA eleva preço-alvo e prevê ROE mais alto em 2025",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre o Nubank e o Itaú BBA como casa de análise, sem relação com o desempenho do Itaú Unibanco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9DaUhTY1BoMTFKRmJCRlZpcHlwOUwwYlRYcmZtOTdtMExycEp5Q19kVkl1OFZFZllIMFgxX1J1T1JiampRRzMtWGdabDhybnhjTHpNTzNRTU1mYVF2ZzVFYzNpWG5VY1E0RG9tRDBFX2QwSVR1REg2V2d3?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001029,
+    "calls": 3,
+    "input_tokens": 6437,
+    "output_tokens": 771
+   },
+   "latency_s": 15.66
+  }
+ }
+}

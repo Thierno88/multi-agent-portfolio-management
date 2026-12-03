@@ -1,0 +1,261 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-03-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo permanece positiva: o preço está acima das médias de 20, 50 e 200 dias e a força relativa frente ao Ibovespa é forte em 21, 63 e 126 dias. Porém, o MACD apresentou cruzamento de baixa nos últimos 5 pregões, com histograma caindo de 0.1053 para -0.1104, sinalizando perda de momentum de curto prazo. O RSI em 54.16 está em zona neutra, sem sobrecompra. O preço está a apenas 5.2% da máxima de 52 semanas, o que limita o potencial de alta imediato sem confirmação. Sinais mistos levam a uma recomendação de manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-03-28",
+      "content": "Preço de fechamento 28.06, 23.87% acima da SMA 200 (22.65): tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-03-28",
+      "content": "MACD 0.4118 abaixo da linha de sinal 0.5222, histograma -0.1104 (era +0.1053 há 5 dias), cruzamento de baixa recente: perda de momentum de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-03-28",
+      "content": "RSI(14) em 54.16: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-03-28",
+      "content": "Retorno em excesso vs. Ibovespa: +8.03% em 21 dias, +19.88% em 63 dias, +18.04% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2019-03-28",
+      "content": "Preço 5.2% abaixo da máxima de 52 semanas (29.60), com volume do dia 4.5% acima da média de 20 dias: alta sem volume excepcional."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000829,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 831
+   },
+   "latency_s": 5.48
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-03-29",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova a PETR4 em 2019-03-29: 2 de 8 critérios avaliados passam. Qualidade 0/3 (lucro positivo em apenas 3 dos últimos 7 exercícios, prejuízos em 2014-2017, sem dividendos em 2015-2017 e LPA médio de 2017-2018 caindo 43% frente a 2012-2013), balanço 0/2 (circulante 1,48 abaixo de 1,75 e dívida de longo prazo muito acima do limite de capital de giro) e preço 1/2 (P/VP de 1,31 passa, mas P/L sobre média de 3 anos de 105,4 contra limite de 19,2 com Selic de 6,5%, no mínimo da década). A regra de venda é acionada: nenhum critério de preço passa com qualidade com no máximo 1 aprovação, e o preço é o ponto decisivo. O dividend yield de 3,22% e a recuperação do LPA em 2018 (1,98) são pontos positivos, mas não alteram a regra; a leitura de crescimento do lucro se apoia em uma base de 2016-2017 muito fraca.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-03-29",
+      "content": "Qualidade 0/3, balanço 0/2, preço 1/2: sem aprovação de qualidade nem de balanço, o que aciona a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-03-29",
+      "content": "P/L sobre média de 3 anos de 105,37 contra limite de 19,23 (Selic 6,5%, percentil 10% da década): reprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-03-29",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014, 2015, 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-03-29",
+      "content": "Dívida de longo prazo de R$ 312.580 milhões contra limite de R$ 48.865 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-27",
+      "content": "Dividend yield 12m de 3,22%; LPA 2018 de 1,98 após -0,03 em 2017; P/VP 1,31; ROE de 9,32%."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2019-02-27",
+      "content": "Dívida líquida/EBITDA de 2,48 e dívida líquida/patrimônio de 0,95; fluxo de caixa livre de R$ 51.859 milhões no exercício 2018."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001339,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1146
+   },
+   "latency_s": 7.06
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-03-29",
+    "signal": "buy",
+    "confidence": 0.62,
+    "rationale": "O net_weighted é 0,722, bem acima do limiar de 0,25, e não há notícia corporativa negativa hoje (company_negative_today = 0), o que atende à regra de compra. Hoje há uma notícia relevante, positiva (venda da Liquigás, que pode reduzir dívida), enquanto os dias anteriores somaram net_previous de 0,375, com uma notícia positiva e duas neutras; há virada de sinal para mais forte hoje (shift de 0,625). São 4 notícias relevantes no total, mas o peso de hoje é baixo em número, e a confiança fica limitada por ter apenas uma notícia de hoje e por parte do sentimento vir de decisões com efeito ambíguo no preço, como o fim da PLR.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-03-29",
+      "content": "Petrobras coloca Liquigás à venda novamente - positive, company, n_sources 2, weight 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-03-27",
+      "content": "Petrobras vai deixar de pagar participação nos lucros a partir de 2020 - positive, company, weight 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-03-27",
+      "content": "Petrobras não vai pagar mais PLR para os funcionários - neutral, company, weight 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2019-03-26",
+      "content": "Petrobras anuncia mudança na periodicidade de reajuste do óleo diesel - neutral, company, weight 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-03-29",
+      "content": "net_weighted = 0.722; net_today = 1.0; net_previous = 0.375; relevant_news = 4; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000306,
+       "calls": 1,
+       "input_tokens": 1109,
+       "output_tokens": 391
+      },
+      "decision": {
+       "usd": 0.000986,
+       "calls": 2,
+       "input_tokens": 5960,
+       "output_tokens": 779
+      },
+      "total": {
+       "usd": 0.001292,
+       "calls": 3,
+       "input_tokens": 7069,
+       "output_tokens": 1170
+      }
+     },
+     "news_cutoff": "2019-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.722,
+      "net_today": 1.0,
+      "net_previous": 0.375,
+      "shift_today_vs_previous": 0.625,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-03-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras coloca Liquigás à venda novamente",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de ativo não essencial (Liquigás) pode ajudar a reduzir dívida e focar o negócio, visto como positivo para a empresa.",
+       "n_sources": 2,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQczZUbW9VUUF6T1ZSTWlubVdSMHJXN3cyNHhuRUNKU0F2WFM1cldId0hWMDhzSkNpOUpXcV92TXJaYUFSQVlBai1kbkFzem5MYUhhMVBPT05kS09FbzFLZF9iY0gtMWVJa1h0YmcxVEU0QmR1Q0cxZnJKcHpia01OWTkzU2tacllNTldVdtIBmwFBVV95cUxORkZOTE9nOFdHYzZtNi1ZWVVlOE5sZHdfMWJmNWtydFNWQ2RTMlFUV1FDOXN6V2R4cEFESjJtUmpmQUlGc2hmdnBmNWxpdUozcWVpS3ZyLVRYMTd4M0xKZDRsNmZCdXZiS29UUGpGcEw5Y1A1VVFPYnZySXg0OEZyZFFEZjAzeVJaYzZlSkRrT1BIcXdxaUZCdU9Zaw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-03-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Deltan Dallagnol e Lucas Furtado debatem a gestão dos recursos da Petrobras devolvidos ao Brasil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Debate sobre gestão de recursos devolvidos, sem decisão concreta da empresa; a menção é indireta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNUG5Zc042Tmh1YXVDRDRHd3pLaDRxX050OGY2QXJ3RHpmdVRDRXBsNEV6NWJBLWMxQ0lrR0xROG5USnlXNW1OZU0yTFNucXpIeHlOaTltOTRNYW5VMjMtYTh3RHBjV2hQSnI3Ym5xSlNXczRNVHdSQ0xDaUc3S0U4cE1vVUV3SzNsY0tUUmQ3N00tNUFDQXN3VHhya1NKbTdfSUozUHJBTTZnMC05aThKZmczRWNmWDQzRC04ZFBQVF9XZDUwbGZ5dnJTY2bSAdsBQVVfeXFMTXZtZmtyNER3NGx4d1JTSFhvT3g0MHRXcF9FWV9HR3ZrVVZCcG9xLXNjQVBVdWhhTU14Vkk0ajVNM1NXQlN2NC1IMnd6RF9nS3Vpbi1mWThLV1ZWZG1kdmhOYzdMZkF5MmZjRmI1MGhOdFAwbHJOYllmb1gzRmQyV3ZZRmRXNGN6cElLNGIyZG1ST1o1SF95SE8yMmF1S3N0RVR3U0JXU0ZsbUFZSmJqTTQxTTc1WmkzbElSakZmc09kQzlLcmd1dmNmbFlRQUEyNjlWc2F1NFhmZWFV?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-03-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras não vai pagar mais PLR para os funcionários",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fim do pagamento de PLR é uma decisão da empresa com impacto em custos e pessoal, mas o efeito no preço é ambíguo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSE5jZDF4eGdmYk5ia19SSEFRQTRtMER5bHgzQkVfdjlyWHRYLXlueDhYbE1OYnJSS00zRWtROXhCdk5hM0Q2bUVYb004TDZ6enNZd2VWSTFkYUVqOXR6TkRHeV9GVGtFdTg2emxUQ2IwakZVVlZ2RVY1cEhvNGxsS0xqWEllQlE3OFJ4OXBDRUJHdE1HWjJz0gGcAUFVX3lxTE9SbFdaZ2MzR2sxbnF6dzhWMXhlb2czSFFzVklNOFFvTktadmY5Nms4S2RjNTYzR2JFRDV3M2l0R0lwS1JKTGZFUUFLOVVWY1FOUjRrX0pnTUp2M0pHYzU4MUFWclB6OXhmN2tBbld3YnYzd21fQjBrdkU2dmRNbC1qc2ViRC1Od0tjc1NNSE4zdDQxYjJQSUY0UHIzNg?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-03-27T04:00-03:00",
+       "source": "VEJA",
+       "title": "Petrobras vai deixar de pagar participação nos lucros a partir de 2020",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Deixar de pagar participação nos lucros a partir de 2020 reduz despesas da Petrobras, leitura geralmente favorável ao acionista.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDZ6X3ZXRS1TSTFTTmMwR3FTdXRrS2VuYV93MzE1RkVJdk0tdUV6UFNuSEk3U2Q3MThxeG1VRVdFQjlxd3dpRWFfOTJqSzNQZTVKYWF5WWFJUloyTXdrNzl1WmN6akZueS01VFd4aDIzRnRfRUZtbG9DTEdISEhjVUNKYTR6NzdvZWRxZzhWdDVsa3RiQWhReXVWTkJ6Vk9sUW5pTmozcm5hZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-03-26T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras anuncia mudança na periodicidade de reajuste do óleo diesel",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mudança na periodicidade de reajuste do diesel é decisão de preço relevante, mas sem direção clara para o lucro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZG93WEl3RXlHc2RlU0JFeUxOVndqQVl0c0xyc25JT2dVOWduSnEzTGxpdVRfTE1NcGJ1dEp6UjZDVjNUZmJGU0VxVHBTcTdQYkw4R3U3R09KNXhfeU1sWVNoeVA4cUNjM3E3VjluN1FtMGhmdERVVjJWSE1HODE3WHFtLU83RTdXVS1tOWJKRWZoMncwOF81TUVJc2RMaXVVMk85WG9IMVFqeWV2SU04SkplWGFRbUFMQVd6WGhvV3FCNmY1Z0Iw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001292,
+    "calls": 3,
+    "input_tokens": 7069,
+    "output_tokens": 1170
+   },
+   "latency_s": 16.42
+  }
+ }
+}

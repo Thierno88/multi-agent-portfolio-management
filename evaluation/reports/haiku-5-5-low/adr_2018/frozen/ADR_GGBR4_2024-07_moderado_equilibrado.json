@@ -1,0 +1,192 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 18,03) está praticamente em cima da SMA 50 (R$ 18,00) e ligeiramente abaixo das SMA 20 (R$ 18,32) e SMA 200 (R$ 18,43), sem tendência direcional clara. O MACD teve cruzamento de baixa nos últimos 5 pregões e o histograma está negativo (-0,0634), enquanto o RSI em 46,05 é neutro. A força relativa frente ao Ibovespa é negativa nos últimos 21 e 63 pregões, e o volume recente está 20,9% abaixo da média de 20 dias. Os sinais estão mistos, por isso a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-07-30",
+      "content": "Close de R$ 18,03 está 1,56% abaixo da SMA 20 (R$ 18,32), 0,15% acima da SMA 50 (R$ 18,00) e 2,15% abaixo da SMA 200 (R$ 18,43): tendência sem direção definida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD 0,0411 abaixo da linha de sinal 0,1046, histograma -0,0634 (era +0,0234 há 5 dias) com cruzamento bearish recente: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI(14) em 46,05, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Retorno relativo de -2,72% em 21 dias e -1,43% em 63 dias frente ao Ibovespa: desempenho inferior ao índice no curto e médio prazo, com leve recuperação em 126 dias (+3,13%)."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-07-30",
+      "content": "Volume de 7,2 milhões contra média de 20 dias de 9,1 milhões (-20,9%): participação baixa no último pregão, sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4151,
+    "output_tokens": 900
+   },
+   "latency_s": 5.37
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-07-31",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham atende à regra de compra: o P/L sobre a média de 3 anos (3,35) está abaixo do limite de 11,9 com Selic em 10,50%, e o P/VP (0,77) também passa. Os grupos somam preço 2/2, balanço 2/2 e qualidade 2/3, com a reprovação em estabilidade de lucros (prejuízo em 2017). Dividendos (5/5 anos) e crescimento do LPA (de 0,45 para 4,47 na média de 2 anos) sustentam o lado de renda e de crescimento. A ressalva é que o lucro está em queda: o lucro líquido caiu 34% e a receita 16% no último ano, e o LPA recuou de 7,21 (2021) para 3,58 (2023). Como o balanço é sólido (liquidez corrente 2,59, dívida líquida/EBITDA 0,41) e o fluxo de caixa é forte, a confiança fica moderada, não alta; a compra depende de o ciclo siderúrgico não se deteriorar mais. O filing de 2023 tem 162 dias, por isso vale verificar os resultados mais recentes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-02-20",
+      "content": "P/L sobre média de LPA de 3 anos = 3,35 contra limite de 11,90 (Selic 10,50%, percentil 49 da faixa de 10 anos): preço barato em relação aos lucros médios."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-07-31",
+      "content": "P/VP = 0,77 (limite 2,0); P/L x P/VP = 2,6 contra limite de 23,8: preço abaixo do valor patrimonial."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-20",
+      "content": "Falhou: 6 de 7 anos com lucro, com prejuízo em 2017. Critério de qualidade reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-20",
+      "content": "Receita caiu 16,38% e lucro líquido caiu 34,34% no último exercício; receita CAGR de 3 anos de 16,3%. Queda recente no lucro."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-07-31",
+      "content": "Dividend yield 12 meses de 6,18%; ROE de 15,7%; dívida líquida/EBITDA de 0,41; conversão de caixa de 1,48 (FCO de 11.138,7 contra lucro de 7.501,6 em R$ milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001393,
+    "calls": 2,
+    "input_tokens": 7610,
+    "output_tokens": 1264
+   },
+   "latency_s": 7.61
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre GGBR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-07-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 916,
+       "output_tokens": 92
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 916,
+       "output_tokens": 92
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Como ganhar R$ 3 mil por mês com ações da Gerdau (GGBR4)?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título genérico de conteúdo de investimento sem fato novo sobre a Gerdau; o nome aparece apenas como exemplo de ativo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQnNpSS1pVkFsZ2xQdDZId0tSRXhEckRuTG1mUklSU1pGbExXQmtCdzhHbXBBSlZhdHhlU1QxcDhKT2RncWtMRVZRT2NKYWhCTE5zeWxxNmM2dGtGNkw4Ul9ud2N1YU82S3U4ZHI3UXhRdUkweG5ybXBjSk5YVF9wSVBwV09HMDJlMlJmY3g1UkNUZ9IBlwFBVV95cUxOU1NkY0MzLXNvQ2pYTEFaRXRDb1pELVl0c1lLMlQ3YTdtUUlrSzVqXzlMeGd6ZElQOUZuVDJhTV85Y0JwTU5hWTdnaXhDaFVSQTBqWDVCSlRvMHlhbElWcDdiQmQzTkM1bktwcy1HTWdOQllhdEZlTjcxbU9GQ0czXzJXUlpsZFl5SjcwckNNZGpQREVRbWVR?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000138,
+    "calls": 1,
+    "input_tokens": 916,
+    "output_tokens": 92
+   },
+   "latency_s": 10.46
+  }
+ }
+}

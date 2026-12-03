@@ -1,0 +1,267 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 26,39) está acima das médias móveis de 20 dias (R$ 25,45) e de 50 dias (R$ 25,04), mas abaixo da SMA de 200 dias (R$ 27,30), o que indica tendência de curto e médio prazo positiva porém ainda sem recuperação da tendência de longo prazo. O RSI de 56,17 está em zona neutra-positiva e o MACD (0,4158) segue acima da linha de sinal (0,3097), embora o histograma tenha recuado levemente em relação a 5 dias atrás (0,1061 vs. 0,1144), sinalizando perda de fôlego. O volume do dia ficou 30,9% abaixo da média de 20 sessões, e a força relativa frente ao Ibovespa é positiva em 21 dias (7,01%) mas negativa em 63 dias (-2,16%). Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-05-30",
+      "content": "Preço de fechamento 0,0369 acima da SMA20 e 0,0537 acima da SMA50, mas 0,0334 abaixo da SMA200: tendência de curto/médio prazo positiva, longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI(14) de 56,17: momentum moderadamente positivo, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "MACD 0,4158 acima da linha de sinal 0,3097; histograma 0,1061 ante 0,1144 de 5 dias atrás, perda leve de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-05-30",
+      "content": "Volume 30,9% abaixo da média de 20 dias: falta de confirmação de alta na última sessão, que caiu 1,12%."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Retorno relativo ao Ibovespa de +7,01% em 21 dias, mas -2,16% em 63 dias: desempenho recente melhor que o índice, com histórico trimestral fraco."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 927
+   },
+   "latency_s": 6.78
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Preço (2/2) está forte: P/L sobre média de 3 anos de 3,4 contra limite de 9,1 com Selic a 13,75%, e P/VP de 0,94. Qualidade (1/3) e balanço (0/2) estão fracos: a estabilidade de lucros falha (prejuízos em 2016 e 2017), o crescimento do LPA não pôde ser avaliado por base inicial negativa, a liquidez corrente é 0,9959 e a dívida de longo prazo excede o limite pelo capital de giro. Pela regra, a condição de venda é atendida porque nenhum critério de balanço passa e a estabilidade de lucros falha. Não há colapso de lucros recente que justifique desviar da regra: o LPA de 2022 foi de 14,44 e o lucro cresceu 76,6%. Por isso mantenho o sinal de venda, com confiança moderada, pois o rendimento de dividendos de 43,4% e o caixa forte são pontos a favor que a análise técnica ou de sentimento podem contrabalançar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-05-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. Pela regra, a combinação com balanço 0 aprovado e estabilidade de lucros reprovada gera venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "5/7 anos com lucro positivo; prejuízos em 2016 e 2017, o que reprova o critério de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0,9959 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de 233.053 R$ milhões contra limite de -713 R$ milhões pelo capital de giro; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-05-31",
+      "content": "P/L sobre média de 3 anos de 3,4 e P/VP de 0,94 com preço de R$ 26,27; dividend yield de 12 meses de 0,4344. Preço barato, mas o yield pode ser não recorrente."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2023-03-02",
+      "content": "Fluxo de caixa livre de 205.754 R$ milhões e conversão de caixa de 1,36, indicando geração forte, embora a alavancagem líquida/EBITDA seja de 0,61."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001474,
+    "calls": 2,
+    "input_tokens": 7619,
+    "output_tokens": 1424
+   },
+   "latency_s": 7.96
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted da PETR4 é 0,0, com net_today e net_previous também em 0,0, portanto não há virada de tom entre hoje e os dias anteriores. Há 3 notícias relevantes (2 hoje e 1 de dias anteriores), todas neutras e sem impacto direto nos resultados: a fala do diretor de transição energética, o desmentido sobre a nomeação de Nestor Cerveró e o resumo de pregão do Ibovespa. Não há notícia negativa de empresa hoje, mas também não há catalisador positivo que justifique compra. Com sentimento neutro, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-05-31",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = 0.0; relevant_news = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-05-31",
+      "content": "Mundo não deixará de precisar de petróleo, diz diretor de transição energética da Petrobras (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-05-31",
+      "content": "É falso que Lula tenha reconduzido Nestor Cerveró a cargo na Petrobras (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2023-05-29",
+      "content": "Ibovespa começa semana no vermelho com Petrobras e baixa liquidez (neutral, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000321,
+       "calls": 1,
+       "input_tokens": 1179,
+       "output_tokens": 407
+      },
+      "decision": {
+       "usd": 0.000905,
+       "calls": 2,
+       "input_tokens": 5773,
+       "output_tokens": 656
+      },
+      "total": {
+       "usd": 0.001227,
+       "calls": 3,
+       "input_tokens": 6952,
+       "output_tokens": 1063
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Mundo não deixará de precisar de petróleo, diz diretor de transição energética da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração de diretor sobre visão de longo prazo do petróleo, sem impacto direto e claro nos resultados.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQNG5xMlNYd1hmeDZzSENjZEVERTJVcVEtWlZsczNrdDV0T0pqQ3NsNy1GaG9oMDE2M0w4X3pWcDZib0s2YU9VN1R1T0NFaVhaSmg2X2xOWlBBbFhrUno3SjdfNlhzV09aNlpOMk1VZk5iV2JibjJRU3hjSWd2SzN3WUU1eFRrRXZOWUYwdExlUXZKMUVBZndBQ1cyWGM4emkzV2paeXI4SlBoT0lsdFlkVmN2V1VsYTZ5WHkyWnl2cUc1ZWRLaUp2eGlWTjBFczVQdkNiNGNlaU82MGfSAeABQVVfeXFMTmdPUmhGdGtheUNncV9jOXppYjFqTVQyeE1LUzRuVlRYSXl5MnljYkk5WmZOanpadDdGazE1WnVtTkdLYTFxaXRBZldPQjdHdEh0a0tMbm1xQW41RDg3VEtjVWhEVVB0UGFqSHpPUURybFJlbDZlU1RYRHo3TGx1ZjRMR0FBc055U2x0S1F2dm4xWFBJZkhzTHNBLXZZYVY1aGpWZWRGVTZCNUJwUlNsd0tqTFFKTC1HaGpwcjByclpUaWFJVHl6a3Bfbmd5eDdhaF80by12dnYyT0NsTVdGcl8?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "É falso que Lula tenha reconduzido Nestor Cerveró a cargo na Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Desmentido de notícia falsa sobre nomeação; não altera fundamentos da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOaGFXYkVHb1FvTzJtUGVVX2tsQTVkMEtqcEpiODlSejhUbXdOYk5ON0YyeUNaVktvMFBjMTVkSVNCeDRrREZHM2F4R3BreXNpYUl6a3ZtcXdKbFRsckJsY3VkRnVJLVBlMVNPUzNMMUxEVVJ3TlE5Q2JKRnZUXzIyYXo3R0xpTmfSAYwBQVVfeXFMTUFEN3kza3VucmxrZG9lVlBHWll5V2c2SUFPRTgzNXByNFdIVER6cGdOb01jOGlJRF84bzN6eFNqbXFSNzQ0T0VzYkdFekh4QlJnbVhsVjJfb2ZtRkxVQXNLZ2haZVUyVUg2bGh5cGEtMG80ODBBbmNiNHFMZlJPdkdzbXBUODA2dGVIdkI?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Petrobras pagará R$ 1.825 a estagiários; veja como se candidatar",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Divulgação de vaga de estágio, sem impacto relevante para o investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWG5kTW1UV2pnbDR4QmV5eEhOTXBaaEJQVWY2TktoSHR2RXYxZlctZVVSN3hBOF9oWWtPSGFFRnp6aHVBZ2NVMERPamFCTEtHcVJfdlhJbGkwV0J3eHRwV3FzUTRMb3UwX1pNYnlnQnhNS0FuaHdRbUo1TWJLTGt4UkdwR1dFM1NJYWNmTkRVUGRLMWxkTW9JVnhuOXBxRFBBYVNqU1NjMGhEc3hITGpn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Money Times",
+       "title": "Com ou sem Petrobras (PETR4), é hora de apostar na Vibra (VBBR3)?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria focada em Vibra (VBBR3), com Petrobras citada apenas como referência de ticker.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObzdKSzZjMVNFRmg5RDdabEc1cUVGLWxJZmFacGpSSk52S1AxWVlpUXl1WjJWdUhxTGtqTHhORFkzN0VubFpmbUFRdDZvbVlLazd3UlpmT19DLU9LR0JDeFRZLTFwMmd2b21jaDJKUFg5MjVCVU9UZklHRTZiY04yUzB6S1Y2MlZ3ZmxWQjhQZFhZaHJv?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Ibovespa começa semana no vermelho com Petrobras e baixa liquidez",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Resumo de pregão do Ibovespa citando Petrobras entre os destaques, sem motivo específico para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8zMElfNXcwNkpXMGxmNnZ6eWg0MWhXUEtMdGczY29QcFlDZWRzdkl2X012ZXFmb21jNHZGNXo0QWxOM2Y1Z0M2QWo0dFJxVGVFc01BU2RPcHN3ZGtXRjdQLXkyRmNZR2lLV2hN?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-05-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Morre Armando Guedes Coelho, ex-presidente da Petrobras no governo Sarney",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre a morte de ex-presidente da estatal, sem efeito prático sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNa2pBN19ISHB2QWc0dEh0bHVSTjZHYzkwZXJnOVBUbm9nVXRpRXNxQ1NSai1vc2pyRnM4alBvNU1oM3B1VXhIZTRWcWZObmpCTUw0bmlMVFpFZGR3N2o0Y0t1VFhBbHJ0Tm93aU9mUXRWdXRrelZVZHlpekR1ZWZ5QklDREM5ckpxZnhKM2ZKZ0FsNTdkdDk5RURHMllHYkFpUlREMS1iY05LR1p5MG40MHFKd1lLYUtvVW5NaVB6RmJVMVU?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001227,
+    "calls": 3,
+    "input_tokens": 6952,
+    "output_tokens": 1063
+   },
+   "latency_s": 16.25
+  }
+ }
+}

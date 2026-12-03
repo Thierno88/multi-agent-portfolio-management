@@ -1,0 +1,208 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2018-03-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-03-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de R$ 42,21 está praticamente na média móvel de 20 dias (R$ 42,23) e 1,7% abaixo da SMA de 50 dias (R$ 42,94), mas 17,5% acima da SMA de 200 dias, o que mantém a tendência de longo prazo positiva. O RSI de 48,47 é neutro e o MACD continua abaixo da linha de sinal, com histograma negativo porém em contração em relação a 5 pregões atrás, indicando perda de força vendedora sem confirmação de reversão. A força relativa contra o Ibovespa é negativa nos últimos 21 e 63 pregões (-6,2% e -6,9%), embora positiva em 126 pregões. Os sinais estão mistos, então a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-03-29",
+      "content": "Close 42.21 vs SMA20 42.23 (-0.04%) and SMA50 42.94 (-1.69%); close is 17.48% above SMA200 35.93, so the price sits at short-term average, below medium-term average, above long-term trend."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-03-29",
+      "content": "RSI(14) at 48.47, neutral zone with no overbought or oversold signal."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-03-29",
+      "content": "MACD -0.4695 below signal -0.4094; histogram -0.0601 improved from -0.2008 five sessions earlier, no recent crossover."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-03-29",
+      "content": "Relative strength vs Ibovespa: -6.17% over 21d and -6.86% over 63d, but +16.92% over 126d."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-03-29",
+      "content": "Close 42.21, 11.3% below 52-week high 47.60; volume 20.3M vs 20-day average 17.6M (+15.4%) on a +1.61% day."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000835,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 843
+   },
+   "latency_s": 6.16
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-03-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado, o checklist de Graham (regras intermediárias) dá sinal de venda: o critério de P/L falha porque o LPA médio de 3 anos é negativo (prejuízo de 2015), e o P/VP de 1,48 (passa) é o único critério de preço aprovado, então o grupo preço fica em 1/2. Qualidade ficou em 1/3 (estabilidade de lucros falha por 6/7 anos com lucro; crescimento do LPA cai 34%, reprovado; dividendos passam 5/5). Balanço ficou em 0/2: índice de liquidez corrente de 1,45 (abaixo de 1,75) e dívida de longo prazo de 68.758,9 acima do limite de 20.310,4 pelo capital de giro. Pela regra, a combinação de nenhum critério de balanço aprovado com falha de estabilidade de lucros configura venda. O objetivo balanceado valoriza o dividend yield de 4,3% e a recuperação do lucro de 2017 (+32%), mas isso não basta para contrariar a regra, e não há base para desvio. A confiança é moderada porque a recuperação recente de lucros e o fluxo de caixa livre positivo (28.004,2) sugerem que a tese pode melhorar à frente.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-02-27",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2. Pela regra, balanço sem aprovações com earnings_stability reprovado leva a venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-03-29",
+      "content": "Reprovado: LPA médio de 3 anos não é positivo (prejuízo em 2015, LPA 2015 de -8,58), P/L não pode ser avaliado frente ao limite de 19,2 (Selic 6,5% no percentil 0 da década)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-02-27",
+      "content": "Liquidez corrente de 1,4461 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-02-27",
+      "content": "Dívida de longo prazo de 68.758,9 contra limite de 20.310,4 pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-03-29",
+      "content": "P/VP 1,48; dividend yield 12 meses 0,043; LPA 2016 de 2,58 e 2017 de 3,39; valor patrimonial por ação de 28,48."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-02-27",
+      "content": "Fluxo de caixa operacional de 40.240,7 e fluxo de caixa livre de 28.004,2 (conversão de caixa de 2,28); lucro líquido cresceu 32,4% no ano, dívida líquida/EBITDA de 1,3."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001511,
+    "calls": 2,
+    "input_tokens": 7593,
+    "output_tokens": 1503
+   },
+   "latency_s": 9.96
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-03-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-03-30",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000165,
+       "calls": 1,
+       "input_tokens": 956,
+       "output_tokens": 138
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000165,
+       "calls": 1,
+       "input_tokens": 956,
+       "output_tokens": 138
+      }
+     },
+     "news_cutoff": "2018-03-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-03-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale a pena comprar carro que passou por leilão? Entenda o que avaliar",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"vale a pena\" não se refere à Vale; trata de compra de carro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORWJEbUozWkNvaTNwNlBUOVJYYVhRa1N1X25BNjFERnhNUTAwaml4ZmRPcUtOa1JFRnl6ZE95UVZJeWdlbDdFSzZKSlRpckRYdW5MNFQ4aVlYU3ZXVHNzTkxTejJHU0dWVWMyY0NPQTZ6VTg5RzBNcjRpSVNudDJFeTI4bFVMdmh4RUYwaG1TeG9WdTJXV09KQW4tV3FOdVl1N3pGaXZmNmtCVEI2dkHSAbMBQVVfeXFMTWhlVVF3UDRjaGdUcDBHS3B1U0x2VHNETGRoeHYxX2pnUGdwUy1haDlYQkI2UjY1bFdOX3pFRnpXRmpxQ0VMTkdzLXJlenczY3hpSzlraThydXd4YTNsalF4UUtLUExCMEFaU1lHNUtMMWhad3ZTcUtkbWlGY1A5OWNvYnlMcjVjZjFRNjhHR3Fic3BUMDRuanlZZnZpSGRjU0VuVXk1NERFcXVyck94VFNNQXM?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-03-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Série 'O Mecanismo' abusa de clichês, mas vale ser vista",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale\" é o verbo valer em uma crítica de série, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZXUzTjNoTi1hbjUzX0JKaThPWG9HY25VU1FQRk5vVnhZemI5cmEtbzhvYzdGeVdCdG5kVEJ0Ulp3cnhzYmdna19mNkhqZm1jZHlEaXUyZTNaQVFvOFUxRG9UejN2aGhEd1NRTWRGS1JpcjV5UmMzQThScWZwakYyU1pTa1BaZi1kM0UyaXB2SlRYZm5wdG5pWHpGblFGSlJm0gGmAUFVX3lxTE1faTZuYlh1dEIwMERWMEszN2JieF84Z2NqX085bnR3SUZIbWZoOWpKUWVIeldHSjFzZWV0RUdGR0U5akl3N0wwQ20yZ3dNUU9Uek80SDNVODU4UlB3TzR3enRUa0dpZkVYckZJVVRTV0xJS1llWVlCQm1OVVlCRERmNGc5TUdka25lVkV2NFM0RU80TER2WDYtYlJxdm5TaUJmVGhYOXc?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2018-03-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000165,
+    "calls": 1,
+    "input_tokens": 956,
+    "output_tokens": 138
+   },
+   "latency_s": 10.76
+  }
+ }
+}

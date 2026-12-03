@@ -1,0 +1,343 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 28,08) está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -2,39%, -8,70% e -6,86%), o que mantém a tendência de curto e médio prazo negativa. Por outro lado, o MACD cruzou para cima nos últimos 5 pregões com histograma positivo (0,0402 contra -0,3081 cinco pregões antes), e o RSI de 42,31 está em zona neutra, sem sobrevenda. A força relativa frente ao Ibovespa é positiva nos períodos de 21, 63 e 126 dias, mas o volume do último pregão ficou 25,79% abaixo da média de 20 dias. Sinais mistos, com viés de recuperação ainda não confirmado por preço acima das médias; recomendo manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-06-29",
+      "content": "Fechamento de R$ 28,08 está 8,70% abaixo da SMA 50 (R$ 30,76), indicando tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-06-29",
+      "content": "Preço 6,86% abaixo da SMA 200 (R$ 30,15), reforçando viés negativo de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-06-29",
+      "content": "MACD -1,0836 acima da linha de sinal -1,1239, histograma positivo de 0,0402 com cruzamento altista nos últimos 5 pregões, mas MACD ainda negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-06-29",
+      "content": "RSI(14) em 42,31, zona neutra-baixa, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-06-29",
+      "content": "Retorno acima do Ibovespa de 3,91% em 21 dias e 3,93% em 63 dias, indicando força relativa positiva."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-06-29",
+      "content": "Volume de 52,05 milhões, 25,79% abaixo da média de 20 dias (70,14 milhões); preço 22,67% abaixo da máxima de 52 semanas (R$ 36,31)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000889,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 952
+   },
+   "latency_s": 5.83
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-06-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá sell pela regra: o grupo de balanço tem 0/2 e earnings_stability falha (prejuízo em 2015, 2016 e 2017). Qualidade tem 0/3 (estabilidade de lucros, dividendos e crescimento do LPA falham) e preço tem 2/2 (P/L sobre média de 3 anos de 7,03 contra limite de 9,43 com Selic em 13,25%, e P/VP de 0,93). O preço barato e a geração de caixa forte (FCF de R$ 168.992 milhões, conversão de caixa 1,9) são pontos favoráveis, mas não substituem o histórico de prejuízos e a alavancagem de curto prazo. O LPA de 2021 (8,18) é uma recuperação após 2020 (0,54), não um colapso, então não há motivo para desviar da regra. A confiança é moderada porque o dividend_yield de 41,8% sugere distribuições extraordinárias e não recorrentes, e o balanço e o histórico de prejuízos têm peso decisivo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-06-30",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2. Pela regra, sell ocorre quando nenhum critério de balanço passa e earnings_stability falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "4/7 anos com lucro; prejuízo em 2015, 2016 e 2017. Critério falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-23",
+      "content": "Liquidez corrente de 1,25 contra mínimo de 1,75. Falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de R$ 277.187 milhões contra limite de R$ 35.001 milhões pelo capital de giro. Falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-06-30",
+      "content": "P/L sobre média de 3 anos de 7,03 contra limite de 9,43 (Selic 13,25%, percentil 84% em 10 anos). Passa."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "FCF de R$ 168.992 milhões, conversão de caixa 1,9 e dívida líquida/EBITDA de 0,95. Geração de caixa forte, mas com alavancagem ainda relevante."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001429,
+    "calls": 2,
+    "input_tokens": 7636,
+    "output_tokens": 1331
+   },
+   "latency_s": 7.5
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-06-30",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "O net_weighted ficou em -0.432, abaixo do limiar de -0.25 para venda, com 12 notícias relevantes, quase todas de empresa. As notícias de hoje também são negativas (net_today -0.5, contra net_previous -0.375), então não há virada de sinal no dia. O título de hoje sobre o desembolso de R$ 30,9 bi por plataformas é negativo e pesa como notícia séria, reforçando a venda. Os dias anteriores mostram pressão política sobre a estatal, investigação no Congresso e críticas de especialistas, com cobertura de fonte única em cada caso. A confiança é alta, mas não máxima, porque as notícias são de fonte única e grande parte é neutra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-06-30",
+      "content": "net_weighted = -0.432; net_today = -0.5; net_previous = -0.375; relevant_news = 12; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-06-30",
+      "content": "Petrobras pagará R$ 30,9 bi por plataformas (Valor Econômico) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-06-29",
+      "content": "O problema de fundo que faz a Petrobras ser alvo dos políticos (VEJA) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2022-06-27",
+      "content": "Congresso quer esclarecer mensagens de ex-presidente da Petrobras que poderiam implicar Bolsonaro (UOL Economia) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-06-30",
+      "content": "Brasil é acionista majoritário e responsável pelo controle da Petrobras, ao contrário do que diz post (CNN Brasil) - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000509,
+       "calls": 1,
+       "input_tokens": 1499,
+       "output_tokens": 719
+      },
+      "decision": {
+       "usd": 0.001212,
+       "calls": 2,
+       "input_tokens": 7257,
+       "output_tokens": 972
+      },
+      "total": {
+       "usd": 0.001721,
+       "calls": 3,
+       "input_tokens": 8756,
+       "output_tokens": 1691
+      }
+     },
+     "news_cutoff": "2022-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 12,
+      "n_classified": 12,
+      "truncated": false,
+      "net_weighted": -0.432,
+      "net_today": -0.5,
+      "net_previous": -0.375,
+      "shift_today_vs_previous": -0.125,
+      "relevant_news": 12,
+      "relevant_today": 2,
+      "relevant_previous": 10,
+      "company_negative_today": 1,
+      "company_negative_previous": 3,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 6,
+       "negative": 3,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-06-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Brasil é acionista majoritário e responsável pelo controle da Petrobras, ao contrário do que diz post",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Esclarece o controle acionário da Petrobras sem trazer impacto econômico direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcWlqNklxSFl0bjExRHNTMEpCZE44bDZFNzRuV1lERWRIdWdnZEQtbHVjREltdHh4cHRFYUkyVnFsXy1ydUpiWldoNUNaNEVhN041NkNrRjd2U0dOUUpxVVFsdlpNYWxiS3FnTXBRcTBOWGhkTmE4alpXUEcydll3VDRVdXZVOG1WVW9Wb0lsS3N6Sk12OVlrREhkcE14NWNkXy1tTTgzQUQxU185VUZ1ZEdIZEhDSU0zb2dsc0lMeHBiQ3NxZ1Bsb3pKX28yckpKNk9KVGV3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-06-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras pagará R$ 30,9 bi por plataformas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pagamento de R$ 30,9 bi por plataformas é um desembolso relevante para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOXZqRms4TlA1MkFpOFd4c3BSc2ZXOHNVSlZhVUttcC1IS2xidjFoQlBnckxwRzJWbF9ZQlhJOXlHc1JXeUlaMnM3RGF0MjZzT1pUb2otOF9TbjRkOXZtN3ZhRjZtcjRTWXhxbWltdk1YZDVidFFVdXlEVU1hOHlsbmw1dFl6RVc0c1BCN2Y5ZmpZeHI3MmdZYU5nMWNVT0gy0gGvAUFVX3lxTE9kX0loT2JtSDZLZGRUeUROcEkycDEtaFRRV05VRTNFY1V6REZPWHhkZVI1VlVPVE1sTlcxSzNxYUp1VHhQOUk5cHhrMGxhd0dBN2ItbkMyX2luSHFHaG4xcDNqQnlQZ3llOFBNSUJmTEJnbWM0RzBrT2RubDN1V1dSbUl0QVFRbjJ0ZHBGVndtNXZOTHZKNWM4ekxkZ0RWaDJ0NV9aZWJOUFUyeld1REk?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-06-29T04:00-03:00",
+       "source": "VEJA",
+       "title": "O problema de fundo que faz a Petrobras ser alvo dos políticos",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Matéria sobre pressão política sobre a estatal, gerando risco de interferência na gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQ1JKbklVRmNJYUtkWDRtNDRtLUw2TGFla3Z1V2lSMjlkY3FFYUh6dHNNYjlxQk5PNEVGSzdIbm1xcTJzZy1PNlJBNERhc3VJTXd2U2lNSXlfcDkyeGJyZmZoZnNfM1kzb3M5UV8tNjJoYVkwR01jZld4bVg3QklMalVHYmxOZEprYUZld2JNc19tb21GYW1kVmhiVWpqQVE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-06-28T04:00-03:00",
+       "source": "VEJA",
+       "title": "‘Por incrível que pareça, a Petrobras é um problema’, diz Adriano Pires",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Especialista critica a Petrobras como problema, sinalizando questionamentos sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOYUFPdWxERVhILXUyY3p6VmZkNkJFamZsOE5nSy1sX1dONjVuYXNPQlJnNS1BbEllVkZnbjF1V0xZUXJhY3U3WUkwOERiX0pWazZNc0E4azZrVWNqNzFmVkI2ZmR3eF92WE5tLVhDUUx6MzYxQ1FIbHpfVHE4R2NINHVLLWZqRHdYdXVIei1jaXdzdFVpNFA0M2dYMlZYS0dzTk5NWGh3?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-06-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Caio Mário Paes de Andrade toma posse como presidente da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de presidência é fato de gestão; efeito depende da orientação do novo executivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOWVzbXE1RzlGd09ydjJCWUlLeW5JZXlrbWZpM0w5YnFhTnZwc1BqVHlqWHZiXzQ0dE5teEV1b1RfS0xRWWdkTW9tblRJUEdvaVVDNndBZUQ0dTI2RGpycUtudXhPbERuNU03enRNXzV3aUcxTFRfei1nbDNDejdZZktKOWZQZnVuQTdzdWFkR1pzWDNRR25wNm4ydUZuRkVKZ21Kc2YtSDdHYTZ2TDh0eHgtZDh3TlJ3U0YzcnVjeVHSAc8BQVVfeXFMUDRCVko4T0F0TklsbHV2aktZYUhCdGtaYUFFczl1SnIwR2J2dHh3SFE2SXhoNE5zS2FxeVpWTUtBcHE5WFpWOEFIU1RvaEVrYmM3STFTcTIzN19Tb0NzYUFPbGhzVDRyLUhOY2lNTEswNG1tLVJVcWJzYXdkUHY5N2tqSnRwVjJqb3dwbFExdGN0aDh5RUJ5RmEzcjBjRVBmT1l0RDRpVzhQY0VLYjRDRW1jTXRoQXVlRURvUXZrcXN3dHA4cHdEVTNHdmRHYmx3?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Paes de Andrade é nomeado conselheiro e eleito presidente da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Nomeação de novo presidente e conselheiro, sem indicação clara de efeito.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUm5nUG5kR2NSMWZ6d2RwRGlTRmstOHNQWHA3bzR6SVZHRXVJMWZnT2FqUmhlZ0tSX1pLMk4wandSS2F1N2VCMDlBN2lSZjZvU3ZjR1NBSXdMakNQNnJ0NjhPNWkyMGt2S3QwNnppbVBQYU10bUxsQ0dscE5TRTFIS0FqQ0pqS0VuT0tXOXd3djJHVWxtQ3JnQXNielhLVkY0NUdBazUwR2NpUXFRZFRZeTdjWTJONjdPcDRLTi1CblNVMUxxOGl3?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Congresso quer esclarecer mensagens de ex-presidente da Petrobras que poderiam implicar Bolsonaro",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Investigação no Congresso sobre ex-presidente traz risco político e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRFhSTWV0eU9ScEhWTktYbWF3SEV0WnU4bmtwOEk5NlZKd20tcWNqTjZwLU1ELTJjSEc0ZklKcF9naGtxWnk1Nk9PY05ITjhvbVh1aDExVFZWS2RGUnVqeUk0LXh3cmZ2WldLMzJmSGFzRnBzX1RNY3puR0hSS1FLeHk4Mjh6NlpvYjF5a3JnWVVJV2VkX2pnTVBRemVRalVsbHlSVXlROF84cEJRelVHU21KSUY1d21pZzBfa2kySElvYlFkY0s4MEJ3bmZya1NMeTRQdlZueUJtdERPOERtX2xoeWxBcGt5MFBUdw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Saiba quem é Caio Paes de Andrade, novo presidente da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Apresentação do novo presidente, informação de contexto sem efeito claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNck1oNXlwSDF5QkkwZTY5cXdxRldCQzA3bTJPYjREYmJvZUxqa0U3NmdSMzNTWGxBbDNraHdEQnJ5bERJYTl0OTNCQTkydHBRcXlpbE9oZ2o3bVVMSTJYSFQyM0x6QU5ZdGc0MVRrRENJaF9OR2V5a3hKTmt3dGFxSWctcm92YXFCNktzNDJQSXY4T2JhbGZwRkpkbGpBTlljaG9nUVNQd1U1RVF2LTFUN3kzYWZWb0FzNDQ5QkhHMkE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras reinicia processo de venda de três refinarias",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Retomada do processo de venda de refinarias; desinvestimento com efeito ambíguo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMEp4dHZUakdsdVlLcGtLaUtqbGtTb3VyeFJ3ZE9weWkwZmxCclIybjc0RlRBT3hvRnA4YlhhRmVvN2toZW5vZTJGSU1QclJFQV9JMURRSjhsYUl3RDhmX0pMaG1DWGhrMk5yaXNyVE5PNXdxeTlNT3U1SFdiZ29zNXFPMkV0ZV9BN0J3Q2ZoWUU0YUVNQjlYVjlaX2lOYTdheWQ5bUJCS0JvRkxrZklFYktHMA?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa hoje: Petrobras ON (PETR3), Petrobras PN (PETR4) e 3R Petroleum (RRRP3) são destaques positivos hoje",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Wrap-up de mercado com múltiplos tickers citando PETR4 entre destaques positivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSVlOMXo0NjRRcU13Tl9USGJzRWI5cDJWdGRCN3d6UFBNd2dBQW04QTRDcWpyRFlndTd5MmVmSUd3dnJJQzhveDJ6U05PSnNGQVdDYURDSXJMdlY4NVlUaUs2ODNabWd3LXVzdjhla3dWdXFadlNnZGxLTWxvX1hQeU4tM01QLWFBaFJleC16R0tiTHR6Nmc00gGcAUFVX3lxTE05aXRGOHZSR3NKZENuT0xxNWNiVHV0Zi1Idkcza2FlY2pYNEZJaHRGWXVNY3FzOHkybW5sYlFvNUl6aFMzRFVpMFRmM2pwcmwzVm8yR0JwdnhzdnNfZURLZFI4b2EzOE5HOUNCdHJpZHl5a1ZidmJ5d1BtZEJQZENYQWNEbXNNX1JqMkEyVEF6Wm4yR2hjQ1BoRTdUbA?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras aprova Caio Mário Paes de Andrade como conselheiro e CEO",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Aprovação de novo CEO e conselheiro, sem efeito econômico claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZG81WHhFaEkwNUUzbmhldngtWk5CSl9QTmRoNXd6eGFQZ3BRM1dEcml6OUZDZVhJMDgxS0tBaWUtSkZuUmtHTmJhcE9BbXFnOU0tb2dpNXNlV2IycTB4dzFMc1FKelA5S0dvMV9GWnY2OHZQUW5pMm04eW1EWmxGWUdlUWZLSVI1NUFNeE5kTVk5YUtERlhRWHhfZ0ZwaGx1Ml9vLTh6N0tfMGR3YWRF?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-06-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras reabre processo de venda de três refinarias",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Reabertura do processo de venda de refinarias, com efeito ambíguo para o acionista.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMnIxcXlOd21pVlNYZjBKY1FlMk9TeTdyX3d1VWVvV0FiMDNubUJXQjBmdllwdHdXUXZHd1prbms4N1Q4U3FWUFBmVFhob0YxRW9mQWlfVEZCUEN0YkE4N25RemYtVWRUdFFqRENBcjE0VWo3bEdwLTlzS1JYelJSbVQyekgyNGctckRnMzZhb1ltZll1X1VXWl91RUNrZU9JSlhmWVlDQW1Yc2hFTEUybV9kRi0zQi1qZVHSAcgBQVVfeXFMTTZjSzY2Y0ctZkVWZWVoalRGVXhQbUhWS0dBX2tLS3dyV2dya3NCZFhhVlFFeEhkQjBOOEFBWTFiZW9JLUdxZW5ucUhKekI3dVZseDJSQzZlaFdjNGpJbTRSZVF4ZC1ySU54bjNPMUF0YW1fd0dCUFVvdzRpbDl2ZFFRckoxdjFlU0NHaWkwdUdSWE12UDN6UTBXclJGbEs3RmFVWlp4M2NzazZrWHd5bElhTVAxRDVOaU9TdEd6ck9MUS11MG1xQkY?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001721,
+    "calls": 3,
+    "input_tokens": 8756,
+    "output_tokens": 1691
+   },
+   "latency_s": 18.24
+  }
+ }
+}

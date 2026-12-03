@@ -1,0 +1,190 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-04-30",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "PETR4 está em tendência de alta consistente: o preço (22,71) está acima das médias móveis de 20, 50 e 200 dias, e a média de 200 dias (17,21) está bem abaixo, com o preço 31,99% acima dela. O MACD (0,3489) está acima da linha de sinal (0,2357) e o histograma (0,1131) subiu frente a 5 pregões atrás (0,0913), indicando momentum positivo. O RSI de 59,78 ainda não está em sobrecompra, e a ação superou o Ibovespa em 21 dias (4,06%), 63 dias (14,12%) e 126 dias (26,85%). Ponto de atenção: o preço está praticamente no topo de 52 semanas e o volume do último pregão ficou 26,98% abaixo da média de 20 dias, o que sugere algum cuidado com entradas agressivas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2018-04-27",
+      "content": "Preço 22,71 está 31,99% acima da SMA de 200 dias (17,21), confirmando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20 / sma_50",
+      "date": "2018-04-27",
+      "content": "Preço acima da SMA 20 (21,55, +5,39%) e SMA 50 (21,46, +5,82%), alinhamento de alta de curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-04-27",
+      "content": "MACD 0,3489 acima da linha de sinal 0,2357; histograma 0,1131 ante 0,0913 há 5 pregões, momentum positivo em expansão."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-04-27",
+      "content": "RSI(14) em 59,78, zona de força sem sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-04-27",
+      "content": "Retorno relativo ao Ibovespa de +4,06% (21d), +14,12% (63d) e +26,85% (126d), liderança consistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-04-27",
+      "content": "Fechamento 22,71 a 0,96% da máxima de 52 semanas (22,93); volume 26,98% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 938
+   },
+   "latency_s": 5.54
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-04-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Perfil moderado, objetivo equilibrado: o checklist de Graham para a PETR4 (preço de decisão R$ 22,73 em 30/04/2018) fica em 3 de 8 critérios avaliados. Qualidade 0/3 (estabilidade dos lucros falhou com prejuízos em 2014-2017, dividendos ausentes em 2015-2017 e crescimento do LPA negativo), balanço 1/2 (liquidez corrente aprovada, mas dívida de longo prazo de R$ 338.239 milhões acima do limite de R$ 77.042,7 milhões), preço 1/2 (P/VP de 1,25 aprovado, mas P/L não calculável por LPA médio negativo). Pela regra, a venda se aplica porque nenhum critério de preço passa de forma decisiva para o P/L e a qualidade tem no máximo 1 aprovação, embora o P/VP esteja abaixo de 2,0; a condição de venda se confirma pelo lado de qualidade (0/3). O dividend yield de 12 meses é zero e o ROE é negativo, reforçando o diagnóstico. A Selic de 6,5% está no percentil 1% da sua faixa de 10 anos, o que torna o limite de P/L (19,2) mais frouxo, mas isso não compensa o prejuízo recorrente.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "3/7 anos com lucro; prejuízo em 2014, 2015, 2016 e 2017 (critério reprovado, exigido 7/7)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2018-03-15",
+      "content": "2/5 anos com dividendos; sem dividendos em 2015, 2016 e 2017 (reprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida de longo prazo de R$ 338.239 milhões versus limite de R$ 77.042,7 milhões pelo capital de giro (reprovado); current ratio de 1,889 aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-04-30",
+      "content": "P/VP de 1,25 e LPA dos últimos 3 anos negativo (2015: -2,67; 2016: -1,14; 2017: -0,03); dividend yield 12 meses de 0,0; P/L não disponível."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-03-15",
+      "content": "Margem líquida de -0,0016 e ROE de -0,0017; margem EBIT de 0,1331 indica operação ainda geradora de caixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-15",
+      "content": "Fluxo de caixa operacional de R$ 86.467 milhões e FCF de R$ 42.853 milhões, mas conversão de lucro negativa por lucro líquido próximo de zero."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001369,
+    "calls": 2,
+    "input_tokens": 7651,
+    "output_tokens": 1207
+   },
+   "latency_s": 8.35
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-04-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2018-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.6
+  }
+ }
+}

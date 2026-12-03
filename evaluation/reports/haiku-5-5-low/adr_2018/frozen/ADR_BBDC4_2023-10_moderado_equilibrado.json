@@ -1,0 +1,197 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 14,19) está abaixo das médias móveis de 20, 50 e 200 dias, o que mantém a tendência de curto e médio prazo fraca. O MACD mostra cruzamento de alta nos últimos 5 pregões, mas o histograma está pouco positivo e a linha segue abaixo da linha de sinal, e o RSI em 44,29 é neutro. A força relativa contra o Ibovespa é positiva em 21 dias, porém negativa em 63 e 126 dias. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-10-30",
+      "content": "Fechamento 4,13% abaixo da SMA 200 (R$ 14,80), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / close_vs_sma_50",
+      "date": "2023-10-30",
+      "content": "Preço 2,74% abaixo da SMA 50 (R$ 14,59), sem recuperação consistente de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-10-30",
+      "content": "MACD -0,0912 abaixo da linha de sinal -0,1031, com histograma positivo de 0,0119 e cruzamento de alta nos últimos 5 pregões; sinal de melhora ainda incipiente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-10-30",
+      "content": "RSI(14) em 44,29, zona neutra, sem sinal de sobrevenda nem de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-10-30",
+      "content": "Retorno relativo de +2,34% em 21 dias, mas -7,11% em 63 dias e -6,45% em 126 dias frente ao Ibovespa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000806,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 784
+   },
+   "latency_s": 6.06
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os escores de qualidade (0/3), balanço (0/2) e preço (0/2) não podem ser avaliados e a regra de compra não é atendível. Pela leitura apenas da valuation por lucro, o P/L sobre o lucro médio de 3 anos (7,23) está abaixo do limite de 9,8 que a Selic de 12,75% (percentil 0,69 em 10 anos) define, e o dividend yield de 12 meses (7,09%) é atraente para o componente de dividendos. Por outro lado, o lucro por ação caiu de 2,27 em 2021 para 2,06 em 2022, e o último balanço publicado tem 264 dias, o que reduz a confiança. Mantenho 'hold' por falta de critérios avaliáveis, com confiança limitada a 0,4 por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2023-02-09",
+      "content": "Todos os 8 critérios (size, current_ratio, debt, earnings_stability, dividend_record, eps_growth, pe_ratio, pb_ratio) são not_applicable porque é empresa financeira; nenhum critério foi aprovado ou reprovado."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-10-31",
+      "content": "Selic de 0,1275 no percentil 0,69 da faixa de 10 anos; limite de P/L de 9,8 e limite de P/L x P/VP de 19,6. Juros altos tornam o limite de P/L mais exigente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-10-31",
+      "content": "P/L sobre lucro médio de 3 anos de 7,23 (rendimento de lucros de 0,1382), abaixo do limite de 9,8 da Selic atual, o que sugere preço atrativo pela ótica de lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-10-31",
+      "content": "Dividend yield de 12 meses de 0,0709 (7,09%), relevante para o objetivo de dividendos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 1,55 (2020), 2,27 (2021), 2,06 (2022). O lucro caiu 9% em 2022, após alta em 2021, o que indica tendência de lucro não linear."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001435,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1449
+   },
+   "latency_s": 8.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -1.0, mas ele vem de uma única notícia relevante (relevant = 1), publicada hoje. A manchete é uma declaração do CEO sobre o número de processos trabalhistas do Bradesco, um passivo jurídico recorrente, e não se encaixa nas categorias de notícia grave (fraude, contabilidade, perda relevante, corte de dividendos, rebaixamento de crédito, acidente ou intervenção). Pela regra de poucas notícias sem notícia grave, o sinal é hold, com confiança limitada. Não há notícias de dias anteriores, então net_previous é nulo e não há virada de sentimento. Se o PM tratar a manchete como grave, o sinal passaria a sell.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "net_weighted = -1.0; net_today = -1.0; relevant_news = 1; company_negative_today = 1; net_previous = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-10-31",
+      "content": "CEO do Bradesco revela quantos processos trabalhistas o banco tem na Justiça: ‘é absurdo’ (InfoMoney) - sentiment negative, relevance company, weight 1.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 926,
+       "output_tokens": 81
+      },
+      "decision": {
+       "usd": 0.00104,
+       "calls": 2,
+       "input_tokens": 5436,
+       "output_tokens": 992
+      },
+      "total": {
+       "usd": 0.001173,
+       "calls": 3,
+       "input_tokens": 6362,
+       "output_tokens": 1073
+      }
+     },
+     "news_cutoff": "2023-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": -1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-10-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "CEO do Bradesco revela quantos processos trabalhistas o banco tem na Justiça: ‘é absurdo’",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Manchete sobre processos trabalhistas contra o Bradesco, um passivo jurídico que pesa sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSEFCY05yVTdJWmJMcVZxcURicUNlNVF3d0MtMTRTalhqX2dHY1JaaTVUWUthVndCWFhCWmlyMEdRVlhDQ3NiT19wWnJwOURIaGJ3Z21saEFYZ1VXZE5RNE5FRVp2M0RnNF8zNi1nWUpSeW56RnQ5T2pxWjZES2pHMXc2NWc1b0VDSlNxNm5teHF6cWx2SEFrcjUzRmpvSWN1QmcxY3RPSHFNZnBqbnVZd2FLS1ZYSV9yVmdheWpIN3gtbDVKNktISy1VaF_SAdIBQVVfeXFMUHpRTmg0MUdiR3dtcEJzZmlOYzBkVl9oS0JXbFZHdjZqQUJaUGt3NVhMOE1MZmpmVHJXeXoxS2RvY0k0TmlaTll3R3VtQVpGQnpxNGJoeU5LMUNxMGJBQVM0LV9xX1p5SnJzenpfb01xS1BlSWM3bUFuRnc0Um5SRTBnakZTcVNsX0x0aVlSOEFJcUdVZkR2N1BqLXhEdUo5OGFVd3BqM2x0cTdJeHZnVHFXbVlmeFROYUVPYTVJOEhTdExmRVl6bnhqQW5ZdGhwSlFR?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001173,
+    "calls": 3,
+    "input_tokens": 6362,
+    "output_tokens": 1073
+   },
+   "latency_s": 16.23
+  }
+ }
+}

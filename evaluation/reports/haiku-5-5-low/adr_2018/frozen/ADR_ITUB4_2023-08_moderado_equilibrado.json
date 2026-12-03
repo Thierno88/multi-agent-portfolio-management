@@ -1,0 +1,223 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (27,67) está acima das SMAs 20 e 200 e ligeiramente abaixo da SMA 50 (27,45 vs. 28,13 na SMA 50), o que indica tendência de médio prazo neutra a levemente positiva. O MACD cruzou para cima nos últimos 5 pregões e o histograma virou positivo, sinal de melhora de momentum, mas o RSI em 50,07 está neutro. A ação está 11,6% abaixo da máxima de 52 semanas e teve retorno negativo de 3,6% em 21 dias, com desempenho relativo ao Ibovespa negativo em todos os horizontes (21d, 63d e 126d). Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-08-30",
+      "content": "Fechamento de 27,67 está 0,82% acima da SMA 20 (27,45), 1,63% abaixo da SMA 50 (28,13) e 5,38% acima da SMA 200 (26,26): tendência mista de curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-08-30",
+      "content": "MACD -0,1406 acima da linha de sinal -0,2426 com histograma em 0,1019 (era -0,0208 há 5 pregões) e cruzamento altista recente: melhora de momentum, ainda em terreno negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-08-30",
+      "content": "RSI(14) em 50,07, zona neutra sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-08-30",
+      "content": "Desempenho relativo negativo: -0,56% em 21d, -2,67% em 63d e -1,92% em 126d frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-08-30",
+      "content": "Fechamento 27,67, 11,57% abaixo da máxima de 52 semanas (31,29); volume 39% abaixo da média de 20 pregões, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000853,
+    "calls": 2,
+    "input_tokens": 4140,
+    "output_tokens": 878
+   },
+   "latency_s": 5.5
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable, com pontuação de qualidade, balanço e preço todas em n/a), então a análise se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre o LPA médio de 3 anos é 10,73, acima do limite de 9,4 que a Selic de 13,25% (percentil 74 em 10 anos) impõe, portanto o critério de preço não é atendido com folga. Por outro lado, o LPA cresceu de 1,93 (2020) para 3,03 (2022) e o dividend yield de 12 meses é 4,45%, o que sustenta a parte de dividendos e crescimento do objetivo. Como a regra de compra exige P/L dentro do limite, e não há colapso de lucros que justifique venda, a recomendação é manter. O balanço de 2022 tem 205 dias de defasagem, o que também reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-08-31",
+      "content": "Selic 13,25%, percentil 74 da faixa de 10 anos (mín 2%, máx 14,25%); limite de P/L 9,4 e limite P/L x P/VP 18,9. Juros altos tornam o limite de P/L mais rígido."
+     },
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-08-31",
+      "content": "Todos os 8 critérios são not_applicable por ser empresa financeira; nenhum critério pôde ser avaliado pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-08-31",
+      "content": "P/L sobre LPA médio de 3 anos = 10,73 (rendimento de lucros 9,32%), acima do limite de 9,4 imposto pela Selic atual."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA 2020 = 1,93; 2021 = 2,74; 2022 = 3,03. Tendência de crescimento consistente dos lucros, publicada no balanço de 2022."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-08-31",
+      "content": "Dividend yield de 12 meses de 4,45% sobre o preço de decisão de R$ 27,55, que sustenta a componente de renda do objetivo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001407,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1391
+   },
+   "latency_s": 9.18
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,13, abaixo do limiar de 0,25 para compra, e não há sinal de venda: não há notícia negativa de empresa hoje nem net <= -0,25. Hoje há apenas 1 notícia relevante, neutra (reestruturação da área de renda fixa para captação), com net_today de 0,0; no dia anterior, net_previous foi 1,0 por uma notícia positiva de mercado sobre expectativa de mudança em JCP, o que representa uma virada de sentimento (shift de -1,0) para neutro hoje. São apenas 2 notícias relevantes no total, sendo a positiva de setor (peso 0,5 ajustado para 0,15 por ter 2 dias), então o sinal é fraco e a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-08-31",
+      "content": "Itaú renova área de renda fixa para captar com juros em queda — neutral, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-08-29",
+      "content": "Ações de Itaú e Bradesco saltam com expectativa de mudança em JCP — positive, market, peso 0.15"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "net_weighted = 0.13"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "net_today = 0.0; net_previous = 1.0; shift_today_vs_previous = -1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "relevant_news = 2; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000177,
+       "calls": 1,
+       "input_tokens": 965,
+       "output_tokens": 161
+      },
+      "decision": {
+       "usd": 0.000916,
+       "calls": 2,
+       "input_tokens": 5608,
+       "output_tokens": 710
+      },
+      "total": {
+       "usd": 0.001093,
+       "calls": 3,
+       "input_tokens": 6573,
+       "output_tokens": 871
+      }
+     },
+     "news_cutoff": "2023-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.13,
+      "net_today": 0.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú renova área de renda fixa para captar com juros em queda",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre reestruturação interna de uma área do Itaú para captação, sem efeito claro de valor evidente na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMHpHMGJwOE4tUS13R3lFREs4c3MtUUhJcTNfTC16SmxZUnN4OFlaYUZUQkxDanFmWk5TZG9MRjItLWxkTVZBWWFhY0FUUW5weHR1MEZSRVRmUVdnbHM1UjMyUzBtZG11d041aDVOSVNBSDFRMlZYMmNmZjFEMzkweWVOMHpXNWxEdXkyc0JzbE1aaHc4NzE0b19GdThYUHdyaVRqWXlyNlpzNnpuSzBLa2I5eV92dGJRY0l30gHKAUFVX3lxTE9yMkw4N3pTOWZ1RkNBRnVNZUo1OG0xbGFFckxTYlE4OVRmMUZkVUgzNHZOTzg2aDZ2bzR1aGI4clpudHFZR2dFZ19TLVVNa0FyRU5fTXFZX2Z4SWtLRWtRRjNva3BUWVdsYUZlcWpGMmVZbFBJYVp4dzUyS01LaXJkVWZVTWlwV05XVWpmWDFxM2IwNHR2ZDRfeGhXcGJNVlV0dkxjbmNvMmtaRFYxXzMyRFpBNGxGbU5US3poVERSSi15V1JBZHp5eVE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-29T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Ações de Itaú e Bradesco saltam com expectativa de mudança em JCP",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Menciona Itaú e Bradesco juntos sobre expectativa de mudança em JCP, um tema setorial que pode beneficiar os bancos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbnRIVnFNQ1JIS19uSEVndTZBc1ZPdUtlUE9MMUdKRFVFS3ZLZmtXaWlJaUFoOFdCeGs0Nm0ya3gxM0pVaXlhSjBSMWpOTkZpYWoyV1hmLWdYMTMycV95a0xJeXNIQnR5ZHp0MEhSbllIZ0h3ZXNXa2pzb1lycVFHanJHV3pfTFZKX1FxUEgtb1VuMVpyTUhoRGs2VVFlLUw1Nkxn0gGoAUFVX3lxTE5ZUU96RkhJZ2pUdjdtaUl1VFF2dHVlaVZjSUt6djdOR3lvLWdIME5HdGhUektvQWM1T2o0R1lza1cyWFJCQU0tZk5mcC1fajRpN3ltMEpnZXU5bDNGQ2ZzTFhXLWljbFdjVkJtMDFlbmxaWjF4MGtjcFJaQnE0NWZsWDJsSWtZYWxuZ3JFMWdEUTNyNmE5T0JEYU9XLVlpeWJmdERLRDdaXw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001093,
+    "calls": 3,
+    "input_tokens": 6573,
+    "output_tokens": 871
+   },
+   "latency_s": 17.24
+  }
+ }
+}

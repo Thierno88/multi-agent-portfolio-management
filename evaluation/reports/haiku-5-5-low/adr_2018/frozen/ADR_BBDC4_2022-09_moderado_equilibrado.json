@@ -1,0 +1,197 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "BBDC4 está acima das médias móveis de 20, 50 e 200 sessões (distâncias de 1,1%, 4,0% e 4,6%), o que sustenta uma tendência de alta de médio prazo. Porém, o MACD apresentou cruzamento de baixa nos últimos 5 pregões e o histograma caiu de 0,0685 para -0,0257, sinalizando perda de momentum de curto prazo. O RSI em 55,02 está em zona neutra, sem sobrecompra. O preço está 5,9% abaixo da máxima de 52 semanas e a força relativa frente ao Ibovespa é positiva nos períodos de 21, 63 e 126 dias, mas os sinais conflitantes justificam manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-09-29",
+      "content": "Preço de fechamento 4,56% acima da SMA 200 (18,92), indicando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-09-29",
+      "content": "MACD 0,214 abaixo da linha de sinal 0,2397, com cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,0685 para -0,0257, perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-09-29",
+      "content": "RSI(14) em 55,02, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2022-09-29",
+      "content": "Fechamento 5,89% abaixo da máxima de 52 semanas (21,02), com 22,25% acima da mínima de 52 semanas."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-09-29",
+      "content": "Força relativa vs. Ibovespa positiva: +4,2% em 21 dias, +5,34% em 63 dias e +8,2% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.returns.5d",
+      "date": "2022-09-29",
+      "content": "Retorno de 5 dias de -3,51%, indicando recuo recente após a alta de 63 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000864,
+    "calls": 2,
+    "input_tokens": 4148,
+    "output_tokens": 899
+   },
+   "latency_s": 6.65
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como o Bradesco é instituição financeira, todos os critérios do checklist de Graham são não aplicáveis (quality, balance e price sem avaliação), então a decisão se apoia apenas em valuation por EPS, dividendos e tendência de lucros. O P/L sobre o lucro médio de 3 anos é 10.03, acima do limite de 9.1 imposto pela Selic de 13.75%, que está no percentil 87 da sua faixa de 10 anos e torna o limite mais rígido. O dividend yield de 12 meses é 3.19%, e o lucro por ação se recuperou para 2.27 em 2021, após a queda para 1.55 em 2020. Esse conjunto de sinais mistos, com preço não barato pelo critério de Selic e recuperação de lucros ainda sem histórico longo, sustenta a posição de manutenção, com confiança limitada pela natureza financeira da empresa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2022-09-30",
+      "content": "Todos os 8 critérios são not_applicable por ser empresa financeira; grupos quality, balance e price sem nenhum critério avaliável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-09-30",
+      "content": "Selic 13.75%, percentil 87 da faixa de 10 anos; pe_limit 9.1 e pe_times_pb_limit 18.2, limites mais rígidos em juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-08",
+      "content": "P/L sobre lucro médio de 3 anos de 10.03 (earnings yield 9.97%) no preço de decisão de 19.66; acima do limite de 9.1 da Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA: 2.06 (2019), 1.55 (2020), 2.27 (2021); recuperação em 2021 após queda em 2020."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-09-30",
+      "content": "Dividend yield de 12 meses de 3.19%, rendimento moderado para o perfil de dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001315,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1209
+   },
+   "latency_s": 8.7
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-09-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 924,
+       "output_tokens": 86
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 924,
+       "output_tokens": 86
+      }
+     },
+     "news_cutoff": "2022-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Deputado Douglas Garcia é alvo de cobrança do Bradesco por dívida de R$ 184 mil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Bradesco aparece apenas como credor em uma cobrança envolvendo um deputado, sem impacto relevante para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORGdRTlRJZmZ0S2I4dnBpa08tRUVybjVxUDRUQlQzV2ZOU29hU1FlZTBUMXZFY3FXOThIVjF1UVBUdkNva3Q4ZzJzYVJ0M2FGLXFWOVlCQjFjc2hTMVpEUTNXN3V3VGNVZHBJb0JuVFJRbDFLQ1U4enR0ZnJrVmN2elJZbWtCdVh1UEZlNnpxOFV5NkpyQzRPVDdieGZKLWZJempaOEgwMDY4X1A2SE9KQ0pDb1p3cFJlRElJQWpFejlrQ1RteEN6eDdwdTEwOHNfSjE0QnFlSEvSAecBQVVfeXFMT1R3T3dBUllXdm1UQ3hCejAxWmY1dXE2ZUdJaHl6LV90M0daVXlQUGxjYmszTll1TUdNLWVRRGZLWWhUOG1UbDFJTUdrV0hpbmVtVHZyQ1dxcmpaNktETnFJV1NWTkd6Nm1obUQwMWtZZUhuT3lVVXpzU25CYmREMnRjd2JfSElKRUtodUpPSzBDUFFFRVd5MFlTaWIyZFJrSVRXTmIzWFQ0TXZNUVpOa1RxcmZlMDdKMFhYbUJxMFd2N2diam9ZZ05nTTVNUURBa1hGZS1tVmNxa01iMzZkaFdRWUhDSy1F?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000135,
+    "calls": 1,
+    "input_tokens": 924,
+    "output_tokens": 86
+   },
+   "latency_s": 10.08
+  }
+ }
+}

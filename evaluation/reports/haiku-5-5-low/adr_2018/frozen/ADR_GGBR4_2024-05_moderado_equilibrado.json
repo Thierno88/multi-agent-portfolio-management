@@ -1,0 +1,212 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 18,24) está abaixo das médias móveis de 20, 50 e 200 dias (-4,6%, -3,2% e -4,2%), indicando tendência de curto e médio prazo enfraquecida. O MACD está abaixo da linha de sinal com histograma negativo e ampliando-se (-0,1452 frente a -0,0833 há 5 pregões), e o RSI em 40,4 está em campo neutro-fraco, sem sobrevenda. O preço está 25,5% abaixo da máxima de 52 semanas e acima da mínima em apenas 6,7%, com volume 26,5% abaixo da média de 20 dias, o que sugere falta de convicção compradora. A força relativa frente ao Ibovespa ainda é positiva nos prazos de 21 e 63 dias, o que atenua o viés de venda; por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Close 18,24 abaixo da SMA20 (19,12, -4,61%), SMA50 (18,85, -3,24%) e SMA200 (19,05, -4,23%): preço abaixo de todas as médias, viés de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,1148 abaixo da linha de sinal 0,0305; histograma -0,1452 vs -0,0833 cinco pregões atrás, com aprofundamento do momentum negativo e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 40,4: zona neutro-fraca, sem sinal de sobrevenda que sustentaria recuperação imediata."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-05-29",
+      "content": "Preço 25,45% abaixo da máxima 52 semanas (24,47) e 6,67% acima da mínima (17,10); volume 26,5% abaixo da média 20d, sem confirmação de volume nas quedas recentes."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Força relativa vs. Ibovespa: +1,71% em 21 dias e +7,29% em 63 dias, porém +0,32% em 126 dias, indicando desempenho recente melhor que o índice mas com perda de tendência de médio prazo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4148,
+    "output_tokens": 968
+   },
+   "latency_s": 8.04
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-05-31",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham regra a compra: P/L de 3,38 (limite 11,90 com Selic em 10,50%) passa, P/VP de 0,78 passa, e os grupos de preço (2/2), balanço (2/2) e qualidade (2/3) atendem ao critério. A qualidade cai por falha na estabilidade de lucros (prejuízo em 2017), mas o histórico de dividendos (5/5) e o crescimento do LPA (8,88) passam. Há ressalva importante: o lucro líquido caiu 34,3% e a receita caiu 16,4% no último exercício, com LPA de 7,21 (2021) para 3,58 (2023), então o P/L baixo reflete parte de lucros em queda cíclica e não apenas desconto. O dividend yield de 6,12% favorece o lado de renda do objetivo. A confiança é moderada por essa deterioração recente e pelo arquivo com 101 dias desde a publicação.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-05-31",
+      "content": "P/L sobre média de 3 anos do LPA = 3,38, abaixo do limite de 11,90 (1,25 / Selic de 10,50%, percentil 47% da Selic em 10 anos); critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-05-31",
+      "content": "P/VP = 0,78 (limite 2,0) e P/L x P/VP = 2,6 (limite 23,8); critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-20",
+      "content": "Lucro positivo em 6 de 7 exercícios; falha por prejuízo em 2017. Critério reprovado, único ponto fraco de qualidade."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2024-02-20",
+      "content": "Dividendos pagos em 5 de 5 anos; critério aprovado, favorece o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-20",
+      "content": "Receita com variação de -16,38% no ano e lucro líquido com variação de -34,34%; receita CAGR de 3 anos de 16,3%. Sinal de deterioração cíclica recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2024-02-20",
+      "content": "Índice de liquidez corrente de 2,59, dívida líquida / EBITDA de 0,41 e dívida líquida / patrimônio de 0,11; balanço sólido."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001454,
+    "calls": 2,
+    "input_tokens": 7610,
+    "output_tokens": 1386
+   },
+   "latency_s": 9.38
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas ele se apoia em uma única notícia relevante, publicada há 2 dias (peso 0.3), e não há nenhuma notícia relevante hoje (net_today nulo). Pela regra, com menos de 2 notícias relevantes e sem notícia séria de empresa, o sinal é hold com confiança baixa. Não há notícia negativa de empresa hoje, então não há gatilho de venda. A única notícia é positiva: a Gerdau reafirmou seu plano de investimentos e a otimização da operação no Brasil. Como não há sinal de virada no dia, a leitura de sentimento é fraca.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-05-29",
+      "content": "Gerdau reafirma plano de investimentos e otimização de sua operação no Brasil (Exame) - positive, company, peso 0.3, 2 dias atrás"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "relevant_news = 1; relevant_today = 0; relevant_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "net_weighted = 1.0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "company_negative_today = 0; company_negative_previous = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 911,
+       "output_tokens": 90
+      },
+      "decision": {
+       "usd": 0.000903,
+       "calls": 2,
+       "input_tokens": 5430,
+       "output_tokens": 720
+      },
+      "total": {
+       "usd": 0.001039,
+       "calls": 3,
+       "input_tokens": 6341,
+       "output_tokens": 810
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Gerdau reafirma plano de investimentos e otimização de sua operação no Brasil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Reafirmação de plano de investimentos e otimização operacional da própria Gerdau tende a ser vista como sinal positivo de gestão e crescimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYTZTelJ4ZmgxbXIxTnNqRkFvamw0QTh2alZXNko1Z3hsR0pZcG5fdzV2cGt0cEJTRVNGVHlZc3pFVVNhMzVtRXRoVnJOenVvcVJwdEdscjBMN0dQcjlGOUJuZTlNY2tTTlZRVG1SNXJWSHU1ejMyNTNIZkpkd2QteGc4QzFsWllh?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001039,
+    "calls": 3,
+    "input_tokens": 6341,
+    "output_tokens": 810
+   },
+   "latency_s": 13.59
+  }
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-07-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 19,89 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 7,67%, 11,07% e 5,95%), o que indica tendência de alta de curto e médio prazo. O MACD (0,6095) está acima da linha de sinal (0,3868) e o histograma é positivo, embora tenha recuado de 0,2907 para 0,2227 nos últimos 5 pregões, sinal de desaceleração do momentum. O RSI de 64,35 está em zona de força sem sobrecompra extrema. A força relativa de 21 dias contra o Ibovespa é de 7,96%, mas em 63 dias é negativa (-5,28%), e o volume do último pregão ficou 31,1% abaixo da média de 20 dias, o que sugere cautela. Conjunto favorável, porém com sinais mistos, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2018-07-30",
+      "content": "Fechamento de R$ 19,89 com 5,95% acima da SMA 200 (R$ 18,77), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-07-30",
+      "content": "MACD 0,6095 acima da linha de sinal 0,3868; histograma 0,2227, abaixo de 0,2907 de 5 pregões atrás, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-07-30",
+      "content": "RSI(14) de 64,35, em zona de força sem sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-07-30",
+      "content": "Retorno relativo ao Ibovespa de +7,96% em 21 dias, mas -5,28% em 63 dias, mostrando liderança recente sem consistência de prazo maior."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2018-07-30",
+      "content": "Volume de 37,05 milhões no último pregão, 31,1% abaixo da média de 20 dias (53,78 milhões), sinal de participação enfraquecida."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 892
+   },
+   "latency_s": 6.74
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-07-31",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova a PETR4 na maioria dos critérios: qualidade 0/3 (prejuízo em 2014-2017, sem dividendos em 2015-2017 e crescimento de LPA negativo), equilíbrio 1/2 (capital de giro passa, mas dívida de longo prazo de R$ 338.239 milhões excede o limite de R$ 77.042,7 milhões) e preço 1/2 (P/VP de 1,08 passa, mas o P/L não existe por causa do LPA médio negativo). Com qualidade de 0/3 e preço sem P/L, a regra de venda se aplica. O fluxo de caixa operacional (R$ 86.467 milhões) e a margem EBIT de 0,1331 mostram geração operacional relevante, mas o lucro líquido de -0,0016 de margem e o ROE negativo indicam que isso ainda não chega ao acionista. A análise usa a demonstração publicada em 15/03/2018, com 138 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "3/7 anos com lucro; prejuízo em 2014, 2015, 2016 e 2017, falha no critério de estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2018-03-15",
+      "content": "2/5 anos com dividendos; sem dividendos em 2015, 2016 e 2017. Retorno de dividendos 12 meses de 0,0025 (0,25%), insuficiente para o objetivo de renda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-03-15",
+      "content": "Média do LPA de 2 anos caiu de 2,08 (2011-2012) para -0,58 (2016-2017), variação de -1,2806 frente ao mínimo de 0,20."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida de longo prazo de R$ 338.239 milhões contra limite de R$ 77.042,7 milhões pelo capital de giro; reprovado. Capital de giro e current ratio de 1,889 passam (limite 1,75)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-07-31",
+      "content": "P/L não calculado porque o LPA médio de 3 anos é negativo; limite de P/L pela Selic (6,5%, percentil 4% em 10 anos) é 19,2. Selic baixa torna o limite mais frouxo, mas não há lucro para avaliar."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-15",
+      "content": "Fluxo de caixa operacional de R$ 86.467 milhões, FCF de R$ 42.853 milhões, mas lucro líquido de R$ -446 milhões e conversão de caixa negativa, indicando que o caixa operacional não chega ao lucro contábil."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001376,
+    "calls": 2,
+    "input_tokens": 7652,
+    "output_tokens": 1221
+   },
+   "latency_s": 7.67
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-07-31",
+    "signal": "sell",
+    "confidence": 0.62,
+    "rationale": "O net_weighted ficou em -0.429, abaixo do limiar de -0.25 da regra de venda. As notícias de hoje são majoritariamente negativas: net_today de -0.667, com 2 notícias negativas de empresa hoje, contra net_previous de +1.0 no dia anterior, portanto houve virada de sentido no dia. A manchete mais grave é a revelação de que a Odebrecht recebeu R$ 5,3 bilhões da Petrobras mesmo estando na lista suja, o que aumenta o risco de corrupção e jurídico, e se encaixa também na condição de notícia negativa grave de hoje. Há 4 notícias relevantes (3 hoje), cada uma de fonte única, e a parada de Mexilhão é negativa mas leve; a confiança é moderada e não alta porque a cobertura é pequena.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-07-31",
+      "content": "net_weighted = -0.429"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-07-31",
+      "content": "net_today = -0.667; net_previous = 1.0; shift_today_vs_previous = -1.667 (virada de sentido)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2018-07-31",
+      "content": "Mesmo em lista suja, Odebrecht recebeu R$ 5,3 bilhões da Petrobras (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2018-07-31",
+      "content": "Petrobras vai manter parada programada de Mexilhão (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-07-31",
+      "content": "Petrobras diz que parada em plataforma será compensada por importação de gás (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2018-07-30",
+      "content": "Lava Jato recupera um terço do rombo máximo estimado na Petrobras (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000238,
+       "calls": 1,
+       "input_tokens": 1067,
+       "output_tokens": 262
+      },
+      "decision": {
+       "usd": 0.001091,
+       "calls": 2,
+       "input_tokens": 5929,
+       "output_tokens": 997
+      },
+      "total": {
+       "usd": 0.001329,
+       "calls": 3,
+       "input_tokens": 6996,
+       "output_tokens": 1259
+      }
+     },
+     "news_cutoff": "2018-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.429,
+      "net_today": -0.667,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -1.667,
+      "relevant_news": 4,
+      "relevant_today": 3,
+      "relevant_previous": 1,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-07-31T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Petrobras diz que parada em plataforma será compensada por importação de gás",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Operational update on a platform stoppage with a compensating gas import plan; mitigates impact, so neutral.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOajVVMmFRb2c5M1lnNnpwaTZoQkROMnhqWk5ZNTF0NXZrOFNlYk1wYzF1U0xiU3NyVHl1RkdoZzVCdzVJZHhwemNwcWZMcWppZnRlVFJ5bWNLY1JNWHN6eGJIY2lJTGQyRzZiOG1CZ0NtREtGd294Umx6TWtOV1dvUWZJX21VckdJdF9qYVY2X0VmMExWUW90LWRDOEswU1ZsN19UTnFjUmlqMEpKMDRKYzhDdHplZjgzMDZsNFBR0gHDAUFVX3lxTE5JeWVETTNVZWQwYTNTbEN1cVE0OVY5SDcwT3VfWV84RDNKSGlqZlhUMmh3ejNzTXJBSk5xckhUSjduY041bXhjYWI0VE5CTEdBa0xfVnhWM0hwblRDUzFDRmRFOWlXYXRHbmYzd2J0Y2ZuU1VTTGJ0NzRybXhHbEQyVkR6bUhNT0dqNV92Z2ZSQ3g1Uk1HTU9teWhiRGhnS1U5TE40VEJzMHR4T2pmUlBTWENWTmpmM1FxTklmNUNGb3BFVQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-07-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vai manter parada programada de Mexilhão",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Planned shutdown of the Mexilhão platform keeps production offline, a mild negative for output.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTFdaNll6aVl0RFN6bVY3dU5tWU5Jc2FHbUhfa2JYYU9wSHpkbXRYNVppcUlibkpwS2dOYkFpYk1xTE5LOWZZcDhIanVCWnZITnQ1QnBVQ3FmYXFyNzNPbkNsVDdCRjlpRFM0a2ljX0c3RXktencwYWhwZHJJM3pvS1FwODZPODdnVXJKaURiT3NWNjNnV29zTtIBpwFBVV95cUxQc0FqdERneVNJMWdndzU5SjFOb1BTU2k4U09UYWhsRG9GdGZjYnMzVmRVQ3dDWUY3WWdYZHpmcmdPQW5nZDg1MzdvTngzY0YxVnM0UXdqUS1kSkxadFlRamxHblpSYTJUQ044REU0TUloM0lTcHVPR1JWLTlWelRWMklVOUtJbXFHQjdpY3ZPQ2lKcFkyX1BLMWxQVVRZdldobW5zUlhiNA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-07-31T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Mesmo em lista suja, Odebrecht recebeu R$ 5,3 bilhões da Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Revelation of large payments to Odebrecht tied to a dirty list raises corruption and legal risk for Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSVJ5a0N4WlJNbzVpNmRmVUpqRXVtYzRZMkRocERSeXh6X1AwQ1BqelJTd2dCU1pHZE80VEFGRjFuUzJKSzlMdW5yRkN3d1NJTnpONWFGMmxhZ1E5WnpWUkpiTzI1QkswbFpRU0h5TTlyZm5CSjhpeE5PWnVFZ0g1NUZacjhINE5DSHAxTGpRNW1GbUNHX3VMNkJsWktkM3Jza2hGOEhYVjJuU0R6X3pqQmktSkZ6d9IBuwFBVV95cUxOWHprSHRNaHd2WllnUEJscmVieU9wVHQ3WlRVT2ZDVmFTWUVrR3M5Wks3RnFZMEJNaDlQS0hzYjNKajU2bWpDR2s2ZnVIQm9WUmJ2eEZ3UGdxbjJjcGE4ZW1WcFV1dDMtVWlwdndLS3YwclY1b25HN3ZXSUg1OUNNWEVGeTNmdC1DUjdYZlJJa0ZVOEF0NXhPUGlPSTVhZmxURTdZMGRHUU1aZDJiZjNBcHVDdGxybExzQnow?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-07-30T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Lava Jato recupera um terço do rombo máximo estimado na Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lava Jato recovering a third of the estimated maximum loss reduces the company's exposure to the scandal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOamstWGNza0htY3BqTF9UaGtsZHdudHpCSGJFVjJOV1hkTGVQNzNXRXFyUHBuRFFMbXU0TEZnSFVFSXNQX201bkZGTU04UXlzX3hrSTFmZU1qelh2eWJiUlZieDZpR1dvNXphZTFDbkk2UnZhbXNmdUI0aGx4TzdQNzhkbUU3YUVMWnotWm02NURKUVJSY2ZYdEs4bDhCNnBDaUIxZEc4b1p2SFBiRnJaNkw5TV84Z9IBuwFBVV95cUxPX1RzSl9iNDREckFaaFp6aWYzTnd4VmlROUZjM1paR2FOZHVMXzhPUUFkVVdnRHhKYjVCZGxId2RSZGpIdWpENFNPTS1sX2dKSmduME4yTlNvdmptb0xvdUViaXo2cDFkQXJicng2RFRRNVpDTGE0QVZCbVZudjB5bFpCS1RiVUZqYXY2RXhyaVYwNTNZb0pKLWdETmRBVG1ZNXNoQlp5cXJpOWR1NXhmTlNFYmJrSGNKaE9Z?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001329,
+    "calls": 3,
+    "input_tokens": 6996,
+    "output_tokens": 1259
+   },
+   "latency_s": 18.61
+  }
+ }
+}

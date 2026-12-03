@@ -144,6 +144,9 @@ Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG hist
   corretora nos 12 meses anteriores, ≥ 2 corretoras). Só 11 empresas valem a pena (VALE3,
   PETR4, UGPA3, ABEV3, TIMS3, ITUB4, BBDC4, VIVT3, SANB11, GGBR4, CSAN3). Regras, cobertura e
   limitações em `docs/avaliacao.md` ("Estratégia em estudo: gabarito pelos ADRs").
+  Base versionada `dataset/adr_ratings.db`, atualizada por `python scripts/update_adr_ratings.py`
+  (grava só eventos novos; evento gravado nunca muda). O `events.json` do teste `adr_2anos`
+  continua congelado como o gabarito exato daquela rodada.
 
 ## Universo investível
 - IBrX-50 aproximado: **top 50 por volume financeiro médio nos 12 meses anteriores**,

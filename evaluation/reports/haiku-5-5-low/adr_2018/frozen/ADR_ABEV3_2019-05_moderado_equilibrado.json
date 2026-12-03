@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (17,43) está praticamente sobre as médias de 20, 50 e 200 dias (distâncias de 1,3%, 0,9% e 0,2%), o que indica tendência lateral e sem direção definida. O MACD cruzou para cima nos últimos 5 pregões e o histograma virou positivo (0,0445), sinal de melhora de momentum, com RSI em 53,51 (zona neutra). Em contrapartida, a ação está 5,6% abaixo de 21 dias e com desempenho relativo negativo frente ao Ibovespa em todos os horizontes (21d: -6,78%; 63d: -5,58%; 126d: -5,77%), e o volume do dia ficou 40,7% abaixo da média de 20 pregões. Sinais mistos levam a recomendação de manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-05-30",
+      "content": "Close 17,43 vs SMA20 17,22 (+1,25%), SMA50 17,28 (+0,86%), SMA200 17,40 (+0,18%): preço preso em torno das médias, tendência lateral."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-05-30",
+      "content": "MACD -0,059, sinal -0,1035, histograma 0,0445 vs -0,0414 há 5 dias; cruzamento altista recente, mas MACD ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-05-30",
+      "content": "RSI(14) = 53,51, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-05-30",
+      "content": "Retorno relativo vs Ibovespa: 21d -6,78%, 63d -5,58%, 126d -5,77%; desempenho persistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-05-30",
+      "content": "Volume 14,05 mi vs média 20d 23,70 mi (-40,7%); preço 14,8% abaixo da máxima de 52 semanas (20,45) e 19,9% acima da mínima (14,54)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000861,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 894
+   },
+   "latency_s": 6.79
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a AMBEV passa nos critérios de qualidade (3/3: lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 50%), mas falha em balanço (0/2: capital de giro 1,02 contra mínimo de 1,75 e dívida de longo prazo acima do limite) e em preço (0/2: P/L de 26,5 contra limite de 19,2 com Selic de 6,5%, e P/VP de 4,76). Pela regra, a compra exige P/L aprovado e ao menos um critério de preço aprovado, o que não ocorre; a venda também não se aplica porque a qualidade tem 3 aprovações e a estabilidade de lucros passa. O balanço líquido é de caixa líquido e o fluxo de caixa livre (R$ 14.340 milhões) supera o lucro líquido, o que sustenta a qualidade do negócio, mas o preço já incorpora essa qualidade. Como o balanço usa dados de 2018 publicados há 92 dias, a leitura é adequada para o horizonte de 6 a 12 meses.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-05-31",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; 4 de 8 critérios aprovados. Sem critérios de dados insuficientes."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-05-31",
+      "content": "P/L sobre média de 3 anos de 26,48 contra limite de 19,23 (Selic 6,5%, no mínimo de 10 anos). Reprova, mesmo com juros baixos que afrouxam o limite."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-05-31",
+      "content": "P/VP de 4,76 contra limite de 2,0; P/L x P/VP de 126,0 contra limite de 38,5. Reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-12-31",
+      "content": "Liquidez corrente de 1,02 contra mínimo de 1,75. Reprova."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de R$ 14.340,2 milhões contra lucro líquido de R$ 11.024,7 milhões (conversão de caixa 1,62); ROE de 20,89%; dívida líquida negativa de R$ 9.054,1 milhões."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-05-31",
+      "content": "Dividend yield de 12 meses de 2,76%; crescimento de receita de 4,87% no ano e CAGR de 3 anos de 2,44%, o que indica crescimento moderado para o objetivo equilibrado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001505,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1491
+   },
+   "latency_s": 8.29
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante no período, sem nenhuma notícia de empresa hoje (relevant_today = 0). A única notícia é neutra: o Cade deferiu intervenção na negociação entre Ambev e Red Bull, sem efeito claro sobre o lucro. Não há notícia negativa séria da empresa hoje e o volume de notícias é insuficiente para leitura de sentimento, então a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-05-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-05-29",
+      "content": "Cade defere intervenção em negociação entre Ambev e Red Bull (neutral, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000139,
+       "calls": 1,
+       "input_tokens": 917,
+       "output_tokens": 94
+      },
+      "decision": {
+       "usd": 0.000766,
+       "calls": 2,
+       "input_tokens": 5441,
+       "output_tokens": 444
+      },
+      "total": {
+       "usd": 0.000905,
+       "calls": 3,
+       "input_tokens": 6358,
+       "output_tokens": 538
+      }
+     },
+     "news_cutoff": "2019-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-05-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Cade defere intervenção em negociação entre Ambev e Red Bull",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Cade (antitruste) aprova intervenção em negociação envolvendo a Ambev, notícia regulatória específica da empresa sem efeito claro de lucro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8zbjBhUmtyVmFxNWw0MHFYWXM1WTNaWHJYY250Nm9QdWh2LTlkQ3RQN2xZVjc5X2RUa3ZsamUydFY5WjJKNlNaeHJ1aFZOTl91VlVYaTBza2tucUkwYXJsaDgyQi1pQTl1N0k0YURDNXNUd9IBd0FVX3lxTE94RFpsNjNfS0lFbG5ib1VBTklLc25tSnBkZ0EwaVVPYk5velk3VTZaNzZFdUl2STBPRklERGxhOXZ4UUJSWnliS2lVdmYtaUZLSENobDR4NXBXVGMteWlrcHU5dGZpUU1vRXlQQnJMNGpsMm5RSXJj?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000905,
+    "calls": 3,
+    "input_tokens": 6358,
+    "output_tokens": 538
+   },
+   "latency_s": 13.65
+  }
+ }
+}

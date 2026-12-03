@@ -1,0 +1,213 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-09-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 58,35) está abaixo das médias de 20 e 50 dias (R$ 60,19 e R$ 60,77), o que indica perda de momentum de curto prazo, mas segue 10,5% acima da SMA de 200 dias, mantendo a tendência de longo prazo positiva. O RSI em 43,41 está neutro-fraco e o MACD segue abaixo da linha de sinal, com histograma negativo e ampliando (-0,282 contra -0,236 cinco pregões atrás), sem cruzamento recente. A força relativa frente ao Ibovespa continua positiva (21d: 3,88%; 63d: 9,71%), mas o retorno de 21 dias é negativo (-4,5%). Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-09-29",
+      "content": "Fechamento de R$ 58,35 está 3,99% abaixo da SMA 50 (R$ 60,77), sinal de fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-09-29",
+      "content": "Preço 10,53% acima da SMA 200 (R$ 52,79), indicando tendência de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-09-29",
+      "content": "RSI de 43,41, zona neutra-fraca, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-09-29",
+      "content": "MACD -0,5541 abaixo da linha de sinal -0,2721; histograma -0,282 ante -0,2358 há 5 pregões, pressão vendedora ampliando e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-09-29",
+      "content": "Retorno relativo ao Ibovespa de +3,88% em 21 dias e +9,71% em 63 dias, força relativa positiva apesar da queda recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000841,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 856
+   },
+   "latency_s": 6.42
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-09-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: o critério de estabilidade de lucros falha (prejuízos em 2015 e 2019) e nenhum critério de balanço passa (capital de giro 1.23 contra mínimo de 1.75; dívida LP de 54.037,9 contra limite de 13.536,5). Os grupos somam qualidade 2/3, balanço 0/2 e preço 2/2. O preço é atrativo pelo P/L sobre média de 3 anos de 25.2 (limite de 62.5 com Selic em 2%, no mínimo de 10 anos, o que afrouxa o limite), mas isso não compensa a fragilidade do balanço e o prejuízo recente. O dividend yield de 6.45% e o fluxo de caixa livre de 32.509,8 sustentam o lado de renda, porém o lucro líquido de 2019 foi negativo (margem líquida -4.49%, ROE -4.03%), e a demonstração de 2019 tem 223 dias de defasagem. A confiança é moderada porque a regra é clara, mas o snapshot é misto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "5/7 anos com lucro, prejuízos em 2015 e 2019; critério falha (exige 7/7)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-20",
+      "content": "Current ratio 1.231 contra mínimo de 1.75; falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-20",
+      "content": "Dívida de longo prazo 54.037,9 contra limite de 13.536,5 pelo capital de giro (R$ milhões); falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-09-30",
+      "content": "P/L sobre média de 3 anos de 25.1957 contra limite de 62.5 (Selic 2.00%, mínimo de 10 anos); passa, mas o limite está afrouxado pela Selic baixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2020-02-20",
+      "content": "Margem líquida -0.0449, ROE -0.0403, margem EBIT 0.0151: lucro contábil negativo em 2019."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-09-30",
+      "content": "Dividend yield 12 meses de 0.0645; free cash flow de 32.509,8 (R$ milhões) e net debt/EBITDA de 1.78."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001483,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1448
+   },
+   "latency_s": 8.07
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-09-30",
+    "signal": "sell",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -1.0, bem abaixo do limiar de venda de -0.25, mas vem de uma única notícia relevante de 2 dias atrás (28/09), sem nada hoje. Hoje não há notícias relevantes (relevant_today = 0), então não há virada de sentido a considerar (net_today é nulo). A notícia é a suspensão das operações na barragem B7, em Jeceaba (MG), um risco operacional, ambiental e legal, que pode já estar precificado. Como há apenas uma notícia relevante e ela não é de hoje, a confiança fica moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-09-30",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0; company_negative_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-09-28",
+      "content": "Vale (VALE3) suspende operações em barragem B7, em Jeceaba (MG) - negative, company, weight 0.3 (2 dias atrás), fonte: Suno - Investimentos Inteligentes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000173,
+       "calls": 1,
+       "input_tokens": 987,
+       "output_tokens": 148
+      },
+      "decision": {
+       "usd": 0.000982,
+       "calls": 2,
+       "input_tokens": 5426,
+       "output_tokens": 879
+      },
+      "total": {
+       "usd": 0.001155,
+       "calls": 3,
+       "input_tokens": 6413,
+       "output_tokens": 1027
+      }
+     },
+     "news_cutoff": "2020-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-09-28T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "EXCLUSIVO: VTEX já vale US$ 1,7 bilhão e é o novo unicórnio brasileiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O verbo 'vale' aqui é uma forma de valer, e a notícia trata da VTEX, não da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTE0ydGlJV0dBUHJGRWNIeUtBQ1ZzdlBzU1VGSHRoNjFqazRZZ0dUc3JfZ2h5dkMyZ2FldFJNNG5DMHV4bnJYVzZjRGFOd29BSmpGMG4yWEhxb3Azb3lra2htNDJhek9qek1iMm1iX1lUZmFQX0diemI3RHZSS1ZLVjBjTHVzX29mWWRTVHZ2LVZPU1lwcDBrOQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-09-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Vale (VALE3) suspende operações em barragem B7, em Jeceaba (MG)",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "A suspensão de operações em barragem da Vale traz riscos operacionais, ambientais e legais para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQnNNN1gxekZaN2hQNWFlSFBmNHlyTjBVWUNHVXlsdUwwTURia25KX3A5VEVNMzZHWnBfTkM4U0REbkhMSkdXb3haOUtFS3pDelRyN0dzenAtUm5CejFuaHFCd2x5RFZJZ0MzUHdEc3BISlBZWUpHS2k2OVBqd2dTeTYxdmlsbXdHSEg00gGQAUFVX3lxTE9hN2F0M1dYTU9Tb25tZXhnVFBMcVhEM0owRVoxdUR3RkF3SkJvNVRVenJuU2ZKakpJWE5PZkZ2c0p1Wm1HX3NyMGNOSUVMODczUk1HR0dLX1dNbzZBYXdHb3BtUVVuY1RzRVg1dTg0WThZTFRmQVVwR1A4NTJkWmJQbXZiSUZXcWxzQk41c2lmbg?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001155,
+    "calls": 3,
+    "input_tokens": 6413,
+    "output_tokens": 1027
+   },
+   "latency_s": 15.77
+  }
+ }
+}

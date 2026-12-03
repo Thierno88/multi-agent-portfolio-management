@@ -1,0 +1,212 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2018-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (19,00) está logo abaixo da SMA 20 (19,14) e acima da SMA 50 (18,83), mas bem abaixo da SMA 200 (21,03), o que mantém a tendência de médio/longo prazo fraca. O MACD (0,0026) permanece abaixo da linha de sinal (0,0197) com histograma negativo, embora em recuperação frente a 5 sessões atrás (-0,0529), e o RSI em 47,51 está neutro. A força relativa vs. Ibovespa é positiva no mês (0,0134) mas negativa em 63 e 126 dias. Sinais mistos, sem gatilho claro de compra ou venda para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-08-30",
+      "content": "Fechamento 19,00 está 0,73% abaixo da SMA 20 (19,14), 0,9% acima da SMA 50 (18,83) e 9,65% abaixo da SMA 200 (21,03): tendência de curto prazo neutra e longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-08-30",
+      "content": "MACD 0,0026 abaixo da linha de sinal 0,0197, histograma -0,0171 (vs. -0,0529 cinco pregões antes): momentum ainda negativo, porém com melhora; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-08-30",
+      "content": "RSI(14) de 47,51: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-08-30",
+      "content": "Retorno relativo vs. Ibovespa: +1,34% em 21 dias, mas -3,63% em 63 dias e -4,44% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-08-30",
+      "content": "Volume de 18,01 mi, 24% acima da média de 20 dias (14,50 mi), em queda de 1,3% no dia; preço 22,6% abaixo da máxima de 52 semanas (24,56)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000852,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 877
+   },
+   "latency_s": 6.62
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-08-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado (critérios intermediários) e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Qualidade está em 3/3 (lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 17,1%), mas balanço está em 0/2 (liquidez corrente de 0,86 e dívida LP acima do limite de capital de giro) e preço está em 0/2 (P/L de 27,6 contra limite de 19,2 com Selic de 6,5%, e P/VP de 6,16). Como o P/L não passa, a regra não permite compra. A venda também não se aplica, porque a qualidade tem 3 aprovações e a estabilidade de lucros passa. A ressalva negativa é a queda do lucro líquido de 41,6% no último exercício e do LPA de 0,80 para 0,47, o que enfraquece o crescimento recente, mas a regra segue sendo manter. A Selic está no piso de 10 anos (percentil 0,04), o que torna o limite de P/L mais frouxo, e mesmo assim a ação ficou acima dele.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-08-31",
+      "content": "P/L sobre média de LPA de 3 anos = 27,61 contra limite de 19,23 (1,25 / Selic de 6,5%); reprovado. Selic no percentil 0,04 da faixa de 10 anos, portanto o limite já é o mais frouxo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-08-31",
+      "content": "P/VP = 6,16 contra limite de 2,0; P/L x P/VP = 170,2 contra limite de 38,5; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2017-12-31",
+      "content": "Liquidez corrente de 0,86 contra mínimo de 1,75; reprovado (demonstrações publicadas em 2018-03-01)."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-08-31",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; 4 de 8 critérios aprovados."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2018-03-01",
+      "content": "Lucro líquido caiu 41,6% no último exercício (LPA de 0,80 em 2016 para 0,47 em 2017); receita cresceu 5,0% e margem EBIT de 34,3%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-01",
+      "content": "Fluxo de caixa livre de R$ 14.670 milhões e conversão de caixa de 2,44; dívida líquida negativa (caixa líquido) de R$ 7.813 milhões, o que sustenta a capacidade de pagar dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001454,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1389
+   },
+   "latency_s": 9.14
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-08-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é -1.0, mas ele vem de uma única notícia relevante (relevant = 1), publicada ontem, e não há nenhuma notícia de hoje até o corte das 10:00. Pela regra, com menos de 2 notícias relevantes e sem notícia corporativa grave, o sinal é hold com confiança limitada. A manchete (Heineken como ameaça competitiva) é negativa, mas trata de concorrência e não de um evento grave como perda, fraude, corte de guidance ou intervenção. Não há virada de dia, pois net_today é nulo e net_previous é -1.0. Um sinal de sell dependeria de mais notícias ou de um evento negativo grave hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2018-08-30",
+      "content": "Invasão verde da Heineken é ameaça de farol vermelho para a Ambev (InfoMoney) - negative, company, days_ago=1, weight=0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-08-31",
+      "content": "net_weighted = -1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-08-31",
+      "content": "relevant_news = 1, relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-08-31",
+      "content": "net_today = null, net_previous = -1.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00013,
+       "calls": 1,
+       "input_tokens": 912,
+       "output_tokens": 78
+      },
+      "decision": {
+       "usd": 0.000995,
+       "calls": 2,
+       "input_tokens": 5420,
+       "output_tokens": 905
+      },
+      "total": {
+       "usd": 0.001125,
+       "calls": 3,
+       "input_tokens": 6332,
+       "output_tokens": 983
+      }
+     },
+     "news_cutoff": "2018-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-08-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Invasão verde da Heineken é ameaça de farol vermelho para a Ambev",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "A headline frames Heineken's expansion in Brazil as a threat to Ambev, a competitive risk for the company's market position.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZWNoME5hUnZUUGtVNnhlanR6S2Jucjc3MkpWRzlOT3pqOG45TlRjU1cyQ2NkbE42SnUyV1BISWk0RVdWT3VyemVDUkxNNjg4Ni04Q2ZHazl4SXRaVk15Y2FmMnRva3prVk9EUFpEOERzZUNveUs5T2lZd0NzYjJwbUF2anFnWHF4dnRxRmYzLW9feXcxQWpVQWpXbEdXWUxPeFphRnNRbW84RGg3NVHSAbMBQVVfeXFMTlJxdFBUMWJPVy1DNi1qZ1cyUllwSFMwSlpoZno0N2RhSU1QS1doRDVnYllnbU9ndTMyUkxnU2toR1VrR21oMTh2bUpTNmptNk40TWVrZEhZQTZQZzNfOW4zdXNZRlc3T194U0VEakJyQ2tMN01wU0ZORnZmLW1OeUFnZmRVOFNoMHJIQkU0dmVEQUtFMWpGZXhzc3pLNFg1eXJveVBSemlWVWp4VGtHZ19WaXM?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2018-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001125,
+    "calls": 3,
+    "input_tokens": 6332,
+    "output_tokens": 983
+   },
+   "latency_s": 15.04
+  }
+ }
+}

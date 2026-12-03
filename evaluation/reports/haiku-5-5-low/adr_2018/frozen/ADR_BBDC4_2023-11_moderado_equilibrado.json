@@ -1,0 +1,465 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-11-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de 16,13 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 5,28%, 9,46% e 8,16%), o que sinaliza tendência de alta de curto e médio prazo. O MACD (0,4221) permanece acima da linha de sinal (0,3314), com histograma positivo de 0,0907, e o RSI de 67,53 indica momentum forte, ainda abaixo da zona de sobrecompra. A força relativa frente ao Ibovespa é positiva no último mês (+1,11%), porém negativa em 63 e 126 dias, o que limita a convicção. O volume do último pregão ficou 16,84% abaixo da média de 20 dias, sugerindo perda de participação recente. Considerando a proximidade da máxima de 52 semanas (17,50, a cerca de 7,83% de distância), a leitura é de viés comprador com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-11-29",
+      "content": "Fechamento 16,13 está 5,28% acima da SMA20 (15,32), 9,46% acima da SMA50 (14,74) e 8,16% acima da SMA200 (14,91): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 0,4221 acima da linha de sinal 0,3314; histograma 0,0907 (5 dias atrás 0,0913), sem cruzamento recente: momentum positivo mas estável."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) de 67,53: momentum forte, próximo de sobrecompra mas sem exceder 70."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-11-29",
+      "content": "Retorno relativo de +1,11% em 21 dias, mas -2,31% em 63 dias e -12,99% em 126 dias: desempenho recente melhor que o índice, porém fraco no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-11-29",
+      "content": "Volume de 36.063.500 é 16,84% abaixo da média de 20 dias (43.364.690); máxima 52 semanas 17,50, queda de 7,83% a partir dela."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000881,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 935
+   },
+   "latency_s": 7.09
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-11-30",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como o Bradesco é empresa financeira, o checklist de Graham fica não aplicável em todos os critérios (qualidade, balanço e preço com 0 critérios avaliados), então a decisão se baseia apenas em valuation por lucro, dividendos e tendência de lucros. O P/L sobre o lucro médio de 3 anos é 8.23, abaixo do limite de 10.2 dado o Selic de 12.25% (percentil 65 da década), e o dividend yield de 12 meses é 6.23%. O lucro por ação foi positivo nos três anos (1.55, 2.27, 2.06), embora 2022 tenha caído frente a 2021. A confiança é limitada porque o balanço usado é de 2022, publicado há 294 dias, e não há dados de 2023 no snapshot.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-11-30",
+      "content": "Selic de 0.1225 no percentil 65 dos últimos 10 anos; limite de P/L de 10.2 e limite de P/L x P/VP de 20.4. Juros altos tornam o limite de P/L mais restrito."
+     },
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2023-11-30",
+      "content": "Todos os 8 critérios com status não aplicável (empresa financeira); nenhum critério de qualidade, balanço ou preço foi avaliado pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-11-30",
+      "content": "P/L sobre o lucro médio de 3 anos de 8.23 no preço de decisão de 16.15, abaixo do limite de 10.2 do Selic; earnings yield de 0.1215."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-11-30",
+      "content": "Dividend yield de 12 meses de 0.0623, sustentado por lucro positivo, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA de 1.55 (2020), 2.27 (2021) e 2.06 (2022): lucro positivo nos três anos, com queda em 2022 frente a 2021."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-09",
+      "content": "Último balanço publicado é do exercício 2022 (publicado em 2023-02-09), há 294 dias; dados mais recentes não estão disponíveis."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001521,
+    "calls": 2,
+    "input_tokens": 7158,
+    "output_tokens": 1611
+   },
+   "latency_s": 10.47
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-11-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "O net_weighted ficou em -0.756, bem abaixo do limiar de -0.25 para venda. Não há notícias relevantes de hoje (relevant_today = 0), então a leitura vem inteiramente dos 3 dias anteriores, com 24 notícias relevantes e 20 negativas de empresa. O conjunto é coerente: sumiço de dinheiro e erros de saldo em contas de clientes (falha operacional) e saída em série de executivos após a troca de CEO (instabilidade na gestão). Como não há notícia negativa grave de hoje, a venda se apoia no net e não em um fato novo; por isso a confiança fica em 0,65 e não mais alta. Não há virada de direção entre hoje e os dias anteriores, pois net_today é nulo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-11-30",
+      "content": "net_weighted = -0.756; relevant_news = 24; relevant_today = 0; company_negative_previous = 20"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=19]",
+      "date": "2023-11-27",
+      "content": "Cinco dias após troca de comando no Bradesco, dois executivos deixam a cúpula do banco (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=13]",
+      "date": "2023-11-27",
+      "content": "Usuários relatam erro que faz dinheiro sumir das contas do Bradesco; entenda (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-11-29",
+      "content": "Clientes do Bradesco relatam valores a mais em contas após sumiço de dinheiro (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000889,
+       "calls": 1,
+       "input_tokens": 2140,
+       "output_tokens": 1350
+      },
+      "decision": {
+       "usd": 0.00137,
+       "calls": 2,
+       "input_tokens": 9206,
+       "output_tokens": 899
+      },
+      "total": {
+       "usd": 0.002259,
+       "calls": 3,
+       "input_tokens": 11346,
+       "output_tokens": 2249
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 24,
+      "n_classified": 24,
+      "truncated": false,
+      "net_weighted": -0.756,
+      "net_today": null,
+      "net_previous": -0.756,
+      "shift_today_vs_previous": null,
+      "relevant_news": 24,
+      "relevant_today": 0,
+      "relevant_previous": 24,
+      "company_negative_today": 0,
+      "company_negative_previous": 20,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 3,
+       "negative": 20,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Para Bradesco BBI, Brasil entrou de vez no radar dos investidores estrangeiros",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Notícia sobre interesse de investidores estrangeiros no Brasil, afeta o setor, mas não é fato específico do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdWtjTFk3amt1bS1tNXBHNktZWWNuSjEtOTdDTndnODJtelgtMXlIcGlTR0ZVanNtZXNYVnVwcHE0dDFaMWRNT0Q4SVRrbWY0aExUVlhMWGUzc01YdHQtN1p1dkpfT0xCeU1oZUZ5cGtaZENlWTF1UG9YUllYRDhsUjJ5a0l6NzRJWTBSbEZ3Q0FxMnpMWjRVOTNZU0xXclVlMThSdHBlbUVja3F3REtlMVJtMDNiQWJzOGVQZmRhV25vU1RnLVpoRmlVSTFkTEIyZDdjQWFrZDljaFU0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "Exame",
+       "title": "Os desafios do Bradesco (BBDC4) para além de troca do CEO e das falhas do aplicativo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Desafios do banco após troca de CEO e falhas no aplicativo, tom negativo para a gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNanY4Y1ZQUk1BVzF2b3ZWaWY3WjN1dE96VlFzTEprNmo2MmdEYko4d01JWVBmZFl2WUZqd2ZlbXkxY0RMcU00ODZoYlROVjNuSml6bF9KUEJtbmdCcmRtQ0lMcmN4Z1pYNDNxUHhOUDRiWGVTcW1hOUsyQ0R3TS1RelltbVlsTXBWSVl3ekhOT0NDVVpDMFpVSnNXNWpTcGR3UVcteXc3RDdKdDM0bHNITktWdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "valor",
+       "title": "Entenda as mudanças na alta cúpula do Bradesco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Explica mudanças na cúpula sem juízo de valor claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbFFlRjhPdTZDUmlaTzVUM1BCQ1gwcG53dEZkS3lhd19aTFBmVldDRzFYQlZUQkVaUTZ4UUxfckQwd1g0MmliOUdqQXFRbW1RMXQwRUJwVmd3V2gybUhWSWJKemxxOFVoMTFYMndQeDlrcjlaNEtXMTRuVVFuMm1zTEdhWE1qbUFoZzVDRDFCMG9TZDA2UEU5Q2t4c3JKMy1aNXRwMENZWdIBpwFBVV95cUxNbFFlRjhPdTZDUmlaTzVUM1BCQ1gwcG53dEZkS3lhd19aTFBmVldDRzFYQlZUQkVaUTZ4UUxfckQwd1g0MmliOUdqQXFRbW1RMXQwRUJwVmd3V2gybUhWSWJKemxxOFVoMTFYMndQeDlrcjlaNEtXMTRuVVFuMm1zTEdhWE1qbUFoZzVDRDFCMG9TZDA2UEU5Q2t4c3JKMy1aNXRwMENZWQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Clientes do Bradesco relatam valores a mais em contas após sumiço de dinheiro",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Clientes relatam valores errados em contas, sinalizando falha operacional do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOY1NyeVFBM2ZhQ1hzWWR5UFBDdi1ZWkJtSDdCS0xmOUo0RGhQM1BCNFppMjhJVmNGdndwVlVHaTdyVld6ZTFZblBmQkNtUjhQdnBQcVZhaFg4Nmhsck9BWWNtZWFTZG9nVWVxX1l6eDF0Z0pIdWJmNFM3WHdZdzJPS0tvc085U0hMRW5lMEctN1JTejhVV3VaYTdQeTNrY25Nc1lJdUZpX2VJWEFsT29ibTFOV1B6SUQtaVQxX29vNljSAcYBQVVfeXFMTjlaZjJDVmVvaVVJcy1RUTJ5TFBCUTllVlBaOHh5V2NtMFF6LUxYYWRqa0NUS2dhZHpLUW5TQVhiODFIWHFHT0Voei15Y0ZQaktPaTR3UWJHZXdIcmRvY0RpQy1LdGlSc1IzUHNReS1LcGJzRlB2dExZdUt4ZVdCUjg3cWVuaWpleWpsaHFOVjZDajc0V2RJRE9YLVdoWVNQWTVBeU04UWdwSVdVaEYwVVJ3LTE3MDVWNE0xVmdKYzhnU3UtYjV3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Dança das cadeiras do Bradesco (BBDC4): mais executivos deixam o banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Saída de mais executivos sinaliza instabilidade na gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBRdmVZdE9Hak40WmhubmNfZF90c0N1NjdMR0ZrYzhYbF9TbUV2U0JwcEhJRVlHOFN4d0MyczVMNjdsa01uYVl4eVpoNThqX1RnME5CUlcxdEJ2YUExdVRJOFJ2NTRuS1NDYkJ6SFRhWDV6bUFrX3RXdtIBfkFVX3lxTFA0Z3VOM2ppQUc1aEo2Q1ZNand5TVZxQzlmTHdjRlkyZm54dWlIRWNEYm1EampqN01pMktLZGFTM01aRU5CdC1MbmZjb0tHT3BwYXotekFHSVk1RmxuMm43Mm0xWXZDNzJYQTA5VTg0UGxzMXNQRlRkR0pxeTZRQQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "Estadão",
+       "title": "Bradesco resolve bug que tirou e acrescentou dinheiro às contas de clientes",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Banco resolve bug, o que reduz o problema mas revela falha operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSW9TVC1VTXNRd0lDNUdON0JsNXlXeEZGdWRLWWk0YndVU1UtS0hFZ09EZFQyb1lfR3lQX0Q3dER3U055c05PanUyZF9DRGhLRVJEMjNsN0RWTXJmNWg2MEVUVnNNUnJrREVxRnozekVZekdJYjIxVGtqcjBNOENiUVpsMGZOR3l6WENwS2YxOUlLRElOd0d1eVBXSGlWN0FyVHp6RkVlTXBCLTJtMFBKMGJLQ0ZBazA30gG-AUFVX3lxTFB3T2sxVGxVU0dqbmRlVy1mOFhRT1BIMUFmYnk2MGNDUXZ6WjBWWl9jZGdTRlJsMGZmM2c1ejd6dDBQa0NyLWtldVN2b181eW5KYjdCRkJ5cXJtN0xkeHhwek1Hbm1hbFQtLXdCcXM1NFAxZ1VKSVhVRlJGTnNMeGRkVlQyUF9nWExISnlzS1R0OERpMlAxM1B2ZzJJYWxLNE1OMWdHUUMxX3ducklfNks1dXMxM1lTak5YYVY4dWc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Dinheiro sumiu no Bradesco, conta negativou? Usuários relatam problemas em contas do banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Usuários relatam sumiço de dinheiro e contas negativadas, risco reputacional e operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYTloYVhxRHQ4V1o2SEJMOHNFbUpUM2ZSYTJuMWtRZEN5UWJ3NDZBNU4wTm8wd3VfQWVtQUY0SlRlaXVuMEtodnVkbUpha1VxMF9NNUJtYURsYjZYVklkMFRJdTZYMk13dVZKY3NyVEhyaDJkZDE2Qlc3OWJ5aUNDZndyNUVlbVoxbUE1VTd3STVPVHVlYWV1WmZGWnljbUxwbWZiSjlSNEppR1NsQmh6cFRHU2xBbDTSAcYBQVVfeXFMT0huTmF6cnNFNTFiOUI4YkY2eGhoX3hnVTJHRXlkeWVFTXFnZ0daTlJJcnFHS0FCTHB2YkFxZlVhZURFa3RyV1ZCM3FIbTRObzQ3U3J1NllrQnEzOHFHd1g2S0FrTElHbkpra0RuQVlGMHVkR3AxaUpGdktfcTNvNHpUSzh3cDZ2VHllUXQwdmR3dHotcWdTUHRKVEZaQmZrSUlnS05EXzhtZlBvTU92UzBHZTNCUklsWUozdzEyV0NKdG5rWFh3?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Bradesco: após dinheiro sumir, contas aparecem com saldo maior. O cliente pode gastar o valor extra?",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Falha que deixa contas com saldo indevido, com risco de perdas e reputação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbGxFV3EtNHhtZ19mVDlnU1RDUHRfX3ZWTUFMRnpUczRJT2tlZEU2LW5uc3R0dGhpMFJxTW5iNHp3aXVhRV9RUVc2UlN1R0FaRnMxUUdlbkRlMS1tR2M0YmxDMlBRMXNxV2IyLVdta1hGUzU2SF9FN0FOTzNOUEIzVUpaODJJUlF3dUlEZTRfTlh3Z1FJYnlkNVVScHI1bTdoajBCMUJVc2I5aXdoalA2SVY0UWVFRVJnTVk2MXRrR2tiQTJPeW1DZFJGZFlvbnNxazltVGRxRWZyUmQxdEFOU2lTQkItazRua3lEb003Um00REnSAYICQVVfeXFMTmtxVGJ3WjdXZmJpWXlmN1MtTFRDci03bHFtVndnTnBBcHc5cjRnYnBNcnA4MWVjaEhlVUsybEFfdnp0em1mZGljZkhEeERDUjl5b1BObEE5eFdUQzZGa19RUllEN0xCV3FtdGhoUVlqaG9pUUo5X19DM1VCbFB0a28tLUpOLTVHM0RNYUlTYTFoSXVVN1pWS2EySmNpSHBuUGdDVmxPS1hXdzUxa0NyQ0otRzZHcWhGOXZWZURhV2FVRnVCWlNYVWlkTG0xMUNCQVZjOW92UTg3cnR1MlpXY250R3AyLTVWM3dONTY2dUhKTVBkdHp6cTRzbWQ5R2FMaWdB?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Após troca de CEO, vice-presidente de atacado do Bradesco pede demissão",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Saída de vice-presidente logo após troca de CEO aumenta incerteza sobre a gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbHNZajM4OHNxNUZSRTY4ZVk0YjE3SVByYmwxaDBrYzlFc0ZCRG5QOEZvclNSallvQVlvZXlNOUVJYThCZTVfTWRvTjAxZFFWUEdScEphUnJVRGhzQWtsZlBtUkVTX2hubUs2NEtPaHo0VU82cThjbWcwVnUxM05FN3lkS19Xdm01N1dfUlhYZVoyc1JvMzNzLXZNX1BYdXdXTlZ3V3h1VThQX2pQTlHSAbMBQVVfeXFMT1Z4VjJCdXNXalBTZGpRYUYzM1I2N21GV2VuMDNHUEhRR0xVRXJDdUZBdzdLUGZLT0RVZ181S1NvUzlFWFBrQmRpVEtFcXRaQnppT24zaFB0M3ZlR1lYaXZjMEF6YkZMRTlGbUl5dWhkUzVCSUU5enJvZlpxNHhvNGhuUWRKNzNjX29pQTd5M0x0RS12T2NPU3NLZU9oSHFHR0d1bm14VXlzY09NN2pPU1dIbXM?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Dinheiro no Bradesco sumiu? Entenda o que aconteceu e veja o que fazer",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Relatos de dinheiro sumido no banco, problema operacional relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObnJ6T0VEYXM3U0w1c3VVeE1lcXZweEFRaE5ZZndHeXR4bVdiN0dmdFlRWkN4SW5OZFlROXFaNTFENzdQOVFpX2pvMW1TZTZmUXpyMHJRYmphTEN2djZneEo5bG85aW1lNmlobzMzbFRPZnZzLUR5NExsSTl0bFprd2Z4b2NpYUZta01HenowdTZDakR1dWxMOVFoamlXY0h3N2tjcjBIRTVOV3ZCTWd3MlNiWlBDNFhYT1FNVVVqdmJCdFh2eEtN0gHWAUFVX3lxTE9DYXk3clMwZnptckhOcHJUX2pXOHE3OHVGb2VyVkpINXBTd3JDdGt5akFKY1RmckdiSGh6Y0p5TGdSbVFzUXNGUzFHWmpYcWR4UElsM25LR0N3S0RlOVZ5NF9oNWhYLUpwcktmNU1GZ0w2TUpMaDhyVnBYbmtxV1hOUm5RNkdLMk9yX2lPQ0thUEVib2FHYXlBLWhnTnJsT2xqMkFnYzlNbFRvQ2VHOVdCQTFvWnZ2d1E2LUd4NkROM3VDMUwzLWZtbzNyUnhYWHVNLUFaMUE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Vice-presidente de atacado renuncia ao cargo no Bradesco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Renúncia de vice-presidente de atacado, sinal de instabilidade na gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSFJuaVJaYUJLWHJ5bERqb3VmdjRCUzhlODJXaVZTVDVpY3BUTkFCcWZqMGpqWTd3U013RXQxQmVBRlk2THkzZ2w4alJSYXdaQ0pJWWF5aWdvMFFsMWlJYjVOLVQ3MlhDa0JiZWNFT2hWaTJBdDFTeHVpYm1mc1p5bHFzeXJpQ2tiSjVPYUVfUVpsRGc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Brazil Journal",
+       "title": "No Bradesco, um cargo importante fica vago",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Cargo importante vago no banco, indicando saída de executivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8xV2wxeGxhMlBEUGVXMjduaFIzLTdCVkxxcWw1Tk9hVy1oRzluaWVBRHhVZC05QThpaklUTnRnMHZ4eU1QS1Y4NGJzaFlQWV9nb2U3U1hJajduSTdTQ2Z2V2loaW41RXcyQ1JVczkxVzUzZTNBMFE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Estadão",
+       "title": "Usuários relatam erro que faz dinheiro sumir das contas do Bradesco; entenda",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Erro faz dinheiro sumir das contas dos clientes, falha operacional grave.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOM0JBZ01jakV3MnMzWkkwWEVKNng3eFQxemRjV3JIVXlXUGF5cVE0TVM5dmR3QU9pWVFtdzBKN1BHeDJndWl0UVBPZWFQWHB4RVFqcmhIZnRNc09GSzI2dXlFWDRnZ1BYcFE1T0FfekJHNm5CdENCRERQM2FPTzRTcjFfR1IxVGpJTXAxZ1FWM0NiYm9vS3JEUUpaSnRhQdIBowFBVV95cUxPX2V2SEdfa2FnaXVRQzEyY2syM0pkUVNaNHRxRUNmOGhUYnRsUS13Z05rV0pmRG05ajdwYlAxUmxXaS1heUg3M29GTVIxbkRQUVpod1lzc3R5enNtaHVGNGZta0dvcDNZOU93eWx0ZDl3azlQZEVQQUdjV3V4QmJxWDZ5TkhZd3gxWUFGMWxLeEFRd2NJUnBzQS1ob05oRjNoc0dN?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Eurico Fabri, vice-presidente do Bradesco responsável por atacado, deixa o banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Saída de vice-presidente responsável pelo atacado, perda de executivo chave.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNd1V5b0kwVFFGN0p3Y3NTbmVVQ3BuVnlRenR6dnp3VUlmNlBzVGlaaF9oZTRFTHAyaGdWX0xHNjRkYy1lRVdnODZPazlZRElRSDhwZExLalJKQUtZa0pqNVhrbFg5MUxFaHZTSTNHZWY2SnhodUIxYXVGQ3RacnV5VkhzeUFvanJieFNfSHR4VEtCeVZvcDVLRnc3MWVzQ1JVLU82bEs0UklHcVJiYkk1MkpQR2hOS1NybDczRzZOcnRid9IB1gFBVV95cUxQRklDMk5rQTFNck90anU4c0g3M2o5aGE4ZTU4Q2xzT0x5RXpwdk5FRUVRQ2lPX1hHNlZ4Q3BnWUpLeVRRd1NFdHdmUXF2RURpcWJFc2thenpyajYySnRpZ3pyZ2VYWmdmM0Rzakhsc2lSdVB2SzV1aGJtZHRnM0pmRHRnNC03ZFlLb1JYVVBubXd5dFBCQjh4TGxtQ0o0MTZxU09aS3hIU3Nsb2tMUWZSaDNrMWk0RlJtY0hERmw4SEdfdEE0MXBxN2VRckFlYjVFSmxZbkdB?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Poder360",
+       "title": "Correntistas relatam “sumiço” de dinheiro no app do Bradesco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Relatos de sumiço de dinheiro no aplicativo, falha operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNFBJN1d2Tm00S3d1ZEczZ1FNcjVNY0Y1QVhubEFZTnhqR2RPWThXdFdLZHp4NUpRRUpqUjVRdExDakxQaXRrNVhMNWZ2MjM3NXVvZlhHUFNLV2NVWkRreXFhTW5JVDQyOXdVT0tEcmZVSjdpYWxwdVdaNFNDamtPUlZrQlF3dGxxd0N4STBlcUVFZWVtVDQ0Wi1Uek8?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vice-presidente do Bradesco, Eurico Fabri renuncia ao cargo, diz banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Renúncia de vice-presidente, sinal de rotatividade na cúpula.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQenAzNVZfNVdYQWJHMThqbGd4aFY4NUQwVVRBRGdnZ0lpUG9ERDVHTFUtQllLRXFweXlVTmxsaV9ac01GMWdPeVdERFc4cDk1MkRhYWJBSmlTV2diT2hxWGlzcGwzZ3dwamF4NWNRc0V3NkdCbUhMbUdxYkMwellzU25KX2hsUHVsZ3JJQUcwbVFKelJIWjRUYkRXb1g1c3FyNFBnd1FJM1d4SERTVE5JSjlxQXFjVU5qZWV0bnZ3?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Bradesco diz que 'saldos estão sendo atualizados gradualmente'",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Comunicado do banco sobre atualização gradual de saldos, sem novo fato material.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPMXlwcnF2MXQtTVZNeXRzMzY3VHZna2dMVUktekFEd1hNNmdqcXFFdlZoMEItQmUxTllUTlJYeTU5ZUFVQVJMRXpEWFhwbHhJY3ppQ09qWWFtaURJM3ViTmVRR19DUUNJZzFKX2FDcDJoeG1ERm1pR3JxNG1xWXZFa1laZFVjZTdXRm9EVkhOeG1DRjRzamJTNlR3R2NBakoydjFWWkpEbFBaX3pERHF1Q3BiYXBRQXV0T1hfS2ZlTU9TaU1XdHJQM0tLeUloNmxCOUhwOXdxTDYtOGliMFZJZ1diR2lJU05EV0xWNXN30gH8AUFVX3lxTE9jLUFsbDBQTXBmRHRFNUJvWFMwbVdhVmZGLV9paDU5S0NCUVM0by1mcDlaUmxYQlRJcl9aS2F3UHdnWTBwT0MyX3pNazllT1BVU0VnWkN5OHpncWJzeDR6RGo0WmdaUHZDeTZFcnMwaEJCVDVYVUhWTnFGUkNJUUtLSnRaR3poTDlQdi1IR0hjU2M4SXMzR0l0YVpNUU15bnNocEQwTWFaRHZGVTRMQVRJVTh2TndKT3ZKZnlheWxVWjZ0UllCeUhzUnAtSGlvdV82cU51Q0tVQ25PYnBJcXpHTGl3M0Npbml1MlBLUG00ZDI2ZW9PaWpRWTJJRg?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Clientes do Bradesco relatam sumiço de dinheiro em conta",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Clientes relatam sumiço de dinheiro, problema operacional do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWUxoaWNhcU1zalVQLTNFYzVPbGR0NjNkQ1ZKWGYtaThFQ2x1a0hXLWRzaWZZVVZfYjJhUnBkbmVHNmtBbV9kWlZmdDdwaERfdHJaYThGa0lJTkhrdW5lYy1ERDRDZEpjYTlUMER1OWJibzhKbXpCVWdRb1hTSmZDMnVsV0d6S0puSHNRX1JfbjJKdURaRmRhX0E0VURJTVVid3p4SkphRDcyN3ZxTDhyb3hNNETSAcMBQVVfeXFMTUFQdm1YdVJUZlZhVDVLMHFEeGM4NEtjemhDblZ3bnd5WlRjQjBheVNBUDNVdkxLQVZDa05UdFVHSDAxTFdpRXNpQ3RIdWVBcFdONDcxMG93N2FrRy1Cd0lUOGlVVEhlTkYyQjNOamlZNjFMRlhWUExFWC1uSjNrLUVyWGg3dEY4Vlp6SnpEREhsbnRWcXNQZWItZjQzeFhiWWg0T2g2NFFnRDE5bDN3Rm04VUxHVTFJRHV3NER0cHNPSUxJ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Cinco dias após troca de comando no Bradesco, dois executivos deixam a cúpula do banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Dois executivos deixam a cúpula logo após troca de comando.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQWV6MXZqd0FObDM2UGZiQmFwRTZFN092TURNb0hnVFdMdFR4ZFkzOTBWY1hrUmI0aXprM2U1YklaQ0xWZ3dpcjRMMFZNTEV6MEU5ZXdNV2ZKOWhKR3ZMVVZXMnd1SFFYSGQ4amxhMUdHTk9GbC00dFo2VnBUTEFCVGVTY1MyMFFTSnJCV2JoWnhfRjhGODc0eVpqcS1HZWcwYnVyY2w3VlQweGZpT3FTQ2JmaHB4SzN1Qk1pLVBWdG01Yi1ldGRwRFFYc0FiUmJWbUpF0gHiAUFVX3lxTE9udnUwU3JHQ0F1MGhwMG5Ja1FwZ28zYTRlcXZNWjViVjk5U3FIY0h6aDlhYWVNMGM3QksybWVyZ0pqb1ZNOGtyd2JmVE5zTUtfbkJ4eWd4dk4tM0NsTUc2cHBCaEpBZWRVbGo3UEpvNFhTZzVPVUNaaFFDeEpwS3V2LVIzck9xeXVqSzluYW15Q0hmd0lUXzVtY20tRUxfNlpaSHYyVEVzNXd3NUpGUWE0cjdULTJVMzZQTDdIbjc1WEszeEI5MWVOVG5Dd2V0bjJlb1Y2MFlPU2VocVJOMXAxM0E?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Vice-presidente de atacado do Bradesco (BBDC4) renuncia ao cargo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Renúncia de vice-presidente de atacado, perda de executivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOM3RRdkhFTXNHVUVKMFRNZExBRmh0eHpUOUNwZHlYelBZSVNQQ05lOUtvMHZRYURTaUJOYldteW9nX0ZHYkllSUIzUks0UTBXRm5uOWtrMHluaVdXWnd5dGlPUkNCVVBPMGhOOUlvU1ZycUE0djIwZVNDc3JEb1ExanF1dDdXRUI2cTMtZ2Q2dm9qRW9tRHM4RU1pdlZRa2tMX21EYmVZWHgxR1paanNJU09GbW05R3BiT0Q4MTFleFZMUnBheGNmS3RKZk1rbmo1U3Z6RFRtVXVNM3NaS05nNGk2eXdwUdIB9AFBVV95cUxNSEJobkEtYWhPQUhsZkZGYTlCY0hLa3lnNndLaHduazZBRmZPektTR1JDVkMwdURESXRBajctUHAwSVZvWVZETUlpT1hMWHRzUEpYcXdSc19YaVhHTXNBdGhSc2k4QXFhNnBid1BNLVlaa0t6UTdZX2F4Q2I3ZGNwX0dmTmwtdlZCYmdUamVTdll1XzR1STNpaUFlV2RBUzVBd3BJX0hhSXpsMUVBcDg0X2JKemFtN3N1RUxHM21ySXNfUlFLcHc0Z09rM2NWaWlfQjdnd2JYNkxqamdBMzhPd1YzU0w0OGNhVkFZLWp6UXdhaXpa?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Dinheiro sumiu da conta: correntistas enfrentam problemas no Bradesco nesta segunda (27)",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Correntistas com problemas e dinheiro sumido, falha operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTWFWMktvclVRb2ZzVXJGamlHZk5qdWZxdkdCdmRwRnNyc29iSzRWZG50N01LbFFpOU1Pbjc0WEEwaWNsZlFDdzRpa2xBWE5mY1haX1VsRUVLcFNjUjBSd2kzbDVFb0NZV0Y1Tk80TXM2aUhwVkI1Y19CM1pLb295eElUSk9BOVdKU1JpUG9vQU9qaWxZb2VVZ2FSVXZqMFVIazNoenNiUUlPajhpbjNfMVllUWZCWC1lMUxwUVJ2eDV2OS1fWmNCX2NKUdIB0AFBVV95cUxQUHFZUjloZmlVb2RtQnV5Zjc2bXZsTmRrRkEwdTR3ZW9lZV94MjdOM0o2XzhVcDFFeXlGb3BMSUFqTlJxV1pyQk1td0tVTnB4OWNNT0NqUnd2X0JiV3ctU292SjgwSG85N0ZPYXY1bHhZVE5QVE9JZHc2V1RHdnRSVFdWU2JvR2E4Zlg2Z05QQ1RDTHNlRjlVNEdTSmhUa2NOd1FDaXRuVDNfRHR3cmVuZ3ZOVzZ1NWczZlpLYThPam8tMkRsUjFzZ1RlQUhzcnJt?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Walkiria Marchetti, diretora-executiva do Bradesco, antecipa aposentadoria e sai do banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Diretora-executiva antecipa aposentadoria e deixa o banco, mais saída de executivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPeTlOd1E2eVJXWWpaaUxqekg2MGhGZThDb3JWV0hFblJDb05VN0lndlpxR3o3MVlvVl9oS0dTM0RjZ0dmbHd0cTgtLWMxbkVvUHF2NkNMekMxQVhlcDNwWnpBZ2l5ZEl0YjE2Rkc0TG9tb3k2YmFOVDVDYUtWNWJhZ0VnLWNjSWFXSGJLN1N3TUhxLU9vUkdWN0tQNjNhYVZGcDlFVE5XTnN3ZDV4WGxZOGVDblZnUEk3Q2hYM0JZeTFtNVdoOU5HR2JDWGxJZmUxWVQzT0t4cjg0VXNaMnfSAewBQVVfeXFMTWM5M3pTa0ExV0ZsOWp3Vlc5dm83THl5UWZaS3dpY25odVRoeDN3UkFldF80SVFCOTd3QXpTaGZqUUdNdTJmVEtUOWUtN1gyVGdjOEhZSzd4RmhwV3BHNXUxaHlfbENfdVU2S0gtOVFlT1M1THVkby1fRTczM1JSODd1ZGdBb2xad2hkaFNOaWVxY1JVVEpqemhNQ2tnaklNazRhYkY5MTliUmFJOWQwbmFiTktxQ0dHXzhDZ3hWa3N6SC1DYmxKQXVjRDVjcFJzUVZ6RDJYa200RXpqclZ4NTROWVFyMjE0ZVl2OUE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Exame",
+       "title": "Dinheiro sumiu e contas no negativo: clientes do Bradesco relatam problemas no aplicativo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Falha no aplicativo deixa clientes com contas negativas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV3JwNG03TGJtaS1XbGNmeWVHb0F4YlgwTlJjdXZuQ3lYb05GanRsRXhDWjhzVlV1LTFQUGdHd0NLeGdMRlBXbGRiTGp1TTBoWWdKX1lUN2wtS0l1RFFoQ09YZGx0Z3h6QzBkdTFHZ3plUEhNYTdFSjVuOG5iQ0V3QS1XZURzaG1VLXlFTWNGbGVKMHJPRkt0X09udDFvMjhscklVR1YzS0JpWDNIQkdpY3J1aEJPelRiNmlfQVhSOUU?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Clientes do Bradesco amanhecem com erros no saldo e reclamam nas redes",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Clientes com erros de saldo, falha operacional que afeta reputação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0FUcGgzZFZTMWotTERCa1JJR2Nxb0x3TWcyNTdYQmhYSjBtLXhmT2lWelpjQjZjRHBKa0dhbmxYTmI4dVFPWmhhVUs5U1htaW82bnB1dms1aUtTejUtSDNJRVZ2Ry1ZejNlQnpJZDBaX1BranltbWRERENlY0NuaV9TV0JZeXozV0dNQ1ZvMmx4V09DVmhVZnBWdHYyMHl2cXB1N3JwbUxmQ1UxYUFKVU5OVmRoQWNkblMxcW82Ukc?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002259,
+    "calls": 3,
+    "input_tokens": 11346,
+    "output_tokens": 2249
+   },
+   "latency_s": 20.11
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-11-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 18,01) está logo acima da SMA 20 (R$ 17,67) e levemente abaixo das SMA 50 (R$ 18,39) e SMA 200 (R$ 18,13), sinal de tendência neutra a fraca. O MACD (-0,0653) permanece abaixo da linha de sinal (-0,1711), mas o histograma positivo e em alta (0,1058) sugere melhora gradual de momentum, com RSI em 51,15, em zona neutra. A força relativa de 21 dias contra o Ibovespa é positiva (0,0258), porém o desempenho de 63 dias é negativo (-0,1064), e o volume do dia ficou 64% abaixo da média de 20 pregões, o que reduz a convicção. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-11-28",
+      "content": "Close de R$ 18,01 está 1,94% acima da SMA 20 (R$ 17,67), -2,05% abaixo da SMA 50 (R$ 18,39) e -0,66% abaixo da SMA 200 (R$ 18,13): tendência de curto prazo positiva, médio prazo neutra a fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-11-28",
+      "content": "MACD -0,0653 abaixo da linha de sinal -0,1711; histograma 0,1058 acima de 0,0841 de 5 pregões atrás, indicando momentum de alta em recuperação, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-11-28",
+      "content": "RSI(14) de 51,15: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-11-28",
+      "content": "Retorno relativo ao Ibovespa de +2,58% em 21 dias, mas -10,64% em 63 dias e -7,79% em 126 dias: recuperação recente, underperformance de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-11-28",
+      "content": "Volume de 5.109.500 vs média de 20 dias de 14.212.445 (-64,05%); preço a 13,29% abaixo da máxima de 52 semanas (R$ 20,77) e 20,79% acima da mínima (R$ 14,91)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000904,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 981
+   },
+   "latency_s": 7.02
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados e a regra resulta em manter. A qualidade está forte (3/3: 7/7 anos com lucro, 5/5 anos com dividendos e crescimento do LPA de 50%), e o grupo de balanço está fraco (0/2: índice de liquidez corrente de 1.02 contra mínimo de 1.75 e dívida de longo prazo de R$ 862,1 milhões contra limite de R$ 526,3 milhões). O grupo de preço está em 0/2: P/L de 27.56 contra limite de 25.0 com Selic de 5%, e P/VP de 4.95 contra limite de 2.0. Como o P/L falha, não há sinal de compra, e a venda não se aplica porque qualidade e estabilidade de lucros passam. O rendimento de dividendos de 1.77% é baixo, então o objetivo de renda não inclina a decisão para compra. A demonstração de 2018 foi publicada há 274 dias, o que reduz a confiança na leitura atual.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-11-29",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; pontuação geral 4 de 8 avaliados. Pela regra, sem preço aprovado e com qualidade forte, o sinal não é compra nem venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-11-29",
+      "content": "P/L sobre média de 3 anos do LPA = 27.56 contra limite de 25.0 com Selic a 5%. Reprovado, embora o limite esteja no mínimo de 10 anos da Selic e seja relativamente restritivo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de R$ 862,1 milhões contra limite de R$ 526,3 milhões pelo capital de giro. Reprovado, com liquidez corrente de 1.02."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de R$ 14.340,2 milhões e conversão de caixa de 1.62 sobre lucro líquido de R$ 11.024,7 milhões; dívida líquida negativa (caixa líquido de R$ 9.054,1 milhões), o que sustenta a solidez financeira."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-11-29",
+      "content": "Dividend yield 12 meses de 0.0177, P/VP de 4.95 e ROE de 0.2089. Rentabilidade alta, mas preço elevado em relação ao patrimônio e renda baixa para o objetivo equilibrado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001443,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1367
+   },
+   "latency_s": 10.36
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0, com apenas 1 notícia relevante, a de 27/11 sobre o mea-culpa do novo presidente da Ambev, classificada como neutra e sem impacto claro nos resultados. Não há notícias relevantes hoje (net_today nulo), então não há virada de sentimento a considerar. Com tão pouca informação, a regra de hold com confiança baixa se aplica, sem sinal de compra ou venda.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-11-29",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-11-27",
+      "content": "O mea-culpa do novo presidente da Ambev (NeoFeed), label: neutral, relevance: company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000132,
+       "calls": 1,
+       "input_tokens": 901,
+       "output_tokens": 84
+      },
+      "decision": {
+       "usd": 0.000756,
+       "calls": 2,
+       "input_tokens": 5415,
+       "output_tokens": 429
+      },
+      "total": {
+       "usd": 0.000888,
+       "calls": 3,
+       "input_tokens": 6316,
+       "output_tokens": 513
+      }
+     },
+     "news_cutoff": "2019-11-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-11-27T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "O mea-culpa do novo presidente da Ambev",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Manchete sobre a postura do novo presidente da Ambev, sem indicar impacto claro nos resultados ou no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBPU3Btci0wR0RTRnBNOWRJYWlGSzRfRnEtRjdCby16aXFZLUVoZ2dieVJaWnFxV3RyM2RrWEZ1M1RPTmNQTE4wWDdMSFJHY0FnX3dVZ1NIMWlOUkg3dG45U1pvNVIxS2t4UUNEa1R2b1E0QlgtQjk5bk13bno?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-11-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000888,
+    "calls": 3,
+    "input_tokens": 6316,
+    "output_tokens": 513
+   },
+   "latency_s": 13.48
+  }
+ }
+}

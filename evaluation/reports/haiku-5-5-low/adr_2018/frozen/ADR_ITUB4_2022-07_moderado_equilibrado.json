@@ -1,0 +1,213 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-07-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 23,70) está 3,1% acima da SMA de 20 dias (R$ 22,98), mas abaixo das SMAs de 50 (R$ 24,01) e 200 dias (R$ 24,21), o que mantém a tendência de médio e longo prazo fraca. O MACD (-0,0413) segue abaixo da linha de sinal (-0,2124), mas o histograma positivo (0,1711) indica melhora gradual do momentum, e o RSI de 54,93 está em zona neutra. A força relativa frente ao Ibovespa é positiva em 63 dias (4,18%) porém negativa em 21 dias (-0,30%), e o volume atual está 13% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-07-28",
+      "content": "Preço de fechamento R$ 23,70 está 1,31% abaixo da SMA de 50 dias (R$ 24,01), indicando tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-07-28",
+      "content": "Fechamento 2,09% abaixo da SMA de 200 dias (R$ 24,21), mantendo a tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2022-07-28",
+      "content": "Fechamento 3,12% acima da SMA de 20 dias (R$ 22,98), sinal de recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-07-28",
+      "content": "MACD -0,0413 abaixo da linha de sinal -0,2124, com histograma positivo de 0,1711 (ante 0,1762 há 5 pregões) e sem cruzamento recente, sugerindo momentum em melhora mas ainda sem confirmação."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-07-28",
+      "content": "RSI(14) de 54,93, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-07-28",
+      "content": "Retorno relativo ao Ibovespa de +4,18% em 63 dias, mas -0,30% em 21 dias; volume 13% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000906,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 985
+   },
+   "latency_s": 5.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. Como Itaú é empresa financeira, o checklist de Graham ficou not_applicable em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2 avaliáveis), então a decisão se apoia apenas em valuation por EPS, dividendos e tendência de lucros. O P/L sobre média de 3 anos (0,03) e o earnings yield (39,1) são inconsistentes com o EPS publicado (2019 em 2780, 2020 em 1,93, 2021 em 2,74), indicando erro de ajuste de desdobramento; por isso não é possível confiar no múltiplo de preço. Os lucros por ação cresceram de 1,93 para 2,74 entre 2020 e 2021 e o dividend yield de 12 meses é de 2,47%, abaixo da Selic de 13,25% (percentil 0,84 da faixa de 10 anos), o que torna o rendimento de dividendos pouco atrativo frente à renda fixa e limita o limite de P/L (9,4) a um critério estrito. Sem valuation confiável e com rendimento inferior à Selic, a recomendação é manter, com baixa confiança; a decisão poderia mudar com dados corrigidos de preço/lucro mostrando desconto real.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2022-07-29",
+      "content": "Todos os 8 critérios com status not_applicable (empresa financeira); grupos quality, balance e price sem critérios avaliáveis, portanto a regra de decisão do checklist não se aplica."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-07-29",
+      "content": "P/L sobre EPS médio de 3 anos = 0,03 e earnings yield = 39,1, valores implausíveis; EPS de 2019 (2780) é incompatível com 2020 (1,93) e 2021 (2,74), indicando erro de dados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "EPS 2020 de 1,93 e 2021 de 2,74 (último balanço publicado em 2022-02-10, há 169 dias), mostrando crescimento do lucro por ação no último ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-07-29",
+      "content": "Dividend yield de 12 meses de 0,0247 (2,47%), abaixo da Selic de 0,1325."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-07-29",
+      "content": "Selic de 13,25% no percentil 0,84 da faixa de 10 anos (mín 2%, máx 14,25%); limite de P/L de 9,4 e P/L x P/VP de 18,9, com juros altos tornando o limite de P/L mais estrito."
+     },
+     {
+      "source": "get_graham_checklist.decision_price",
+      "date": "2022-07-29",
+      "content": "Preço de decisão (abertura) de R$ 23,74."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001548,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1673
+   },
+   "latency_s": 10.92
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-07-29",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000187,
+       "calls": 1,
+       "input_tokens": 996,
+       "output_tokens": 175
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000187,
+       "calls": 1,
+       "input_tokens": 996,
+       "output_tokens": 175
+      }
+     },
+     "news_cutoff": "2022-07-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-07-27T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "André Esteves quer BTG Pactual maior que o Itaú",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O Itaú aparece apenas como referência de comparação em declaração de André Esteves sobre o BTG Pactual, sem impacto direto no banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSXdhbHpGcFdKcGV0RWhPSzc2TzFPWG1TYWdWN2VNb05ENDZvTjNPekNQVDk4S2tiRUQzM1BiRl9nNm8wYTVwTzROS2tfZ0ZYeGVDVEhvN0k3d1Q0RkpXR3hZOHY4ejZCaXJCYWVfYjRzVkhrQ3VHTDZNenA5VWJlRnhFQk0xZ3ZHRDJVRWd6d2NmY1NNLTlrS2FLUlrSAbABQVVfeXFMUHdNWENSbTRhYmhVTzRFUzNNeHg0Z1ZjdnpkSDVmWk9ob0dibGoxX0pqU0V2c0FfajhSR0ZIaHNldER6QWlsYnN6T1pFWElHUUNMU3R4U0VKd3Z6UzNHMHVkMS13SU5xNzg1QS1pSk95eFgyc29YaWJYcUxoUlVPUzR2UnBNWWFFdklSWG9yUGdqTXdoME4zZ2daaFJSMDl5S3JwXzVFb2p4TjM4elZoX20?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-07-27T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Dos donos do Itaú a Raí e Casagrande: veja quem já assinou a carta em defesa da democracia e leia a íntegra do documento",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A menção a 'donos do Itaú' é parte de uma lista de signatários de carta política, sem relação com o desempenho ou negócios do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAyemR1NXdJakZzSEREdFBvanR3YzhmOEo0dHhtVWVyRUhfSWFLQkxnRDZSY2hyeWV4V2Vra29JZWJJWGEtN21HX1MzQ1JRRFk0b2dWM25kTERrdURUU2g0elVfX3lHclQzSUNaRHpuQk1DaG1KWnFuaEh4TQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-07-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000187,
+    "calls": 1,
+    "input_tokens": 996,
+    "output_tokens": 175
+   },
+   "latency_s": 11.01
+  }
+ }
+}

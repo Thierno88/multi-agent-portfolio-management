@@ -1,0 +1,332 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-01-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de PETR4 (R$ 25,62 em 30/01/2019) está acima das médias móveis de 20, 50 e 200 sessões, com tendência de alta de longo prazo intacta, e o RSI de 58,89 indica momentum positivo sem sobrecompra. O MACD permanece acima da linha de sinal, mas o histograma caiu de 0,1341 para 0,0417 nas últimas cinco sessões, sinal de perda de força do impulso. O retorno de 21 dias (18,23%) e a força relativa de 4,73% contra o Ibovespa confirmam liderança recente, embora a força relativa de 63 dias seja negativa (-15,93%). A volatilidade anualizada de 21 dias (31,89%) está abaixo da de 63 dias (40,6%), o que sugere acalmia, e o volume está levemente abaixo da média de 20 dias. No conjunto, o quadro é majoritariamente favorável, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-01-30",
+      "content": "Preço 17,81% acima da SMA 200 (SMA 200 = 21,75), indicando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-01-30",
+      "content": "RSI(14) = 58,89, em zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-01-30",
+      "content": "MACD 0,3618 acima da linha de sinal 0,3201; histograma em 0,0417, abaixo de 0,1341 cinco sessões antes, indicando perda de força."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-01-30",
+      "content": "Força relativa vs. Ibovespa: 21d = +4,73%, 63d = -15,93%, 126d = +7,78%; liderança recente, mas fraqueza no trimestre."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2019-01-30",
+      "content": "Volatilidade anualizada 21d = 31,89% contra 63d = 40,6%; volatilidade recente em queda."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-01-30",
+      "content": "Volume de 62,6 milhões, 2,64% abaixo da média de 20 sessões, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000896,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 967
+   },
+   "latency_s": 5.36
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-01-31",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova a PETR4 na maior parte dos critérios: qualidade 0/3 (lucro positivo em apenas 3 de 7 exercícios, dividendos em 2 de 5 anos e crescimento do LPA negativo), equilíbrio 1/2 (capital de giro aprovado, mas dívida de longo prazo de R$ 338.239 milhões acima do limite de R$ 77.043 milhões) e preço 1/2 (P/VP de 1,43 aprovado, enquanto o P/L não pode ser calculado por causa do LPA médio negativo). A regra de venda se aplica: nenhum critério de preço passa com quality em no máximo 1 aprovação, e o critério de estabilidade de lucros também falha. O único ponto favorável é o rendimento de dividendos de 3,54%, que não compensa a ausência de lucros recorrentes; o demonstrativo mais recente (exercício 2017, publicado há 322 dias) também mostra margem líquida de -0,16% e ROE de -0,17%. A Selic em 6,5% está no piso da faixa de 10 anos, o que torna o limite de P/L mais folgado, mas isso não altera o resultado porque não há lucro médio para avaliar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "3/7 anos com lucro; prejuízo em 2014, 2015, 2016 e 2017 — falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida LP de 338.239 contra limite de 77.043 (R$ milhões) pelo capital de giro — falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-03-15",
+      "content": "LPA médio 2011-2012 de 2,08 contra 2016-2017 de -0,58; variação de -1,28 — falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-01-31",
+      "content": "P/VP de 1,43 abaixo do limite de 2,0 — aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-03-15",
+      "content": "Margem líquida de -0,16% e ROE de -0,17%; EBIT margin de 13,31% e FCF de 42.853 indicam geração operacional, mas sem lucro líquido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-01-31",
+      "content": "Dividend yield 12m de 3,54%, com preço de decisão de 25,87 e VPA de 18,14."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001314,
+    "calls": 2,
+    "input_tokens": 7652,
+    "output_tokens": 1097
+   },
+   "latency_s": 7.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-01-31",
+    "signal": "buy",
+    "confidence": 0.7,
+    "rationale": "O net_weighted é 0,564, acima do limiar de 0,25 para compra, com 11 notícias relevantes (5 de hoje e 6 dos dias anteriores). As notícias de hoje são mais positivas que as anteriores (net_today 0,6 contra net_previous 0,49, deslocamento de +0,11), sem inversão de direção. A venda da refinaria de Pasadena à Chevron aparece em vários veículos hoje (O GLOBO, Suno, Forbes Brasil, Valor), o que indica ampla cobertura de um desinvestimento que reduz passivo ligado à Lava Jato. A única notícia negativa da empresa hoje, a queda de 3,68% nas reservas de 2018, é um indicador operacional moderado e não se enquadra nos gatilhos de notícia grave da regra, por isso não bloqueia a compra. A confiança fica em 0,70 e não mais alta porque a queda das reservas pesa contra o cenário e parte das notícias positivas é repetição de um mesmo fato.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-01-31",
+      "content": "net_weighted = 0.564; net_today = 0.6; net_previous = 0.49; shift_today_vs_previous = 0.11; relevant_news = 11"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-01-31",
+      "content": "Petrobras se desfaz da refinaria de Pasadena, alvo da Lava Jato (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-01-31",
+      "content": "Petrobras vende Pasadena à Chevron por US$ 350 mi (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-01-31",
+      "content": "Reservas de petróleo e gás da Petrobras caem 3,68% em 2018 (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=10]",
+      "date": "2019-01-30",
+      "content": "Petrobras paga R$ 2,5 bi em acordo com o MPF na Lava Jato (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000508,
+       "calls": 1,
+       "input_tokens": 1413,
+       "output_tokens": 733
+      },
+      "decision": {
+       "usd": 0.001298,
+       "calls": 2,
+       "input_tokens": 7137,
+       "output_tokens": 1168
+      },
+      "total": {
+       "usd": 0.001805,
+       "calls": 3,
+       "input_tokens": 8550,
+       "output_tokens": 1901
+      }
+     },
+     "news_cutoff": "2019-01-31T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 11,
+      "n_classified": 11,
+      "truncated": false,
+      "net_weighted": 0.564,
+      "net_today": 0.6,
+      "net_previous": 0.49,
+      "shift_today_vs_previous": 0.11,
+      "relevant_news": 11,
+      "relevant_today": 5,
+      "relevant_previous": 6,
+      "company_negative_today": 1,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 4,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 4,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Petrobras se desfaz da refinaria de Pasadena, alvo da Lava Jato",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de refinaria problemática ligada à Lava Jato reduz passivo e risco para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdHdDQTBEem10NWVYMnNuUE5DMTJCVFUzdHVrYkoxV3pHUnNUZFlKaTc4bm8wS29BWFBwcnUta1ZwMDU4TE9xd3lxQlpaQUZLOXpIUnV4dTRaQ3JnOEV6RVVleFM1VXI1SlpLZDRyRU82bFZPemJXZGYwUjJkV2Yydk1Xbmg0RzM2b0lGNnJrREsxbEtDQzQyMFNxYUl2ZHR4T2RPNWxLWjHSAbcBQVVfeXFMT3dubXRnZUZvclV5U1FMbkUyMk84N2lHSmVtd3pobWxuSERLR0wyb2xnelBpRXExYnBLcEF0eTYzOGRyQUpUQ3F5UjZ0YU5rdzZmcW1VbENpSGgtN3hzVGxQMDhWdE1WUndkUXBsYTdELWFtNTV1Y3l3WFo1dFRJUEVPOUd5Q3dnUGdPRFM5ZnhPTEZ5N1FIWENhczUzYTdxOFJubTRxN3ZnQk1Eb3ZxYjRzcmF0d3R3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras vende refinaria de Pasadena à Chevron",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda da refinaria de Pasadena à Chevron é desinvestimento que pode melhorar a situação financeira da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBMcDU0MUEtTXl0dVFzXzFRYVRtU25WOEJscWtlQ0RxUlppQVJSVUFIbGhNMDB2RHNPVGFEUFhZOEhPT19iZDFmcWF3VjMxTzZaejc3dGdIV2JFdjJ1MnViLVA5bFU4cExmUUHSAW9BVV95cUxPbHpLbUVtbldyVXpmM1I1NjA3aWJPSGxZR21SNndHUDZFSjlSTDJQOU04MU90SnpDWTlGSlNpT3Z1OTFCajNzR0tYWEp3alNUUnRaUEVhbmpYWm83NmhveW53djVUcXFBcUZzZUEwN28?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras vende Pasadena à Chevron por US$ 350 mi",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de Pasadena encerra um ativo polêmico, sinalizando desinvestimento e alívio financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRHlTcE1mTU9vczh1a0w0blMxcVhxZzZjVl9kTThxTGJVdGtJN3hwWURpRUVqVy01dDlaWVJXNTZ3RHEwbWxXaW95Y3dUbE5MUF8za2hsNzlRSVNMUjVxeGNTY005RjlLRmozSmdCMHMta2RyeGVJTEJkSGo0NnNQTlpRSnJsckVDYlBDbGplZjJpUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Reservas de petróleo e gás da Petrobras caem 3,68% em 2018",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Queda de 3,68% nas reservas de petróleo e gás indica menor geração futura de caixa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaXNISmN2aU0yMjZhdlBoTkF0UEZkbVVuOEVodzJQcTVMdzdXVmpCd2xScHJwdkk5NlBmVlBrQ2hKN2NLeU54dXQxdkVuNkYyWVE4ZzVXQ1JqWGlzRzlmcWU5SzlRRmlLdUZ0dFFlS1M1M0MydVZjZ1pIY0RhNHBrMXBmY3djUW56T29Md3ozRzBSc1JTVFlHQUJndld0NTJOTTBHdjVfcGE2TjBMVS02RGJNUDViOUnSAcYBQVVfeXFMUEdqamNHclJWTG5WSzBDR0lENkNTSEw0bWpJZXUzcllpRmpqemRDakRVZ0tFbWZpeXBqNzhzV3ZjOWVWR3NCNWNUMEtndkVTMUM1YzNqaWd6ZjlMNUxvMmxvNVNLNkVfZDE3cm5zOGcxT2IwRF9MSTRIS1V3TE0wNkoyWC11cGdwQmFsMVJsa2w4OFc2SVAwdldLbG03bGRTOHVHWEIyUG5zVm5JOXpBNW1mcFBrOTBMSDAtaEFFOWZKaEp4Z0NR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras vende Pasadena por US$ 562 milhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Conclusão da venda de Pasadena por valor relevante representa desinvestimento positivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPU0RxXzJadGRaU01MS0NabkQ2ZGRENEJROFNPOHZSN2NXTldDN0NJbjU1cV8wN196b1dPdHV2Vk03TldjbUJzTmk5bHVwQ2NFeTFBY0VfdjcxQnFQcElmaWoySE4wenJuLU14eG9vYnBwYmNiY0hJa0pQQ1NuWndfRUhrY3ZhTTZRZWRtcHRvN1BZem9UcC1nMXBVcjBEcmdIakFQRHpB0gG0AUFVX3lxTFBPaHRjU3dPMG5wMVJkT3dBWXVrc3BlTDdpNmUwazljUkQ0dHVuUnZuWHlfd2lCeUFWa205cWdDRE82ZlIwcXBQbVNaUFJHQVJQT0czYXk1c2JEOUI3cVJZTG80RU9EOXZLYkxCMmxoeVVuSnVyTl9fQ1lrajh6UjBLM2g2M2ZRNFlwdmRLR2R5MmFTRmsxczRaRHNvSGV4emIzWmE4MEJQTWg5NlNXeHI3WnBqYg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras vende refinaria de Pasadena para Chevron",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Anúncio de venda da refinaria de Pasadena para a Chevron é desinvestimento favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc1Y0LU5kOWtCX2VZaTQ0TExkMWx2Sk5RU25FVjhwY0VKU1JpdUlXV1RwX3lOdmJCcG1CV045aFpQOHd6NU8zRE9kd2RkY3VBVG5yYlhtb0RsTE1nbnRjVjFacjdlUE5ITkNnOEV6eWR5UWJ0NDhvdHRTM2RleHdRcjF2RzBRSzllVzVkN1hwRmJ5OGJrY09JdG9oNDZNSFF0RHFNRno1ZkdXYVRFcVlScHBSam1kV0Rx?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Governo quer vender 'rapidamente' subsidiárias de BB, Caixa e Petrobras",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Plano do governo de vender subsidiárias de estatais é tema de política geral, com efeito indireto sobre a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbmZ1eUZKYV84ZVZvMHN2bklGbG9wcGoyc3pNMlRqX2twQnlIeDNGbFJyendkTVR5Y2xrc1VDWi1rZ1VKUnJrN29WdHJvRTQ0MWlZTktCNl9VWE9VTlE0b2Z5TGliM21GdEpxekl2T25GX21Hc1lPbzMtZm1DakI4V3ByRFBkUUFMUnQtQnlFcEVwQ3A2VVlBMlkza3l4a2JOLWZwaW5kVnBmME8ybmfSAbwBQVVfeXFMTzBSU25hZXE0dFhJTzE5UmcxdnJWWjFGZmcyT25EbGU2QmRobXdla0c0Q1RSYXk0cGh2TGZuSmhDOWVkaUp6MTBBMnNrLXd3TkVkdzl4LXJMeXBtMFQyWHRPeTlYWV9oWGd6NzNrZEJtN3d6SHdHZGQxemJCRzFlMEt4V0FFR1J0ZF85bGxJYzJ4YkEtWEx2S1o3RUN4bFY5NEVJNG9nYVpHWUFJX1RSS3VlXzVNY2E5a2NXcmY?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Folha de S.Paulo",
+       "title": "Petrobras espera fechar nesta quarta venda de refinaria polêmica nos EUA",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Expectativa de fechar a venda de refinaria polêmica nos EUA é vista como positiva para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUDZ5UWFaUUdmZ3RHZnFwWU1JT01fMnRvSkRNVzdWLTBkRzRRb0packFwUUpaRUxnTktESG01emlZTU44c1F2M1lfQjNjTG45UkdzMjEydktwc1h0aG9hUk9YSktVNkV5RTVUSWlIWU9YNlNQbmZBX0plcGJwWkRnOVhRdFd6MjNsQXduOS1Wdkc1RzI2YUxNaUNpeXI3Sm5NaEk5ZlBFVURVVmZmXzAzS1FGY3hKOVdoM0MtQ2ZUZy1zc3A3aDhlYW1lLUxVZ0xHdU5DNTRn0gHbAUFVX3lxTE1KVERpUnZZdy1xRUx0QVdJOEhvYlg5S25TcHRGOWZxWnQwTWc5Nlk0MGhROXp0TzVhczAzZi1YeXEzV2lqRkJITmZtNmlQSWNjdXhiVlZwcGtfb09jaTRYUEQ0a3FhekJ1aTdaaW1QU0hlejl3bVEwVl9YYmMyUnJmcHAzQUZDeDh6UDBpekp6OEJObW9Iczl5SFBNQjlReFZTa0E1MUJEMG50QWpmS0RiS19oYVVMSE9KZVpGYlhWQ25hWEd6MkxGeS1LcEtUc292cGs2Y2x4dFc5WQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "VEJA",
+       "title": "Petrobras assina acordo para venda da Refinaria de Pasadena por R$ 2 bi",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Assinatura do acordo de venda de Pasadena reduz exposição a um ativo polêmico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUEVsVk9XQmdPQkctd0pTeUExRENNdllyUGllRUpQSDVlazZvV2JxdU11dmZYeUFDcHFUSnBDQXRHYnVxd0VVOWRydXVPM0VZdkQ2NkxmV3dpZ1ZjU2dpM0d4cEVIaHNHUFJibXBzSHlGekM0SENReTJiOVVndGpLWkZVT2E2R19aOU5peHVKUFAzdkZITTVxNlRab3paaFlzS3Ryb2U5amc1QQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Poder360",
+       "title": "Petrobras paga R$ 2,5 bi em acordo com o MPF na Lava Jato",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pagamento de R$ 2,5 bi em acordo com o MPF é saída de caixa e custo com a Lava Jato.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQTF4Z3BGLU4wbDNCd2U0Z0d6cWVwcFZtcGxoemE1dlhvMW5hTzVZZ012c2o1elZHUzB0U2VJeFpZbW1aSzZDdm9HQktRTGl1QTROSm5Tdko5LUtNVHZvdlVYVW42c0ZMVS1pNkxlR2dRZXBWYUxxWkdwZDVkOEpyMmNiWVRCYXlUMUlYTHM4TXdYblo4MUlN?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-28T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Chevron compra refinaria de Pasadena da Petrobras, dizem fontes",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Notícia de compra de Pasadena pela Chevron indica avanço do desinvestimento da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNclJRdnRCVk1mTkk2UW5ndGxNRnpEVzAteVAyM3VKckthMHJ2emNFeW5LamVET2dxd05Vb05pcE9JRGd4M19ENnRxNnlpSTRyVXd1U05UcGcyWmFrZGdJbGFkbDY1Nm1HYlU4VVF1RWVMWWNmNVJlWnhvZFdlcnY0N2lrZ1NQUGpXdERLc2pUNzBIenV4NkZvVl9mUzNLMkRkSmR0aDhHU1PSAbcBQVVfeXFMTktfM3pNdmpOT21UX1Jpei1uajN5b1haS1k2RUNvVDNQRXdPLXJ0TUktNDFUSXBoMmFFdGRSM3h1ZWtxVnNDeEJ0ODFJeWVjRTRaamx4U21IN1FKTVdEaEVsYXZRemtYbDBLV3JNcTFBa2xVemdabDBnUUV1WUdwWWVEU1RKQlNVY1FfMWZzcHB4Z05sMnd0UTVLeUpOQmkzdWZDREtfZDVTTWJNMFpEUUtoeS16RklV?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001805,
+    "calls": 3,
+    "input_tokens": 8550,
+    "output_tokens": 1901
+   },
+   "latency_s": 20.0
+  }
+ }
+}

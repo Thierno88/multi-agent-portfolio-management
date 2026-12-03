@@ -1,0 +1,255 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-09-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-09-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 21,46 está acima das médias móveis de 20, 50 e 200 dias (cerca de 10% acima de cada uma), o que sinaliza tendência de alta, e o MACD segue acima da linha de sinal com histograma crescente. Porém, o RSI de 68,57 está próximo da zona de sobrecompra, após alta de 16,95% em 21 dias e de 6,29% apenas no último pregão, o que aumenta o risco de realização de lucros no curto prazo. A força relativa frente ao Ibovespa é positiva em todos os horizontes (21d: 13,69%), mas o volume do último dia ficou abaixo da média de 20 sessões (0,78x), o que enfraquece a confirmação do movimento. O preço ainda está 22,25% abaixo da máxima de 52 semanas, e a volatilidade anualizada de 21 dias de 40,51% indica alto risco. Conjunto de sinais majoritariamente positivo, mas com esticamento e volume fraco, o que sugere manter a posição sem aumentá-la.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.price.close",
+      "date": "2018-09-27",
+      "content": "Fechamento de R$ 21,46, com alta de 6,29% no dia e 16,95% em 21 dias; 22,25% abaixo da máxima de 52 semanas (R$ 27,60)."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-09-27",
+      "content": "Preço 10,33% acima da SMA 200 (R$ 19,46), 10,48% acima da SMA 50 e 10,33% acima da SMA 20, indicando tendência de alta de médio e longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-09-27",
+      "content": "RSI(14) em 68,57, próximo da zona de sobrecompra (70), sugerindo momentum forte porém esticado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-09-27",
+      "content": "MACD 0,4295 acima da linha de sinal 0,2382; histograma em 0,1913 ante 0,1448 há 5 sessões, momentum positivo e crescente; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-09-27",
+      "content": "Retorno acima do Ibovespa de 13,69% em 21 dias, 17,81% em 63 dias e 5,85% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2018-09-27",
+      "content": "Volume de 104,2 milhões contra média de 20 sessões de 58,7 milhões (0,78x), volume abaixo da média apesar da alta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000948,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 1069
+   },
+   "latency_s": 6.5
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-09-28",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham reprova a PETR4: grupo de qualidade 0/3 (lucro positivo em apenas 3 de 7 exercícios, dividendos em 2 de 5 anos e LPA de 2011-12 de 2,08 contra -0,58 em 2016-17), grupo de balanço 1/2 (capital de giro de R$ 1,89 de liquidez corrente passa, mas a dívida de longo prazo de R$ 338.239 milhões excede o limite de R$ 77.043 milhões) e grupo de preço 1/2 (P/VP de 1,17 passa, mas o P/L não pode ser calculado com LPA médio negativo). Pela regra, sem critério de preço de P/L aprovado e com qualidade com no máximo 1 aprovação, o sinal é venda. A Selic de 6,5% está no 5º percentil da década, o que deixa o limite de P/L (19,2) folgado, mas ele não se aplica com prejuízo. O balanço de 2017 (publicado em 15/03/2018, há 197 dias) mostra margem líquida de -0,16%, ROE de -0,17% e dívida líquida/EBITDA de 3,5, enquanto o fluxo de caixa operacional (R$ 86.467 milhões) e o FCF (R$ 42.853 milhões) são positivos, o que sugere uma possível recuperação que o critério histórico ainda não captura.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-09-28",
+      "content": "Qualidade 0/3, balanço 1/2, preço 1/2; pontuação geral 3 de 8 avaliados. Pela regra, o sinal é venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "3/7 anos com lucro (prejuízo em 2014, 2015, 2016 e 2017), exigido 7/7 — reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida de longo prazo de R$ 338.239 milhões contra limite de R$ 77.043 milhões pelo capital de giro — reprovado, apesar de liquidez corrente de 1,889 (aprovada)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-03-15",
+      "content": "Média do LPA 2016-2017 de -0,58 contra 2,08 em 2011-2012, variação de -1,28 — reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-09-28",
+      "content": "P/L não calculável por LPA médio de 3 anos negativo; limite pela Selic de 19,2 — reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-15",
+      "content": "Fluxo de caixa operacional de R$ 86.467 milhões e FCF de R$ 42.853 milhões, com lucro líquido de -446 milhões; dividend yield 12 meses de 0,47%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001391,
+    "calls": 2,
+    "input_tokens": 7652,
+    "output_tokens": 1251
+   },
+   "latency_s": 7.18
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-09-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0, abaixo do limiar de compra (0.25) e sem chegar ao de venda (-0.25), o que enquadra a regra em hold. Hoje há apenas uma notícia relevante, neutra (Pacto de Integridade, sem impacto financeiro claro), e não há notícia negativa de empresa hoje. Nos dias anteriores, a notícia negativa (pagamento de US$ 853 milhões aos EUA para encerrar a investigação) foi compensada pela positiva (presidente falando em recuperação de US$ 300 bilhões em valor de mercado) e pelo acordo neutro, e net_today e net_previous são ambos 0.0, sem virada de sentimento. Como o cenário é de notícias equilibradas, a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-09-28",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = 0.0; relevant_news = 4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-09-28",
+      "content": "Petrobras e outras 13 empresas assinam Pacto de Integridade (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2018-09-27",
+      "content": "Petrobras vai pagar US$ 853 milhões aos EUA para terminar investigação (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2018-09-27",
+      "content": "Petrobras recupera US$ 300 bilhões em valor de mercado, diz presidente (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2018-09-27",
+      "content": "Petrobras fecha acordo nos EUA. Saiba como a Lava-Jato afetou a estatal (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000421,
+       "calls": 1,
+       "input_tokens": 1068,
+       "output_tokens": 629
+      },
+      "decision": {
+       "usd": 0.000983,
+       "calls": 2,
+       "input_tokens": 5959,
+       "output_tokens": 775
+      },
+      "total": {
+       "usd": 0.001405,
+       "calls": 3,
+       "input_tokens": 7027,
+       "output_tokens": 1404
+      }
+     },
+     "news_cutoff": "2018-09-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-09-28T04:00-03:00",
+       "source": "Money Times",
+       "title": "Petrobras e outras 13 empresas assinam Pacto de Integridade",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Petrobras assina pacto de integridade junto com outras 13 empresas, tema de governança sem impacto financeiro direto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPd0ZmczdOeVFGNW91bnFyNWpwTy13TlgxR0IyeFlRcmlqRXppdnBrZUlETVhmcDBCUEROUmRMNWdxaEJYWVIxbEk1WjZpRnJwSUc0cUVzZVNiWWprRVJTVWcwdk1lTC1GQjZiaTEyRV9HOVU0ekVCSkhMNHpQb1BFcFVYSWtyTDFwWU1lazhOc292Rnox?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-09-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras vai pagar US$ 853 milhões aos EUA para terminar investigação",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pagamento de US$ 853 milhões aos EUA representa saída de caixa, embora encerre a investigação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdHNNcEpycC1melZwYTVPU0I4dDB3RlIzRTNYYS10S3NwN2JEdFlBRFYweTd1ZUNMek5ZTUNnUkhRU2hfcDhZcGhLME9WelRlRU5aM3VfUHFLdWx6N0I0N0JVcVo2WFFwWWFBcE9PcFliVkJWVGlvbTBBOTU4cFY5S3JOOXZ1MnEzTGI2N1ZqWm9hWVR0UkRBdDdIWXIwdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-09-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras recupera US$ 300 bilhões em valor de mercado, diz presidente",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Declaração do presidente sobre recuperação de valor de mercado da companhia é sinal positivo para o investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOOXFqem15b0FNeF9QMG4yUHBVdE1zMjktZVNCWUp5OXB3VklaV2ZycnFCci13YmtSMXRPclA1OEduVXRJeVFKVllRX0lOQlpaR0J4TnBrTVRzRk1DY0FCcFlOeWd3cVZSbVozS2JOeFJEVjhLcEpIa3VPeWpPNkxDbXAtRzdGTjZzV0huOGM3WHN1bHVQSWhhamJzam5GSEpjM2VnV01kQlRwTlFNUTdzbnFvcDQyMkZfalBNVi1MUlFPUEtY?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-09-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras fecha acordo nos EUA. Saiba como a Lava-Jato afetou a estatal",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Acordo nos EUA encerra pendência judicial, mas o próprio título trata do acordo e da Lava-Jato sem tom definido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbzh5VTNTSHduR3VTaTh5c2ZTVjJfQjRwX2VGbmF2ZnVjMnNrMzRTdm5JNDJDVktLeWNQb29semVVaGFnVmpwa3V4Sk9PN2ZNWWJjWDRZRmxhUHlGVld5cWlRekNaRHI1V0c5bUhRWlg0alM4S1B3WE55WGlNREJMQ3lsTkZRU3FrYlhOSVl1dC1mQkx0OUQyMmtOMThxdnVLRUhVSDg4b2lNY0xsN0E?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-09-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001405,
+    "calls": 3,
+    "input_tokens": 7027,
+    "output_tokens": 1404
+   },
+   "latency_s": 18.83
+  }
+ }
+}

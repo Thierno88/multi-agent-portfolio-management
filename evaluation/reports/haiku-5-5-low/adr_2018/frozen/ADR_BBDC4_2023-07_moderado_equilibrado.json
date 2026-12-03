@@ -1,0 +1,234 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (16,51) está praticamente sobre as médias móveis de 20 e 50 dias (distâncias de 0,09% e 0,43%) e acima da SMA de 200 dias em 7,88%, o que mantém a tendência de longo prazo positiva. O MACD cruzou para baixo nos últimos 5 pregões e o histograma recuou de 0,0232 para -0,0191, sinal de perda de momentum de curto prazo, enquanto o RSI de 50,71 está neutro. A força relativa frente ao Ibovespa continua positiva (5,8% em 21 dias e 4,12% em 63 dias), mas o papel está 23,71% abaixo da máxima de 52 semanas, o que limita a convicção. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-07-28",
+      "content": "Preço 7,88% acima da SMA de 200 dias (SMA 200 = 15,30), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2023-07-28",
+      "content": "Preço praticamente em cima da SMA de 20 dias (distância de 0,09%), sem tendência de curto prazo definida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-07-28",
+      "content": "MACD 0,0591 abaixo da linha de sinal 0,0783; cruzamento de baixa nos últimos 5 pregões e histograma caiu de 0,0232 para -0,0191, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-07-28",
+      "content": "RSI(14) de 50,71, região neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-07-28",
+      "content": "Retorno relativo ao Ibovespa de 0,58% em 21 dias e 4,12% em 63 dias, força relativa positiva."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2023-07-28",
+      "content": "Preço 23,71% abaixo da máxima de 52 semanas (21,64), com volume 12,32% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00088,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 933
+   },
+   "latency_s": 5.44
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham retorna not_applicable para todos os critérios, porque BBDC4 é uma empresa financeira, então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada diretamente. Pela avaliação baseada em LPA, o P/L sobre a média de 3 anos (8,47) fica abaixo do limite de 9,1 imposto pela Selic, que está no percentil 87 da sua faixa de 10 anos, o que torna o limite mais exigente. O lucro por ação oscilou positivamente (1,55 em 2020, 2,27 em 2021, 2,06 em 2022), mas caiu cerca de 9% em 2022. O dividend yield de 6,05% e o earnings yield de 11,8% ficam abaixo da Selic de 13,75%, o que reduz a atratividade relativa. Sinais mistos levam a manter a posição, com confiança limitada a 0,4 por ser empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-07-31",
+      "content": "Todos os 8 critérios são not_applicable (empresa financeira); grupos qualidade, balanço e preço sem avaliação, então a regra de decisão não pode ser aplicada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-07-31",
+      "content": "Selic em 13,75%, percentil 87 da faixa de 10 anos; pe_limit = 9,1 e pe_times_pb_limit = 18,2, limites mais exigentes em juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-07-31",
+      "content": "P/L sobre LPA médio de 3 anos = 8,47, abaixo do limite de 9,1 da Selic; earnings yield de 3 anos = 0,118, levemente abaixo da Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA 2020 = 1,55; 2021 = 2,27; 2022 = 2,06. Lucros positivos, com queda de cerca de 9% em 2022 frente a 2021."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-07-31",
+      "content": "Dividend yield de 12 meses = 0,0605 (6,05%), abaixo da Selic de 13,75%, mas com renda corrente relevante."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001397,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1373
+   },
+   "latency_s": 8.98
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-07-31",
+    "signal": "sell",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é -0.294, abaixo do limiar de -0.25 da regra de venda, por isso o sinal é venda, embora a margem seja pequena e o volume de notícias seja baixo (3 relevantes). Hoje há apenas uma notícia relevante, neutra (computação quântica, sem efeito financeiro claro), e net_today é 0,0 contra net_previous de -0,714; a virada de direção é positiva, mas não basta para mudar o sinal. Não há notícia negativa de empresa hoje, então a condição de venda depende apenas do net. A notícia negativa de ontem sobre as perdas no fundo de shoppings do Pátria é o principal peso negativo, mas já teve parte do impacto diluído pelo tempo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_weighted = -0.294; net_today = 0.0; net_previous = -0.714; shift_today_vs_previous = 0.714; relevant_news = 3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-07-30",
+      "content": "Baixa em fundo de shoppings do Pátria deixa marcas no Bradesco (negative, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-07-31",
+      "content": "Bradesco entra na era da computação quântica (neutral, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-07-28",
+      "content": "Bradesco Asset dobra aposta no crédito privado (neutral, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000212,
+       "calls": 1,
+       "input_tokens": 988,
+       "output_tokens": 226
+      },
+      "decision": {
+       "usd": 0.000991,
+       "calls": 2,
+       "input_tokens": 5761,
+       "output_tokens": 829
+      },
+      "total": {
+       "usd": 0.001202,
+       "calls": 3,
+       "input_tokens": 6749,
+       "output_tokens": 1055
+      }
+     },
+     "news_cutoff": "2023-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.294,
+      "net_today": 0.0,
+      "net_previous": -0.714,
+      "shift_today_vs_previous": 0.714,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bradesco entra na era da computação quântica",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre iniciativa tecnológica do Bradesco sem efeito financeiro claro sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTHYtSWxqSlUyWTVQWm9xZk1uMWZia1JCWjdldXU4QWdJTERMbnBodjY0d1JERFdfY1VPTGllUklfV0plLU9TdHpDNy0wb2FiZmFCQV9wNXk1RExMTlVjSVBVeHptZ21vLXJ3bWg1OVBSSkJJcUhpR09rY05GN29MVzFib09YWHRabFk1dHVJS19TSG1vTG5rYnFteHNBSVRCLU9mb1pNVDlZQUZZTlpTMjBjN1FJQdIBxAFBVV95cUxOcVM1Vm8xajR0a0JRSnAtYS1nOE9aZFdZQi1SYlhUdFJZQUdLMXJZX3dGbTlDN1V6cU5SUDZiSmhnbjUydUJHSFl6RE5vVHRZUGxtTFdBcVl5a05QU2RBOWtXTzA3ZDRnUmVDQVNpU3NQR3VvVUF3WW5OMURidW1fU1JTQ1BXQzZhMTZMMVNxa0J1eDlCOGdjWms0MEVxV3J6N29PTndQWmVHSGtTRzR0OGZJTTh0cTZaMUlnXzJoTFB5eHVt?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Baixa em fundo de shoppings do Pátria deixa marcas no Bradesco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Perdas em fundo de shoppings deixam marcas no Bradesco, sugerindo impacto negativo nos resultados ou investimentos do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZjlTcHV1Yi03QU12M25qdl8wS1RFMHBkWTF5SXA3aTNzTTBSLXlfaEhsYzh2N2txX0FkV2ZQczhjek82VDFUclNwa25BS2I4VmRPREd6MVg4UmJMaFdXY0lXMlF2S240ZjlqWHNxZ2NtbmNGbWQ0OG9vaTBIODB0ekFMbGNoZGZyNS1IRHlmLW1pU1JXUnllaGd6Q184bFczb1VhSTloNXNIakNnV1oycWhmbUhFQdIBuwFBVV95cUxNQ0dVWDRDQ0I2Q2pKYVBHdkNURDY2VlNLUTI4aEI3by1TUjNXX25FT01kQnN6cF80TUhjSnRxdndSRmIwTDFJSHRBMlV4LTZXT3VQZTg1cW83V2k5YjVkR2dJa3lWdXNyMk5qbmNQV3JOOGJnS1RTT3NhenEzeUxwYVpxWkVtbXJkY3kybGtRWHFmMmd5UVQ2emFWTE54RVBlMXdFNGdfZmVYckhaUWE5ajJPczFlTndTS3dz?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Bradesco Asset dobra aposta no crédito privado",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Expansão de aposta em crédito privado pela gestora do Bradesco; efeito sobre a ação é incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYWFZaUc5QWVseU42LW12NFpUZjcxdl9jeWJLT3VXS1hpUno5OU81T0xEQVFJbVJ0LWt6bkxkVmY5RnoyRkVfN1VFOW91dGdUTU1oSnh6RGRrLUZBY282NzVzcnFKMjJTTlh3WDZ1amlzNVpGb1NCTzlNVG1ydlVEaUxMa3NTOGxkTkhQWk5DRmtkRjRkeC00SkJzbHZoSVhQaXBfY3NzMFJPaUZiNzdJNFZnUTY0QQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001202,
+    "calls": 3,
+    "input_tokens": 6749,
+    "output_tokens": 1055
+   },
+   "latency_s": 17.5
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2019-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (35,91) está acima da SMA 200 (32,01) e da alta de longo prazo, mas abaixo das SMAs 20 (37,36) e 50 (36,92), o que indica enfraquecimento de curto prazo. O MACD segue abaixo da linha de sinal, com histograma negativo e ampliando a distância (-0,2226 contra -0,1083 cinco pregões atrás), e o RSI em 42,52 está neutro-fraco, sem sobrevenda. A força relativa contra o Ibovespa é negativa em 21 e 63 dias (-6,94% e -8,97%), e o volume do último pregão ficou 59,8% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-02-27",
+      "content": "Fechamento 35,91 está 3,89% abaixo da SMA 20 (37,36) e 2,75% abaixo da SMA 50 (36,92), mas 12,18% acima da SMA 200 (32,01): tendência de longo prazo positiva, curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-02-27",
+      "content": "MACD -0,2075 abaixo da linha de sinal 0,0152; histograma -0,2226, mais negativo que -0,1083 de cinco pregões atrás, sem cruzamento recente: momentum de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-02-27",
+      "content": "RSI(14) em 42,52: zona neutra-fraca, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-02-27",
+      "content": "Retorno relativo ao Ibovespa de -6,94% em 21 dias e -8,97% em 63 dias: desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-02-27",
+      "content": "Volume de 10.132.699 no último pregão, 59,81% abaixo da média de 20 dias (25.208.914); queda de 0,88% no dia e 3,65% em 5 dias, com preço 9,75% abaixo da máxima de 52 semanas (39,79)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4147,
+    "output_tokens": 923
+   },
+   "latency_s": 8.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-02-28",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos, então a análise usa apenas valuation por lucro, dividendos e tendência de lucros. Os grupos qualidade, balanço e preço ficam sem avaliação (n/a). O P/L sobre a média de 3 anos do LPA é 14,58, abaixo do limite de 19,2 que o Selic (6,5%, percentil 9% da década) sugere, e o dividend yield de 12 meses é 6,81%. O LPA cresceu de 2,38 em 2016 para 2,45 em 2017 e 2,56 em 2018, o que indica tendência consistente de crescimento. Por ser empresa financeira, a confiança é limitada a 0,5 e a sugestão de compra depende de o Selic continuar baixo e de a tendência de lucros se manter.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-02-28",
+      "content": "Empresa financeira (setor Bancos): todos os 8 critérios de Graham são not_applicable; grupos qualidade, balanço e preço sem avaliação."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-02-28",
+      "content": "P/L sobre média de 3 anos do LPA = 14,58 com preço de decisão de 35,93, abaixo do limite de P/L de 19,2 do checklist (Selic 6,5%)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-02-28",
+      "content": "Dividend yield de 12 meses = 0,0681 (6,81%), retorno em dividendos elevado para o perfil de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2018-12-31",
+      "content": "LPA: 2,38 (2016), 2,45 (2017), 2,56 (2018), com crescimento em todos os anos."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-02-28",
+      "content": "Selic 0,065, percentil 0,09 na década (mínimo 0,065, máximo 0,1425): juros em nível muito baixo, o que afrouxa o limite de P/L."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00136,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1296
+   },
+   "latency_s": 13.24
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-02-28",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2019-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.69
+  }
+ }
+}

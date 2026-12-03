@@ -1,0 +1,190 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento (R$ 26,15) está levemente abaixo da média de 20 dias (R$ 26,23) e 3,6% abaixo da média de 50 dias (R$ 27,13), mas 5,8% acima da média de 200 dias (R$ 24,71), o que mantém a tendência de longo prazo positiva enquanto o curto prazo está neutro a fraco. O RSI de 47,06 é neutro, e o MACD acaba de cruzar para cima com histograma positivo (0,1011 contra -0,0064 cinco pregões antes), sinal de melhora de momento. Porém, o desempenho relativo ao Ibovespa é negativo em 21 dias (-4,69%), 63 dias (-1,47%) e 126 dias (-7,43%), e o volume do último pregão ficou 49% abaixo da média de 20 dias. Os sinais estão mistos, por isso a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-05-30",
+      "content": "Fechamento 26,15 está 0,29% abaixo da SMA20 (26,23), 3,62% abaixo da SMA50 (27,13) e 5,83% acima da SMA200 (24,71): tendência de curto e médio prazo fraca, longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-05-30",
+      "content": "RSI(14) em 47,06, zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-05-30",
+      "content": "MACD -0,2179 acima da linha de sinal -0,3189, cruzamento de alta nos últimos 5 pregões; histograma 0,1011 vs -0,0064 cinco dias antes, melhora de momento."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-05-30",
+      "content": "Desempenho relativo ao Ibovespa: -4,69% em 21 dias, -1,47% em 63 dias e -7,43% em 126 dias, indicando underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2019-05-30",
+      "content": "Volatilidade anualizada de 31,89% (21d) e 36,18% (63d), elevada para a ação."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-05-30",
+      "content": "Volume de 71,8 mi no último pregão, 50,6% da média de 20 dias (47,7 mi); preço 11,66% abaixo da máxima de 52 semanas (29,60)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000929,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 1032
+   },
+   "latency_s": 5.83
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-05-31",
+    "signal": "sell",
+    "confidence": 0.78,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 2 de 8 critérios aprovados. Qualidade 0/3, balanço 0/2 e preço 1/2: o P/L sobre a média de 3 anos (95,5 contra limite de 19,2 com Selic de 6,5%) reprova, e só o P/VP (1,18) passa. Como nenhum critério de balanço passa e a estabilidade de lucros falha (prejuízos em 2014 a 2017), a regra aponta venda. O último exercício mostrou recuperação do lucro por ação (1,98 em 2018 contra -0,03 em 2017) e o dividend yield de 3,82% ajuda o lado de renda, mas isso não compensa os critérios reprovados. A Selic está no piso da faixa de 10 anos (percentil 0,12), o que afrouxa o limite de P/L, e mesmo assim o preço segue muito acima dele.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-05-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 1/2 (apenas P/VP aprovado). A regra de venda é acionada: nenhum critério de balanço passa e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-05-31",
+      "content": "P/L sobre média de 3 anos de 95,52 contra limite de 19,23 (Selic 6,5%, percentil 0,12 em 10 anos). Reprovado com folga, mesmo com juros no piso histórico."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014, 2015, 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida de longo prazo de R$ 312.580 milhões contra limite de R$ 48.865 milhões pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-05-31",
+      "content": "Preço/VP de 1,18 (aprovado), dividend yield 12 meses de 3,82%, LPA de 2018 de 1,98 após -0,03 em 2017. Recuperação recente, mas base de lucros ainda fraca."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2019-02-27",
+      "content": "Dívida líquida / EBITDA de 2,48 e dívida líquida / PL de 0,95; ROE de 9,32%. Alavancagem elevada para um critério de segurança."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001397,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1263
+   },
+   "latency_s": 7.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-05-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.1
+  }
+ }
+}

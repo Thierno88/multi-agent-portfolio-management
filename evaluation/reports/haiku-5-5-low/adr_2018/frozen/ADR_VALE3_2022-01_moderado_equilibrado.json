@@ -1,0 +1,239 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico de VALE3 é misto. O preço (83,66) está acima das médias de 20 e 50 dias (SMA20 83,45; SMA50 77,96), o que sustenta um viés de curto e médio prazo positivo, e a força relativa frente ao Ibovespa é positiva em 21 e 63 dias. Por outro lado, o preço segue 11,2% abaixo da SMA200 (94,17) e 30,5% abaixo da máxima de 52 semanas, e o MACD teve cruzamento de baixa recente com histograma negativo (-0,4264). O RSI de 54,85 é neutro, sem sinal de sobrecompra ou sobrevenda. Diante desses sinais conflitantes, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-01-28",
+      "content": "Preço de 83,66 está 11,16% abaixo da SMA200 de 94,17, indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-01-28",
+      "content": "Preço 7,32% acima da SMA50 (77,96), sinal de tendência de médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-01-28",
+      "content": "MACD 1,7739 abaixo da linha de sinal 2,2003, histograma -0,4264 (era 0,1916 há 5 pregões), com cruzamento de baixa nos últimos 5 dias: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-01-28",
+      "content": "RSI(14) de 54,85, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-01-28",
+      "content": "Retorno acima do Ibovespa de 1,22% em 21 dias e 7,56% em 63 dias, força relativa recente."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2022-01-28",
+      "content": "Preço 30,54% abaixo da máxima de 52 semanas (120,45), com volatilidade anualizada de 28,8% em 21 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000873,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 919
+   },
+   "latency_s": 5.27
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-01-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham reprova VALE3 em 2 de 8 critérios avaliados. Qualidade 1/3 (apenas o histórico de dividendos passa, pois há prejuízos em 2015 e 2019 e o crescimento de LPA falha pela média inicial negativa), balanço 0/2 (capital de giro 1,67 abaixo de 1,75 e dívida de longo prazo acima do limite) e preço 0/2 (P/L de 28,05 contra limite de 13,51 com Selic de 9,25%, e P/VP de 2,35 contra limite de 2,0). Como nenhum critério de preço passa e a qualidade tem no máximo 1 aprovação, a regra indica venda. O dividend yield de 17,66% e o forte fluxo de caixa livre (52.482 milhões de BRL) são pontos positivos, mas não alteram a regra; a confiança é limitada porque o balanço auditado mais recente é de 2020 e tem 340 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-01-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 0/2; 2 de 8 critérios aprovados. Pela regra, a combinação de preço sem aprovações e qualidade com no máximo 1 aprovação gera venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-01-31",
+      "content": "P/L sobre média de LPA de 3 anos de 28,05 contra limite de 13,51 (Selic 9,25%, percentil 0,6 dos últimos 10 anos). Reprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-01-31",
+      "content": "P/VP de 2,35 contra limite de 2,0; P/L x P/VP de 65,9 contra limite de 27,0. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em 5 de 7 exercícios, com prejuízos em 2015 e 2019. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de 72.187,7 milhões de BRL contra limite de 53.516 milhões pelo capital de giro; current ratio de 1,67 contra mínimo de 1,75."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2021-02-25",
+      "content": "Net debt/EBITDA de 0,12 e net debt/equity de 0,04, indicando alavancagem baixa e apoiando a solidez financeira apesar das reprovações formais."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-01-31",
+      "content": "Dividend yield de 12 meses de 17,66% e ROE de 15,8%; o LPA de 2019 foi negativo (-1,29) e o de 2020 foi 5,21."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001492,
+    "calls": 2,
+    "input_tokens": 7577,
+    "output_tokens": 1468
+   },
+   "latency_s": 8.6
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-01-31",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é -1.0, bem abaixo do limiar de -0.25 da regra de venda, com 2 notícias relevantes e ambas negativas, todas de dias anteriores. Não há notícias relevantes hoje (relevant_today = 0), então a leitura vem só do histórico recente e a confiança fica moderada. As duas notícias são de fonte única (n_sources = 1): a indignação com a compra de mansões de luxo pela Vale (29/01, peso 0.3) e a exclusão da Vale do ranking ESG da B3 (28/01, peso 0.2). Como o net de ontem e de hoje não se diferencia (net_today ausente, net_previous = -1.0), não há virada de direção no dia. A regra de venda se aplica pelo net, não por notícia grave de hoje, então o sinal é venda com confiança limitada, pois o sentimento pode já estar precificado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-01-31",
+      "content": "net_weighted = -1.0; relevant_news = 2; relevant_today = 0; company_negative_previous = 2; net_previous = -1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-01-29",
+      "content": "A indignação em torno da compra de mansões de luxo pela Vale (VEJA) - negative, company, peso 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-01-28",
+      "content": "B3 divulga ranking dos campeões de ESG; Vale e Petrobras estão fora (Bloomberg Línea Brasil) - negative, company, peso 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000215,
+       "calls": 1,
+       "input_tokens": 1024,
+       "output_tokens": 226
+      },
+      "decision": {
+       "usd": 0.001008,
+       "calls": 2,
+       "input_tokens": 5599,
+       "output_tokens": 897
+      },
+      "total": {
+       "usd": 0.001224,
+       "calls": 3,
+       "input_tokens": 6623,
+       "output_tokens": 1123
+      }
+     },
+     "news_cutoff": "2022-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-01-29T05:00-03:00",
+       "source": "VEJA",
+       "title": "A indignação em torno da compra de mansões de luxo pela Vale",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia sobre compra de mansões de luxo pela Vale gera indignação pública, o que pode afetar a reputação da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNGJSUWtUdE9uVUkzVFFHYkN0WjFnMVRwMXlQRVIyYldQVGtVZVNkUERDLWhPNm5IRFFPZjNNNmJid0x3SXYzZ3VkUjg2cUpsTWt3aXYxN251cWw4Vzc0MjhVUlpTMFBhX2Rubk1wWVRMMC1PaGpCRkdDUXdwZUJtRFpPZUhNdG5MdTRnNnNHSmhaRkxkOURfZnFNNF8?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-01-29T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Fundos com teses específicas voltadas à sustentabilidade ganham espaço no Brasil. Vale a pena investir?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à empresa Vale; o texto trata de fundos sustentáveis.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNMTRfYmNyNE9MbTA1Rml3MTdsRDRsVlJmZi1XeWN2Rmo3dG80UnQ3WkpLTXYtZG5UUzZUb3hyR2hWZmg2Y1ZpWDRrX1pWcTlrTi1QZnJCZllSd0s3SVFQemN6U1pfWTJNWENLRTZxcWxoRGk3Yk5lUGVnMjlPMkRPMEVfYnd0TlN1U29faENrdWtBNXNKVWw2UzBtNVdLbGxCWlh6dmwwRHU4MWpMeFhOV2xEb0dqZzA3M0hSaVBva1hTLTRnMXRMV0RwdUZqS3g0bEpYeW44eHloOEVfR1HSAeMBQVVfeXFMTWJYdVlTOTcyVlp3WWxaUmFDdTRjUUlpRjJUejFxSl9XbVBVaE9CaGF4bC02cFVMM3lTQm5qNGRiRGlJUk5sd2NJOTZscUxXU2wzeVVRbFpqZUtOOHQ1bjNHS0JZejRnWktJTmhEcXByZTBaQnJiZG5UTmNyVUtjM1N0QWJWQmtMVDVFRW5ZZXVBZTJxV1hiVHZtRnBaalZqcG4zdk5GVzFQV2FjbTluQjQxWmEtLWcxd19jYkl5cEZoUDRWa2tTbnRLY005VkF2RWRDV2NycmsycE9Tb3RNd1RKSkk?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-01-28T05:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "B3 divulga ranking dos campeões de ESG; Vale e Petrobras estão fora",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Vale fica de fora do ranking ESG da B3, um sinal negativo para a imagem de sustentabilidade da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdnNKUURRbmVRcGR4bTZSYmp3Y0ZnUTFhTUhsT2lvWHQ5UjBzMFM3MVFhMldXemxHU2tHQUQzTHBBcXp5b0U1dXlQY2JuWUd0dzN5eVdPdTFRZUhseUs3Q29rMENsRmJNOXc4eFBnN3hGSVhDOThGMi1URnd0VUpRbWdOeVhmSC1KVmRlWUpLWVVCNmJqbG0wLWRjaTl3bm5ZMjcxSDJqbTN6ZFNaSmRvS0N30gHGAUFVX3lxTFBxd0dwRk5vbGpMUmRFWGxEZUt2bkpIZFNIcFRxNnU5OWhYa2ozakVfMXV0amRQN2dqeUpKYjZqRkQzSGcwQ1JoU2xObjdGX3JXWUdXejdRdkZ0djdIZVVram5XbE5objJ3QlBJUFpIdHJ2SUpqbVB0NHhyclhHdDQtM1ZmbndBajgxU0FkU3BlZFlIbGlUNmVnbmRtanJLZEpsTDJ6VkdwZWRGTENaRWxtYlNFNjRSWmJpQU82SkJubmR5bmpOdw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001224,
+    "calls": 3,
+    "input_tokens": 6623,
+    "output_tokens": 1123
+   },
+   "latency_s": 17.67
+  }
+ }
+}

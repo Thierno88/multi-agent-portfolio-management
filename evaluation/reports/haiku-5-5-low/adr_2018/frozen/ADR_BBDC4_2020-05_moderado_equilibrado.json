@@ -1,0 +1,197 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2020-05-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (19,10) está acima das médias de 20 e 50 dias (18,19 e 18,88), o que sugere recuperação de curto prazo, mas segue 30,63% abaixo da SMA 200 (27,54), indicando tendência de longo prazo de baixa. O MACD está acima da linha de sinal com histograma positivo e em expansão, e o RSI em 51,58 é neutro. Por outro lado, a força relativa contra o Ibovespa é fortemente negativa em 21d (-11,29%) e 63d (-12,45%), e a volatilidade anualizada de 21d é alta (64,59%). Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-05-28",
+      "content": "Fechamento de 19,10 está 4,97% acima da SMA 20 (18,19) e 1,16% acima da SMA 50 (18,88), mas 30,63% abaixo da SMA 200 (27,54): recuperação de curto prazo dentro de tendência de baixa de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-05-28",
+      "content": "MACD -0,069 acima da linha de sinal -0,3795; histograma 0,3105 ante 0,1529 cinco pregões antes, com momentum de alta em expansão, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-05-28",
+      "content": "RSI(14) em 51,58, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-05-28",
+      "content": "Retorno relativo ao Ibovespa de -11,29% em 21 dias e -12,45% em 63 dias: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-05-28",
+      "content": "Volatilidade anualizada de 21d de 64,59% e de 63d de 93,47%, em nível elevado; volume 21,07% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000851,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 873
+   },
+   "latency_s": 5.48
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-05-29",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios not_applicable, com scores de qualidade, balanço e preço todos sem avaliação), então a análise se baseia apenas em valuation por LPA e dividendos, com confiança limitada a 0,5. O P/L sobre o LPA médio de 3 anos é 9,09 (earning yield de 11%) e o dividend yield de 12 meses é 9,89%, o que sugere preço atrativo e forte remuneração ao acionista. O LPA subiu de 1,79 em 2018 para 2,49 em 2019, mas a série de 3 anos é curta e mostra queda em 2018. O Selic está em 3%, no 1º percentil da sua faixa de 10 anos, o que torna o limite de P/L (41,7) muito frouxo e reforça a atratividade relativa dos dividendos, mas também indica juros baixos que podem pressionar margens futuras. O filing de 2019 foi publicado há 114 dias e não há dados do cenário pós-COVID, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2020-05-29",
+      "content": "BCO BRADESCO S.A. é empresa financeira (setor Bancos); todos os 8 critérios de Graham estão como not_applicable, sem scores de qualidade, balanço ou preço avaliáveis."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-02-05",
+      "content": "P/L sobre LPA médio de 3 anos = 9,09, earning yield de 3 anos = 0,11 no preço de decisão de 19,10 (abertura de 2020-05-29), indicando valuation baixo para o lucro histórico."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-05-29",
+      "content": "Dividend yield de 12 meses = 0,0989 (cerca de 9,9%), sinalizando forte remuneração em dividendos para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-05",
+      "content": "LPA: 2017 = 2,02; 2018 = 1,79; 2019 = 2,49. Lucro recuperou em 2019 após queda em 2018, mas a estabilidade de 3 anos é apenas moderada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-05-29",
+      "content": "Selic = 0,03, percentil 0,01 da faixa de 10 anos (mín. 0,03, máx. 0,1425); pe_limit = 41,7. Juros em mínima histórica tornam o limite de P/L permissivo e sinalizam risco de compressão de margens."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-05",
+      "content": "Demonstrações do exercício de 2019-12-31, publicadas há 114 dias; não cobrem o impacto da pandemia de 2020."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001501,
+    "calls": 2,
+    "input_tokens": 7102,
+    "output_tokens": 1581
+   },
+   "latency_s": 10.45
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-05-29",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000143,
+       "calls": 1,
+       "input_tokens": 922,
+       "output_tokens": 102
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000143,
+       "calls": 1,
+       "input_tokens": 922,
+       "output_tokens": 102
+      }
+     },
+     "news_cutoff": "2020-05-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-05-27T04:00-03:00",
+       "source": "Money Times",
+       "title": "Cartão de crédito do Digio, banco digital do BB e Bradesco, aceitará pagamento por QR Code",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A notícia trata do Digio e do banco digital do BB, com Bradesco citado apenas de passagem como parte de uma lista de bancos, sem impacto claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZ0JEZG9EOTNsbWtGWmdDcUtrVHJ4Mzh0Y0VoZUtUMWMyQm9fN3B4eVR2VlRTT0dXeUI5clo4R01RNXBkb1RUSWxhTU00NFNhODJkakR2SlFuV0dhQVVsTzBmeXFwbm9TaHp2YWZncHI2b0xSOFFma05xWFpBWkdyWlhMOGQxODJmUFlzMXRKbDY4VkxUMDRaeDRqeGQtM1hvek9IYTQxMW1hT3JKYmNydlJOdXVPbHFwN3FN?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2020-05-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000143,
+    "calls": 1,
+    "input_tokens": 922,
+    "output_tokens": 102
+   },
+   "latency_s": 10.8
+  }
+ }
+}

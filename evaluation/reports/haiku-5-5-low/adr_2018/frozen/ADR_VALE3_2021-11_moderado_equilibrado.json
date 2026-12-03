@@ -1,0 +1,218 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-11-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (69,50) está acima da SMA 20 (67,54) e o MACD histograma positivo e crescente (1,013 vs 0,293 há 5 dias) sugere recuperação de curto prazo, mas o preço segue abaixo das SMAs 50 (74,26) e 200 (97,89), com tendência de médio e longo prazo de baixa. O RSI em 47,67 é neutro, a volatilidade anualizada de 21 dias (52,09%) é alta e a força relativa vs. Ibovespa é negativa em todos os horizontes (63d: -15,85%). O volume do último pregão ficou 38,7% abaixo da média de 20 dias, o que enfraquece a confirmação da recuperação. Sinais conflitantes levam a manter a posição com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-11-29",
+      "content": "Preço 29% abaixo da SMA 200 (97,89), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-11-29",
+      "content": "Preço 6,41% abaixo da SMA 50 (74,26), tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-11-29",
+      "content": "MACD -1,8239 acima da linha de sinal -2,8369, histograma 1,013 ante 0,293 cinco pregões antes: momentum de alta em recuperação, ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-11-29",
+      "content": "RSI(14) de 47,67, zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-11-29",
+      "content": "Retorno relativo ao Ibovespa de -15,85% em 63 dias e -3,31% em 21 dias: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2021-11-29",
+      "content": "Volume do pregão de 18,16 mi, 38,7% abaixo da média de 20 dias (29,63 mi), sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4127,
+    "output_tokens": 916
+   },
+   "latency_s": 6.71
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-11-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova VALE3 com 3 de 8 critérios aprovados. Qualidade ficou em 1/3: o histórico de lucro não tem 7 anos positivos (prejuízos em 2015 e 2019) e o crescimento do LPA falhou porque o LPA inicial foi negativo. Balanço ficou em 0/2: a dívida de longo prazo (72.188) excede o limite pelo capital de giro (53.516) e o índice de liquidez corrente (1,67) está abaixo de 1,75. Preço ficou em 1/2: o P/L de 23,3 está acima do limite de 16,1 imposto pela Selic de 7,75%, mas o P/VP de 1,96 passa. A regra de venda é acionada porque nenhum critério de balanço passa e a estabilidade de resultados falha. O objetivo balanceado valoriza dividendos, e o dividend yield de 21,2% com FCF de 52.482 é forte, mas isso não supera a regra. A ressalva é que o balanço usado é de 2020, publicado há 278 dias, e os lucros de 2021 podem mudar o quadro, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-11-30",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2 (score 3 de 8). Pelo critério de venda, nenhum critério de balanço passa e a estabilidade de resultados falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de 72.187,7 contra limite de 53.516 pelo capital de giro (reprovado); exercício 2020-12-31."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em 5 de 7 anos, com prejuízos em 2015 e 2019 (reprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-11-30",
+      "content": "P/L sobre média de 3 anos do LPA de 23,34 contra limite de 16,13 com Selic a 7,75% (percentil 48% em 10 anos); reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "Dividend yield 12 meses de 21,23%, P/VP de 1,96, LPA dos últimos 3 anos de 4,95 / -1,29 / 5,21."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de 52.482 e geração de caixa operacional de 2,82 vezes o lucro líquido; dívida líquida/EBITDA de 0,12, o que indica balanço sólido na prática."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001454,
+    "calls": 2,
+    "input_tokens": 7576,
+    "output_tokens": 1392
+   },
+   "latency_s": 8.91
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-11-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante (de ontem, 2021-11-29), classificada como neutra. Não há notícias relevantes hoje até o corte das 10h, então a leitura de sentimento é insuficiente. Pela regra, com menos de 2 notícias relevantes e sem notícia séria negativa da empresa, a recomendação é manter. A única notícia é um anúncio social da Vale sem impacto financeiro direto claro.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-11-30",
+      "content": "net_weighted = 0.0; net_today = null; net_previous = 0.0; relevant_news = 1; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-11-29",
+      "content": "Vale anuncia meta de retirar 500 mil pessoas da situação de pobreza extrema (sentiment: neutral, relevance: company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000163,
+       "calls": 1,
+       "input_tokens": 957,
+       "output_tokens": 134
+      },
+      "decision": {
+       "usd": 0.000765,
+       "calls": 2,
+       "input_tokens": 5413,
+       "output_tokens": 448
+      },
+      "total": {
+       "usd": 0.000928,
+       "calls": 3,
+       "input_tokens": 6370,
+       "output_tokens": 582
+      }
+     },
+     "news_cutoff": "2021-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-11-29T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Agência Brasil explica: como vai funcionar o vale-gás",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale\" aqui é o benefício vale-gás, não a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQS3VKVGk1UW1LWlNYdFpwRGtyNVFKMGZPckxHeGhXWGxUdlFUeHNfNXRhUUZTQkE2SThuNUFoYmt0cWxHSURIdEo2ejBjVEUxV2lwNXNBMkVoOTBMc1V1YmpLZnFhcGhrYmJDbDhraDh5ekdBS053ZS1hTGF1QTRZdnFubEJ0dkZNdGJTVzRqX3g1R25vZENVc21PaVp2a3dZMjBYYldRaElNaEEzVGFj?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-11-29T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Vale anuncia meta de retirar 500 mil pessoas da situação de pobreza extrema",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de meta social da Vale, sem impacto financeiro direto claro sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSThtTlZkOGxtU3I0djB1YXo3UW1DNF9aQnU5YTdac2NIQ0ZGRnpCRXJYMmpQVV9nWHRHN1NBX2ltOUJLdmpmX3NKakVYSGF6cTNXX1ducUN5R29NQmtETTV6eUYtczVmNTBRa0gwaWpEcThZdEFsQmViLXNQNC1NQ19JVlFRX1d5SG1VY1lVcExhWWtxVWRKS1B5Yk45dzc5ZFhTdnZDdEVGaTZ3cFhzWtIBtgFBVV95cUxPQUM1dTJ3V1JOTC0tYzZBVmhEZmdsZkJPSmY3TF9ocnRqSWZpbmxSTjJ1NjRvcFRpV2ZaZzdyWE16UTBFTmI1MkZYdmpLelN2bU9BTEt4YWpOam1qdWxxVGpHOC15djVEMlFfSUtKR29BOUhqN0dpRTQxcU93Qjh4eG50S3JCUjV5a0FlVi1BazZvVXA3YWFNOGdLNWt2T0drR1JmNTM0aWt1UDJkaGVIRzM3cHRvZw?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000928,
+    "calls": 3,
+    "input_tokens": 6370,
+    "output_tokens": 582
+   },
+   "latency_s": 15.33
+  }
+ }
+}

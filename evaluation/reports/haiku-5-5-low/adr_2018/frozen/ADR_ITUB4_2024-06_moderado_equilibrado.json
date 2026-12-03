@@ -1,0 +1,240 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 32,44) está acima das médias móveis de 20, 50 e 200 dias (distâncias de 2,2%, 1,2% e 2,8%), e o RSI de 57,18 indica momentum positivo sem sobrecompra. O MACD está acima da linha de sinal com histograma crescente (0,14 contra 0,0976 há 5 pregões), sinal de melhora de momentum. Por outro lado, o preço está 9,76% abaixo da máxima de 52 semanas, o retorno de 63 dias é negativo (-6,19%) e o volume de hoje está 36,6% abaixo da média de 20 dias, o que enfraquece a convicção de rompimento. A força relativa frente ao Ibovespa é positiva em 21 dias (+2,33%) mas negativa em 63 dias (-3,54%), o que resulta em um quadro misto que sustenta recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-06-27",
+      "content": "Preço de R$ 32,44 está 1,16% acima da SMA 50 (R$ 32,07) e 2,78% acima da SMA 200 (R$ 31,56): tendência de alta de curto e longo prazo, mas com margem estreita."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI de 57,18: momentum positivo, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD 0,0571 acima da linha de sinal -0,0829, histograma 0,14 ampliando-se frente a 0,0976 de 5 pregões atrás; sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2024-06-27",
+      "content": "-9,76% em relação à máxima de 52 semanas (R$ 35,95): espaço de recuperação, mas preço ainda distante do topo."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-06-27",
+      "content": "Volume de 15,0 mi contra média de 20 dias de 23,7 mi (-36,6%): participação fraca no último pregão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Retorno relativo de +2,33% em 21 dias, mas -3,54% em 63 dias: força recente que não se sustenta no trimestre."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000922,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 1017
+   },
+   "latency_s": 7.05
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. ITUB4 é financeira, então todos os critérios do checklist de Graham ficaram not_applicable (qualidade 0/3, balanço 0/2, preço 0/2), e a regra de decisão não pode ser aplicada diretamente; avaliei apenas por lucro por ação, dividendos e tendência de lucros. Os lucros crescem de 2,74 (2021) para 3,03 (2022) e 3,38 (2023), e o P/L sobre a média de 3 anos é 10,65, abaixo do limite de 11,9 ligado à Selic (que está em 48% do intervalo de 10 anos, sem extremo). O dividend yield de 7,22% favorece o objetivo de renda. Mesmo assim, sem critérios avaliáveis e com o balanço fora da análise, a convicção é limitada e a recomendação fica em manter.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2024-06-28",
+      "content": "Todos os 8 critérios (size, current_ratio, debt, earnings_stability, dividend_record, eps_growth, pe_ratio, pb_ratio) estão not_applicable por ser empresa financeira; o resumo não tem critérios aprovados nem reprovados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-06-28",
+      "content": "P/L sobre a média de 3 anos do LPA = 10,65 (earnings yield 9,39%), abaixo do limite de P/L de 11,9 definido pela Selic de 10,5%, que está no percentil 48 da série de 10 anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA de 2,74 (2021), 3,03 (2022) e 3,38 (2023): tendência de crescimento consistente, com aproximadamente 11% ao ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-06-28",
+      "content": "Dividend yield de 12 meses de 7,22%, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-06-28",
+      "content": "Selic de 10,5%, com limite de P/L de 11,9 e de P/L x P/VP de 23,8; a Selic está em faixa intermediária do histórico, sem leniência ou rigidez extrema."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001413,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1402
+   },
+   "latency_s": 8.37
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0, abaixo do limiar de compra (0.25) e acima do de venda (-0.25), portanto hold pela regra. Há 2 notícias relevantes, ambas de empresa e neutras: troca de diretor de Relações com Investidores (ontem) e uma matéria apenas identificando o CEO (há 3 dias), sem fato novo. Não há notícias relevantes hoje (net_today nulo), então não há virada de tendência nem notícia negativa grave no dia. Confiança baixa por falta de sinal informativo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-06-27",
+      "content": "Itaú Unibanco anuncia novo diretor de Relações com Investidores (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-06-25",
+      "content": "Milton Maluhy Filho - CEO do Itaú Unibanco (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000256,
+       "calls": 1,
+       "input_tokens": 1076,
+       "output_tokens": 297
+      },
+      "decision": {
+       "usd": 0.000822,
+       "calls": 2,
+       "input_tokens": 5575,
+       "output_tokens": 529
+      },
+      "total": {
+       "usd": 0.001078,
+       "calls": 3,
+       "input_tokens": 6651,
+       "output_tokens": 826
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú Unibanco anuncia novo diretor de Relações com Investidores",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de diretor de RI é notícia da própria empresa, mas sem efeito econômico claro sobre o preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNEdjVDNlNlk3QlN6dEROVEpSajQwOGt0VkRBNlp5bGJWcWhMdzJYT09aOWZGN0JIdnBJQ1hBSEFLS0xubUdvUmMwUExkZjFDdW1QQW82bTg0YTA0M01XZTJ1LVFZOGVIUEdGZ0I3N3hocERGcGxVbVVrbXJaakh3MWludU1IY25vb01CWEhIWmota294YVplX3hEbU1LQm05RWh4TdIBqgFBVV95cUxPWGZqZV9hQndoWWxta3VfcGdvMXR2ZGJNaXZ2N3VSSTdHUWlOdHhMS2JPQ2YweFdSVVEzaDNja0Q4b1hrWTVrSDdrNDE2ZXNyVXhUWTkwNzdTU2RwSksyTmw3aGFPTkJmc3JaVmtnQzJNbFlOSnZZaXRPX3VKR0ZYd2dGbUl1ZUFOTHVZdFlpeHRwSkRHUVM0ellURU5KOF80LWd5YzJjVS1FZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "É falso que o Itaú esteja processando ministro, empresários e ex-jogador de futebol",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Desmentido de boato; o Itaú aparece apenas como tema de uma checagem de fake news, sem impacto no negócio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdGpCTVZKY1Q2ZUsybEt3Z2s0R3JCd0dwTjZZTEUxNGNIUlZybXNWOU8taF91RjhTNWgzcnJvOGc5VVhoU0lLTjNLYVZTQmNKcnRQVERjZ1BnaUJvSFIyazI0dTd0M2Y2TTVOY0k2bUV0TldvUFZkVWVSczUtUDdOWnc5RlBBVXpGU3pYYUhKOHE5ME0xMmt4N2lXZ1k2TldUUVRsclVFWVBWLU0tem00OEc3YXRyYW0yUXFjOWhXaHh5WGVmc0HSAcsBQVVfeXFMTTZscHZpN2RPOFRSY2I3c3YweWZTX1YweXAzdTUtMGRScHNlMzdBbThrMmxEUl9yZ0I5eDF6ZE1NbEdMaE1Qcm9uRThtelMtWkRlcGl6Y3l3QVVQVWY4S1RNOXBZTFo5Nk5YZEVfV252Umx3bWVvUmFvTnU2TWczcWVGSHJSZDhJb04yZU9KemVOd25rX1J6STFJTlRnV3pIMVF1OGFuUTBLUWxlYUJZb1hoYU5tcFotbWdfcjBqeTJQZEtmUHFxLTVkZXc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú BBA “aprova” todas as empresas do grupo Simpar (SIMH3), mas elege ação favorita",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Manchete trata de recomendação do Itaú BBA sobre o grupo Simpar; o Itaú Unibanco (ITUB4) não é o foco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNa29uTTRLUFVQWFVzdVZ5NjF2empnN3ZKV0VUUGdjUG4yUk0yQUVYakpzS0NvY0h4ak1PdlZDOEtoRzVpVUE4UVNWYy00azBZOEZZTVlGam50a0pUR1lQRFdoQ2xuTGxxcTBCSkoyWlgxVS05Uks5UXBhbFpqTEM5MjlTMU1JNzA3MVlEeW9ydzRMX081ZmRtRWlpNC04Q19TeXhDS2xrNERreU1kMW1TZWNvMWVEbUxjMFHSAb8BQVVfeXFMTkp5NjdfVERWX0FqVnJWNkgxUVp4RWtfWkxoWExCUElhRUJpZWliUjBuRS16SWVPSno1dDhqbDZYMGJ4N2cwZlhlaTV2d1dWRWNnbE1YNjR5MlhRbEdEWWlId000a3l5X3RUSmRtcXhNekFBMTVIb0dFaGxBU1d3U3RaLTNtM0M3YVJ1cmwwQ3dnVU85YW1CQmxQMkNteUtBUHNBMWM4eE5mVVlpMTk3YXN6cERJVUJGbjBRVmd0MkE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-25T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Milton Maluhy Filho - CEO do Itaú Unibanco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Título apenas identifica o CEO do banco, sem fato novo que mova a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONnBJT1psU2o0S3VGeGNZcWUwNFg1a1hQY0NBS1ZoN1NWYXBaWlJMUllwR2ktY3IxLVBoVTh2bzhPN3dCb1QwTER6a2xxeGE2aDY4REJrY2FtTDAwb05aUXg0N2ZwaG5fOGhPbzRFRElZYTcya2Q4Wm5vTFVJZ1R6M3NB0gGHAUFVX3lxTE8tMktnNl9MUXY2ekEwalNOOE5QcE9wOFNscU1QRDBTQUZMeWFOSy1hd28tZXFQalptSkxZemIxM2ktam9RZFdpM1dXWjdhY2lsVTdJLXQ0OGllMGNFOVhublhYZl90TWgxX2dpamVXbm9TQkZ2dGRKc0preDNMTkxPSjE5YzlIRQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001078,
+    "calls": 3,
+    "input_tokens": 6651,
+    "output_tokens": 826
+   },
+   "latency_s": 14.97
+  }
+ }
+}

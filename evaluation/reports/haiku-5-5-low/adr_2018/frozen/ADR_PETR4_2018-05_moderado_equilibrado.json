@@ -1,0 +1,223 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-05-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço de fechamento de R$ 18,98 está abaixo das médias móveis de 20 e 50 dias (SMA20 R$ 23,32 e SMA50 R$ 22,31), o que indica tendência de curto e médio prazo de baixa, embora ainda esteja 3,6% acima da SMA200 (R$ 18,32). O MACD (-0,9024) está abaixo da linha de sinal (-0,0068) com histograma em -0,8957, piorando em relação a 5 dias atrás (-0,1743), e o RSI de 36,47 mostra momentum fraco, ainda sem sinal de sobrevenda extrema. A ação teve queda de 18,44% em 5 dias e underperformance de 6,5% frente ao Ibovespa em 21 dias, com volatilidade anualizada de 100,84% em 21 dias, e o volume recente está abaixo da média de 20 dias, sem sinal claro de reversão. Os sinais convergem para viés negativo, portanto a recomendação é venda com confiança moderada-alta.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-05-30",
+      "content": "Fechamento de R$ 18,98 está 18,61% abaixo da SMA20 (R$ 23,32) e 14,94% abaixo da SMA50 (R$ 22,31), indicando tendência de curto e médio prazo de baixa; ainda 3,63% acima da SMA200 (R$ 18,32)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-05-30",
+      "content": "MACD -0,9024 abaixo da linha de sinal -0,0068; histograma -0,8957 vs -0,1743 cinco sessões atrás, com aprofundamento do viés de baixa e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-05-30",
+      "content": "RSI(14) em 36,47, em zona de fraqueza mas não de sobrevenda extrema, indicando momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.returns",
+      "date": "2018-05-30",
+      "content": "Retorno de 5 dias de -18,44% e de 21 dias de -17,37%; desempenho relativo ao Ibovespa de -6,5% em 21 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-05-30",
+      "content": "Volatilidade anualizada de 100,84% em 21 dias contra 64,80% em 63 dias, indicando regime de volatilidade muito elevado."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2018-05-30",
+      "content": "Volume de 26,48% acima da média de 20 dias (125,43 mi vs 99,17 mi), sem confirmação de compra."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000952,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 1079
+   },
+   "latency_s": 7.31
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-05-31",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham reprova a PETR4: qualidade 0/3 (lucro positivo em apenas 3 de 7 exercícios, 2/5 anos com dividendos e LPA de 2011-12 de 2,08 contra -0,58 em 2016-17), equilíbrio 1/2 (dívida LP de 338.239 contra limite de 77.042,7 reprova; capital de giro aprovado com current ratio de 1,89) e preço 1/2 (P/VP de 1,05 aprova, mas P/L não é calculável por LPA médio negativo, reprovando o critério de P/L vs Selic de 6,5%). Pela regra, não há critério de preço aprovado no P/L e a qualidade tem no máximo 1 aprovação, o que caracteriza venda; a fundamentação da companhia também é fraca, com margem líquida de -0,16%, ROE negativo e alavancagem de 3,5x dívida líquida/EBITDA. O FCF de 42.853 e a geração operacional sugerem recuperação futura, mas não atendem aos critérios defensivos de Graham neste momento. Dividend yield de 0,26% é irrelevante para o objetivo de renda.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-05-30",
+      "content": "Qualidade 0/3, equilíbrio 1/2, preço 1/2; 3 de 8 critérios aprovados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "3/7 anos com lucro; prejuízos em 2014, 2015, 2016 e 2017 — reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida LP de 338.239 contra limite pelo capital de giro de 77.042,7 (R$ milhões) — reprovado, apesar de current ratio de 1,889 aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-05-30",
+      "content": "Limite de P/L de 19,2 com Selic em 6,5% (percentil 2% da década), porém LPA médio negativo: critério não calculável e reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-03-15",
+      "content": "Margem líquida -0,0016, ROE -0,0017, margem EBIT 0,1331; lucro líquido de -446 milhões em 2017."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-15",
+      "content": "Fluxo de caixa livre de 42.853 e dívida líquida/EBITDA de 3,5 — geração de caixa forte, mas alavancagem elevada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001335,
+    "calls": 2,
+    "input_tokens": 7658,
+    "output_tokens": 1139
+   },
+   "latency_s": 8.11
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-05-31",
+    "signal": "sell",
+    "confidence": 0.45,
+    "rationale": "O net_weighted ficou em -0.375, abaixo do limiar de -0.25, o que pela regra leva a sell. Hoje há apenas uma notícia relevante, de mercado e neutra (alta de ADRs com Vale e Petrobras), sem fato específico da empresa, então não há notícia corporativa negativa hoje. Há 2 notícias relevantes no total: a única negativa é a condenação de R$ 500 mil por acidente de trabalho na Reduc, de 2 dias atrás, com peso baixo e possivelmente já precificada. O sinal vem quase todo dessa única notícia negativa, por isso a confiança é moderada e não alta. O turno do dia é relevante: net_today é 0.0 e net_previous é -1.0, então a notícia de hoje, neutra, impede que o sentimento piore e enfraquece o sinal de venda.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-05-31",
+      "content": "net_weighted = -0.375; net_today = 0.0; net_previous = -1.0; shift_today_vs_previous = 1.0; relevant_news = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2018-05-29",
+      "content": "Petrobras é condenada a pagar R$ 500 mil a filho de operário que morreu em acidente na Reduc (negative, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-05-31",
+      "content": "Puxado por Vale e Petrobras, índice de ADRs Brazil Titans opera em alta em Wall Street (neutral, market, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000176,
+       "calls": 1,
+       "input_tokens": 983,
+       "output_tokens": 155
+      },
+      "decision": {
+       "usd": 0.001045,
+       "calls": 2,
+       "input_tokens": 5626,
+       "output_tokens": 964
+      },
+      "total": {
+       "usd": 0.00122,
+       "calls": 3,
+       "input_tokens": 6609,
+       "output_tokens": 1119
+      }
+     },
+     "news_cutoff": "2018-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.375,
+      "net_today": 0.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-05-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Puxado por Vale e Petrobras, índice de ADRs Brazil Titans opera em alta em Wall Street",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Menção a Petrobras em um índice de ADRs que sobe, sem fato específico da empresa; notícia de mercado com efeito neutro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOejd0Z042MnliTjdaSVFCUVpyTW5rcmJ6UEFjb1pDZE1Id1hNaTFDQlR5MHJuTWtQUFhDMTVXdXdnb3NIVG15cEtvejA1bzFraEx6QkNPV0VaVlltSXR5MmkyVTdKVV9Jck1IakpkYnVPUmxFOHVyc3NrSUk5SzJRSU1MeFF3dktDeFE3RThaU0YzSm1ad2M0LW13N2xLVk9LSnY5YVZkOWo3dnpneTR0ZXYzTkJWREZnYTBSR3ZFMGlLZ9IBxwFBVV95cUxQQTA5R2FBQTdWekU3bWNzTy1tREJCWDh2bklTckJJaEZ5OHdWYW1LYi16UmhoWk0zaGhuWUM4ZGRLQU8tZkFWeXpXcE1jMTRpWGdtWkpDcWhPaVptNjROZVJFcXMyZGJ2VEFiaVpVckd5dmFERFV0SER5NHY1MU0zYS1Iang4MXlwUTVUVlc2eUJ5QV9rbTJ2d2NsZjZjelM0SS1xdVF5NU55bnZkZzhlNnRPSlZCVGNUSFBuWHNkZzZKUUJBeHhz?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-05-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras é condenada a pagar R$ 500 mil a filho de operário que morreu em acidente na Reduc",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Condenação judicial da Petrobras a indenização por acidente de trabalho, gerando passivo e risco reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQTZaRW5zdVh5RlJHbllycGtoaFVSUUYxckxaUFRrdTN2VDZZandkbE5oMGZSNXg3UFNaelFBRk5KZVBfUkZGNy02SFpHUngxRmJZMF93XzU2R1dGUU9LX1BLOTN1dVhxM1cyUjlic3p4TjI5Wi01Tms3ZnJkSTExUjJTYVFQU0g4RkZqVU14T0FVT2tvM2FkT0tPTGFqdVczOGF1ZHBBaXAzRVdoQVpXLWVOOWNvUGJPX280MUV2ZU1zQVpF0gHTAUFVX3lxTE9WeWN1bGxySEFvY1puaW42UlYxU1dnTmdadXBqS0FRWkFhYXQ3RDR1WmcxTjE0TTVHemhEbU9OcFp1RlB1ekxNWXZVMVNoOFRFTmg5TzB4Sm9wNnc0OVFVMlVCYUhlY1VfeW11X1QzdDR4SUhSakQ4QUpTUjAzcW5DaUNhRFpMM0ZVRHBnaERFS2hnVlJKUHhQbFNTcG1vV19iXzl2ejFTY3hCNnl3YVBNd1I0RXlCT0hsYWxhN2VyRTBFc1FLVlh6ZmhCOFdYbU5RbEU?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00122,
+    "calls": 3,
+    "input_tokens": 6609,
+    "output_tokens": 1119
+   },
+   "latency_s": 17.15
+  }
+ }
+}

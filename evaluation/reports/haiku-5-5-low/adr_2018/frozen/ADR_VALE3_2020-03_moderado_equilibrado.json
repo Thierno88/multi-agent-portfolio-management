@@ -1,0 +1,229 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 41,77) está acima da SMA 20 (R$ 40,76), e o MACD teve cruzamento de alta recente com histograma positivo, sinais de recuperação de curto prazo. No entanto, o preço segue abaixo das SMA 50 (R$ 47,35) e SMA 200 (R$ 48,93), a tendência de médio e longo prazo permanece negativa, e a volatilidade anualizada de 21 dias (148%) é extremamente elevada. O RSI em 48,95 é neutro. A força relativa vs. Ibovespa é positiva nos prazos de 21, 63 e 126 dias, mas o cenário é de alta volatilidade e sinais mistos, o que sugere manter a posição com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-03-30",
+      "content": "Close de R$ 41,77 está 2,47% acima da SMA 20 (R$ 40,76), mas 11,78% abaixo da SMA 50 (R$ 47,35) e 14,63% abaixo da SMA 200 (R$ 48,93), indicando tendência de médio e longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-03-30",
+      "content": "MACD -2,1955 acima da linha de sinal -2,8689, histograma 0,6734 (vs -0,6318 há 5 pregões) com cruzamento de alta recente, sinal de melhora de momentum que ainda parte de território negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-03-30",
+      "content": "RSI(14) em 48,95, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-03-30",
+      "content": "Volatilidade anualizada de 21 dias em 1,4841 (148%) e de 63 dias em 0,911 (91%), muito acima do normal, reduzindo a confiabilidade dos sinais técnicos."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-03-30",
+      "content": "Retorno relativo vs. Ibovespa de +22,62% em 21 dias, +12,55% em 63 dias e +17,15% em 126 dias, indicando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-03-30",
+      "content": "Volume de 31,3 milhões no dia, 33,86% abaixo da média de 20 pregões (47,3 milhões), sem confirmação de volume na alta de 4,16%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000927,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 1027
+   },
+   "latency_s": 5.68
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-03-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado, o checklist de Graham para VALE3 (preço de decisão R$ 42,30) dá sell pela regra: o grupo de balanço tem 0/2 e a estabilidade de lucros falha (prejuízo em 2015 e 2019). Scores: qualidade 2/3 (dividendos e crescimento do LPA passam), balanço 0/2 (capital circulante 1,231 contra mínimo 1,75; dívida LP de 54.037,9 contra limite de 13.536,5), preço 2/2 (P/L 18,0 contra limite 33,3 com Selic de 3,75%, no mínimo de 10 anos; P/VP 1,39). O preço é barato e o fluxo de caixa operacional (47.283,8) e o FCF (32.509,8) são fortes, mas o prejuízo de 2019 (LPA -1,29), a margem líquida negativa e a dívida elevada pesam mais. Não há razão forte o bastante para desviar da regra; o objetivo balanceado não muda o resultado, pois o rendimento de dividendos (3,34%) é razoável mas não compensa a fragilidade do balanço. A confiança é moderada porque o prejuízo de 2019 pode ser pontual e o caixa é robusto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-03-31",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Balanço zerado e estabilidade de lucros falhando acionam a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "5/7 anos com lucro; prejuízos em 2015 e 2019. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-12-31",
+      "content": "Dívida de longo prazo de R$ 54.037,9 milhões contra limite de R$ 13.536,5 milhões pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-12-31",
+      "content": "Índice de liquidez corrente de 1,231 contra mínimo de 1,75. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-03-31",
+      "content": "P/L sobre média de 3 anos de 18,0 contra limite de 33,3 (Selic 3,75%, no mínimo de 10 anos). Aprovado, mas o limite é frouxo por causa dos juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2020-02-20",
+      "content": "Margem líquida de -0,0449, ROE de -0,0403 e LPA de 2019 de -1,29; fluxo de caixa operacional de 47.283,8 e FCF de 32.509,8 sustentam a geração de caixa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001487,
+    "calls": 2,
+    "input_tokens": 7592,
+    "output_tokens": 1456
+   },
+   "latency_s": 9.57
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante (de empresa), o que é pouco para ler um sentimento consistente. A única notícia relevante de hoje é neutra: a Vale minimiza o impacto da epidemia e oferece apoio a fornecedores, sem efeito claro de preço. Não há notícias relevantes nos dias anteriores, nem notícia negativa de empresa hoje, então a regra aponta para hold com confiança baixa. Como net_today e net_previous são 0.0 e null, não há virada de sentimento a considerar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-03-31",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = null; relevant_news = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-03-31",
+      "content": "Vale vê impacto limitado da epidemia e oferece ajuda a fornecedores (Valor Econômico) - sentiment: neutral, relevance: company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000205,
+       "calls": 1,
+       "input_tokens": 1005,
+       "output_tokens": 209
+      },
+      "decision": {
+       "usd": 0.000812,
+       "calls": 2,
+       "input_tokens": 5419,
+       "output_tokens": 540
+      },
+      "total": {
+       "usd": 0.001017,
+       "calls": 3,
+       "input_tokens": 6424,
+       "output_tokens": 749
+      }
+     },
+     "news_cutoff": "2020-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-03-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vale vê impacto limitado da epidemia e oferece ajuda a fornecedores",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Vale minimiza o impacto da epidemia e oferece apoio a fornecedores, sem efeito claro de preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOd0c5WXFoN3Y5UktabEdUVGhLcnBOTDZZWmMzMVBNWklaZk9BaXM1UUd6cTIwWEFMVjdjZzBNT1lrX2pINWZuQmFvNmF4a0hEQmFoQWRBTUZFWm9JYzVNNzlrQU5OQjFSTWE2Y3Z5blAxOE50MEUwZ2pBbkl0Z18yMXNwQXN2YVpVemxubjUxUzJyVkNpT29vUnctbkpCbW9zcHlLckJwc0hLT2Q0Vk5TNl9ENUNyelJDbmNvekFwSHdLUGPSAdIBQVVfeXFMTUJkNnpTYWxrMVlySnFPNVBZazh0UWRkNktFOHZJb09mMElMZ08xM0MxQmNfNEgyOXhqcUk4bjAwZko5SkZvS0U3QjBUQS1hd08tVmltWjRjMEN4QXpHYXhVNWdvaXJITElRclBicXNiai03aWctMk5Pc0V0YVVUM0Q1NUNONk03SDFJUU9MeGc5OGJzVG9GZ3Z2cEVFNU5OUkVfMDdLdDM1RUpHNi0xczVOektpc3dBTXBOTWUtUVpWMEwtNVJzZEJ1SUY2X204czRR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-03-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Suspensão de pagamento de FGTS também vale para empregador doméstico. Veja como fazer",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Usa a expressão 'vale' como verbo sobre FGTS, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdFQ1N2k2eDl5bGpTTWM5NzB3dHR5QzZHSk9MeWVJeFdPZFItbnd4eS1vYndGSHhXTk5WRDFTMU1tdnltNDNWU1ZTdFpiR1JTTFpJTXdNcWYtNUNwaUNQTVRUbmpkaW5LbExvNDczSzUtY1c3djQ2N19ybmRWVkE5ckJ1TG84Q3VCckJoVVByNDFWcWhickg5SEdjTno0WmRIdEQ1bUd5LWF6UWJPTlhfRFhaaVFHZUc2MGFnYVVBbjdwTWJwcWfSAdQBQVVfeXFMT1FuTlFmcUVwVzkxeW9DVFltRElqbTJLR0p1UU50NFR4WHF6ZVpVYXotVFdGV1pTLXc0YkYzMDFpQlI2SDNuN0F1SkROVVVqN3Z5TVZqZEhkOTBkTGpOSERXZkRSWVNxbmVBaGhObVBic0VSdGhyQVJOMXRkeW8tRENnQ0Q3d1pCaVc3MEtQRWFvMzNWSWY1bjZ2RGtTOUwxOHVWNjltZGF0UkhKUk9qUHVzSEFaM2NTZzM5d3RLcm4tSUhLc1A5Z3hsR2JsdkRjdDR3alQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-03-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Companhia que vale ouro em tempos de confinamento",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Usa 'vale' como verbo em sentido figurado; o nome não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTWhWdkZ6emFUNkRwbnF4Tk52R0FuWTBoSEpxRVVoVFppQnRsWlVnR1BmUDVtajFUX1c5SGlfZzNTVnRzQkJ6YjZXZEExWFB3Z0JpTEFBREloY2kyeVhvRW9pYlk2SDN2V1pTai1ENTFHVjZYMlhZSDJxT2c5SnpPV1d2TGlLRXN6Y1NIMWgwWGkxY1VUUUNrN0hreVdjUQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001017,
+    "calls": 3,
+    "input_tokens": 6424,
+    "output_tokens": 749
+   },
+   "latency_s": 14.7
+  }
+ }
+}

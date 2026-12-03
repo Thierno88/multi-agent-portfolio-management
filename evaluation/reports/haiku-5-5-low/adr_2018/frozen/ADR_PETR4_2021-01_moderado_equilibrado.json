@@ -1,0 +1,239 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-01-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-01-29",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de R$ 27,76 está acima da SMA 50 (R$ 27,25) e muito acima da SMA 200 (R$ 22,30), o que mantém a tendência de médio e longo prazo positiva. No entanto, o fechamento está abaixo da SMA 20 (R$ 28,89), o MACD segue abaixo da linha de sinal com histograma negativo, e o RSI de 47,89 é neutro, sem força compradora clara. O retorno de 21 dias é negativo e a força relativa frente ao Ibovespa nos últimos 21 dias também é negativa, enquanto a janela de 63 dias é positiva, o que indica sinais conflitantes. Recomendo manter, com confiança moderada-baixa, aguardando confirmação de rompimento acima da SMA 20 ou perda da SMA 50.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-01-28",
+      "content": "Fechamento 1,87% acima da SMA 50 (R$ 27,25): tendência de médio prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2021-01-28",
+      "content": "Fechamento 3,9% abaixo da SMA 20 (R$ 28,89): curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-01-28",
+      "content": "Fechamento 24,48% acima da SMA 200 (R$ 22,30): tendência de longo prazo forte."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-01-28",
+      "content": "MACD 0,0129 abaixo da linha de sinal 0,3983; histograma negativo em -0,3855 (vs -0,3764 há 5 pregões), sem cruzamento recente: momentum fraco."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-01-28",
+      "content": "RSI(14) de 47,89: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-01-28",
+      "content": "Retorno de 21 dias 1,92 p.p. abaixo do Ibovespa, mas 16,14 p.p. acima em 63 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000874,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 922
+   },
+   "latency_s": 6.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-01-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra: o P/L sobre média de 3 anos (16,4 com limite de 62,5 pela Selic de 2%) e o P/VP (1,2) passam, mas o grupo de qualidade tem só 1 de 3 aprovações (estabilidade de lucros falha com 3 de 7 anos lucrativos; registro de dividendos falha com 3 de 5 anos), e o grupo de balanço tem 0 de 2 (índice de liquidez corrente 0,97 contra mínimo de 1,75; dívida de longo prazo de 310.022 acima do limite pelo capital de giro). Pontuações: qualidade 1/3, balanço 0/2, preço 2/2. O snapshot é misto: a recuperação do lucro (+55,7% no ano) e o fluxo de caixa livre positivo (67.756) são pontos favoráveis, mas o dividend yield de 12 meses é zero e a demonstração usada tem 345 dias de publicação, o que reduz a confiança. Não há razão forte para desviar da regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-02-19",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2 (pontuação 4 de 8). Pela regra, a condição de venda é atendida porque o balanço não tem aprovação e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "3/7 anos com lucro (prejuízos em 2014, 2015, 2016 e 2017), contra exigência de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Liquidez corrente de 0,9652 contra mínimo de 1,75 (exercício 2019)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de R$ 310.022 milhões contra limite de -4.248 milhões pelo capital de giro; falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-01-29",
+      "content": "P/L sobre média de 3 anos de 16,41 contra limite de 62,5 (Selic de 2%, no mínimo da faixa de 10 anos); passa com folga, mas o limite folgado vem de juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow and valuation",
+      "date": "2020-02-19",
+      "content": "Fluxo de caixa livre de R$ 67.756 milhões, cash conversion de 2,54 e dividend yield de 12 meses de 0,0; lucro líquido cresceu 55,7%, mas a receita caiu 13,6%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001455,
+    "calls": 2,
+    "input_tokens": 7651,
+    "output_tokens": 1379
+   },
+   "latency_s": 8.93
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-01-29",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 1.0, acima do limiar de 0.25, e não há notícia corporativa negativa hoje, o que enquadra a regra de compra. Hoje e dias anteriores têm o mesmo sinal positivo (net_today 1.0 e net_previous 1.0, sem virada). São apenas 2 notícias relevantes, ambas corporativas e positivas, o que limita a confiança. O destaque é o anúncio de descoberta no pré-sal de Campos em bloco com a ExxonMobil, notícia de hoje com peso total; a saída de Anelise Lara com confiança na venda de refinarias, de dois dias atrás, tem peso reduzido.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-01-29",
+      "content": "net_weighted = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-01-29",
+      "content": "net_today = 1.0, net_previous = 1.0, shift_today_vs_previous = 0.0, relevant_news = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2021-01-29",
+      "content": "[id=1] Petrobras anuncia descoberta no pré-sal de Campos em bloco com ExxonMobil (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2021-01-27",
+      "content": "[id=3] Anelise Lara sai da Petrobras confiante em venda de refinarias (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000207,
+       "calls": 1,
+       "input_tokens": 1019,
+       "output_tokens": 211
+      },
+      "decision": {
+       "usd": 0.000873,
+       "calls": 2,
+       "input_tokens": 5601,
+       "output_tokens": 626
+      },
+      "total": {
+       "usd": 0.001081,
+       "calls": 3,
+       "input_tokens": 6620,
+       "output_tokens": 837
+      }
+     },
+     "news_cutoff": "2021-01-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-01-29T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras anuncia descoberta no pré-sal de Campos em bloco com ExxonMobil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Descoberta no pré-sal é notícia positiva sobre reservas e produção da própria Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbjA2ejBGRVZVRlh1VVl5ZUoyQ05FZEtzNHI4NGwtam01Qk9IMGgxc3Zrd3RrVG1tWTlueEJYX2c3OVNycVBLbmlkZkdKajQzbHc4ZHpTY083cUpDZ0lnVDA1Y0VGbWlMSndEZjg3TExQb0hkU1g5OFkxdjZjREVIQjRDVDZaOG9QNDFyS1c0Zml1REFxLVo0TEhHMWtBcHhacFEyelBjNVg1Yk93dlh5bXFtT1dFZ3BTOGlCdVhKa0h6ZmJR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-01-29T05:00-03:00",
+       "source": "Exame",
+       "title": "IRB Brasil supera Vale, Petrobras e Itaú e é a ação mais negociada na B3",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Petrobras é citada apenas de passagem em comparação de volume de negociação de outra ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZG1Hc25hUUhVWXB6V0l4aVJXQ0hRTEV6b0txUmgtMm84SnM4cEF6MGxYYUx2dmszOWkwcklZZlVJSUJiWi1IWmZHNS1aTFd0ZmJHTDNabGw4NzdORHVmQm9CNGtiVTRtRUhuWm13U1FXblB2OXZWTFhWTlBhekctTnRRanFhTzNGSy13Vml0eTMzMlhkSm1nTGxNSlJwQXJYUjRQYl9ueWl0Zw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-01-27T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Anelise Lara sai da Petrobras confiante em venda de refinarias",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Saída da diretora sinaliza confiança na venda de refinarias, tema de interesse para a empresa, mas o efeito é moderado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQjFkd29jRE53THZrVEZidF9vcDQ0ZUVYMloweFhQdTdUSkZZWjZJdmNrd3lRMGdFQmw0QW9GZmljVjNYcmlsUTdNajJrUHhIUDNHU3E0T3FHaXZXSV9BWXRZQ1BmLTBrNVp1Y2QzbEZUQXlZVzlpOE84UGVmNW9mZklyd09ZbUdYbE9rSUdxWUtRWTNiMnRSenc3QmQwcnJyS1hzWHBGYzZjSG0xMG5kMTMtOHB5dDBpd1ZrY9IBywFBVV95cUxPN3duRVlQZTY0NFE0ay1vNm1LSHhHRGZhZ1JoZ3phWkQ1TEFHSnF5MS1samhzVWdoaWpYMmtCS3lrM2cwSU5ETTZuMXlOSG9sdzlIR0RHajdEY3pyTGxsNWllWHhwZ1o3dEI0SkliTVpwVGhrd1JMY2MtQjBSM3JUZndsX0hIR0tPRnE1YmRJWW5fWkx3cTVwbWpySHBUbjQzS25feFJfTXRjZDRKUk02NWhSTmstY2Q2M3ZNSGdnV21NZ2x3em5hSHNDdw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-01-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001081,
+    "calls": 3,
+    "input_tokens": 6620,
+    "output_tokens": 837
+   },
+   "latency_s": 14.53
+  }
+ }
+}

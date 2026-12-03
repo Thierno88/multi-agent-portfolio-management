@@ -1,0 +1,255 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-11-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de R$ 29,47 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 8,53%, 6,85% e 11,64%), configurando tendência de alta. O MACD cruzou para cima nos últimos 5 pregões, com histograma em 0,3375 contra -0,0663 cinco dias antes, e o RSI em 60,68 indica momentum positivo sem sobrecompra. A força relativa frente ao Ibovespa é positiva em todos os horizontes (21d: 6,06%; 63d: 20,6%). Como ponto de atenção, a volatilidade anualizada de 21 dias é elevada (47,58%) e o preço está 7,21% abaixo da máxima de 52 semanas, o que sugere cautela no tamanho da posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-11-29",
+      "content": "Fechamento de R$ 29,47 com distância de +8,53% sobre a SMA20 (27,15), +6,85% sobre a SMA50 (27.58) e +11,64% sobre a SMA200 (26,40): tendência de alta em todos os prazos."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-11-29",
+      "content": "MACD 0,2803 acima da linha de sinal (-0,0571), histograma 0,3375 vs -0,0663 há 5 pregões; cruzamento altista recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-11-29",
+      "content": "RSI(14) em 60,68: momentum positivo, ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-11-29",
+      "content": "Retorno relativo ao Ibovespa de +6,06% em 21 dias e +20,6% em 63 dias: ação com desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-11-29",
+      "content": "Volatilidade anualizada de 21 dias em 47,58% (63 dias: 42,34%): risco de preço elevado no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-11-29",
+      "content": "Fechamento a R$ 29,47, 7,21% abaixo da máxima de 52 semanas (31,76); volume em linha com a média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000886,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 946
+   },
+   "latency_s": 6.0
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-11-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova a PETR4: quality 0/3, balance 0/2 e price 2/2. O P/L sobre a média de 3 anos (15,7 contra limite de 16,1 com Selic de 7,75%, percentil 48% em 10 anos) e o P/VP (1,23) passam, mas a regra de venda se aplica porque nenhum critério de balanço passa (liquidez corrente 1,04 contra 1,75 exigido; dívida LP de 341.184 contra limite de 6.337,8) e a estabilidade de lucros falha (lucro positivo em apenas 3 de 7 anos). O LPA inicial negativo (-2,16) impede avaliar o crescimento do LPA. O dividend yield de 8,2% e o fluxo de caixa livre de 118.132 são pontos positivos relevantes para o objetivo de renda, mas não compensam a fragilidade do balanço e do histórico de lucros, e o lucro de 2020 caiu 82,3%, com ROE de apenas 2,3%. O balanço usado é de 2020 (publicado em 25/02/2021, há 278 dias), o que reduz a confiança na leitura atual.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-11-30",
+      "content": "Quality 0/3, balance 0/2, price 2/2: nenhum critério de qualidade ou balanço passa, o que aciona a regra de venda junto com a falha de estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "3/7 anos com lucro (prejuízos em 2014 a 2017), falha no critério de 7/7 exercícios com lucro positivo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,04 contra mínimo de 1,75, indicando folga de curto prazo limitada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de 341.184 contra limite de 6.337,8 pelo capital de giro, reprovação clara no critério de endividamento."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-11-30",
+      "content": "P/L sobre média de 3 anos de 15,7 contra limite de 16,1 (Selic 7,75%): passa, mas com margem pequena."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 82,3% no ano e receita caiu 10,0%; ROE de 2,3% e dividend yield 12m de 8,2%, com caixa operacional de 148.106 e FCF de 118.132."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001481,
+    "calls": 2,
+    "input_tokens": 7643,
+    "output_tokens": 1434
+   },
+   "latency_s": 8.74
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-11-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 0.0, então a regra de venda por net não é acionada. Há 4 notícias relevantes, todas de hoje, sem notícias de dias anteriores (net_today 0.0, net_previous indisponível, sem virada de sentido). A condição de venda por notícia negativa grave hoje se aplica: a declaração de Lula de que 'não vamos manter essa política de preços da Petrobras' é uma intervenção governamental voltada à empresa e ameaça margens, mesmo sendo apenas uma declaração. As notícias positiva (aporte de US$ 500 milhões na refinaria privatizada) e neutras (vendas de refinarias) pesam pouco nesse quadro. A confiança é moderada porque o sinal depende de uma regra qualitativa e não de um net claramente negativo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-11-30",
+      "content": "net_weighted = 0.0; net_today = 0.0; relevant_news = 4; relevant_today = 4; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-11-30",
+      "content": "Não vamos manter essa política de preços da Petrobras, diz Lula (UOL Economia) - negative, company; gera incerteza sobre margens e lucratividade"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-11-30",
+      "content": "Primeira refinaria da Petrobras a ser privatizada receberá aporte de US$ 500 milhões de fundo árabe (O GLOBO) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-11-30",
+      "content": "Petrobras conclui venda da Refinaria Landulpho Alves, na Bahia (Agência Brasil) - neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-11-30",
+      "content": "Petrobras conclui venda da refinaria Rlam ao grupo Mubadala Capital (Forbes Brasil) - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000261,
+       "calls": 1,
+       "input_tokens": 1077,
+       "output_tokens": 306
+      },
+      "decision": {
+       "usd": 0.001131,
+       "calls": 2,
+       "input_tokens": 5977,
+       "output_tokens": 1066
+      },
+      "total": {
+       "usd": 0.001391,
+       "calls": 3,
+       "input_tokens": 7054,
+       "output_tokens": 1372
+      }
+     },
+     "news_cutoff": "2021-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 4,
+      "relevant_today": 4,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-11-30T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras conclui venda da Refinaria Landulpho Alves, na Bahia",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Conclusão de venda de refinaria é um desinvestimento relevante, sem efeito claro de alta ou queda para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQnFyV3BLbTdwNUhHN0RtcE1qd1Bab1V4RzZ1TUQ1Tm9Fd2gyVXdhclZSSU5IcG9hRTZjbFlxME81TXVSUU5FTk5Nd3V3SDkyNGhmeGtQRmxpVGpmOEhBU3hOODFtV1dabDZpbkppcjBUUGtONDg5TWkxdFNqdXhZdGM0czBvMF9HVGFFNFN4OWRac1RmRXhaMWh2MkdndmFMUXI2ZEk3TGoyV3VOUWw4cm42T0hMQ0d2d2pN?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-11-30T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Primeira refinaria da Petrobras a ser privatizada receberá aporte de US$ 500 milhões de fundo árabe",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aporte de US$ 500 milhões de fundo árabe na refinaria privatizada sugere entrada de capital e avanço do programa de desinvestimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNZDZoWG9WTDhuNjdnR1lpbkxrdTBHbTFhT2FmTF9PRGllYlg3NmNJUGZ5UWZPYkFyQTdRYVFqNGdBQl95MDdLUXhLMTktQUNlVUs4b1hHQ3lpRy1zaDB3clRObG1VMTN0SEJiNWdMRjUyR1VBUzhzNmVCdmxOZFAzYTF0NjRseFdCRjE3dklRU091OFdZUGpkR2IwSHhrTENrSXhqWVExV1ZWVGFTY3F1WlFJN1JxS2hYbWV3VFpUY2k4aHlyaUpyeVBCV1h3UjdvZEt6Y0RSNlDSAecBQVVfeXFMTUViekU0dE9WMUphbmdQdWhITVVRS1FwM2NoeUFyV1pscVRVUWlkUUkzM2RLLVg3TVdoS01VRnZPSW1rWG5FZjhoc2ZmZXltNEs3SE9YY3RDWUg3VzZmZ1RNXzExTEQ4Z3M2c04ydTd2dHFCbUJDWVcyNW00MmpUVkJmc09aNFV1RkQwRmY3LWtHMVItbzR3Ul9iYjlrTXpGMTdpV2p2dzBNUXlVeUJiUzk4SE1sQUhVY09YR3BaOVhGYXdoeEM5MzBJc1V6NHdRQmNPbklNS1BEX0JNNElqMW9XREc5RFZ3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-11-30T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "Não vamos manter essa política de preços da Petrobras, diz Lula",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Declaração do presidente de que a política de preços da Petrobras não será mantida gera incerteza sobre margens e lucratividade.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWDJHYjU5MGNzeUF4WmVsa0NHRG1CcF9kWkd4NTdDaHlxQ1d1YlF4ZUF5d1BEd1VLT2VCT08wNGtaRm1taWRFTWJfdkwyRUZ1Xy00SVBDR0ZLall1aHQ4S0ZYa092Njc0UWdSaGhvOW1jLThXalpxX0R5N1Myelp5ZzVDTUhiSUxCMm9IX2VmVFFObmM5cS1VaFdyNllvVktkZVRLclFnZFl1cUZFMmhTMlBQQzhBVm8xRGU1WUQtdV8?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-11-30T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras conclui venda da refinaria Rlam ao grupo Mubadala Capital",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda da Rlam ao Mubadala é desinvestimento já anunciado, com impacto líquido incerto para o investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWJxVTVnSURoejJHRU0zUVpwbGFMVFYzcnEta1BmVFBvaWZPRzJIS3Ayd2p5SEhEUGJtWmNoMU5RS21oYU40ODN2VmlJT0VSNklPeVFWdkR6YVhvRTM3Q0xEbzBFWFVrZjEyZndSdlQzVEZnVUpzS0Qtek5xb2g2V3Jha1NZOC1YZE96RlFoWUllbkJ2NFNpc3hyUnRldDBXM0FjcWUwQXR1ZDFEWWE0RA?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001391,
+    "calls": 3,
+    "input_tokens": 7054,
+    "output_tokens": 1372
+   },
+   "latency_s": 17.96
+  }
+ }
+}

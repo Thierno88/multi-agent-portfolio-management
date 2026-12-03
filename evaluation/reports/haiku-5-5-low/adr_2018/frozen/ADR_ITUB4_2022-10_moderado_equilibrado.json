@@ -1,0 +1,197 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias de 50 e 200 dias, com retorno de 63 dias de 25,06% e força relativa positiva frente ao Ibovespa nos períodos de 21, 63 e 126 dias. Porém, o MACD cruzou para baixo nos últimos 5 pregões (histograma negativo, -0,1033, após +0,0901), sinalizando perda de momentum de curto prazo. O preço está praticamente colado na SMA de 20 dias e o RSI em 55,74 é neutro, sem sobrecompra. O volume do último pregão ficou 32,56% abaixo da média de 20 dias, sem confirmação de alta. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-10-28",
+      "content": "Fechamento de 29,54 está 15,05% acima da SMA 200 (25,68), 5,59% acima da SMA 50 (27,98) e 0,65% acima da SMA 20 (29,35): tendência de alta preservada, mas preço próximo da média curta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-10-28",
+      "content": "MACD 0,459 abaixo da linha de sinal 0,5623, histograma -0,1033 contra +0,0901 há 5 pregões; cruzamento de baixa nos últimos 5 pregões indica perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-10-28",
+      "content": "RSI(14) em 55,74, zona neutra-positiva, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-10-28",
+      "content": "Retorno 63d de 25,06% e força relativa de 14,04% vs. Ibovespa; 21d com +1,73% de força relativa, indicando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-10-28",
+      "content": "Fechamento 29,54 a 5,56% da máxima de 52 semanas (31,28); volume 32,56% abaixo da média de 20 dias, sem confirmação volumétrica."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 910
+   },
+   "latency_s": 5.52
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham não se aplica a ITUB4, pois é banco e todos os 8 critérios voltaram como not_applicable. Por isso os grupos qualidade, balanço e preço ficam sem avaliação (0 de 3, 0 de 2 e 0 de 2), e a regra de compra não pode ser satisfeita. A venda também não se sustenta, porque a qualidade não tem reprovações registradas. O P/L de 0,03 sobre a média de 3 anos é um artefato: o EPS de 2019 (2780,0) é incompatível com 2020 (1,93) e 2021 (2,74), então não deve ser usado. Com a Selic a 13,75% (percentil 87 da década), o limite de P/L de 9,1 é estrito, o que reforça a cautela na avaliação. O dividend yield de 12 meses de 2,75% e o EPS de 2021 acima do de 2020 sustentam um viés neutro, sem recomendação de compra. Confiança baixa, por ser financeira e por ter dados de EPS inconsistentes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-10-31",
+      "content": "Quality, balance e price com 0 critérios avaliados (n/a). Todos os 8 critérios são not_applicable por ser empresa financeira, então a regra de decisão não consegue ser aplicada integralmente."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-10-31",
+      "content": "Selic de 13,75% no percentil 87 dos últimos 10 anos; pe_limit de 9,1 e pe_times_pb_limit de 18,2. Juros altos tornam o limite de P/L mais estrito."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "EPS de 2019 de 2780,0, 2020 de 1,93 e 2021 de 2,74. O valor de 2019 é inconsistente com os demais anos e provavelmente é erro de dados ou de ajuste, então o pe_on_3y_avg_eps de 0,03 não é confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-10-31",
+      "content": "Dividend yield de 12 meses de 0,0275 (2,75%) no preço de decisão de 29,0, indicando retorno de dividendos moderado."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-10",
+      "content": "Último balanço publicado: exercício de 2021-12-31, publicado em 2022-02-10, há 263 dias. A informação está relativamente defasada para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001421,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1418
+   },
+   "latency_s": 8.24
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0,0 com apenas 1 notícia relevante, que é neutra e de 3 dias atrás (Itaú BBA lança dark pool para clientes institucionais). Não há notícias relevantes hoje (relevant_today = 0), portanto não há virada de sentimento a considerar. Não há notícia séria negativa da empresa. Com poucas notícias para ler um sentimento, a regra indica hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-10-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-10-28T04:00-03:00",
+      "content": "Itaú BBA cria dark pool para clientes institucionais (Brazil Journal) - neutral, company, 3 dias atrás, peso 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 915,
+       "output_tokens": 82
+      },
+      "decision": {
+       "usd": 0.000811,
+       "calls": 2,
+       "input_tokens": 5417,
+       "output_tokens": 539
+      },
+      "total": {
+       "usd": 0.000944,
+       "calls": 3,
+       "input_tokens": 6332,
+       "output_tokens": 621
+      }
+     },
+     "news_cutoff": "2022-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-10-28T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Itaú BBA cria dark pool para clientes institucionais",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre um produto do Itaú BBA para clientes institucionais, sem impacto claro e direto no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPczk5Wk5Ic0d6RnFyME02amdaQWdYM0t6U1pKY3JLUVBSV2hMUmUtcjNodUI5Tl9wTmRMX1dpekpzb1FMU0hxM3RZbFVaeTJ6MHVBSlZ4MThKQzd0Rjk0T01ONEprMzVVYjJmaE5yTXdjSHlzVzFFQVN3TmRISTNpbjY0ZXQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000944,
+    "calls": 3,
+    "input_tokens": 6332,
+    "output_tokens": 621
+   },
+   "latency_s": 13.9
+  }
+ }
+}

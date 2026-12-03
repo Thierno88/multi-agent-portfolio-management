@@ -1,0 +1,185 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-12-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (18,67) está praticamente sobre a SMA20 (18,65) e 2,5% acima das SMA50 e SMA200 (18,22), o que sustenta uma tendência de alta de longo prazo, mas o ganho é fraco. O MACD (0,252) segue acima da linha de sinal (0,2442), porém o histograma caiu de 0,1043 para 0,0078, indicando perda de momentum. O RSI de 51,49 é neutro. A força relativa contra o Ibovespa é negativa em 21d (-3,71%), 63d (-14,51%) e 126d (-10,49%), e o volume do dia ficou 25% abaixo da média de 20 pregões, sinais que levam a manter a posição sem convicção direcional.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-12-30",
+      "content": "Fechamento de 18,67 está 2,47% acima da SMA50 (18,22), tendência de médio prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-12-30",
+      "content": "MACD 0,252 acima da linha de sinal 0,2442, mas histograma caiu de 0,1043 (5 dias atrás) para 0,0078, perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-12-30",
+      "content": "RSI(14) de 51,49, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-12-30",
+      "content": "Retorno relativo ao Ibovespa de -3,71% em 21 dias, -14,51% em 63 dias e -10,49% em 126 dias, desempenho fraco frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-12-30",
+      "content": "Fechamento 18,67 com queda de 2,56% no dia e 10,11% abaixo da máxima de 52 semanas (20,77); volume 25,2% abaixo da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000833,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 839
+   },
+   "latency_s": 4.98
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-12-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, a ABEV3 fica em HOLD. O grupo qualidade está 3/3 (lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 50%), mas o grupo equilíbrio está 0/2 (capital de giro 1,02 contra mínimo de 1,75 e dívida LP de R$ 862 milhões acima do limite de R$ 526 milhões) e o grupo preço está 0/2. O P/L de 28,4 supera o limite de 27,8 com a Selic em 4,5%, que está no percentil 1% da sua faixa de 10 anos, o que torna o teste de preço mais rigoroso. O P/VP de 5,1 também reprova. A regra de compra exige P/L aprovado e ao menos um critério de preço, então não há compra. A regra de venda não se aplica porque a qualidade tem 3 aprovações e a estabilidade de lucros passa. O balanço da empresa é forte (dívida líquida negativa, FCO de R$ 17.911 milhões), o que mantém a tese de longo prazo, mas o preço não oferece margem de segurança. O dividend yield de 2,63% é modesto para um perfil de renda.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-12-30",
+      "content": "P/L sobre média de 3 anos do LPA = 28,43 contra limite de 27,78 (Selic 4,50%, percentil 1% em 10 anos). Reprovado por pequena margem, com preço de R$ 18,67."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-12-30",
+      "content": "P/VP = 5,11 contra limite de 2,0; P/L x P/VP = 145,3 contra limite de 55,6. Reprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-02-28",
+      "content": "Qualidade 3/3, equilíbrio 0/2 (corrente 1,02 vs 1,75; dívida LP 862,1 vs limite 526,3), preço 0/2. Score 4 de 8 avaliados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-12-30",
+      "content": "Dividend yield 12 meses = 0,0263; LPA 3 anos: 0,80 (2016), 0,47 (2017), 0,70 (2018); VPA = 3,65."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "FCO = R$ 17.911 milhões, FCF = R$ 14.340 milhões, conversão de caixa 1,62; dívida líquida negativa de R$ 9.054 milhões (-0,43x EBITDA)."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2019-02-28",
+      "content": "Crescimento da receita 4,87% no ano e CAGR de 3 anos de 2,44%; crescimento do lucro líquido 50,36%. Margem EBIT 33,8%, ROE 20,9%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001488,
+    "calls": 2,
+    "input_tokens": 7601,
+    "output_tokens": 1456
+   },
+   "latency_s": 9.58
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-12-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-12-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-12-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.26
+  }
+ }
+}

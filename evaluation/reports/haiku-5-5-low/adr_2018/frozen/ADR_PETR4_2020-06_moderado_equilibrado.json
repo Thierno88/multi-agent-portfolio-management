@@ -1,0 +1,255 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-06-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de R$ 21,66 está acima das médias móveis de 20 e 50 dias (SMA20 em R$ 21,36 e SMA50 em R$ 19,30), o que indica tendência de curto e médio prazo positiva. Porém, o preço ainda está 11,6% abaixo da SMA200 (R$ 24,50), mantendo a tendência de longo prazo negativa. O MACD (0,5267) está abaixo da linha de sinal (0,6657) com histograma negativo (-0,139), sinalizando perda de força, enquanto o RSI de 57,69 é neutro e o desempenho relativo contra o Ibovespa é negativo nos últimos 21 dias (-0,54%). O volume do último pregão ficou 26,5% abaixo da média de 20 dias, o que reduz a convicção do rompimento. Sinais mistos justificam recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-06-29",
+      "content": "Fechamento de R$ 21,66 está 1,4% acima da SMA20 (R$ 21,36) e 12,2% acima da SMA50 (R$ 19,30), indicando tendência de curto e médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.sma.close_vs_sma_200",
+      "date": "2020-06-29",
+      "content": "Preço 11,6% abaixo da SMA200 (R$ 24,50), mantendo viés de baixa de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-06-29",
+      "content": "MACD 0,5267 abaixo da linha de sinal 0,6657; histograma negativo em -0,139 sem cruzamento recente, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-06-29",
+      "content": "RSI(14) de 57,69, zona neutra sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-06-29",
+      "content": "Retorno relativo de -0,54% em 21 dias e +27,33% em 63 dias versus o Ibovespa, desempenho recente misto."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2020-06-29",
+      "content": "Volume de 59,8 milhões no último pregão, 26,5% abaixo da média de 20 dias, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000905,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 984
+   },
+   "latency_s": 7.1
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-06-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Perfil moderado e objetivo equilibrado. Os grupos ficaram em qualidade 1/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (12,73, limite 55,6 com Selic de 2,25%) e o P/VP (0,93) passam, mas a regra de venda foi acionada: o balanço não tem nenhum critério aprovado e a estabilidade de lucros falha, com prejuízos em 2014 a 2017 (3/7 anos com lucro). Corrente de liquidez 0,97 e dívida de longo prazo acima do limite pelo capital de giro reforçam a fragilidade do balanço. O crescimento do LPA (passou em eps_growth) e o dividend yield de 3,86% são pontos favoráveis, mas não compensam o histórico de dividendos (2/5 anos) nem a regra. O demonstrativo usado é de 2019 e tem 132 dias de publicação, e a queda de receita de 13,6% em 2019 e a Selic mínima histórica (percentil 0) tornam o múltiplo de preço menos confiável.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-06-30",
+      "content": "P/L sobre média de 3 anos = 12,73 contra limite de 55,56 (Selic 2,25%, percentil 0 em 10 anos): aprovado, mas o limite está afrouxado pela Selic mínima."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2020-06-30",
+      "content": "P/VP = 0,93 (limite 2,0); P/L x P/VP = 11,8 (limite 111,1): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "3/7 anos com lucro positivo, com prejuízos em 2014, 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Índice de liquidez corrente = 0,9652 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo R$ 310.022 milhões contra limite de R$ -4.248 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-06-30",
+      "content": "Dividend yield de 12 meses = 3,86%, com dividendos em só 2 de 5 anos; ROE de 13,78% e dívida líquida/EBITDA de 2,19."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001414,
+    "calls": 2,
+    "input_tokens": 7659,
+    "output_tokens": 1296
+   },
+   "latency_s": 6.61
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-06-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em -0.25, exatamente no limiar de venda (<= -0.25), e o sinal é de caráter limítrofe. Há um virada de direção no dia: net_today foi -0.333, enquanto net_previous foi +1.0 (shift de -1.333), e as notícias de hoje tipicamente tendem ao negativo, o que decide o caso limítrofe em favor de venda. Foram 4 notícias relevantes, sendo 3 de hoje (1 negativa de empresa, 2 neutras) e 1 positiva de 3 dias atrás com peso baixo (0.2). A notícia negativa de hoje é o impasse com a ANP que trava a venda do gasoduto Brasil-Bolívia, um entrave de desinvestimento que não se enquadra entre os eventos graves listados na regra. A confiança é moderada porque o net está no limite e a maior parte da cobertura é neutra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-06-30",
+      "content": "net_weighted = -0.25; net_today = -0.333; net_previous = 1.0; shift_today_vs_previous = -1.333; relevant_news = 4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-06-30",
+      "content": "Divergência entre Petrobras e ANP trava venda da dona do gasoduto Brasil-Bolívia, diz Castello Branco (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-06-30",
+      "content": "Lava Jato: MPF denuncia empresário por corrupção em contrato da Petrobras (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-06-30",
+      "content": "Covid-19: Petrobras prorroga teletrabalho até o fim do ano (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2020-06-27",
+      "content": "Após acordo de leniência na Lava-Jato, Petrobras recupera mais R$ 265 milhões (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000259,
+       "calls": 1,
+       "input_tokens": 1089,
+       "output_tokens": 300
+      },
+      "decision": {
+       "usd": 0.001116,
+       "calls": 2,
+       "input_tokens": 5989,
+       "output_tokens": 1035
+      },
+      "total": {
+       "usd": 0.001375,
+       "calls": 3,
+       "input_tokens": 7078,
+       "output_tokens": 1335
+      }
+     },
+     "news_cutoff": "2020-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.25,
+      "net_today": -0.333,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -1.333,
+      "relevant_news": 4,
+      "relevant_today": 3,
+      "relevant_previous": 1,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-06-30T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Covid-19: Petrobras prorroga teletrabalho até o fim do ano",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Prorrogação do teletrabalho é uma decisão operacional sem impacto relevante no valor da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcGtyLWVNUTlZUnpQZWxwWlktWWM2U3ZfTVRqUzZBdEx4QXBuNUw3VUhPVGZsYnFYVzZ4T09KY3hrUEQtRHRqaXRZUFg3S3NqLVFpajZ3dmdWSzZ2Z3AxVW9ZSDFyX01lMW9aSFA0SXNFRFZmQ0FuMkV6TnVQdHJ6bWYwaTljbndyVU40Zml1WHh3dENCcWtXMWtIa1ZndmlxQVdSVHhLNGNYMkdOMFVqT25R?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-06-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Divergência entre Petrobras e ANP trava venda da dona do gasoduto Brasil-Bolívia, diz Castello Branco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Impasse com a ANP trava a venda do gasoduto Brasil-Bolívia, indicando entrave em desinvestimento da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQQTg3RFZkSXFRdXhHUFAyUWJhOTZYMnl4OXRna3RqRkYyLUFtcXlXb0pqQlNCUl9LYzdTS2o5LW1kU3B0R2NQVGhEZ3I1ek1wMHkxTC1DU3lhMW5Ma3d2czgxcmlnX3VKUkFtNWtDZk1oWVhSREJzNlN2NS1KOTB2cWQtUk5ZS0h1UDh4TWRMSC1RdmZMMDNmbW1UMTZzdDdNNE1ac2JCeG83UzlTdzBIaFo1bUw5LWhEemdBajRHVU5oUmdEblJWMk5fcWt1bUlJWXFuX05oMWNValXSAeoBQVVfeXFMT3dEM21fYy1FMlo4R3FKdi1qS2JyTDhzSWJmeEx1d1BrUEVxRWhLU3RhemZvY1Z2dlB5amszTHNlemJ3cGxEX1NfWjJjOVAwd214S0NKdnBJR0g0UWQ2N19pNlh5bm5yOXZkOG5DUTN3MlUta0RJYThHMVpkS0FsYmhBbHhHb3dyYk9rNEpfNTdWVE9hYVA2Z2NEYlpVOGk4cG1hWGhfUjRRcVQxNUNYWXppdkxnQkNiM1lCNUdXaWRXUXJVZjA5ODlDNzd0LTZ4VUlVVC11NkgxTzRJUWtaemZXN1V5SWZBZnR3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-06-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Lava Jato: MPF denuncia empresário por corrupção em contrato da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Denúncia de corrupção envolve um empresário em contrato da Petrobras, sem atingir diretamente a empresa como ré.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdEVmTzlJR0s0ckhySGhDMlRyejBnalFZekh6elVIOEFiTHFrR3U5RXdhSzBTUGYxZlhDNV85LUZqeUxsdHcwRzB6YnM0aXZhVGdjTlZBaE9LbjhWQVdZM2JyQjVsNkhMaElqZVVLRVhJMmNVNmhBQjA5UXotSDZtVDUzWVN3V2R3ZFJSd3Z5M3l1eXo5YVo3bkYwZWdKNV8wdHN0MHNRd2RzckM2QkdoMA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-06-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Após acordo de leniência na Lava-Jato, Petrobras recupera mais R$ 265 milhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Acordo de leniência permitiu à Petrobras recuperar R$ 265 milhões, um ganho financeiro para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZHMxcDdaVy0wa0ttY1pXbGc0eXdUYkhjUUdfX0NsQmpnSldabUZQSjJUR3o3ci10ZDNNU1AxVzgyamdYdnIwVFdnSzQ5VVA3YUkzOXdVR0R4REM0Sk1NVGo0RDU4eEprSDVEOExJckZhMGtLUnh6Z3ozR0hIR2VEZFVTb25ESDdpSlRvMVhVR2lQVGNPcTlOaGJjTGlpN0NaTWg2LVdOVGtWTG1JTXNzQmNqT2NnRE5QSmfSAcgBQVVfeXFMT0d1aVZNdV9PdXhWNXR6SjZNOEZ4T2ZGVEhFc19POXB4eXFRdVBHVWk5OG1ycnJHdzFiT1lsTkh6aGpRUjF2eV8yNE1ZQXFFMzgtU1dId3RnMUF3X2pxX2lFLWRMbEhjY0Z2eWppNWNzbktjVWVhekRRVjdndFVyazd0Ny1uZW5VdzJESGRvZFNrdjByM243UjM4UjNadlpITV9KT3kwWlRYZm9QN2piLTFsQmVlcjhZQlgwR1VfdFk3MWdDa3R0R20?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001375,
+    "calls": 3,
+    "input_tokens": 7078,
+    "output_tokens": 1335
+   },
+   "latency_s": 15.95
+  }
+ }
+}

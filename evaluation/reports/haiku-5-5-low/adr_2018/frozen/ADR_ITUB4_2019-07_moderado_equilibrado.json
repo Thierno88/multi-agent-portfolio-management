@@ -1,0 +1,272 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2019-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 35,77) está abaixo da SMA 20 (R$ 36,78) e com MACD abaixo da linha de sinal e histograma negativo e ampliado, sinalizando perda de momentum de curto prazo. Por outro lado, o preço segue acima das SMA 50 e SMA 200, e o RSI em 45,39 está neutro, sem sobrevenda. O volume de 1,23x a média de 20 pregões no pregão de queda de 3,32% indica pressão vendedora, mas sem clímax. Os sinais estão mistos, então a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2019-07-30",
+      "content": "Fechamento 35,77 está 2,75% abaixo da SMA 20 (36,78), indicando enfraquecimento de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-07-30",
+      "content": "Fechamento 2,10% acima da SMA 200 (35,04), mantendo tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-07-30",
+      "content": "MACD 0,2771 abaixo da linha de sinal 0,44; histograma -0,1629 ante -0,0522 há 5 pregões, com aprofundamento do viés baixista e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-07-30",
+      "content": "RSI(14) em 45,39, zona neutra-baixa, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-07-30",
+      "content": "Volume 1,23x a média de 20 pregões em queda de 3,32% no dia, com pressão vendedora moderada."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-07-30",
+      "content": "Retorno relativo vs. Ibovespa: -3,30% em 21 dias e -9,97% em 126 dias, desempenho recente inferior ao índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000846,
+    "calls": 2,
+    "input_tokens": 4144,
+    "output_tokens": 863
+   },
+   "latency_s": 6.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-07-31",
+    "signal": "buy",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como Itaú Unibanco é empresa financeira, o checklist de Graham fica não aplicável (quality, balance e price sem critérios avaliáveis), então a decisão se baseia apenas na valuation por lucro, nos dividendos e na tendência de lucros. O P/L sobre o lucro médio de 3 anos é 14,5, abaixo do limite de 19,2 que o Selic de 6,5% (perto do mínimo de 10 anos) permite. O lucro por ação cresceu de forma constante, de 2,38 em 2016 para 2,45 em 2017 e 2,56 em 2018. O dividend yield de 6,91% supera o Selic, o que favorece o perfil de renda. A confiança é limitada: o balanço mais recente tem 177 dias, a análise não tem os indicadores de balanço do checklist e a empresa é financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-07-31",
+      "content": "Itaú Unibanco (Bancos) é empresa financeira; todos os 8 critérios ficam not_applicable, então não há pontuação de quality, balance nem price."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-07-31",
+      "content": "Selic 6,5%, no mínimo de 10 anos (percentil 0,14); limite de P/L 19,2 e limite P/L x P/VP 38,5, ou seja, limite frouxo por juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-04",
+      "content": "P/L sobre lucro médio de 3 anos de 14,5 no preço de decisão de 35,74 (earnings yield 0,069), abaixo do limite de 19,2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-02-04",
+      "content": "LPA de 2,38 (2016), 2,45 (2017) e 2,56 (2018): crescimento constante, sem quedas no período."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-07-31",
+      "content": "Dividend yield de 12 meses de 6,91%, acima da Selic de 6,5%, o que sustenta a tese de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2019-02-04",
+      "content": "Último balanço publicado em 2019-02-04 (exercício 2018), 177 dias antes da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001414,
+    "calls": 2,
+    "input_tokens": 7116,
+    "output_tokens": 1404
+   },
+   "latency_s": 8.35
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 0,154, abaixo do limiar de 0,25 para compra, e não há notícias relevantes hoje (relevant_today = 0), então a leitura se apoia apenas em notícias de 1 a 2 dias atrás. Essas notícias são mistas: o programa de desligamento voluntário para até 6,9 mil funcionários é positivo para a margem, mas a queda de 3% da ação após o balanço do 2º trimestre é negativa. Como não há notícia negativa de empresa hoje, a regra de venda não se aplica, e o sinal fica em manter com confiança moderada. Não há virada de direção, pois net_today é nulo e só existe net_previous.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-07-31",
+      "content": "net_weighted = 0.154; relevant_news = 5; relevant_today = 0; net_previous = 0.154; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-07-30",
+      "content": "Programa de demissão voluntária do Itaú pode atingir até 6,9 mil funcionários (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-07-30",
+      "content": "Ação do Itaú cai 3% após balanço do 2º trimestre; Banco Inter dispara 20% após oferta de ações (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-07-29",
+      "content": "Itaú Unibanco lança Programa de Desligamento Voluntário que abrange 6,9 mil funcionários (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000337,
+       "calls": 1,
+       "input_tokens": 1212,
+       "output_tokens": 431
+      },
+      "decision": {
+       "usd": 0.000963,
+       "calls": 2,
+       "input_tokens": 6164,
+       "output_tokens": 694
+      },
+      "total": {
+       "usd": 0.0013,
+       "calls": 3,
+       "input_tokens": 7376,
+       "output_tokens": 1125
+      }
+     },
+     "news_cutoff": "2019-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.154,
+      "net_today": null,
+      "net_previous": 0.154,
+      "shift_today_vs_previous": null,
+      "relevant_news": 5,
+      "relevant_today": 0,
+      "relevant_previous": 5,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-07-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Programa de demissão voluntária do Itaú pode atingir até 6,9 mil funcionários",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Programa de demissão voluntária pode reduzir custos do banco, o que tende a ser visto como positivo para a margem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaTlkV2xhZ0NDMGpUM1BhaFNUelAwdlZPN1ZGX0Y5Sy1felBuMnhiemx5bjQ3dWJDMDVBZWliMUNqbWcxaGZsR04tM0ZQOWJ0emVNcmltQWZKbTRJeV9PemZ5TUo2dzZ2QVY1WlE0N3RFYmt0OVVsMzEtclZzZ1hDNzN1SDlrdC1XMEpJMVRfQ3JUQm5aWVV3S2o5U3pDVTkwbm9qM1BZSTlzSWJqTnl3WlhHMmNnMV96RW930gHKAUFVX3lxTE9pd1pZWnNqbGNUNl9odU9Ra1d1Z09COWE3Mk1YMWowcGNhVGpKYnJ0VERSNTFMblpQZGVDcy1veXdKSTZqZHdLLUVBQnFNdV83VjUxdzNIVEFDSzl4TUhiVk1Ia1Q3R212Q2lVX0MzSEJIVFFLc0NSY25sZkpwVjJVNFRETm1qQ254YndYbzR3V1huSFB1TVAyUUVKSE1OcTdDUTlFdW8xbWNqWm1qNmd2U0FQQjltLTBDdDJsaDJveDZON1IxRTZpM3c?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-07-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Ação do Itaú cai 3% após balanço do 2º trimestre; Banco Inter dispara 20% após oferta de ações",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Manchete reporta queda da ação do Itaú após balanço, sem explicar motivo específico dentro do texto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYVFYNmRIY09JTXV2dlpaM21JWVMzNWxYMWpKZDNSc1lSbkprMnV0bk12dlIwdlRQVmhRT2JMV3Z2eWxpU3JyWnlSYnJ3YjhsaXZUUGEyME5xRkhjaUgxVUZLb3F2aVc2aTBzWlRqNV9DcDVhVEMwWW1ZaDJTOGtweU53OFJuT0xUOWlFSndOMWdOY1ZBMmZhMnNxMUhwYjVKdlVYTFZGU2lWeXc1YmNvYm5WMHNjNnpjMndhZ0FnOGJ4dnFMMDNDOTZB0gHPAUFVX3lxTE14M3kyamVuazlBSmtyU2VlWC1aRVM1Z2tXbUNIOW44U2Fpc3V3UFFxa29RSDdSX2V1OEdvUEhKdHNFUmZKVU02SHFlRVU1S1BndkduUjN4c0hYSHVIQlI2ckQyWS1yTEJhSGljVmRkTERKMHdvYXpGVUNSejU5T3Z5dTJseEdvSS1Qd2c0NWVBVlBqenFPcEVFaG11V0ZndTRqTkc5NDhMakw4YTlvVUh3WHhOUFlhLVVHN29EWnRSQV9uazkyOWZ4cGtudEc5Yw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-07-30T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Presidente do Itaú avalia que declarações de Bolsonaro não atrapalham reformas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Presidente do Itaú opina sobre reformas; declaração de gestão sem impacto direto claro no resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOamtmQU9sT0ExUUo0c0F0SC1ENXI0UExPQkljNXoydlBPRkRPdkdwOEdaSDFoekpYeUJGeWpxU2lNdnlLbzlySlFIa0ROZUx6UmVLbl9VcHljbUpCdEh1Q1NuVHpwZEJwT0FEcThHcWhCMDdZdG9vVzU3Qkc2emlJYmZJWUpHSVpDem5wa1ZON0hSTWlrTUprTzVCbTdIZnp2OWNOR2E5NkJwcTVYQWRWanV3dUwyd2t5WVUySzdmQU9QRkZMT0ZsTnl30gHPAUFVX3lxTE9Sd0hPamFXQjBWRmVzV0VpRW5NQmdSMHJtNGNQTkhjaDduMVlLckFyMkRQZEgxdU1SeHktUXFOUHgyWFczVUtlN25YZGFoeUw2NkRfOGNkUS1KZmJGdzU1ZE1VYjlhVVhaNk1UOXFidjlwVmMtYlFuU3k5UmdOblk5RGUtZExDNXNVeE9XMXlRZ3FiaXlsNDIyN1pEcXM2QWxldmk2WFl0WktEdWF3WkZMTkFOS2VzelRjb3FmVU53QlhXZkEtWDBUdzM3T3NPSQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú Unibanco lança Programa de Desligamento Voluntário que abrange 6,9 mil funcionários",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Programa de desligamento voluntário para 6,9 mil funcionários sinaliza esforço de corte de custos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSmRJbFdrVkRFZHFGOUh2a3BQeHVod1hEMFNFRW02Z3g4blNIVDFLSk5sQkZVeUprVFpQNjhhRFFIZDNGakFKNVBfN1EyVXRyc2ptMjRXU284RGF0YTlMWHlSRHFEd1BnM0FiR29ENHBCREZ2TmRsNmFDQjZSeDJkZkRIV0RRN0VnNUtuQmotT0N2bXRTc3hIc2RKcEJJUGttSm1teGEwUDdYNDJPc1Iyb0V5VlozTzR6MUZSZ2hXOVBGRjdH0gHKAUFVX3lxTE91UzZ2U01zVk1iQWhwQ3BSLTVqN3pHQ0M0ZkNHRTl1QVdGeFExa091ZW5KcDFXSFVtOVJ6WXY3R0VSdlN2WC12d2RUNFpoXzVyclBpZkNjZlB4S3hfaUxkUGZIb1J5Y2lRYlpfT2VqME1kRk8zbi1xOXMxbGNoV3UzRWkwM1FDUDA0YzFyNmRPLTB1SVlzd05xN0dXbWxMQVlMOUZ6VXRnM1FYYWR3Sm1qdkRKOURtQXBONVdaWTdaR19IR2Q5bnB1dWc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Vale paralisa obras em Itabira e Itaú divulga balanço",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Itaú aparece apenas como divulgador de balanço junto com notícia da Vale; 'Itabira' não se refere ao banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYi1KNFRTT3NJQ2xkRVE4NUU0Z1Zhb3FiejcyQXNmOHdXa2RYZ3QwM0gzSGlpdXVJS25IN1ZKLXhSamtFQ1pJRHFSbnpqZ1V2OVViclhVdUxkUVJuaXpOa3VlSnFJYWdaMUM5SG96cXpIejNCbElBazBJMjdaMzB3YXBBVDdoZF9DWHNCT3NFblo2VnlhSkRabDIwcVhrNUFmeXVWTGRCUHZ2aV9qTDkwZVpYR0VLR0FiYmJkLXU2WnVHSFpHdHNFWUVtdDdtYmx2NVBadE04dW1lQdIB6AFBVV95cUxNQ0RBbVhsSGlTRTBySlFXTnE3Ym1pRVk5MkZTbEtfNUFxbUM5MEk5VzFTNm1rS0c1NnFua0RWZkxPbkdJdFZrYVFvQW1WaFYzOGpxT09KcldFT3hNbnl0WHczQ3lFWXNNWlFMSlMwWjdGdm4zOWZZSE9wR2taT1RXMWNQalNYQUhuUWhCUmYtanFndW1ESUdjT2IzVl9rVGREaTdudDV6UjNXQm5veGY2blNzM1p0RFhIVlZEUEk2S1Z2OGlmcTl2Wkg1c3M5YV9oQjZadDV0Wk95a1VUUUFBbWRiRmVxcW8z?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "As apostas do Copom: Lance do Itaú é de corte de 0,5 ponto nesta quarta",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Aposta do Itaú sobre o Copom afeta expectativas de juros, mas é análise de mercado sem efeito direto na empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHhFWjl0UzB3Ti1nWWtvV0hCWTJCclByRml0cFVNN1pTa09WRHNxVXJyWnBYbjFqRlo2UDF5cG1aS3hPV1BFa1haaTNsV09RclNIN0pqMkZTc1Zack1uYk10VkUtdWMwOWlOWWpObmpGdTlsR1BUZ2NRNmkzZ1Q0RkxVWmZFTVd6UWlTZjdVRk80MkhyT3MwaEh3QlJZdzBYbklHQzVPbkNRX0s2cEZfb3pB?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2019-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0013,
+    "calls": 3,
+    "input_tokens": 7376,
+    "output_tokens": 1125
+   },
+   "latency_s": 16.39
+  }
+ }
+}

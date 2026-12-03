@@ -1,0 +1,250 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-04-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 30,26) está abaixo das médias de 20 e 50 dias (SMA20 em R$ 32,20 e SMA50 em R$ 32,44), o que indica fraqueza de curto e médio prazo, mas segue acima da SMA200 (R$ 29,41), mantendo tendência de longo prazo positiva. O RSI de 39,76 está próximo de sobrevenda sem ser extremo, e o MACD segue abaixo da linha de sinal com histograma negativo e ampliando (-0,3186 contra -0,202 cinco pregões antes), sinalizando momentum baixista ainda sem reversão. O volume do dia ficou 37,5% abaixo da média de 20 dias, e a volatilidade anualizada de 21 dias (47,1%) é elevada. O sinal conflitante entre tendência de longo prazo positiva e pressão de curto prazo sugere manutenção da posição sem convicção direcional clara.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-04-28",
+      "content": "Preço R$ 30,26 está 6,72% abaixo da SMA50 (R$ 32,44), indicando tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-04-28",
+      "content": "Preço está 2,89% acima da SMA200 (R$ 29,41), mantendo tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-04-28",
+      "content": "RSI(14) em 39,76, em região de enfraquecimento mas não de sobrevenda extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-04-28",
+      "content": "MACD -0,6177 abaixo da linha de sinal -0,2991; histograma -0,3186 contra -0,202 há 5 pregões, momentum baixista ampliando."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-04-28",
+      "content": "Retorno relativo vs. Ibovespa de -8,34% em 63 dias, mas +3,19% em 21 dias, sinal de recuperação recente frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-04-28",
+      "content": "Volatilidade anualizada de 21 dias em 47,12%, acima da de 63 dias (39,95%), indicando maior instabilidade recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000901,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 975
+   },
+   "latency_s": 6.99
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Perfil moderado, objetivo equilibrado: o checklist de Graham dá 3 de 8 critérios aprovados. Grupos: qualidade 0/3 (lucro positivo em 4 de 7 anos, dividendos em 4 de 5 anos e crescimento de LPA não avaliável por LPA inicial negativo), balanço 0/2 (capital circulante 1,25 abaixo de 1,75 e dívida LP de R$ 277.187 milhões acima do limite de R$ 35.001 milhões) e preço 2/2 (P/L de 7,82 abaixo do limite de 10,64 com Selic a 11,75%, e P/VP de 1,03). A regra de compra exige pelo menos 2 aprovações em qualidade e 1 em balanço, então o sinal é manter, não comprar. Os fundamentos recentes são fortes (lucro de 2021 de R$ 106.668 milhões, ROE de 30,4%, dívida líquida/EBITDA de 0,95, dividend yield de 25,5%), mas o histórico de prejuízos em 2015-2017 e a dívida elevada impedem a compra pela regra. Os dados do balanço têm 65 dias de defasagem, e a Selic no 78º percentil dos últimos 10 anos torna o limite de P/L mais exigente.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-04-29",
+      "content": "P/L sobre média de 3 anos de 7,82 contra limite de 10,64 (Selic 11,75%, percentil 78% em 10 anos): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de R$ 277.187 milhões contra limite de R$ 35.001 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-12-31",
+      "content": "Lucro positivo em 4 de 7 anos, com prejuízos em 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Índice de liquidez corrente de 1,2471 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2021-12-31",
+      "content": "ROE de 0,3044, margem líquida de 0,2356 e dívida líquida/EBITDA de 0,95: forte rentabilidade e alavancagem moderada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-04-29",
+      "content": "Dividend yield 12 meses de 0,2547 e P/VP de 1,03: retorno em dividendos alto, com preço próximo ao valor patrimonial."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001337,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1147
+   },
+   "latency_s": 6.55
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,0 e não há notícias relevantes hoje (relevant_today = 0), de modo que a leitura de sentimento vem apenas de notícias de ontem. Há 4 notícias relevantes, todas neutras: três da empresa sobre a desistência/cancelamento da venda da fábrica de fertilizantes para o grupo russo Acron, e uma de mercado citando a Petrobras no fechamento do Ibovespa. Como net_today é nulo e net_previous é 0,0, não há virada de sentimento. Sem notícias positivas ou negativas, a regra indica manter a posição.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-04-29",
+      "content": "net_weighted = 0.0; relevant_news = 4; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-04-28",
+      "content": "Petrobras desiste de vender fábrica de fertilizantes para grupo russo Acron (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-04-28",
+      "content": "Petrobras encerra processo de venda de fábrica de fertilizantes a grupo russo (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-04-28",
+      "content": "Ibovespa sobe com Vale, Petrobras e exterior benigno (neutral, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000251,
+       "calls": 1,
+       "input_tokens": 1066,
+       "output_tokens": 289
+      },
+      "decision": {
+       "usd": 0.00091,
+       "calls": 2,
+       "input_tokens": 5949,
+       "output_tokens": 631
+      },
+      "total": {
+       "usd": 0.001161,
+       "calls": 3,
+       "input_tokens": 7015,
+       "output_tokens": 920
+      }
+     },
+     "news_cutoff": "2022-04-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 4,
+      "relevant_today": 0,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 4,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Petrobras desiste de vender fábrica de fertilizantes para grupo russo Acron",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Desistência de venda de fábrica de fertilizantes é um fato corporativo, sem efeito claro e óbvio no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcm5oSlZSTG1yZkwzOEF2MFpLazZFT0NHYzhQVThlNjBhazR2aC1qNFk5ZlRQeG5NNnRabmlmVjRZLU1ocE5TeXdKQTlYYmxQWmVDWVJRT25KTlRyb0pqb21UZlJTOG1FVzgydndWRXlIOGJ6MWl0U2dpMjFtX1BJUkNuLXlsSm1tMTlwYkhKVHpiVExlZXk4NjFLemZFbmdJeUJMTHMyQ0N6d2tKNER6bGptYWstaUN3RUJQZS1ONFlZWnkwWWfSAcsBQVVfeXFMTVdoSnNxaC12QXg0NVk1cWNad3lpZVFvd2ZPX0luNjgtSjh1cXFGX2dQRUpLTkxibXVoeXY2NGtWeHhZRmJtTHNHS3hQaWJxSHVNNTN6MEt5Q01EUm45bW9xdUp5MFRfX0k4YWlNTUk4OVlEaEV3VkFoSXJxZ3VPOEwwRHJuZkVEM09EYTJmLUo4NGZ3eVh0QVpDUjB4ZXNlYkRaZV9Hcm9mOUJHa0JOSThDZ2NwVXIxem54czVFb3ZFU2M0Y1NYWjlOWGM?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras encerra processo de venda de fábrica de fertilizantes a grupo russo",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Encerramento do processo de venda de fábrica é notícia corporativa de impacto incerto para o investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORmd5LWNZMEM1Z2pqTkcwYjlNRzdPN0hYOGcyaGdheGJsMTNjYVpxcGtSRGV6UnUxMFplSnpVUEdCc1hwUld5Z1Vlbzd2U2NxOGw4eXFPd1FKM3FNRkJrV1p4ZVZpdFUxTFVQWWFPN0RrNFF5S05zUnRoS2VRdURFU1NXT2VhcUwyNHdSb1o0UllMbFRaMTY4Yk0xbXV1UU9DNDRvYmRTNzBTMkF2Q3MwQzlGUkw5RWw4WjVrSHlUUVRyNE5rWjNoeG9uS2Y2aExi?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa sobe com Vale, Petrobras e exterior benigno",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Resumo de pregão do Ibovespa citando Petrobras entre outras ações, sem razão específica sobre a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOE1EeHhEMGJ4ZzFlYk02NFFFdGRraV9td1E0dV9mb1JRekxGekRpSkVTNmk3Wm1KTFdRODNlXzhBZnpuT2lDRE1ITWg4b2xVby1wY3BJYkExU2M0MDNVNnBlZG5nNWZxVC1ZRHUzQ2V4NHA3ZVpyZk5xeFgyc2VhM1hBcmFjdFFNNU41anZpemtsUWVXNnRCdHYtR2LSAaIBQVVfeXFMT1ZMS0h2Z1Nkb2xxXy1tLXpwcTRaekVSYlZ3LUltb3hmc1hhYk1nRGxmbnhhQk9PZ3VXZ2FVbExFZVpoR1BsS1JFcTV2VmdwWGhUeXIwRVVRdWtGWkxENlFuS1lmR1dzZ3lKZjI1ZWVvTVlCY05FSVk3S1dNY0hGZ3lNWXlKVi13RHE4akpJMDF4cnlQWGU4Z25LWUJwakxPbHF3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Venda de fábrica de fertilizantes da Petrobras para grupo russo é cancelada",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Cancelamento de venda de fábrica de fertilizantes é fato corporativo sem impacto evidente na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPS1piTUJudUhzT0FmaHlLZnIxTm02WDZfSWlfMFF4S2lCYlFQMzdLTi1LdHhBYk5FNGpfSzVWWGlkZkhOM1YtY1RvY0x2XzJXcVpMM0p5WmJKSGowUU9ibXFYSEZmdWZlT1hEUmEtSjNBTG9BMEdTN1B3aHZ1WVdyekNMSEZYODI3RVl3N2pBNjJXOC1pbTdRbjBxQjU1b3JyMlpyQ2FCWkFvMmI3QzV5dUppNHRFcFNGNEhxVEJSakpwZ03SAdIBQVVfeXFMT0s5QW42N1c3bXIwTjd1bzdKS0NoWFh6dDc0WFRwUHJmcTdJeElpNEtLZjZyMElwdUlPMEhpY18yR1M5eGZaTS1BM3lnUzRKanpSMkVnc3JyZ0NBRFJROG1pUmVJaDVVaHlyOXJkMlhvS0I4N3BLRUFKT3RLV0x0OWdBbkJ1RlBOTFNralBtLTNnT1BHYnBMNDVxTXVKUkVhbUFGbzExcTY5ODNCdUNfVnc2MVVRZWllaEd1NnhNWXUwVmx0QkJ3MW12MWlPYnU4Q0RR?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-04-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001161,
+    "calls": 3,
+    "input_tokens": 7015,
+    "output_tokens": 920
+   },
+   "latency_s": 14.36
+  }
+ }
+}

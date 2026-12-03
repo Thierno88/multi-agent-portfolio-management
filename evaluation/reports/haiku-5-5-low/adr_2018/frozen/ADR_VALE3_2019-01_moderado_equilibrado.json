@@ -1,0 +1,613 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-01-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento de R$ 46,60 está abaixo das médias móveis de 20, 50 e 200 dias (R$ 51,81, R$ 51,91 e R$ 52,45), o que mantém a tendência de curto e médio prazo negativa. O MACD apresentou cruzamento de baixa nos últimos 5 pregões e o histograma se aprofundou de 0,4609 para -0,9896, sinalizando momentum enfraquecido. Por outro lado, o RSI de 39,4 não está em sobrevenda e o candle de alta de 9,03% no último dia, com volume 1,05 vez a média de 20 pregões, sugere possível recuperação. A volatilidade anualizada de 21 dias de 109,85% e o desempenho relativo ao Ibovespa de -19,36% em 21 dias indicam alto risco e sinais conflitantes, o que justifica manter a posição com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-01-30",
+      "content": "Fechamento de R$ 46,60, 10,23% abaixo da SMA 50 (R$ 51,91), indicando tendência de médio prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-01-30",
+      "content": "MACD -1,105 abaixo da linha de sinal -0,1154, histograma -0,9896 (era 0,4609 há 5 pregões) com cruzamento de baixa recente, indicando momentum enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-01-30",
+      "content": "RSI de 39,4, zona neutra-baixa, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.returns",
+      "date": "2019-01-30",
+      "content": "Retorno de 9,03% no dia, mas -15,40% em 5 dias e -5,86% em 21 dias; volatilidade anualizada de 21 dias de 109,85%."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-01-30",
+      "content": "Desempenho relativo ao Ibovespa de -19,36% em 21 dias e -31,60% em 63 dias, fraqueza persistente frente ao índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000863,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 899
+   },
+   "latency_s": 6.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-01-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham reprova VALE3 com 3 de 8 critérios avaliados. Scores: qualidade 1/3 (apenas o histórico de dividendos passa; a estabilidade de lucros falha por prejuízo em 2015 e o crescimento do LPA cai 34,25%), balanço 0/2 (liquidez corrente 1,45 abaixo de 1,75 e dívida de longo prazo de 68.758,9 acima do limite de 20.310,4), preço 1/2 (P/VP de 1,65 passa, mas P/L falha porque o LPA médio de 3 anos é negativo). Pela regra de venda, balanço sem nenhum critério aprovado somado à falha em estabilidade de lucros dispara o sinal, embora o P/VP barato impeça a condição de venda pelo lado do preço. O dividend yield de 4,19% e a geração de caixa (FCF de 28.004,2) são pontos positivos para o objetivo equilibrado, mas não superam a reprovação nos critérios de balanço e estabilidade. A fonte mais recente é o exercício de 2017, publicado há 338 dias, e os dados podem estar defasados em relação ao preço de 2019.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-01-31",
+      "content": "Reprovado: LPA médio dos últimos 3 anos ≤ 0 por causa do prejuízo, com limite de P/L de 19,23 (Selic 6,5%, percentil 9% na década)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-02-27",
+      "content": "Reprovado: dívida de longo prazo de 68.758,9 contra limite de 20.310,4 pelo capital de giro (R$ milhões) no exercício 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-02-27",
+      "content": "Reprovado: lucro positivo em apenas 6 de 7 anos, com prejuízo em 2015."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-01-31",
+      "content": "Aprovado: P/VP de 1,65 contra limite de 2,0, com preço de decisão de 46,99."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-01-31",
+      "content": "Dividend yield de 12 meses de 4,19%, com histórico de dividendos em 5 de 5 anos, o que sustenta o lado de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow.free_cash_flow",
+      "date": "2018-02-27",
+      "content": "Fluxo de caixa livre de 28.004,2 e alavancagem líquida/EBITDA de 1,3, sinais de geração de caixa com dívida controlada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001443,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1368
+   },
+   "latency_s": 7.86
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-01-31",
+    "signal": "sell",
+    "confidence": 0.8,
+    "rationale": "O net_weighted ficou em -0.577, bem abaixo do limiar de -0.25, com 32 notícias relevantes (9 de hoje e 23 dos dias anteriores). Hoje o sentimento é ainda mais negativo (net_today -0.556) do que nos dias anteriores (net_previous -0.601), sem virada de direção, e há 5 notícias negativas da empresa hoje. Os títulos decisivos são o fechamento e multa do terminal de Mangaratiba pela prefeitura e a interdição do terminal, além da cobertura de que a produção menor afeta a empresa e o preço do minério. Não há nenhuma notícia positiva hoje, então o sinal de venda é claro.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-01-31",
+      "content": "net_weighted = -0.577; net_today = -0.556; net_previous = -0.601; relevant_news = 32; company_negative_today = 5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=8]",
+      "date": "2019-01-31",
+      "content": "Terminal da Vale em Mangaratiba (RJ) é fechado e multado pela prefeitura (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-01-31",
+      "content": "Terminal da Vale em Mangaratiba é interditado (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-01-31",
+      "content": "Produção menor da Vale afeta desempenho da economia, preço do minério e siderúrgicas (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=33]",
+      "date": "2019-01-28",
+      "content": "Ações da Vale têm maior queda da história e empresa perde R$ 72,7 bi em valor de mercado (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.001333,
+       "calls": 1,
+       "input_tokens": 2662,
+       "output_tokens": 2134
+      },
+      "decision": {
+       "usd": 0.001422,
+       "calls": 2,
+       "input_tokens": 10445,
+       "output_tokens": 755
+      },
+      "total": {
+       "usd": 0.002755,
+       "calls": 3,
+       "input_tokens": 13107,
+       "output_tokens": 2889
+      }
+     },
+     "news_cutoff": "2019-01-31T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 37,
+      "n_classified": 37,
+      "truncated": false,
+      "net_weighted": -0.577,
+      "net_today": -0.556,
+      "net_previous": -0.601,
+      "shift_today_vs_previous": 0.046,
+      "relevant_news": 32,
+      "relevant_today": 9,
+      "relevant_previous": 23,
+      "company_negative_today": 5,
+      "company_negative_previous": 15,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 4,
+       "negative": 5,
+       "irrelevant": 3
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 7,
+       "negative": 15,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Produção menor da Vale afeta desempenho da economia, preço do minério e siderúrgicas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Produção menor da Vale após a tragédia pesa sobre a empresa e o preço do minério.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYVpnNnFFTTdxRDYwb2g2LVpKQnFIN2NaOEFFcE1UWnAza1YzWG4wTmtmeHFldkpjQWRGYUtCWXFBdlczUmpUREZMbzlkcEFvWmY5M29ud2RQTmdVTWNBZ0RTVVJwRHhZd3Y1cTNJT2pLUkdmQmY0NThxUTlWRi1IcGZQcXBoak5aWjJSODkwdVlUY3QybU5lUl9kcnY3OGVJTGVaY3NaX0R4RDhWbHB0Z2xBZWRET3g2Y3ZaSnduYm1aUdIB0AFBVV95cUxPVDZ5LTZCRXlUek1OS0tpcG40SUNkSllVWVlWbU15MHFFUnZiajB3NnBRWWdwUFJFVXA1V0ljZDJYMEFjNTJjdnlOamZ5MUlUQzR4cG9NZGVWMm9oQl9EN3U1c3dtWTd2WkVFSTNjaG5JVWEzV1Q0RHdOMzBVVlRnZnpGTnVqNF9GUnZ5VDBwaWQ2aDlKeVdhLTN3RnByc0ZmeDZuMjlJUkM2ZEx6U3lEM3BXX3FMVTk4NlhZdUNEMHNHQm4xdFY4aUpkaVpMcno5?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "sede da Vale no Rio de Janeiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apenas uma foto ou referência física à sede da empresa, sem fato relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTjdCNFNiYURjdWRkbEQ3SmRhWHNjV1QyNVQ3eTB6VkowTy1WT0VXYmd3STZuWmNTVDRFYkdTTFFCak5lbDNZc0drOUJNeWtLVUQ3RXRnZ1pudFZOdWlXX0hxLWJENXdwR1FzUm0zNHVjQ1lyN3NUWlNRd3dWalVCdkcwbjlMN21Sam1TVjkxak9nTV8tcXUyVHR2dzhnbnhIQm9QY2g4cEp3UzFXS29jY3EwM21IMlQ4ZFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Folha de S.Paulo",
+       "title": "Ex-ministra Ellen Gracie vai comandar comitê da Vale para apurar rompimento",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Comitê independente para apurar o rompimento sinaliza passivo e desgaste reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObkRVSEhFeEUtdUx1SWx3YW5uSDNrdTZTd1VVemV4SkxNN2FfSjUxWkNqVjRFVXBBRGNBai1FQVBicHNCU3dvQm5PM1BvaGh0cGJSYkh5S2tDRmhXWkpES2FjUUY2ZzVseDA4YzJhR3c2ZkRFYWdIV2NyVGswSkl5OVlMc1RNdHk5U0Y1OFlvWDBORmhENWd6V29xNWV5OWNaZUpBTjUydHpDOUU1Z0FYT1RpeTU1cDR6bFJ1SEw5QndzU1ZxcTdBedIBzgFBVV95cUxOU04yUWVsQ0xtVEg3MUtZNFd4WVRYSE5SQjZoVUNINE1INDBYOV9PQ3h4dUhpVHN3cnBraktpbXkzMkJjSlRLVV9Ic3VJQ1kzWUxkM1ZJeko2Ui0zZDZEc0o5N0tzSUM2Z3R6SXlhSkF2UzJLUVBydWVyUHpycDktYnJxZUNxczRxRUg2emQzVE80dlotcUtwcG5mTFpHQWprdnJLdVRrTGdaODJ6RWRncnZxQndickFkN01EYUdXbEFqSy1FVDhzU0VqNWZzZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Terminal da Vale em Mangaratiba é interditado",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Interdição de terminal reduz a capacidade de escoamento e operação da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUlhJLTlRcXF2dFRqTDJGUXg4Vkp0T25lT3VlN0xYZHo2cWlaVFZlbndxRGxTZnZkYXdyVHF2dTZFel9hclhEOWw0bnNHWjZhR08tS1EzVkFRTFhDSXlCVUE2dWx4VnlrbGcxekJOdmcxSHVfTGQ1VDZtTy1Mc3BMRXBkVXczck5GQzB5VllmUdIBngFBVV95cUxPRjU1MUpXVmxZTDRrSk0tcElycDZxS2E0MGh4eTFKV2xsTmtLdjJoNFFQdzVVbS1zR0hRek9NN3FaUGxYY2V3YWtaLUl5U0RMam16UWNIelpGeWh0Z1ZTNllaS01qLWx6R21TbHR5WlV0N1RsZ19UVG9nOFZ2ZjI0SzAwTWFMbGJtaWRWNFl5aWNVTWx2LWFXTXhVb05LUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Predio sede da Companhia Vale do Rio Doce no Rio de Janeiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Descrição do prédio sede, sem informação econômica sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNa09IZTRHNDlBbEJpUnExbkV6OTFMWTFkZXVsbXRXdkFzVU8wcFFWMWE0STFfcmdOMVB1WW9xTl9hTTRPa1c2Zk5JWWdpVzZoa2NhMzAydnlnUEE5NFk4a0RTVUNsZ0Q0THU0alhhTFd0NnZueEtmZ2dIcldQbzRGSDRFall4S1BhaUdoLXRTXzhvSUEyWmRpQmlIMkQtX3A5R3JEckNQeElaVWpjS1FUOXJ1NVNEWUdLMEE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "InfoMoney",
+       "title": "A melhor maneira de operar as ações da Vale agora",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Conteúdo de análise de operação sem fato novo sobre a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSG9CR1dxaklqa0dOeHRCU0xFWnd4blgwZHplaDRUc0ZyU29Ic3hnSVY4eTlLemdTempfS0luTTZBUGpWbUJmQU56UmdlTnN3bFJ6elpGaU5jaFNvS1liUHdjTDVzWGd5dHJpTVM2TXpvdTFpRjBJRFRLNmhyd1RmZWJ0SWNTRjdueWJkekk2MXRHNlhWWm1lQ2pSWTNVdWdtS2VhaGtvcU01UdIBrwFBVV95cUxQQUdTTUhxR0FKa2REemtPZFAxNzJPT3pZbXI3VzJyWXZLSnE5eEE3eW1KOTFCc0k0N1EyYU1TUGRoYUt6OGU3OFpoVVhVMFQtTEIzR2dQcFVTRzJWTXBhZ3poQ3FfbmhiSG1zNHQ0MzJuQVl4ODBRV1VHUVc2dVBBR005Tk9yNURRTURjeUhjY25mU1Z5OXpoV09EVnJRTVVVRzdkczB5UGZmZ3p6YmFn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "InfoMoney",
+       "title": "Mudança na direção entra no radar da Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Possível mudança na direção, mas o título não indica o impacto nem o sentido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOa3RUUFVtSzlJSWdQRzZiclVrTVdPMVBpZzhLeGRiNEdmMkcycUJYMTExOHJndU1iX0taZ1V5bVhYMy1sSkM2aVUtUzhBbmEtN3RwQkJCQUM3WTU1bXJVTkdMcTQ1YzFGUDFaTjFfYjV1bVVNcDZfczFON0RTQkZDekhGdENQb2vSAYwBQVVfeXFMTkttVHB1a0t2WW1nWWhuUXhhMGZldExlVWgwLTFaVjV6U0x4OV85bWpRdlU0NkJiTTM0MUllTVI1bFhuZ2Q2U3BGLVFxZWlmSXdDM2dzaEVjWFhWMnVUQ1pEcGdwTEx5ajFUVW03ckQzTjdEc21tMWN5MUxNTVZYNU5WOTVULXVYcE5hODI?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Terminal da Vale em Mangaratiba (RJ) é fechado e multado pela prefeitura",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Terminal fechado e multado pela prefeitura gera perda operacional e multa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNekdWQktKbkJJdDA3bmFxZl9ZR2hKTmdJblhwaUNzbjM1Rzl1WjBhMWlUZ2FiTU4wdWVKR0xvZ3dqMWxEcHFuNFJNZ0hmQmFlZE16dHl2Q25lb01fcHRQTFlXdzFTYjJKWUFmM2d4anF2QkNobk1DU0V6QVRjOHc0c2IybnlyRjYtY1loaURnQnJYOE1ST0FIYXYxS2tNc0k3RmlzSFVoMWQxOWU5MHfSAbwBQVVfeXFMUE5jQk5qN0VJRzZiZEFfVDM2UVd4aWU5Zllzb0dQbS1ZamxKZ1hGSmlkcGtpVFpxZjUxRXpBQy13clQ4YjB5dXIwcHBaSk5mODMzWlgySGRPR0YwZWtxLWVjazd5Z1k0blVkb0RKZXNjNC13OFp4RXRtVDJyTFRJSEVESXdmZ04zR0pUN3hKSTBQcU9ReU4zTm9HdFp5Ql8yX0luanFaSl9vNVNjamNaeUVuZzRQVnVBZkN6ekM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Poder360",
+       "title": "Vale faz campanha para melhorar imagem pós-Brumadinho",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Campanha de imagem após o desastre não traz impacto financeiro direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOU3ZwUEJwcUlVNVlBUndqQkxlX0l2c29PQ3RmM21ZSHRPYi1QYmhDRjdlc0l0VmFMWUhXUFMxWFgtVnBleE1PNTNZd2RqTnV5V2l3bWZhNFdxWldZTExuWjNxQUtkbmlGa0lTS2xnajIycTlWZWJGREZTeDkwVllKNUpaYllwUWktR3AwUjVicGVIY2kyOFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "UOL Economia",
+       "title": "Onde comprar e como guardar ouro para investir? Vale a pena?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O nome Vale aparece apenas como parte de 'vale a pena', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQTkJ3Nk13UHpmQnZaMTFpUzNiU2R6V1B2Ti04aGRmcG5ILVlNZFRGeEVOVDdLYk5XbmJZcDhJcDJ3UFhseVFYM0JRUDZZSlptbWpsdk44c0l1cDhPTjdOSzdyakJMLUdURWVkS0ZYRXZDdFQxdEZDMldCS256eDJ5VkhycG8zT28xV0wtVVZWaUpjRDJ4M3lNWE1JY3ZaSmVQWWIzV0diQ21MRXdhQ1ZMVjkwczA4SUNTdFZVSG5RTmRNS0ZQdHNMbEtZUHBwTm9OLWRmZTBjQ1IwMlJWVENwS1FYTXhjdjg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Exame",
+       "title": "Com Brumadinho, Vale se torna reincidente em desastres ambientais",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Reincidência em desastres ambientais aumenta risco regulatório e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE93LXhpZHRCWXVJV1pIRmphWVRPMnVJRS1pMnhnZVgzczhaUzE2Sm11N082NkVTTWg4UTYwSktmSXJ5eWxmUWNSWWsxQ1JHZ0hwUkk4SC0xUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-31T06:00-02:00",
+       "source": "Estadão",
+       "title": "Brumadinho: Perguntas e respostas sobre a tragédia na barragem da Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Explicativo sobre a tragédia sem novo fato financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcGwySGRaZEhoYnEzanctQ0Z5M3NJNWE4alJMcXY5VDFYRkMtQ0xnNm42VGI1Mkl1ZTB5RlMzb3d1b1M4ZW1MNFdsU2UxUFdkRXlEWWl1eUVVb2NueDEzeUczbE4zZThhdHdzMVhHbHcwWllQaDloNGhta2xJUGI0bFZadTBmOHNKc0pFcUpCUTlQU181ZEJDMGFYMnV4eEU1M2FBSzZUc9IBrAFBVV95cUxQOWZaTGVaZnNIRWY5NmJBVS1TUGdrcWhqMGlCajA0ejhuWDdvbXlselQ5TW52WlpEZnk5c3dabDd2NlRSdHg1djJGZlBrZXJibGl5WjVOYXliUHJJREZ0N2I5V01QcUx2S3ZLLUJFbUE3eVZlMjFodnJFTXAzOUhnZzdtVEVLLUlzZ3hDbWVHZDJsdVZoREF0UTBrSzhlcjl5UDF6ODFOMGNwUmdi?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Após decisão da Vale, cotação do minério de ferro bate recorde. Ações têm forte alta",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Alta do minério após decisão da Vale é ambígua, pois a produção caiu por causa da tragédia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdlAyTkh3V3JmUFU4QVNXam1oYWFIa05qV0FOM1dVdGg3ODM4WWlxLWxCZk1CRmVVSDQ2WTNVb3JaTjBRY3poYWVvWlNlbEJ5ZlZzTEtWT3UwNk83VW9wdmpDdFRQc0ZvMks5cDh4NmZrSjBOYUlKYjhxRTlPdmlKdGp2aUdGbTMyRlVacmJSaFpGZ0Y0SzNpYjR1SDU5MkxqNGFpYmRndnpacXY4OU1EUzBlYXRWR3FaSDlaMjRSWEZabkHSAdIBQVVfeXFMTzJfRFVCVmRzckpOMWlyQXNlT25kZE05V01TRlA5bkNJYXY3WFhoN3ozSG02WWVxNU1MY2lMOElMOFIySV83dUd5eVNaNnRaXzdTY3dUY0gyOXFKTUwwM3N4RHhMeFJuTEJnU24tclBzSGZWaUtwVUgyWnhxNm5jeEtTRHEzdllVLU5iOEozMmRSOWt2X2stVTliMm9QR252R2pUTThndjJ6cF8ta2k0NHdXaDFlUTZPZXlMekVNdFNDQk5sV0dSTFItNVBWM1pYODd3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Estadão",
+       "title": "Vale é hackeada e documentos mostram como empresa lida com acidentes",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Vazamento de documentos internos sobre acidentes expõe risco reputacional e jurídico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPc0w4aXNYbnVEaDBYcHZPMmZpNmZUMUpOS1RZeFotbkhNQTJ4Q0NQMXFJWnJkajh3a3p5S2VyOTdQLWtHY3hadERfdTQ4MmtqQlRKbl9xM0M4UTNpS1RnQThmaXM0NHEyVFhkYktVT1pNdHQyUkxLUktZNXBTSGZvSFhIVDMtRXMtUlNiRWZPNlVkQVR6TjlURm91Z0hya1BmalNOYi1JNFhFSXRxa2w5blF4ZEnSAboBQVVfeXFMTkIzbEV5VmktWURQYXduVTJBYi00dHc3TGxPVVowSWVFc3FqRzJFN0ZKQjAweFN2dDVKN3JwU0xWd0tBOVJtOEdMeDR2U1F0aEw3NjdwamR1NXczVFVXc242VkJpY0xpei1zT3ItOHJSd3EwcU15eFBray10aHBBWFprZlNqZmpvSEx5cFlZdkNpTW1VaFNfSDI0c216bUFieFNBVkc1a2RFcEZ5WWR0WktlQjdQdWx3OUl3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Ações da Vale registram forte alta nesta quarta-feira",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Relato de alta da ação sem motivo explicado no título.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAzTGIwcUVxTVNuek9uQ0JNVDIxaUZOVm1ITmpZSFNhTExvZGdnVWhsdEtJU000RjlHTDlILUtfMHgwdkRnbkU0U3R1bnQxY3NHRVRSTnpmTTZzQUpoOUwtSTBLZ2RCdHBJd3k5UVRiMjZlWnJP0gF6QVVfeXFMT0lra09rOHdwbDFuaC1LMGpKZjB1d1NpV3JqdHJEUkVrLVd3Wjk2RW9LV0pxRzFfMW5HQThubV9VaWxxWFhKeVRrMTdJZUM5SkxPYXhlaWlLWURvRmxTbVl4WlVHV09oZUhSQzhHSnQ3Y2lxcVdkdUU0bkE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Vale apresenta plano para conter rejeitos que vazaram no Rio Paraopeba",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Plano de contenção de rejeitos é mitigação, mas também indica custos e passivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPWFZlNjV5Yll5V3RZN2lWRzhySWUwY19HTVhTdHZUb25qeGVKc3k5TWlteVl0SFcyY0M5RThmNFhPZ0xrQzZFMl8zcUZySlZCSVNVWE4zclhKcC14bGdVUEoyMWpQT2xxREZSU1NKNENRTlU1aHNyOXZvbThRTlhOZW1yUEVha3BzV2NScWh1YVZLNVR2Y0d6eU5aOUtfcWxGTWNicWgzc3Frc01nYkNqeGJoVU84OWxtR0ljZWxON2JxZVE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Globo",
+       "title": "'Oscar da Vergonha': Mineradora Vale foi eleita pior empresa do mundo para meio ambiente e direitos humanos em 2012",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Eleição como pior empresa para meio ambiente e direitos humanos prejudica a imagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQeXNQd2pqWjR2LVNoa1hxMFZLSnFWZkdkMmZqTjBQRGZ6OC1HcnZweE1yX3hpWnlsN2VCbEhlYkViS0Q0RkRYU004dktaNlhqZVNmSlkzSmlwRDFaTWxVZXZheUV5YXdpOFNiRGczNlFVcmhNeVRRb1RVM0toS3FNZFZIdDFVYzlwbHg1QnBhOU1ZSHhYVTlEWHdYZGs2QkZYWldkNnJLSDVKeFNwZXpQamNRb2RDXzlOT1Nfa3FJNWlSajQxUUQ2N0ZWX3Nyb29QZDVSSkk5b3YtaktNaWc0ZE5TdVpMUGdRdlROaF9wNmVQSm1NUS1DY09GT27SAYICQVVfeXFMTnhjR0JwOGdoUUNIOVVvRll0YklqcDQ1eENiV0JWdmRoUlQ0TVdBdXF6ZEJ4SXYwWFE3QkxYZlF5WVFrUjZPejB2UDE0eVl6d0lTVUhjcXE0ZDhhNWt3aGZKX3BWY3kyeTYxR29sd1JHMWdHUC05YjJxbEZ1azUxU1R5dHdtYnpfX2sySnFsUXRtcURJX0tWdEsyRWNJM1hWOURPM3o3TGNCd29maGR0VDE4X1BRal9pRG9vMHdwOHU2bDdQNUllMy1YTGE2bXVzTzhXbTF4TWZTWTBCREYzTEpPd0lpQ3BGV1V1UDBIRGlBQTdmLTFmT3NtX3FEZ0VWajJ3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Drummond denunciou a mineração predatória e a Vale em versos e crônicas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção à Vale em texto literário sobre Drummond, sem fato econômico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPanA0X2RsXzFqWm9MYnYwN0FJUnFPV2Fwc1lJSGpGUGxRanQ4SU9pd2dfUW9BWHVHci16ZnJ3OWZkN1FLT2VoM1o2SHBCa0VHV0lqQU1xdWlCZFFncDJYZ0JjeGs0amxkTS0zdlNSb3pvWVR3amt0dGNGSXJoNC1KbUxKZ3dfY284MlhvS181NllOZUFVcVlYQlNtQjJOUGpJa1h2VU1QeTfSAbcBQVVfeXFMUE55aTJhdzFveVFKZkhHajJZM2RBVmZRbzQxZUhDMEx0Q0c1Wl9ocXR1cGRSX252WUE4ZFRVZV95RUowU19ZWU1WamYzbW5JRnNFVDdTdUZmaE9iUUNLQS14TEhOcEZkRzVsck01U1NsbzFpc283dUZwYjVOaXNWdDJDSnNQUkV3eWNlVWxaajVVM294NFZjUUFERGZZSHNHS0p0SFdzZklnN2NURWNZcTFwbTNSbnpF?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Vale põe réu do caso Mariana para negociar com governo federal sobre Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Réu do caso Mariana negociando com o governo sinaliza passivos e pressão sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTDhkVHFVdEF5eXlTWVN5R2g2UFdoT2pib04wdTVfZDJxWHFPdUJaOUhlZnZ3WnZLS2o2cUJySkNra3ZnM0xELS1memZHRzUxbDlBV0l3dDZTbmNmRm9YWWYyZUdMdjZ4Sk1XS29FcUk3Y3o2ekJOMG9weUJVNmx0WjBuQWIzMFR5dnZITnU5X0VGMUVUUG5mTUtSd2xaMXVzVjVSTEpkdmw1dUppcXZXeC1ZRUtmYm1VbUUxUXBja9IBzgFBVV95cUxPZ3ZKcXJjaVF0eVo0LUc5VGlMekh4eC1OX3djVXpRWHFsZW1mdWlkUFVveG5zVUZHZko1TnJDNExKMDRucl8xUUR3V0t5czJjOXQwZ1VoLXJpbDJXQldUcWUweU9xWG9GbGF4eXJOTGRhWlFfa2JrNXd0M3RtMnh1RS14LWhXeDZNWjJkR0hSSmN1SkNFNi1mSHZRUHk5dExSTFZwc2gtVmpvX2pNQVQxeGFSSmNLZ0dELWZLbU94eTc4Q09DNkVMNVA4dTJaUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Forbes Brasil",
+       "title": "Em 2009, Vale avaliou mudanças que evitariam tragédia",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Revelação de que a empresa avaliou medidas que evitariam a tragédia aumenta risco legal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObkROcDlab1lrVnVuWHhUaklEMUhGNDlRdzEzMGNFVXBqRE03ZTBGbFlSNTFocncwWkxnQTM4NTVqd0hVWUp2ZnJYd1NERTB1Uy1kZWZua3dEVUd3OWdET0dYRG43eWNWeHZPdkgtM3hCUWtXa2U3Uk1RemhjY0xzSTQwZzNMQ0xsODN1cjZ4dnR3U1pLNG13?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Artistas retiram obras do Memorial Vale, em BH, em protesto contra mineradora",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Protesto de artistas contra a mineradora aumenta o desgaste de imagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcVpVTE1yWTNSbFNHek1rb2xlYUlnejlqdGktOXV3SW1oczJ3UnJvLUtMQ3diRV9RNGNGWEtpbjFhQ0RuWHFNQ2o2aEk3eURoYU1SWkpYa2cwejVpZ1Y2OXN4cUZYbWVXVzdiM1R6RHhsN19EYzJ3eUhsZnkwUjAyclVPZEs1NzNWRksyWTFTYUFWWFI4bm9JU3ZSaTNqeldTU2x6cFJjbURGUnVMZWxFY3AwQWlaSUpZSGfSAcgBQVVfeXFMTmNDTmZKSXhPdTc2dXY2M2ZlVkE4ZGtGVUdsX1FEZS03dFh3U2d4REx4YzJTZEY3MUg2ODJJTlNzYXVOdVdZaVBwcl90QmZGeGRsZDVkWS1FVnloYnNRR00xTmluOVo3STM2cDNwTzJVWVNLMmdUY2ZKZEh4QWlBa2lSdVBYSk1Td1YyUmFpaHhjU3FzT2gtZVl1c1lWM2FZTm9WbUZnQTNuYVc2OVBCNlpGQVVqLXdQNmxMdnowSXJYdlNNVURkRE0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Hidrelétrica suspende operação para proteger máquinas após desastre da Vale",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Hidrelétrica parando após o desastre afeta o setor, sem impacto direto claro na Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONWZncEVzNHBiWmt6cVc5RGVWblJJUVV4b3FFQTdsemt5TVpETkZYVTR4bTV2Y2dVS2QtUkpaaTZ6aEZMaWNPd01Qd2tucEJlTktDa2FLS083eXZreXdvVFJjbDRza0RVVFU2WXF3bUtURFRCdUQwWFR6WUhoMXYxTUQ2UnhpanF5cFc2bXRLZURpZWowZjFzN0hhQXltbVNYUDJpNW1ZZHZZTTJvVUF1bEtoVmljYVVTamfSAcgBQVVfeXFMUGdFSFpjempBWWJ4cXJ5U3lkZm9Udm1obE1oX25EUFBQVVJYaE0temVrTDQzRXk2aURSQ3d5eW5yQi0wWWxnVTRsQzBPR29PYkJYZmxiQ2pOV1lLSzFkSUZBbEptNUJYdUQwaUxuMDgwZTBrNzVxTjZCVDlReHlDVkk1X1N4ZmtkVUZUWmVEamdRcWRtWnV6WWVwaXZoOEtzUHpIYzVUaWhHa1FfUV95Q3BjMUNvMGJHcXlPazVFUHpDbkx4WTc1bHI?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Exame",
+       "title": "Como o Vale do Silício se tornou um destino do RH",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vale do Silício é outro assunto, sem relação com a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSWNTQjdOUEVmUFJObzJzOUdJTmx2QTdram1fZEgtVENHWk1QTTl3M1Q5dlJlSTFpV2NKcmI0X09qT0pmOTdoeEIwTmFwR3Q0RHZIVXNNdDFSbDVJTXkzZ3l5VGEwY1NoMk1UclVhYXZrRkE0Q3FZTFcwTUM0OUtBOUl0aw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-30T06:00-02:00",
+       "source": "Estadão",
+       "title": "E os donos da Vale?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Pergunta sobre controle acionário sem fato concreto no título.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE54NXhRYk10dzBqN2RrbDRiVDF2RXFtMEhudVJKYUJXVng1UjY4Z3VWNzRMcVAwWjJ0TmJybllKaVhPVHlvbXQyS1I5UzQyMTVCNXVySGdGTkFPdHdURGNWVmZvMy1BdEs1eXVfOWMzTHVid9IBd0FVX3lxTE1QMDhwT1ZlZlRCUzF5bG9IWFNHU3V0M3hiUTVQbjI0Y21xX19rLVVBcEVydDlzUlJhRG8tVzhqWXdURnB6N05KZ0tibnlVUzllejk1ZVdoTXpuNGhYQWdINkswOFhVSHo2b3NOU3NZd2FCRGNTM1Vn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Vale anuncia que vai fechar 10 barragens semelhantes à de Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Fechamento de 10 barragens reduz capacidade produtiva e gera custos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeUdWUThVODBNRHR6ZkRjMVZqanh1blJtd01DZjVTbDBIWTczZGJmUjgyVXBFQ2Y0WXRyRTVCMGlqczllQV9Ya2FPRF9SaVJzcTNjUHYzZXVEUzBLRXF5QzZNYmF2TkxkdVVMQ1VmT1BILUs2NG8xQVhodTRxNE1zaENMdVppcHlFalUzYUttYm95cDR1Um9jYWR6UFo0SHZIRXFwZmRlTDJkVjhBbWhvVEtqRTFzUVMxTmVsbkRycXluQQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Quem é Fabio Schvartsman, presidente da Vale que pode ser afastado pelo governo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Possível afastamento do presidente pelo governo indica instabilidade na gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSWhxVkQtSUwzdFlkVHAydVh4VU16SURqN1k3eDdrNi1DSnZCY2JMcVBQSnZQNFY1ZVE2anBBNmxCTjh0eENfRXNvYWZFaWNjWXRTeTdxczVMVl9JMUhTZmtTRFM1eXpWS0loLXJfNjNQcXczQXZ1bHFrY0hXV1pKaE9oSFF1ekhBQTAzZVVDM01oRDJKR0FYLTR0eEdfZWdIM2dEYWVmQW4xUENENW1jbkVjeVA4dUnSAcYBQVVfeXFMTTFnVnNiMnh0VEJDU3FUaVZBeHh5WExEaGhZaHpKNWJPUkZhTVRPZjhmckxIZ1l0bU9xTkduZ3N3ZDhSd2oyNTBNRGlpbEwycEVUOHFhMWR5ejhMQ0x4Wmp2T29SM0xzdUlhXzBCUUVsUEdOdWN1MUhJb3ExR0lINEYxUTZNamZGVDVxY1lDaWVyTkNwNElyX2ZSQ0xKRXp3R2dCcF9HVTFJMlRXa3JmNWFqc1VMbFZYSV9vVWZDMHRCdnFNNmxn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Multada em R$ 389 milhões desde 2015, Vale não pagou um centavo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Multas acumuladas e não pagas indicam passivo e risco financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVUhjd1U2R0JrckdzbG4yd3JrREJ5d1JGLUdlOWgtQnROLVJDbS1DTDBqU3FqcDNpSDZJbUFyVWlldUh0cDZiTGhiaGhOcEVuN2QtX2hqOW1WM09CWG9HZS1aM1RXNGpVVUZWUGgzZDJiTFB1aE1SUzV6Sm1vRXgtOE9XMDZWNzBaVjczb3pXUDZzaWtCMTBnSTZKRjNnM183RHZLeNIBswFBVV95cUxNd1NwcWswcmJHZ3VmMWZCd2dHdjMyaUx2RFc2Y01pQ19pQ2hPbWVaVGdzNHFrejRMM0RkMlBaSGN4ZXFxY0ZSUXdwVjI3WnNrLTM2RkFrZTFjZTRQSnk4NWVBaDdPMEFjVlVVTEVuUWkzaHZfYi1CajdYLXZWWHpoVDZWZnVOYjRlU1k3ZEdWbXdXRHNMZElQazJqd00zcGt3OGktcE53Z29jbExMcS1XZlNSVQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Tragédia em Brumadinho: Vale se torna alvo de ação coletiva em Nova York",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ação coletiva em Nova York cria risco jurídico e de indenizações.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXEwMzBvMDh0SUg3ZV9JMnBwQzhWZkhQcEltcGt2TV9Fdjl5U2dEV195Wi0xMDIzam5DcmRPYnVrZXlNNTB3ZV93cFFManNPWE1oWnpVdk1kUEU4UjFhU3RzYlJhSnEzVmlVME5EUnNkcU85SzFCOWVfNndpdWNTeUNSODVldjctVGdWcS13d2FYb1pfaEhKX1BESXg5YkUtdGRxbnh4Q3UtVTJHakRPd1ZkTUvSAcMBQVVfeXFMTkV6QXFYVGNxRWttYTVObGtxNENTY2wxbWI3R2ZFQUJPV0FYUEpBOEsyM3o1WTRWVS1WTXJ3U29YaXhtUTZPdjV4YVo1MThtNTlJWi05RXhnYUR4MlBKSE12eXpHUzU5c21ZaFM5dTUyZHFFMWo0WmtuRmpRbHlnaW1fekJkU1M1aV80WUlJdEZ1NnJydXJ5NnMxMFpjdmE0dFFNT2VzbTd1M3N2eXZaZDFzd2hYV3dkbERHbThhbk5odU8w?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "Estadão",
+       "title": "Funcionário de Brumadinho já foi símbolo de campanha da Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Caso de funcionário sem impacto financeiro direto para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNY1hwbF9rR3UxRVV6d2Vhckl2bHhrWmxCdHhnRXpfZ1lfN3VZci1WeXJoRlJyQjJjMEJPVGJ2cDlwZHRkOWhJU2hTNUw3NTFxdjhURjdmQ2NwMmlTTjZrbUhRQkxPaDU1dk5scXdfLVhDakVaUHJ5b2R5VnhGREJtWTRZajFrMUs0Nmp2MHlScDZaWXhERlU3a01xUDBkQ2NhNUw4dUN6N1NtUi1jMGfSAbMBQVVfeXFMUDdMM0MycW5TS2FVSmZKVUhSV2t2R3YtN3pVa21KdWxULTNiNDhNWkFGeGpoeEh4aGlTMU1URDRSWDVvb2RhRWhOYWk1Z2xaQTZKYW9lV21vM2ptS1BkY01tZmppVzI3Z1VOMHlITHgza2c4akxIV201cExsemhXZVJBcC04bFFETzBPS1BtX1pNQU9hUl9YamJEN0N0ZjVyRTBoS09qbEpnb2x1cTJ5NmQySk0?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "InfoMoney",
+       "title": "Tombo recorde da ação da Vale atinge o maior fundo de pensão do Brasil",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Queda recorde da ação atingindo grande fundo de pensão reflete perda de valor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxON1lRUWtuRlZLNUh2RkM5R19qbk5kcXRrdGZTZnZrTVFjM3YxSnNOd012aV9lRzNMQ1Z1NDNYd0pxUFBCUDlnTE81MGhJa3J4NzVDM25IOEZ1UkM3d0pDaVJUM1FMMkYyc2l4bnN6bkVwRllUWm5BUmUyQ2VfbENlc0NmdlNDX3VBSWRXLXN3dU5fSVljNWFacUxkTnpadDBvRF82SU5LcXduMXBZMW1wa284WDLSAboBQVVfeXFMT3dTeWxaX1lfOWlFQ3llVkdKcFRyMDlYWW1TY3Y5M191dkFGb0syVW5XSDhpcjBhWXBNQlE5amJyTTdWOWJlMVQwZmlPeWNaRU1UVG9qam9waE1URVNDTHYxTnJxVTdMaGc0bXdmWVZyeTgxb3FWcEppU3cteE1oejVvLTlCMGVCMktxUXUtX0h3UUdZZG1KcngzMVljREpWcWhxeDRzY2dYa0FMNFlGc05jMjUwTDNsS0xn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "UOL Economia",
+       "title": "Indicação política e recuperação financeira: quem é o presidente da Vale?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Perfil do presidente, com indicação política, sem fato decisivo novo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZmJLeWFyZ3R6RHRNNHFFQnhnQl9CaEhtekI3aVNlSWtxem01dGpwdFZzemlDQXNWajNGNjdJYV9WZVdYRGZ4bXhrU0NGcm8wZklYMUVzaE1MaXUxcl93ejlZMkxuWnpVNUxxV2dhNEtTT0hDTWJLZngyYnU0TnFxVXZoTTU2YVR5NTRRYmxfZ043Zmd4YktNYWwzTTAzYnBDSkVSQk1oTFhhSWlzRmN2TlVXeXZaNkRJQ2pfd1BlNA?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-29T06:00-02:00",
+       "source": "InfoMoney",
+       "title": "Imprensa do mundo destaca consequências para Vale após rompimento da barragem",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Imprensa internacional destaca consequências negativas do rompimento para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSkZkX2JDMVlRbWxjZ2ExemNmUHVVd0tRb0Z3SktKZkNYZG5LVGtqQVhPUEdrT1JjaFUxTzc2MDkwdF9Na0todmZ1eVYxRFlkRHlWSjlWLVR6OVF0V19PRzZWczVpdzhiOURVQWRBZm1fNXhuYnowNEVLak5XSmFldklOMHRta3h6Qjk0cUk3cmNzNlE2dVRNSmxjRDhKWmcwNlVYMUJFTnFOcy1PbllER19nY1A2NTDSAbwBQVVfeXFMTzB5NUxUSXBpazBreUJoQmZUa00xeDJXRmNiZHAwc1ZxLTVHUHVJSlJaOUlGbDFucHNkd2dZdUtzTTdQTmVFNHRTRmJmVkYtd1pWLWszTXNsOUlHSEd4NkNGNVNWblBqRkg1aXFDUjQ3a0tETDZRS204d0VLbWNhZ0ROY0lYYU1qSzk2alBGclFDV1dJRU5PdEVsYm9MZDd5bVhjclplSjFBNi11VnBCeDMzd19PRGExZzR5QXE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-01-28T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Ações da Vale têm maior queda da história e empresa perde R$ 72,7 bi em valor de mercado",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Maior queda da história com perda de R$ 72,7 bi em valor de mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLVRWNjk2YlBQbEdhRGhaN2xfbjU5TVpxelNtQmRXN0tDQ1UtZkVDOXBxNkV2bEJpUm9zRE0wMWxETnpzQXhQRDVwNXgxSGdxY0xYSHJXSW9nNUtUTHU5eGRSZ2pNUnFhQkhOYk04bE1vTTQxaUhVNURtNUg4aFc3OXc1M1lLUHZUUHAyOGhSenhobU11alFhYm1ST3pOLUVPaVVMc0xDMzFIcFlZT3NVZWxVUEJrMWQzMDJRVWJXNm5IM2fSAdIBQVVfeXFMUEFVN3hGTUQtd2lHdG12V1NuTE9kRGJkdnRKeG0wa0xOaDNiX2lBQms2NFR2ejFuQVBBdklLU0FZSXNuby0zOFBkTVF6RW9xRFZXZnJQUnpGX2V1RVA1N2lCYXJQbUdqMDdZZkdXTU5KWUZvNURmYndXUlNqaDlHZnBnV2VUYllQMFNNSmZ1S1hrelVBOUp1eXRjcEFIVHVESUNGaDlFemtqS0d6a0FRdnhFaUtXRE1vNWFYd2h4YzQyeFFMb3B6OUhJVmNUY29Qd19R?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-01-28T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Vale tem bens bloqueados e suspende pagamento de bônus a acionistas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Bens bloqueados e suspensão de bônus a acionistas afetam caixa e remuneração.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMkZLUGpITmJJZERmaGhzS1NTaFBZWHVnZWpmSTJIY28zMDVKaXdYWmhwdFNQOFFVUGN2VjRudmJBRmhrVXVTUGF1RmJ5bElSMFNuS2lKYTQ0enB2MzFUY05YaXlKczlhaTBHQUY0dFRYZXZ2dEM2ZzB4Xy1fbm5iT0dXZ2VzWWZ2MDQ2b0VBa2JwS203ZU5hUEhyTXh0RHhPR183MGFzZDlrZWFLTVFBMXlXVzVjczFieXVGbQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-01-28T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Vale anuncia plano para novo padrão de segurança nas barragens",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Plano de novo padrão de segurança pode reduzir riscos futuros, embora gere custos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMmFoZ1ZaU3V1ZFBoOW9XNG5uQ0RBeVhOWmRUSThnbFJHdG4tT1cxdnFHcWxFNGlqZlNYVHdkWGNSZUZPeUhWOEcxeWFMcnBQNnJWamFnckU5SUlRSnFBSFUyUnB4dEQ1Si1aazhOV1hua18yVmZHVUtnanEwOWhmMmE1Yi1paGNjdnY3QjZ5aDh4NFlOWkpTOEZhOGZieHB6RGlCX242TXA5d0toYlBLTkhvX2stZ2xw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-01-28T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Lama da barragem da Vale pode chegar à foz do Rio Paraopeba, diz CPRM",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Lama podendo chegar ao rio amplia danos ambientais e passivos da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQclZ2clJpZjhJSXNsc055LTNIMmdvYVNJYUVqUVpwT3VVbl90ZloyUWtoaVdTQkNPbk5VMEJvb2RLNVkzeDFYeGo5WVZuWGw0aldza25TS0VoTHZLdWNTNk0wdWpDT3EwZnU5M2NKcjY1eUpvYkhORHAzZXFKc3pQd0VmMU1nRUlMZFdFWEtaWmFDbzBNOGtWRS1rVXE5ajBzZ3dUZkxEQXp4aHBtemZsVm1UbEQ5X3JkSWppaUtB?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-01-28T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "MPMG quer ações da Vale para preservar patrimônio cultural e turístico",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ação do MPMG para preservar patrimônio indica novas exigências e passivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNFlHbEwyWHByUEhEc2lfcDdWT25CdlpRV1o0OVhUYldwQnlRRlY0dkg4cGFUdDNtWWRxWHlzWmFRQTdRY3FKblU0ZFhRUEp0YkZBaVZYWnRCS1gwcjJoeW9DUXlwRHRXakdVZ000VGxpQUtxQzdjNmduZUxXWElSbEhfdmZEWHBNbUZpWWYyQmMzbndiYU9WY0p4THh2LVNtWnJDM2h4dXBHMVZxTG8wZDhLSnV6WTNBeWpKM2RwNGFEb1U?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002755,
+    "calls": 3,
+    "input_tokens": 13107,
+    "output_tokens": 2889
+   },
+   "latency_s": 42.03
+  }
+ }
+}

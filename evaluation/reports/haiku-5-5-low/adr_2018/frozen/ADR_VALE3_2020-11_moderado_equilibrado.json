@@ -1,0 +1,213 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "VALE3 está em forte tendência de alta: preço acima das SMAs 20, 50 e 200 (distâncias de 0,178, 0,2434 e 0,4299), com MACD positivo e histograma em expansão, e força relativa vs. Ibovespa de 0,1443 em 21 dias. Porém, o RSI de 83,16 indica forte sobrecompra, e o preço está quase no topo da faixa de 52 semanas (-0,43% do máximo), o que aumenta o risco de correção de curto prazo. O volume do último pregão ficou abaixo da média de 20 dias (0,3206 vs. média), sem confirmação de força adicional. O conjunto sugere manter a posição sem adicionar, com confiança moderada, já que a tendência é clara mas o esticamento está extremo.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-11-27",
+      "content": "RSI(14) de 83,16, em zona de sobrecompra extrema, sinalizando risco de correção no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-11-27",
+      "content": "Fechamento de 78,44 com distância de 0,178 sobre SMA20, 0,2434 sobre SMA50 e 0,4299 sobre SMA200: tendência de alta em todos os horizontes, porém esticada."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-11-27",
+      "content": "MACD 3,7411 acima da linha de sinal 2,2962, histograma de 1,4449 ante 0,4637 cinco pregões antes: momentum positivo e em aceleração."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-11-27",
+      "content": "Retorno 21d excede o Ibovespa em 0,1443 e 63d em 0,1714: forte liderança relativa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-11-27",
+      "content": "Fechamento de 78,44 a 0,43% do máximo de 52 semanas (78,78); volume de 48.966.700 ficou em 0,3206 da média de 20 pregões, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000847,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 868
+   },
+   "latency_s": 6.91
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá sell pela regra: o grupo de balanço tem 0/2 (current ratio 1.231 abaixo de 1.75 e dívida LP de 54037,9 acima do limite de 13536,5), e earnings_stability falha (prejuízo em 2015 e 2019, 5/7 anos com lucro). Os grupos ficam em qualidade 2/3, balanço 0/2 e preço 2/2. Preço e qualidade sustentam a ação (P/L 33,55 abaixo do limite de 62,5 com Selic em 2%, P/VP 2,59 e dividendos em 5/5 anos), mas a regra de balanço mais estabilidade reprovada prevalece. O prejuízo de 2019 e a margem líquida de -4,49% parecem ligados a um evento pontual, mas a regra não permite desconsiderá-lo sem dado que o comprove. O dado fundamental mais recente tem 284 dias (exercício 2019), então a leitura pode estar defasada. O dividend yield de 4,85% favorece o objetivo balanceado, mas não altera o sinal.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-11-30",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Balanço sem nenhum critério aprovado e estabilidade de lucros reprovada acionam a regra de sell."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-20",
+      "content": "Dívida de longo prazo de R$ 54037,9 milhões contra limite de R$ 13536,5 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-20",
+      "content": "Current ratio de 1,231 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "Lucro positivo em 5 de 7 exercícios, com prejuízos em 2015 e 2019: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-11-30",
+      "content": "P/L sobre média de 3 anos de 33,55 contra limite de 62,5 com Selic de 2,00% (mínimo de 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-11-30",
+      "content": "Dividend yield 12 meses de 4,85%, P/VP de 2,59 e LPA de 2019 de -1,29 com LPA de 2018 de 4,95; arquivo publicado em 2020-02-20, 284 dias antes da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001467,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1416
+   },
+   "latency_s": 9.15
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-11-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 1.0, mas ele se baseia em apenas uma notícia relevante, de três dias atrás (27/11), com peso 0.2, sobre a Vale retomando a liderança mundial na produção de minério. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), então não há virada de sentimento a considerar. Pelo critério, o volume de notícias é insuficiente para um sinal de compra firme, e não há notícia negativa de empresa hoje, por isso o sinal é hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-11-30",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-11-27",
+      "content": "Vale dá mais um passo para recuperar título de maior produtora de minério do mundo (InfoMoney) - positive, company, peso 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00017,
+       "calls": 1,
+       "input_tokens": 966,
+       "output_tokens": 147
+      },
+      "decision": {
+       "usd": 0.000774,
+       "calls": 2,
+       "input_tokens": 5422,
+       "output_tokens": 464
+      },
+      "total": {
+       "usd": 0.000944,
+       "calls": 3,
+       "input_tokens": 6388,
+       "output_tokens": 611
+      }
+     },
+     "news_cutoff": "2020-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-11-28T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Novo Mini Cooper é rápido e bonito, mas não vale o preço pedido pela BMW",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"vale o preço\" não se refere à Vale; é um carro da BMW.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS29scW1CQ2ZsRTVZeTVnX19ycUE5ekNUT25wQ2FIek9rU3VkU0NEXzFlYjRBZENIbnhnNS1PeExtWVU5cUwzRjEzT1hRNmxwLXoxUDBUcExkZUY3S01yZkxwajZWZGphVl91U3lkeDI1UTNUNWMwRDVLWEdnRnNWQ3cwcDQyalItajB5dE1GZ0dPYS1o?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-11-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale dá mais um passo para recuperar título de maior produtora de minério do mundo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Notícia sobre a Vale avançando para retomar a liderança mundial na produção de minério de ferro, o que é favorável à companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNellrVVNDdk8yMkRHendybzdxQWROTDFrMGRYSS1kMy1aamtXWjNFTDVVRE9UMUc0M0RkdXNsVU9xQklXRElTc1h2MWl5OXkzR1V6bmxtcW5DQXN1WG1rMUJVaEd0T093MWw4bXVEdXVNbHMyRlRYY2lKZllBZER0MjlDZ29QZW4xdEtjTDFWLVlWUjQxQy12RzFVU0V6bjJOZWlIaFhJQ3M2SkUzdmtaX3QwZHBaU2FJdXZ6YzV30gHDAUFVX3lxTE1uOUxDNjlGVmgzSTVtVlAwbk02Zm9HelEwRk5lRzl3bUQtUFAwTGRIMDhTWXZ0eWpDZEg5Um5sRW9JdDNrblJVT242RWtnRHgwYW1ZS2NoY3piQmVvMG9xNk40QTdQUFZ4Mi1KRzhkUlZ5bXhZa0pVX3NEZzVzNEx0Y2FSUDEzazUxbkVxVW9PcFdxd2VRZ2tSTFo4d21BckRidEE2WGVBU00wd3A5dTB6WmpQaGZyajltM1luc1dMbnJ5RQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000944,
+    "calls": 3,
+    "input_tokens": 6388,
+    "output_tokens": 611
+   },
+   "latency_s": 13.98
+  }
+ }
+}

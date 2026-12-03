@@ -1,0 +1,207 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 27,08) está praticamente sobre a média de 200 dias (distância de +1,53%) e perto das médias de 20 e 50 dias, que estão ligeiramente acima do preço, o que indica falta de tendência definida. O MACD segue abaixo da linha de sinal, com cruzamento de baixa nos últimos 5 pregões, embora o histograma tenha se contraído de -0,0524 para -0,0057, sinal de perda de força da pressão vendedora. O RSI em 47,26 é neutro, sem sobrecompra ou sobrevenda. A força relativa frente ao Ibovespa é positiva no curto e médio prazo (21d +2,14%; 63d +2,27%), mas negativa em 126 dias, e o volume do último pregão ficou 37% abaixo da média de 20 dias. Sinais mistos levam a recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-10-30",
+      "content": "Preço de fechamento 27,08 com distância de -0,84% frente à SMA 20 (27,31), -0,77% frente à SMA 50 (27,29) e +1,53% frente à SMA 200 (26,67): preço próximo das médias, sem tendência clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-10-30",
+      "content": "MACD -0,039 abaixo da linha de sinal -0,0333, histograma -0,0057 após -0,0524 cinco dias antes; cruzamento de baixa nos últimos 5 pregões, mas com perda de momentum vendedor."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-10-30",
+      "content": "RSI(14) em 47,26, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-10-30",
+      "content": "Retorno relativo ao Ibovespa de +2,14% em 21 dias e +2,27% em 63 dias, mas -1,65% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-10-30",
+      "content": "Volume de 15,11 milhões no último pregão, 37,1% abaixo da média de 20 dias (24,03 milhões); preço 13,45% abaixo da máxima de 52 semanas (31,29)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000888,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 948
+   },
+   "latency_s": 7.01
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como ITUB4 é uma empresa financeira, o checklist de Graham retorna not_applicable em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), então a regra de decisão não pode ser aplicada e a análise se baseia apenas em lucro por ação, dividendos e valuation. O lucro por ação cresceu de 1,93 (2020) para 2,74 (2021) e 3,03 (2022), e o dividend yield de 12 meses é 5,52%, o que favorece a tese de renda. Porém, o P/L sobre a média de 3 anos é 10,55, acima do limite de 9,8 implícito pela Selic de 12,75% (percentil 69 da década), o que indica preço não barato pelo critério de Graham. Além disso, o balanço mais recente tem 266 dias, então os dados podem estar defasados. Diante disso, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-10-31",
+      "content": "ITAU UNIBANCO, setor Bancos, is_financial=true; todos os 8 critérios com status not_applicable, resultado sem critérios avaliáveis."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-10-31",
+      "content": "Selic 0.1275 no percentil 69 da faixa de 10 anos; pe_limit 9.8 e pe_times_pb_limit 19.6, limites de P/L relativamente estritos devido a juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-10-31",
+      "content": "P/L sobre o LPA médio de 3 anos = 10.55, ligeiramente acima do limite de 9.8 ajustado pela Selic; earnings_yield_3y = 0.0948."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-12-31",
+      "content": "LPA 2020 = 1.93, 2021 = 2.74, 2022 = 3.03: tendência de crescimento de lucros no período."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-10-31",
+      "content": "Dividend yield de 12 meses = 0.0552 (5,52%), atrativo para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-07",
+      "content": "Demonstrações de 2022-12-31, publicadas em 2023-02-07, há 266 dias da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001391,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1359
+   },
+   "latency_s": 9.44
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de hoje, classificada como neutra. A notícia trata da proposta de reorganização societária do Itaú Unibanco que prevê a cisão do Itaú BBA, com efeito incerto sobre o preço da ação. Não há notícias dos dias anteriores (relevant_previous = 0), portanto não há virada de sentimento entre hoje e os dias anteriores. Como não há sinal positivo ou negativo nem notícia séria negativa hoje, a recomendação é manter, com confiança limitada pela escassez de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-10-31",
+      "content": "Itaú Unibanco (ITUB4) propõe a acionistas reorganização societária que vai dividir Itaú BBA; veja qual o objetivo da cisão. Rótulo: neutral, relevance company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "relevant_news = 1, relevant_today = 1, relevant_previous = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 953,
+       "output_tokens": 86
+      },
+      "decision": {
+       "usd": 0.000822,
+       "calls": 2,
+       "input_tokens": 5459,
+       "output_tokens": 553
+      },
+      "total": {
+       "usd": 0.000961,
+       "calls": 3,
+       "input_tokens": 6412,
+       "output_tokens": 639
+      }
+     },
+     "news_cutoff": "2023-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-10-31T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Itaú Unibanco (ITUB4) propõe a acionistas reorganização societária que vai dividir Itaú BBA; veja qual o objetivo da cisão",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre proposta de reorganização societária do próprio Itaú Unibanco, com efeito incerto sobre o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOb0drNWF0T2JLbTE1Y2xCZ1lTSmFGYXlVOW9nbEwzdmpmWGpQU0dDbnZzbjY1MmlVdzBpY3owT0pwNVRPZDFiN3FqaGNHQUQ1Z0wwZW8xc2o1Nk12dTlKVnlaMXRwalowcnZEd21FR3dNb2E2WTBBUG9aY0JfU2dhdUNqMHdFZVhnRHVIc3pmQ1ZURndLM29CdmpxZU92aVY0ME5PbHRxUlh0Mm9Ld0ozbGVXX3l6NG1ES3B2QVdLQ05TN1p4RFFWb0ZXMUJTUjNKR0s5Qm44a2x3UkxwQXhITk50WVZTYmtkVDJNQ3BnZFJ1aUVuSHQwVkFURQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000961,
+    "calls": 3,
+    "input_tokens": 6412,
+    "output_tokens": 639
+   },
+   "latency_s": 13.89
+  }
+ }
+}

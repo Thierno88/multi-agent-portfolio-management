@@ -1,0 +1,293 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-10-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-10-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "O preço (R$ 28,96) está acima das médias móveis de 20, 50 e 200 dias (distâncias de 0,89%, 5,65% e 9,20%), o que mantém a tendência de alta de médio prazo intacta. O RSI de 55,66 está em zona neutra-positiva, sem sinal de sobrecompra. Por outro lado, o MACD está abaixo da linha de sinal com histograma negativo, embora em recuperação (de -0,13 para -0,0687), indicando perda de força momentânea. A força relativa frente ao Ibovespa é forte (21d 11,43%, 63d 20,03%), mas o preço está 8,82% abaixo da máxima de 52 semanas, então a relação risco-retorno de curto prazo é moderada e o sinal é de manutenção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2021-10-28",
+      "content": "Preço 0,89% acima da SMA20 (28,70): tendência de curto prazo levemente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-10-28",
+      "content": "Preço 9,20% acima da SMA200 (26,52): tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-10-28",
+      "content": "RSI(14) de 55,66: momentum neutro-positivo, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-10-28",
+      "content": "MACD 0,3464 abaixo da linha de sinal 0,4151; histograma -0,0687 (era -0,13 há 5 sessões): viés negativo, mas com melhora."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-10-28",
+      "content": "Retorno em excesso vs. Ibovespa de 11,43% em 21d e 20,03% em 63d: força relativa expressiva."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2021-10-28",
+      "content": "Preço 8,82% abaixo da máxima de 52 semanas (31,76); volume 7,83% acima da média de 20 dias: participação sem sinal de exaustão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 893
+   },
+   "latency_s": 5.69
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-10-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Perfil moderado e objetivo equilibrado: o checklist de Graham dá 3 de 8 critérios avaliados, com grupos qualidade 0/3, equilíbrio 0/2 e preço 2/2. O preço passa com folga (P/L sobre média de 3 anos de 15,61 contra limite de 16,13 com Selic a 7,75%, no percentil 48 da década, e P/VP de 1,22), mas a regra de compra exige ao menos 2 aprovações em qualidade e 1 em equilíbrio, o que não ocorre. A falha decisiva é a estabilidade de lucros (3/7 anos com lucro) e o LPA de 2018-2020 caindo para 0,54 em 2020, com margem líquida de 0,0261 e ROE de 0,0233. O dividend yield de 12m de 0,0825 e a geração de caixa livre de 118.132 são atrativos para o objetivo de renda, mas o histórico de dividendos (3/5 anos) e o endividamento (dívida LP acima do limite de capital de giro, liquidez corrente de 1,04) impedem compra pela regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-10-29",
+      "content": "Qualidade 0/3, equilíbrio 0/2, preço 2/2: pe_ratio e pb_ratio passam, mas nenhum critério de qualidade ou equilíbrio passa, impedindo a regra de compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "3/7 anos com lucro (prejuízos em 2014-2017); critério falha, sinalizando instabilidade histórica de resultados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-10-29",
+      "content": "P/L sobre média de 3 anos de 15,61 contra limite de 16,13 (Selic 7,75%, percentil 48 em 10 anos): passa, mas com margem pequena."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "LPA 2018 1,98; 2019 3,08; 2020 0,54; P/VP 1,22; dividend yield 12m 0,0825; preço de decisão 29,13."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2021-02-25",
+      "content": "Margem EBIT 0,1824, margem líquida 0,0261 e ROE 0,0233; lucro líquido caiu 82,3% no ano, sinal de fragilidade recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa operacional 148.106 e FCF 118.132 (R$ milhões), indicando forte geração de caixa apesar do lucro contábil reduzido."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00134,
+    "calls": 2,
+    "input_tokens": 7644,
+    "output_tokens": 1151
+   },
+   "latency_s": 6.77
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-10-29",
+    "signal": "sell",
+    "confidence": 0.75,
+    "rationale": "O net_weighted ficou em -0.636, bem abaixo do limite de -0.25 da regra de venda, com 7 notícias relevantes, todas de empresa. As notícias de hoje (net_today -1.0) são mais negativas que as de dias anteriores (net_previous -0.478), então o sinal se intensificou, não virou. A notícia de hoje sobre a crítica de Ciro aos lucros da Petrobras é negativa, mas a venda se sustenta principalmente pelo net, com várias manchetes de intervenção política nos lucros e na política de preços apontando na mesma direção. Há um fato positivo isolado (pagamento de R$ 23,3 bilhões em dividendos à União), que não compensa o peso do restante.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-10-29",
+      "content": "net_weighted = -0.636; net_today = -1.0; net_previous = -0.478; shift_today_vs_previous = -0.522; relevant_news = 7"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-10-29",
+      "content": "Em discurso similar ao de Bolsonaro, Ciro critica lucros da Petrobras (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-10-28",
+      "content": "Bolsonaro diz que Petrobras não tem que dar lucro muito alto: 'Viés social' (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-10-28",
+      "content": "Bolsonaro diz que Petrobras não pode dar lucro ‘muito alto’; governo é principal acionista (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-10-28",
+      "content": "Petrobras: Dividendos de 2021 pagos à União chegam a R$ 23,3 bilhões (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2021-10-27",
+      "content": "Governo avalia projeto de lei que permite privatizar a Petrobras (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000376,
+       "calls": 1,
+       "input_tokens": 1256,
+       "output_tokens": 501
+      },
+      "decision": {
+       "usd": 0.001149,
+       "calls": 2,
+       "input_tokens": 6529,
+       "output_tokens": 993
+      },
+      "total": {
+       "usd": 0.001525,
+       "calls": 3,
+       "input_tokens": 7785,
+       "output_tokens": 1494
+      }
+     },
+     "news_cutoff": "2021-10-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": -0.636,
+      "net_today": -1.0,
+      "net_previous": -0.478,
+      "shift_today_vs_previous": -0.522,
+      "relevant_news": 7,
+      "relevant_today": 1,
+      "relevant_previous": 6,
+      "company_negative_today": 1,
+      "company_negative_previous": 4,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 4,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-10-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Em discurso similar ao de Bolsonaro, Ciro critica lucros da Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Crítica de Ciro aos lucros da Petrobras sugere pressão política por preços menores, prejudicando a rentabilidade.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZHNYbWpXTUNqX1NlTS1Kd0RUdFEyUDJzemt3SDZVaWlENVExYjBraFczWWVJTWU3OVlkNXBtRTlUSkxNTF9fY2xGNjBxcFMweFRDQS1JalhhQ3F2M05zeWRsc2JRTHFBb2dLWW4taHY5N045N2VuZG4ydlozbW5vSlBaYUhLTmZZejl2TDllQlc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-10-28T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bolsonaro diz que Petrobras não tem que dar lucro muito alto: 'Viés social'",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Presidente afirma que a Petrobras não deve ter lucro muito alto, indicando risco de intervenção nos preços e na política de lucros.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTzJLQkxFMUtBX1J3aTJocXY5QnNiRDlZa0RLTzhsT1pMRmtFMVpYTmVfM3V5TXNlYW5lMVVOZW1YcVg2M28zTFhKbnNicDRtZk5xWS12YjZXVHNDcUNxM0pTQXpGcU5tTVgxOFo1OW96cElSSjBOdkllRWRSOUt0VUpydnFPUnVMa1I2RFFWc2I5OUpwQnZDa0wwR0hwRXM0ZWx4QkMwakE4OEdDVVlzYk8zTE1BOXp4ZXhvNm1scE9xaWR6NDUyQkUwcU0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-10-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Bolsonaro diz que Petrobras não pode dar lucro ‘muito alto’; governo é principal acionista",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Declaração do presidente de que a estatal não pode lucrar muito traz risco regulatório e de política de preços.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVURyeG00Y0RaakprcC1NcVR0RTRlY2Y4T3E2RzJmY05UT1NnR3ZQVEJJWWZKcGhLd19GbXhDM1ZqNGM3dEpnOFplVGlKMHBUZkNxZmtMd1p4MmFGX2REM0lsTVBPdHRndU5SUjNSV0l4X1pycG1wdUxmWG1odGVHNThFLVR6MWRmcmdfTGtWX0hoeTNBVUV1cEUzRW1IWExrSTZVb2g1UFp5a0h3WUNjam1DcFY2QXMySkhKV3Zib0VXUdIBxwFBVV95cUxOQ1MtUEs1M1pEOThxTE5OTmZCbVRFV1pKZ0hLZlozcGRKd3AwaC1FbTk4c3l6SVliNmxvd0xfRmFjM01lWTJmcDVwRllYNFluU2dLUnU5bVBLMzc1aklwR25DYWxkOFJTbXFvWGROelJldFdkRzhsTDFkcWptaVNvZXBaSDM4dHlQeW1zWXJEYzg3emVKd1oydERFWEZUYXlGWEZSZ3lJeFBTWlBhdHZoZTRrN0ZtVUozaVNyWVFfNTZDcXVONTFN?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-10-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras: Dividendos de 2021 pagos à União chegam a R$ 23,3 bilhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Pagamento bilionário de dividendos de 2021 à União é um fato relevante para acionistas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeUdaYVlHVnE5dXFPUWdVRGl2d0FGRk5KY1Z5SUJ6TUN1cldxZTVwT05BVnA3bmdTQkdFNmVIYnhtOWt2dTZoM2h4MkdzU1llMXdQZ3dUVERybVI5d2FTMHllc2NESEhUa2pzRWFNYVFENkVXMHFmZzhzY1hGaFhsMGZzNHotdlVwS3JqclBhbEU0NEtEX3J3dFFqcUlwXzlsQ2VvUS00X2ZOeG9IUUhaY05yUjlDZlEyN0RodElLTznSAc8BQVVfeXFMT2puUXZzRnh6NVhZNTdiZVV6MVdpbm0ybWdyU0REVE9Nek9aNUlkUG1sbTBXVUgyTWJfYkNFb3hBUTVJb3JwUTVDSENWcHlfNVdUdG5odUpuWGZZZ2NaS2xMWDROZmFmZVRvV29YbU1kVnlBR1l2UU82Wjl4YVYzQ1Y0RE16TzJaNUwxTnpVNjhuVUxCT1lxSUNtOF9mMXBiQUNRWktwTWRRQ0tubG11RVFYQ1R1dkd4ODZpcld1U3pUZlh3ZVEzM2ZUYnZxZjMw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-10-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Governo avalia projeto de lei que permite privatizar a Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Projeto que permite privatizar a Petrobras é incerto e pode gerar mudanças societárias e de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUVNsdEFidTRUQ2NESWxmaHd1SzF1MVhBeUtuVkc3NmFIX24yYkhxWmNoT3RyUFJ1SEktbkg4SXQwWEkzSjNuY2xDMEROdW12SkRpTHExQkNlbm9lM3ZiUlYybUJZdHFfeFBwOHdGdFB2QzFYYTZCeFlCUGhoV21wZ3hyV21TWkVqLTZ2Z1k5RE5sZ2NvMnRGeFRLaXg0OGR4SldGQjNRcWvSAbcBQVVfeXFMTUtuLUk2YWIzUXI0MW1RelBJNDVlYzRyZERSckRXYnNSNGNveHBkaEpzWWVvc1RxcVRkS3BrOU5iRWdRejctTUZIMVRnSmEtZXdHMk94cXJvakdQb3FEdzQyd2V2WnBaam5zNG5FSk5SdVZxMmpOUHZFdDU0a2p2SjFlODFNRVBQWVI2VF9qUmFxWXgyZlpzamNITjFucXkzZFJJX3BfNXBmRjVvZHFNWGVfVi03V253?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-10-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Bolsonaro diz que Petrobras \"só dá dor de cabeça\" e \"atua para acionistas\"",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Fala presidencial de que a Petrobras só dá dor de cabeça e atua para acionistas reforça risco de interferência política.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNb0tDOGh3RDdkT1Z2NkliX2tPUVhPM09OZEFMLWN2NGVfLW0zazNpZ2gzM2hnS3pHVFE0a0l5aF9nQUQ2N0JoV0l6ZExBblZUOHNlcDB4SzVjZnZicEpzdjB4UVN3N3RTOW51NG1xRWx1SkNCTUFJY3JKeW5LTF9JeWxfVU1Hdl9KdVFkd2lxcVBlSEFiSThBYTBUNEoyeF9iYXdyT2FwTXE4eWtFbWhfaWY2UVVOUTc2d2pNTnExUHI?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-10-26T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Maia acusa Guedes de manipulação de mercado por fala sobre Petrobras (PETR4)",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Disputa política entre Maia e Guedes sobre fala a respeito da Petrobras; efeito incerto e sem fato concreto para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRTlyM2hGdnF2bkMwcFNyaE9TdWhxakp3a01VZWN3UGdFWHFBaG5Pa2FockJ3OWpJNm5BOGxJVnBoa1ZmWTIyTGJ3b2NWbkNmNHR1RGIxOWR5MFVBbGFOUFFWRE1wS3R2LXowVk4zdl96X2JvVWk1bDFyTVFvdXd2amU1LVFVdWtfV2JiSDBaREJkX1RDejJN0gGcAUFVX3lxTE1pMVlUUkxLRkJoeU4yZEQ5dG9sT0p6VE1qcWdxRnpyUmU1dmM4SkdLRkwzbF93WTl6OUxpdUlucTdZWFNIOGotUDJQNHZQY0ItVFFWZm5uVWIzXy1TaW92UUZuQkoyOUtpNU8wQkYwa0I2Z0llOUNyVFZtMHpEMW5wWHo1RHlLejB3enQwSjVTbEF1ejhJdHE1RWVjdA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-10-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001525,
+    "calls": 3,
+    "input_tokens": 7785,
+    "output_tokens": 1494
+   },
+   "latency_s": 17.62
+  }
+ }
+}

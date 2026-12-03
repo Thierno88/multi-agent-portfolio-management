@@ -1,0 +1,224 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-08-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "VALE3 está abaixo das médias móveis de 20, 50 e 200 dias, com preço 5,0%, 8,3% e 19,8% abaixo de cada uma, respectivamente, configurando tendência de baixa. O MACD cruzou para baixo nos últimos 5 pregões e o histograma passou de positivo (0,1716) para negativo (-0,0629), reforçando o viés negativo. O RSI em 39,38 está abaixo de 50 mas ainda não em sobrevenda, indicando momentum fraco sem exaustão clara. A ação também está com desempenho muito inferior ao Ibovespa em 21, 63 e 126 dias (-12,6%, -25,5% e -30,7%), e o preço está apenas 5% acima da mínima de 52 semanas, o que aumenta o risco de rompimento de suporte. Sinal de venda com confiança moderada-alta, dado o alinhamento dos sinais de tendência, momentum e força relativa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-08-30",
+      "content": "Fechamento de 64,97 está 5,02% abaixo da SMA20 (68,41), 8,32% abaixo da SMA50 (70,86) e 19,76% abaixo da SMA200 (80,97), indicando tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-08-30",
+      "content": "MACD -1,1569 abaixo da linha de sinal -1,094, histograma caiu de 0,1716 (5 pregões atrás) para -0,0629, com cruzamento de baixa recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-08-30",
+      "content": "RSI(14) em 39,38, abaixo de 50, indicando momentum fraco sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-08-30",
+      "content": "Desempenho relativo ao Ibovespa de -12,6% em 21 dias, -25,5% em 63 dias e -30,7% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-08-30",
+      "content": "Fechamento em 64,97, 5,04% acima da mínima de 52 semanas (61,85) e 39,34% abaixo da máxima de 52 semanas (107,11); volume 7% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00089,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 954
+   },
+   "latency_s": 5.51
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados: qualidade 1/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (6,98) está abaixo do limite de 9,09 com Selic a 13,75% (percentil 87% da década), e o P/VP de 1,61 também passa, mas a regra de compra exige pelo menos 2 aprovações em qualidade e 1 em balanço, e aqui o balanço falhou em ambos os critérios (liquidez corrente 1,47 vs. 1,75 e dívida LP de 70.189 vs. limite de 41.985). Além disso, o lucro foi negativo em 2015 e 2019 e o LPA inicial da janela de crescimento era negativo, o que reprova o crescimento de LPA. O dividend yield de 23,7% e o FCF de 109.465 sustentam o lado de renda, mas os lucros de 2021 são extraordinários e pouco recorrentes (LPA de 24,18 contra 5,21 em 2020), o que impede a compra pelo rubricário. Não há sinal de colapso que justifique desvio da regra, então mantenho hold.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-02-24",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2; pelo rubricário isso não atinge compra (balanço precisa de pelo menos 1 aprovação)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-08-31",
+      "content": "P/L sobre média de 3 anos = 6,98 vs. limite 9,09 (Selic 13,75%, percentil 87% em 10 anos): aprovado, mas o limite fica apertado com juros altos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida LP de 70.189 vs. limite pelo capital de giro de 41.985 (R$ milhões): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Liquidez corrente de 1,47 vs. mínimo 1,75: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-08-31",
+      "content": "LPA 2019 -1,29; 2020 5,21; 2021 24,18; dividend yield 12m de 23,68%; P/VP 1,61. Lucros muito voláteis e dependentes de commodities."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2021-12-31",
+      "content": "Dívida líquida/EBITDA de 0,07 e FCF de 109.465 indicam balanço operacional forte, em contraste com o critério formal de dívida."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001335,
+    "calls": 2,
+    "input_tokens": 7581,
+    "output_tokens": 1153
+   },
+   "latency_s": 8.28
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0,0 e há apenas 1 notícia relevante, a de 30/08 sobre comparação de dividendos entre Vale e Gerdau, classificada como neutra. Não há notícias relevantes hoje (net_today nulo), então não há sinal de virada de sentimento. Sem notícia positiva ou negativa de empresa, a regra indica manter, com baixa confiança por falta de cobertura.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-08-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-08-30",
+      "content": "Vale (VALE3) ou Gerdau (GGBR4): quem reserva mais dividendos no setor de commodities metálicas? - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000206,
+       "calls": 1,
+       "input_tokens": 1030,
+       "output_tokens": 206
+      },
+      "decision": {
+       "usd": 0.000757,
+       "calls": 2,
+       "input_tokens": 5431,
+       "output_tokens": 427
+      },
+      "total": {
+       "usd": 0.000963,
+       "calls": 3,
+       "input_tokens": 6461,
+       "output_tokens": 633
+      }
+     },
+     "news_cutoff": "2022-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale (VALE3) ou Gerdau (GGBR4): quem reserva mais dividendos no setor de commodities metálicas?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Comparação de dividendos entre Vale e Gerdau, sem fato novo que altere o valor da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONVhVcFFUT2phU1ZfYTVSdTg4MUpia3VFRXBQT25mRXpfZ3NjaG1RcElfVDlEczFyZTZBOGdUVWV1OFlIM1BZM1Q1UEF2QU5heUNlYnk3ZzJOWTAzNkoydkNuT1gzeDVBM0k1ZEZOb1lEVm5PVmE2aG83ZF9VUmtTTnAxaW1SVXlYMnFBMVVUVTh4ZGJYZjhfQm1TZTgyMlNYNG1iZG9sQmVQbTAzQXdjUVhiZjdsVGdRRGNxR1RGSklrOWw5S1ZTMHZIdmhXd9IB0wFBVV95cUxNTnBtYWttM2hhcktjMlRTWDd4ZFdFZkZJSVFadTdGaURMUzEyRl9mQ0d2QTUyYkEwMWpfSnlxUHNtNF9kN0R3aUxFc19hZUpOUmdITTQzbmsxbVdobkw2NGQ2UmFzTnBXOUtsdVFITzZEdGFxMzI3RHZ4TzhoSGFfd29uU3dpXzhKeGxDNkk0dUU5bkcta3lmc2tnVEVkOE9fMFlxS01yUVBJZlkyUkxqV0R1Z0JqUGpqcmY4aEdubkh1V3JuWWYwNFF0ZVE4Mk0zX2pJ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "UOL",
+       "title": "Veja as reações à privatização da Vale nos anos 1990 - 08/08/2022 - Mercado",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata da privatização da Vale nos anos 1990, fato histórico sem impacto atual nas ações.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBVakROZVBRNC1vaXhUM0l1X3gzOHNMRWVwVFhMNjhZeUo2YUFLdjBHNEZLNU40Wk92WTNiY1F0ZEZjLWhtaVpwSnhmSTZ5Q01SSC1Jb1cwVmEwLTZ1ei1HajhXVkRoVU90ODJUQm5wLVYySWRJYjQtbGlIUVcwUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Figurinha de Neymar vale mesmo R$9 mil? Não é bem assim",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' refere-se à expressão de valor, não à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQSkxBbXRJQUFPOVNUQl9kLUhyUjhXS0d0WFFhajROT1N6bkNzQmdZRFhLVEctQXdYY0oyOWV6RWpQYWJHaTM2czhVb2lQd2g2WklOSEljYVZZdDdvbE1Ma1RYWjRiQy1UUDFTQnJXeTY5WmRkUmZac0dlaGszMjljSzNoUVZrRnlyOTJkWjdzRG51ZDVhQ0JOWTUtOW1IRDNzbnM3YVFuS1g1MWlvRFl0YTdMc05RWlBEMkZLa2hwczhKWlU0WHBsYzVYREtwRUx5S2VmU3Z6UktBMVpPeGpQUHJCV0NTN3RveDYydzBDSmlqNkxXWFHSAYQCQVVfeXFMTmQ5bzE4Z0xkM081cDFkQ01qcTloTWVlc2h2TjdxLTMzMFY1clRxZUlZdFNWMnlhZXFobDBwdHRkNVF0R09MTFQ5ZnVVWENkZWNiZHA3cmhvcF9RYVBWZjVpMUxid3UxdU5oWmJiR3lFNllBbXlTTzJsMW9RSzU1ZHZ1UjdBbk01VFdhdG5UY05zZ28yZEZaQ09oSUhNRG9KXzR6c0tPak9YdmdGbGY1Q2sxd3lTYUFiTGVwcEZzTkhTQVpmb3RjeFhZdUh4S1dMOWRPcHB1SmpCUlB1RmFFMnRHVzNfclRjSkYwOWx3a3BrUWRuMjBVNGFhWkZCc3NSYjcyX1k?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000963,
+    "calls": 3,
+    "input_tokens": 6461,
+    "output_tokens": 633
+   },
+   "latency_s": 14.08
+  }
+ }
+}

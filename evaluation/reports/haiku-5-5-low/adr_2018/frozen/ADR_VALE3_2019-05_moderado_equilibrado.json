@@ -1,0 +1,381 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-05-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de 50,01 está acima da SMA 20 (48,59) e um pouco acima da SMA 50 (50,13), mas ainda abaixo da SMA 200 (51,89), o que mantém a tendência de médio prazo fraca. O MACD teve cruzamento altista nos últimos 5 pregões e o histograma subiu para 0,3616, sinalizando melhora de momentum, enquanto o RSI em 54,79 está neutro. A força relativa contra o Ibovespa é negativa no horizonte de 21 dias (-0,0133) e de 126 dias (-0,1887), e o volume do último pregão ficou 40% abaixo da média de 20 dias, o que reduz a convicção em uma alta sustentada. Com sinais mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-05-30",
+      "content": "Fechamento de 50,01 está 3,63% abaixo da SMA 200 (51,89), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20 / sma_50",
+      "date": "2019-05-30",
+      "content": "Preço 2,93% acima da SMA 20 (48,59) e praticamente em linha com a SMA 50 (50,13, -0,25%), sinal de recuperação de curto prazo sem confirmação clara de tendência."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-05-30",
+      "content": "MACD -0,1407 acima da linha de sinal -0,5023; histograma 0,3616 ante -0,0853 há 5 pregões, com cruzamento altista recente — melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-05-30",
+      "content": "RSI de 54,79, em zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-05-30",
+      "content": "Desempenho relativo de -1,33% em 21 dias e -18,87% em 126 dias frente ao Ibovespa, indicando underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-05-30",
+      "content": "Volume de 12,88 milhões no último pregão, 40,13% abaixo da média de 20 dias (21,51 milhões), sugerindo falta de convicção nos movimentos recentes."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000905,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 983
+   },
+   "latency_s": 5.73
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-05-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra do checklist de Graham leva a venda. Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (13,6 contra limite de 19,2, com Selic em 6,5%) e o P/VP (1,48) passam, mas nenhum critério de balanço passa: o índice de liquidez corrente (1,67) fica abaixo de 1,75 e a dívida de longo prazo (R$ 56.039 mi) excede o limite de R$ 24.926 mi pelo capital de giro. Como a estabilidade de lucros também falha (prejuízo em 2015, 6/7 anos), a segunda condição de venda da regra é atendida. O snapshot é mais favorável que o checklist: lucro líquido cresceu 45,6%, o fluxo de caixa livre foi de R$ 33.952 mi e a alavancagem líquida/EBITDA é de 0,68. Como não há colapso nos lucros recentes, mantive a regra sem desvio; a tese de recuperação e o dividend yield de 2,99% são pontos a acompanhar em uma eventual reavaliação.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de R$ 56.039 mi contra limite de R$ 24.926 mi pelo capital de giro: falha; balanço sem critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-12-31",
+      "content": "Liquidez corrente de 1,67 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-12-31",
+      "content": "Lucro positivo em 6 de 7 anos (prejuízo em 2015), abaixo do exigido de 7/7: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-05-31",
+      "content": "P/L sobre média de 3 anos de 13,6 contra limite de 19,2 (Selic 6,5%, percentil 12% na década): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-03-27",
+      "content": "Fluxo de caixa livre de R$ 33.952 mi, conversão de caixa de 1,87 e lucro líquido com crescimento de 45,6% no ano: sinais operacionais positivos."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2019-03-27",
+      "content": "Dívida líquida/EBITDA de 0,68 e dívida líquida/patrimônio de 0,22: alavancagem moderada apesar de falha nos critérios de Graham."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001447,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1376
+   },
+   "latency_s": 9.55
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-05-31",
+    "signal": "sell",
+    "confidence": 0.8,
+    "rationale": "O net_weighted ficou em -0.661, abaixo do limiar de -0.25, e há quatro notícias negativas de empresa hoje sobre o deslizamento de talude na mina de Barão de Cocais e Gongo Soco, que caracterizam acidente operacional grave. O net_today (-0.8) contrasta com o net_previous (+0.5), com virada clara de sentido (shift -1.3): as notícias positivas de 29/05 sobre a menor chance de rompimento da barragem já foram superadas pelo incidente de hoje. Há 7 notícias relevantes, sendo 5 de hoje, todas de empresa; a única neutra de hoje é a declaração da Vale de que a barragem não foi afetada, o que atenua mas não reverte o sinal. A confiança é alta porque vários veículos apontam para o mesmo fato negativo hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-05-31",
+      "content": "net_weighted = -0.661"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-05-31",
+      "content": "net_today = -0.8; net_previous = 0.5; shift_today_vs_previous = -1.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-05-31",
+      "content": "Slope in Vale mine starts to slide in Barão de Cocais (negative, company): risco operacional e reputacional, acidente grave de talude"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-05-31",
+      "content": "Blocos do talude da Mina de Gongo Soco da Vale se desprendem (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2019-05-31",
+      "content": "Paredão de mina da Vale em Barão de Cocais (MG) se desprende, mas não rompe barragem (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-05-31",
+      "content": "Barão de Cocais: desprendimento em talude não afetou barragem, diz Vale (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000617,
+       "calls": 1,
+       "input_tokens": 1591,
+       "output_tokens": 915
+      },
+      "decision": {
+       "usd": 0.001113,
+       "calls": 2,
+       "input_tokens": 6423,
+       "output_tokens": 942
+      },
+      "total": {
+       "usd": 0.00173,
+       "calls": 3,
+       "input_tokens": 8014,
+       "output_tokens": 1857
+      }
+     },
+     "news_cutoff": "2019-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 15,
+      "n_classified": 15,
+      "truncated": false,
+      "net_weighted": -0.661,
+      "net_today": -0.8,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": -1.3,
+      "relevant_news": 7,
+      "relevant_today": 5,
+      "relevant_previous": 2,
+      "company_negative_today": 4,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 4,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 7
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-05-31T04:00-03:00",
+       "source": "Estadão - Imóveis",
+       "title": "Vale a pena investir em imóveis fora do Brasil?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"vale a pena\" não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaC10aGtpdkx4MDFmTExKT2ZZZzNJeUxJNWV4N0tLdEdSTG41UWxrQl81TXFuNXJVMXMySENaZklReHJzRUdUb2JEQlNnUElqaFdMWmhMRW4tTUhzX2RqT2JSUXlSV1UwbXR1azRBd0tpTzQ4Y2h4TzhaazRqY2t6M2FmdTVyUllIZ3M3dFpHV3otWGxEenJITUpWSdIBoAFBVV95cUxNSUhHZ0wyUEJOejBOVDJHX1kxcnBLaGxjOVpfQzN6bklyOElZUS1FQUpwVFFmZGpqbk94TGVRUnoxMEJuVlR0bTUyRXV2VUxmNkpHSzIzVnB0bHFJZTA2OXlycU40LXd3eF9Lb19VdFAzY1hsX0xoZkF3blRlR2FIeGc5ZHRvNDU4ckNUV3RJQlRGcVlVNnBuNThyNXVDZVho?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-05-31T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Slope in Vale mine starts to slide in Barão de Cocais",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Deslizamento de talude em mina da Vale é um risco operacional e reputacional para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUXZxUHBSNE1fV2ljaEU3VkpDbmszdjF1VFg1ZzBYaFU5X0hEZ3pfbl85c1F2YXFQclNGRTF3SUJicU9hWl84d3REcWtmNjJRQWpqT184M2VTWnNwdm9lYUc0dkxFVTZTZ21TZ01CcmFEY0tVdXNvNXJUNXJhY200Q1dHN0hGTXFYZ3J1Y0d3NU5HWjFPUkpRbHlBRmczVV9mVGZRZg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-05-31T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Blocos do talude da Mina de Gongo Soco da Vale se desprendem",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Desprendimento de blocos na Mina de Gongo Soco da Vale traz risco operacional e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MMER2X3hfT2pvSzU0RVZucVJ1MEJDRVMzTmIzM0x6aXEzZDQwQWZ2ZXlwNkZ6X3YwQURIdXlYTDBiU1QwWTdsWGtfanI2TndmUEJzc2s4OVdGSnhFMU1VZ2YtTlU2WUZ5S3R1TNIBckFVX3lxTE1kbTNpZWpSU2xaa01qTnJmbm5QMExRY0IwRS1pUWZ2LXhlSlRTMVhHLXR4SWhtZjA5clh2TlJ3ZXZtU1F6dGtXVGVKMHdXel9qNUF0NlNoZ1dEd2pvX1Y5SXNNbURxMmtkWUgzU25VT2xXQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-05-31T04:00-03:00",
+       "source": "VEJA",
+       "title": "Barão de Cocais: desprendimento em talude não afetou barragem, diz Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "A Vale afirma que a barragem não foi afetada, o que reduz o impacto percebido do incidente.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYWE5dWJlTTA2aXBRTmRvck15RS1lNWlQMWE5RU05WnQtbl9DRUxORnUzSWwxSHRuNU8yN2RhTVl6ZVptRU5xTXZhREpXTl9WR0NEQ1lXcUJRMVhQdlRGWjRuNHNHRlMzbld3ak9FSkNtQldjLUgzcnRYeWg4cjhDYTg5c0ZiVnJzOUxBM2VzZzVJUDhM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-05-31T04:00-03:00",
+       "source": "Poder360",
+       "title": "Parte de talude de mina da Vale se desprende em Barão de Cocais",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Desprendimento de parte de talude de mina da Vale é um incidente operacional negativo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRzRaSkxpSVNGLTA2aEgteHJLSjRBalNDTjV1dDlJMmgxaVNMRzRuN1ZFZkpLc1ZzSGxOdk1VMHF4UFNydElsTjZscEYwNW9POXRJaUxkdnFqZS02RmNZXzV5alZoeExIUmtUZG5kcndnV1JadHVYSm1HS19ERlo2YWFMVGFMUTZFTHhmWVRKdGlrbGd1Nk1ZcmpuM2hybkh2?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-05-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Paredão de mina da Vale em Barão de Cocais (MG) se desprende, mas não rompe barragem",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Desmoronamento de paredão de mina da Vale traz risco operacional, embora a barragem não tenha rompido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQYjVvRng2Q190bHNVWE1Zak5xck1SQlFPOUNlRS1XV1QybzhtdERrVWhlcWR6dmdqSWpVNFA1cDhjU3puY1IwZkp2QkNhT0d0NEF3emRYMzNyUUZiOF83Z1JVdnN4Q0NPLURHa3BWNnlTSWhjYUw1NHVIYmUwX2JvV3lZM1RLczliS0FRc01DRk5KaVRzMVk1TzZEdWcxZy1mT3JkaG55S3FtWWF4WjZCSC1DMTFLUEtzaHZTanJZWHhXQdIB0AFBVV95cUxQcWhyRE5MUTdSZVlpZkFSQlpHUUswRWs5T0ZLS0taZ3hiN2s1VmRtcEYxekdHZlJRZlI0Tnk5Si1SeUtpLUNPY0h5Ml9OQVJlaEk4R2pQMHJRMV9iVWJwRTh2LTBjazBDVm1OSkZjVkU5QmxqYjV5bFo2cUhvZ1JoRDNGdkJFY0FqQWVOQzNJa3dMZHl4QkdwVWVrc1VCdVBqeHhaRUU4UVlHUkUtaUsyNDRWVG9yT1JwV0NITno2Z1BpeEpoUTBhVmxHSS1wNE9Z?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-05-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Controvérsia milionária: por que essa escultura vale US$ 91 milhões?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Use de \"vale\" como verbo de preço de uma escultura, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMWtFZjA3YXpBaXl2cENPbHhXb2U2YzdqT0Zxd0NOUGhrMWdIMlByaE4tR3JqNVZaMUQxX1pGejl1bm1jcjVINjNSZGNmQWZ5clNZSDdfZmNheHRacVRiMzBpOTRfbUdDdHRKNnRKMWZBdnRqWHpVdFlZYkRkSGFMT1BVb3FSemw1cUV2WWRLU1BicVpUTkE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-05-29T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "'Godzilla 2' não passa de um vale-tudo de répteis gigantes",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale-tudo\" é uma expressão sobre um filme, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQXzg4NUtCUlhoUTllOWVnWlpLSVlwWDVwenpsVWxUU2ZRdmw2cWx3MzJEbnQ5THRyb1BkN0VKV2hydnp0VDBZWWQwdXlVQWVldTNDd19fU3prZ2tiOURIWFlzUV9EZW5BUl8yemVZbE9qSW80MEpCRWdBR0Fxd05oNXBnT2doOElTRlAzMG16Q09vQzQtaTAzblpUUWFGd2dzOHZENE1HQ2lPdnR6V29RUNIBtgFBVV95cUxOSlhqeW1xcm92SklhT1dEc2xvT1JXNENGUGV5VnUxWnItZlJzbnh3QWEtenByNW4zS3RHd3phNEQtVGo3N2dSUzdCTGlLWkJpM3RmSFhGQkZMU1ZWSXNYNnl3QkFuRE9KeGJXVzVfZzNRc0U5UmtoLXd4VGVOeEVrQ0t1M29JS0NSN0NTWjBHVzNBNlFSUjMzSjdrTF9WOUtOOWlyN1pDRF9xbnBOdGpKYnE0N2VwZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-05-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale vê chance menor de rompimento de barragem em Barão de Cocais",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Vale vê menor chance de rompimento de barragem, o que reduz o risco percebido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPY1lVOVR0TTNneXFES0VzR3JnYXdqUzVQWU9QWklwZEQ1LU5IX3N2QVFjc2FkbEh1N05uWGhiSEFUSG1pTWFscTlRV0VzakpVM202czdxemI2QWtoQUFBWVAwMmJHWDllTHltNE1JeDFiVl9XR2gwanloQ25HRG1KaEY0ekRFV0MxbE10NVl3NGxjX2lPeFdmcGdXaTFaU2J1VVHSAacBQVVfeXFMTTNBMGU4bmxoek4xQ28xRWJPMnM1aEJuQTd6akpQUEhUbzhldndjUm9aMV84ZWhNUkN0WkduTXY3RzZuM0Q5SFZGakk2WVh4RU91MDJNN3VkeWVxc3NkZGFZbUNNWlQ5a1RBbTctdm5zdzFWMEhxWU1vUTdrVnhGSGJ1LV9NNlIwTzNxblpUcEs1RjRQcUROQkdfREU3SUFGNC1FSEZySjg?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-05-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale entrega plano de descaracterização de barragem de Barão de Cocais",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Entrega de plano de descaracterização é uma medida regulatória de segurança, com impacto incerto nas contas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRkRnS3pnZTlmdkNma0pWV3ZjZHVmVkgzVmoyaTB0RzEyTFBOSHRnMVdRRnU3Zm02c09uZnk4U0h6V1pfOHpCazRMV1JoSFlLc253YmtoSE1xSHFjcVhES3pKMXVtVV9QUzk3VlFhQ3gzQW5KRGJFeWJaUGRPWXFkNGNYVjBEVGJIMTlUd3dXNFNhdUY2MXJJamdmX0pnNk5nVl9SSXZYckPSAa4BQVVfeXFMUGJRemVYTGRaQ3VFQ0lxbjZfZGdFWmlxZ0U2a1NJd192ZVZMY1lJa1NzSVBLZFdZVHIwODdPTUt3M21TaVBZaTFfdkx3WnBpeGZJSjA4RFlGSkFsbk1FaUNkcTBTZVVyU2xkbGtWR1dIdmNpY2xONlNtOXhYUXZhbUo5ZkFrNlYyeEwya0xCU0s3N1hyblA0TTM4azdpcnI1TjRjZ2FzWWRHVkV0ZkNn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-05-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Rihanna envia vale-presente da Fenty para SZA após caso de racismo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale-presente\" refere-se a cartão da Fenty, não à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMTlNZDdmY2lHelJZLVQ2aEpZVnA0Sk92M0tjc25SV0pEbFY4OUFvSGotaWdxWV9LMllPTmJUM1ktNGh3bENOMnhLejhhTjJ0MFpVZ1R0cXhFUi1BaDBVZEpxSDM2OGxqcGdGcmp5TWhZNXAwTGcxTG1mQlJ3SDZvWlByTDVpQmpZMXNWTGpLeEhUWFlGbFEyY2oyTGlHS3YyQTFvdi1NMElZZ9IBrwFBVV95cUxOSjdFdFJWYUR1Rjc2dDNUaWVkY3hpMzFlTXQzTGk3Nzk3dGhxYkNKSno0aUlqYS1BZC13bW9PUkV2aExCWlptLTJFLWl6bTNHOEN5T3k0dU44eGFfODJ0d3pGUFpYTU5WaFlFRU9XUlExWThyNDVVbXJuaWpyRDZnN2hoTExjclI5ZjVqNlJWR05YckhYM2xFaTF2TDVUcDRYMTdmam9taWI2a3JNM1pz?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-05-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Prefeitura de SP não pode cobrar mais em vale-transporte, decide Justiça",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale-transporte\" é um benefício, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeE12R1JIbks2eHlfWG9SYlNmQ3VHN0JLdjl5aWRnc1JfZmpjRzl5WU1CclZmdkZoMGlwMTI2blp0dEJKMWFFa0I1YmZ5OFFfT0k5MXN0YmlNX0FITkxSVFNRcGpHYzVmRTltV2twZEZJTkUxQmV6VmlDOEFFTHdYR3N1YUhPNmRPaHhPczZEbDVrcUpQMWJERldPY2pLUnF00gGmAUFVX3lxTE5zZUhzZ0VXQ2d0aTV4QmlnYzY1TnRPRTg0WFVmSk1zT1RJVlV1cXRuQm5KcUIxSFlSdXJRaFVJN3p4cEZVRm5aZzc5UUhtcERZeExRdDgwQVdYNXpCaWFGaHdPR3lNS3VDc2ZUOGktNUhVRHE1UW5mdE00U2kzZm5jWnJ5Vjczdl9QS2YtWU1mN0JXWFFXX0wyd3BLMVN3UFRhTE9qMWc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-05-28T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Afinal, vale a pena ser correntista do Banco Inter?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9JcXhTWHBiVlhVNGVMc1JaMkppSVBXQ1hqcXRma2VlOVVWMGlsUG5VenZxRXM4eFdNVUR2TXp5MmVuc0FXUjVSRmdUU29pTmNWR0ZWUHV6emMyMUFlNmVDRWl6ZTBJZFR5UlNmUE9zdkowTWp2?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-05-28T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Trabalho por conta própria cresce; mas o que vale mais a pena: CLT ou PJ?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale mais a pena\" é expressão genérica, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOX3pxeTl1aW5yWWI5WkJhMTV5TXhEcF9sY1BMNXdBMDkxWGZtQXliRC1sZ21IbUdoN2U2VlNIUGVreDV5Z1lObmRpZmlDbTNBNVBsaG5ZSFVQeVFUVXRqc2NGTjZ2cTJ4bkxud3JtekNCeERzeXNDWHlTZ1BNVmZ6aWN6YmFDOHdfem1HMnRuUnpCbkViMW5ScmxNUzhmUEVXSzI0WXFxeTlweWRYaU9zRjgtMjhCZDlJQ05aRlViT19kUEk0OFVEZ3lSNmxHdkVXM2YtNEY1dm5uUFoxOFhqUHlR0gHwAUFVX3lxTE5GQXVYb0FGVDM4emxPZDluSklNQmc0V3BrQkJoY3Z4eUl5Tm5BTlplaE9rZmNyRTZ6dktDSkhIb09aMWpVTmFSM05iR3dKdHZ3OVFhdUhyaXlwMm9BZjBmMDh1MTBxYW80VjIyUk5UMTAyYUhrM2p5aUZvVWZvT29XWmt5QlBGclA3c0xQdW5sdVh0Q0VjX3RhMTBUSl9ZSUNTZEk4YXBSb0Fzb0REazFrQmgyMnl2TWFHbHB3bEZNOEpwMWxUaFlPTmx1RlFmYW42TVNvZFlEdDJhU256bWF4RmNSZjg0LXFPa1FIN3d5Tw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-05-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Assinar o DAZN vale a pena? Testamos o novo streaming de esportes",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUnR0bE5zX1pPUTI0bzhpaWZyZkI5azlMSmRlQUc4OGNDV2FDVUgzTUVsVlRUbzRxMjFTX1ZPSS1QTnlTVk91czU0b1UyTEdXR2dxSnYzcE9uc1hHT2xCSHZnV1pUSEhpbE8wUWhjdlJ1aHZHNWlfMU40Y1A2QlVCUnhwTjZrcFFxMndRcjI4bG5UZEVhdldtOWR0WEtBZ1pHZUlYZ1U1VHRQVndmOC1jR9IBtgFBVV95cUxPeDN2blUzMXI5S0xyTC1JMFN0U3RaX0RweG5fN1N5YzJMZDAxWlNYM2hRZER2ZXZHbXZZOTd5VUo0NHlCdlVlZEtSbTJLX0ViWVkzSFhDVGt6c1dzZnB2dVh1MnJCbDdVeWF6N3IxY0QzT3QzODhQeGxxTFJoTHhzRExweVFaSDFjWm5adkNfUWlFQ1NVTXBsQVM1a2dzN243eDJOVnNaSnJLRkM5aDl3cHg0aDlQdw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00173,
+    "calls": 3,
+    "input_tokens": 8014,
+    "output_tokens": 1857
+   },
+   "latency_s": 20.27
+  }
+ }
+}

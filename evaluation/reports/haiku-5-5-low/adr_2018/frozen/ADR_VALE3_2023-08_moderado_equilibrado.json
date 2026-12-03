@@ -1,0 +1,268 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está ligeiramente acima da SMA 20 (64,02) e abaixo das SMA 50 (65,94) e SMA 200 (77,36), o que mantém a tendência de médio e longo prazo fraca. O MACD mostrou cruzamento altista recente e o histograma virou positivo, sinalizando melhora de momentum de curto prazo, e o RSI em 51,88 é neutro. Por outro lado, a ação está 33,89% abaixo da máxima de 52 semanas e teve desempenho inferior ao Ibovespa em 21, 63 e 126 dias, e o volume recente ficou 21,11% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-08-30",
+      "content": "Fechamento 64,98 está 1,51% acima da SMA 20 (64,02), 1,46% abaixo da SMA 50 (65,94) e 16,01% abaixo da SMA 200 (77,36): tendência de curto prazo positiva, mas médio e longo prazo ainda fracos."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-08-30",
+      "content": "MACD -0,945 acima da linha de sinal -1,2563, histograma 0,3113 ante -0,3315 cinco pregões atrás, com cruzamento altista nos últimos 5 dias: melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-08-30",
+      "content": "RSI(14) em 51,88, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-08-30",
+      "content": "Retorno relativo ao Ibovespa de -1,66% em 21 dias, -6,58% em 63 dias e -39,75% em 126 dias: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-08-30",
+      "content": "Preço 64,98 a 33,89% abaixo da máxima de 52 semanas (98,29) e 6,52% acima da mínima (61,00); volume 21,11% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00087,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 913
+   },
+   "latency_s": 6.29
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-08-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 5 de 8 critérios aprovados, com grupos qualidade 2/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (3,93 contra limite de 9,43 com Selic em 13,25%) e o P/VP (1,51) são atraentes, mas a regra de venda se aplica: nenhum critério de balanço passou (liquidez corrente 1,12 contra mínimo de 1,75; dívida LP de 63.778 contra limite de 8.957) e a estabilidade de lucros falhou (prejuízo em 2019). Como o objetivo é equilibrado, o dividend yield de 6,16% e o histórico de dividendos em 5 anos sustentam parte da tese, mas não bastam para compra. A receita caiu 22,8% e o lucro 20,9% no último exercício, o que reforça a cautela. Não há colapso que justifique desviar da regra; a decisão é sensível ao balanço e pode mudar com a atualização do balanço de 2023.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957 milhões pelo capital de giro: falha. Balanço fraco frente à regra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Liquidez corrente de 1,12 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6 de 7 anos com lucro (prejuízo em 2019): falha na estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-08-31",
+      "content": "P/L sobre média de 3 anos de 3,93 contra limite de 9,43 (Selic 13,25%, percentil 74% em 10 anos): aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no último exercício; CAGR de receita em 3 anos de 15,08%. Queda recente relevante."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-08-31",
+      "content": "Dividend yield 12 meses de 6,16%, ROE de 48,95%, dívida líquida/EBITDA de 0,39 e conversão de caixa de 0,61; a geração de caixa é forte, mas o balanço formal reprova."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001437,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1356
+   },
+   "latency_s": 12.57
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 1.0, mas ele vem de uma única notícia relevante (relevant_news = 1), publicada há 3 dias, com peso 0.2. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo) e nenhuma notícia negativa da empresa, então não há gatilho de venda. Pelo critério de menos de duas notícias relevantes, a recomendação é manter, com confiança baixa. A notícia positiva é sobre o ranking Valor 1000 e a reformulação da empresa, e não sobre fatos com impacto de curto prazo. Não há virada de sinal no dia.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-08-28",
+      "content": "Vale avança em reformulação e é campeã do Valor 1000 em Mineração (positive, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000355,
+       "calls": 1,
+       "input_tokens": 1228,
+       "output_tokens": 464
+      },
+      "decision": {
+       "usd": 0.000833,
+       "calls": 2,
+       "input_tokens": 5417,
+       "output_tokens": 583
+      },
+      "total": {
+       "usd": 0.001188,
+       "calls": 3,
+       "input_tokens": 6645,
+       "output_tokens": 1047
+      }
+     },
+     "news_cutoff": "2023-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 6
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-08-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Prefeito quer acabar com trólebus em SP: vale a pena abandonar ônibus ligados à rede elétrica?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à Vale, é sobre trólebus em SP.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYjBUb1k2Q0E3ZzhCNUFxLVU4RkpIaDdJdVpnb1E3WDNtbi1iYjZyV3NXdzhCZG5TQllMZTNLMW9vTG9TU1dwTUgzbzVpeE5iTW9ZczJVYi1Nazh6clQzMGVQUDhJTC1MazdVS1NjalZBdmRxQnhPaFpPM2RpbEsyUjJET0g5bUJvcnNoczNIc21pckVHcUV1aVFYYzVJMU5FbGJIcmc4Tml2bEZ1azNGaU9fQ19YTHV4WUVJUVY1YTBNQ0RZQmlOZmk3RG1WaWI4TjBDY2hEYXJaYzTSAeABQVVfeXFMT0N1QnFwNTY3V2RsTFhpdkdRdVdoa0RvTmI0bW5LXzhWYVJiOEhoMTFRX1JzNUtiXzNvOE1ILUJnVXFoMU9GUExDYVo0S3Mwb0d6aDBDTGs5amljZ3k5OU1BN21iaDYteVhMMXBKSGFuWFZxQkVjdmJSZUp2MW1wclRmRTgzZG1pU2N4M19pcGhoMXlsYThZQkJ3QlU0ZGdBSTA0TUJxUUV5TjJiOXJJallXNFMzcHViWDBkVVJrQ01XZGFLNmN1Q1JFOUdpczdycGx4TnpTWE12Y0kzek01SGs?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-08-29T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "São Francisco luta para manter relevância. Enquanto isso, Vale do Silício prospera",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Silício' é uma região dos EUA, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPcmpsX2hpeC0xR3ZfXzRoTFRGS2JMLWpNM0JYNWlFb0tsVzEtSlVBaUdpVk1qQVRYenFGcUQ5MzVYcGoxcGN0U0VPNlZyeHN3NWVLWlMzajdLalpRY1U3eXNLSFU1WE9qVUJiTVFkVy1qRTZTMUlyNDQxRHB6U2tXWG80WnQyaFl5aUZQXzVrblZvQV9GWHg5azctdXZHSzA5U3REY3gwb3Z0TDJIVURveU54ODBFc1RtZWw3NGJ0R2RtX2xYdk9ORDVn0gHeAUFVX3lxTE5KTmY2ZlVmX3NzdHBTc1lpNXRKanpRSHpHZTh4TnNDOVJtWkRLT0p0MkZJd00zNEFCVzRaZjNYODJHWU5PSlRYT2t6eTRQdzZCdnYzZEpYNTJRZTZ6ZFFUcWtqS3pCZTBFekJOS1dJQkVKbDhDcEpyRVVhcUtUWFNPR1VESW1DTWVZbDU2QnlaYlRjNEpFREN2TlhwQWMwVHk4aUFCU2k1b1RUX1c5RXVISVdFSWd2amZOdDFfRmdmLXNYcHFqa3NQN2VxdzZTYldOX0FDZ0IzYjlsU1JrZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-08-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vale avança em reformulação e é campeã do Valor 1000 em Mineração",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Vale é campeã do ranking Valor 1000 em mineração e avança em reformulação, sinal favorável à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVXFFQmxEcWNfWDNJYzVwWExfaEZtVzduU2Vobk1JZmhUblNSSVFGMktoRmFXNWFoR0h4enprTGRSYm5PYnkyMHllWHl6Qk5fLTR5ckw1SEt0RXRzRDRpb0RPSmFJZG9hUjNnN2xFNFJuclRvT19UVHRjMmNGbTlRWS1HbmlhTDBJRVdLcVliRTNhMmY5WkVuWlE1NTh1WlJ1T0I3Wnp3RTVMMnVtZkdNVVBFdkJkSlZLUkttbGk4MHZNSzjSAdIBQVVfeXFMT0I4UWMyRm1KMEN4MzB6SjRDZGJSZnJob3VONXdzWlBYMkxjNkFabWxNQWJ2dlczM1JMRnVic252dmFfRFktNDNvMUpBN2NQQlN3M2ZlVUltb2tYTE92ZklMdlc5LU9NM3BubVU4cjZFZFZGckJucUdQQ3I3WUJjSkp5RFJfMi10cjhBcEF6RUdYWk9WX3VaTE1yelBaZzEwLWtfTlRXX1NoMlp3OVQwc3l5cHNYanUyM09ic244dm1ZUHNvajNWcHRJa3huSUtDZkVn?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-08-28T04:00-03:00",
+       "source": "Exame",
+       "title": "iPhone 12 ou iPhone 11? Saiba qual celular da Apple vale mais a pena",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale mais a pena' é expressão comum sobre iPhones, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTWFOUkRsZ2J2OEhlYTdEb3hDN01iRy1xTGhsTjlLVktSOVp6dnBtWjJRTk1zbHNEUGdTaGVzdW5qMXJzczhycWlVQmRLQjJzbTkwMC1yYk5TMjJSdlZBN2tLT3R3c2Y5V0VXazdYUlJDbXV1Q0NDRDFFT015UWpZcWtPcmZhdkxhazB3MHpXc1pVM2FDMjMyYTZEOXRFbWRyajg5NmpBZ0VQZw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-08-28T04:00-03:00",
+       "source": "valor",
+       "title": "Moeda de R$ 1 vale R$ 20 mil? Entenda",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale' aqui é verbo sobre o valor de uma moeda, não a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNODJjM0tUUXFrWU0tSjVVRVBxOGlQdlhkTXN3ZFdvYXUwY3BVZENFMDdwTGtqYUZ4bTNHYjdlUmRuUkJIQU9ILVpzU2FKZU1mN0JZMThIU0RHYjZtYm9ZQXhRUHNkLWNuVU8wb19NcGhZWVkwMWlpOUFEQ3h2ejdCMUNXVURVdjlQbVpuaHBqeEEzOEpPRzlB0gGXAUFVX3lxTE04MmMzS1RRcWtZTS1KNVVFUHE4aVB2WGRNc3dkV29hdTBjcFVkQ0UwN3BMa2phRnhtM0diN2VSZG5SQkhBT0gtWnNTYUplTWY3QlkxOEhTREdiNm1ib1lBeFFQc2QtY25VTzBvX01waFlZWTAxaWk5QURDeHZ6N0IxQ1dVRFV2OVBtWm5ocGp4QTM4Sk9HOUE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-08-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Como consultar Vale Gás pelo CPF: saiba quem tem direito ao benefício",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vale Gás é um benefício social, nome sem relação com a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRDliRVg5X0l0c2NSX3FLb0g1QS05VFhybGZZRENkZDhQSHU5eWh1OElvajdFRVNZUjlHcUM4T21QMFJaamU2aW56LWl6V3RESmVKSHVrWVhPdkJvbEFhZXNzbGM1Z1VBdmlmWXdad3ViSXRlNG9SX2hoZkJqVTFGN3RicjdCRmVRdnVSbkVMZHFOQTBTWXpHemlrREZlNHhicXJaU3hvWGlKMHB4SDhN?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-08-28T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Os brasileiros são loucos por estas lojas nos EUA; mas vale mesmo a pena?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale mesmo a pena' é expressão sobre lojas nos EUA, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOY29fbjhqLWNDdVQ2MG92YmF6UHR4ak11U0hmdXl4TjJOaHRVZFJVWkVSOVdIaHhNU0RQdExLNWNJYy02VU1tUGQ0R1ZpeGcyVEZ6ak1sWE9La1VqWk5WMElwOEpicDlYRTYzdVNXd0JjRVRwa1dUbnF0bFA0azBvNU9ycGs2TjJqYklVTVVwVzZwaTJ5RzRJdkd3Nlg5U0d1RlZiWTcweUFGdw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001188,
+    "calls": 3,
+    "input_tokens": 6645,
+    "output_tokens": 1047
+   },
+   "latency_s": 17.66
+  }
+ }
+}

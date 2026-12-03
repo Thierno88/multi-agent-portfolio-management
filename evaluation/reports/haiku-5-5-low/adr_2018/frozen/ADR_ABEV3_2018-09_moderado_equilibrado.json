@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2018-09-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-09-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (18,48) está abaixo da SMA 50 (18,91) e bem abaixo da SMA 200 (20,82), com distância de -11,25% em relação à SMA 200, indicando tendência de baixa de médio prazo. O MACD (-0,082) segue abaixo da linha de sinal (-0,1101), mas o histograma positivo e em queda (0,0281 vs. 0,0502 há 5 pregões) sugere perda de força do momentum, e o RSI em 46,34 é neutro. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d: -6,51%; 63d: -8,86%; 126d: -17,8%). O preço está apenas 3,88% acima da mínima de 52 semanas, com volatilidade anualizada de cerca de 21%, o que reforça um viés de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-09-27",
+      "content": "Close 18,48 está 2,27% abaixo da SMA 50 (18,91) e 11,25% abaixo da SMA 200 (20,82): tendência de baixa de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-09-27",
+      "content": "MACD -0,082 abaixo da linha de sinal -0,1101; histograma 0,0281 positivo, mas abaixo de 0,0502 de 5 pregões atrás, com momentum perdendo força."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-09-27",
+      "content": "RSI(14) de 46,34: zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-09-27",
+      "content": "Retorno relativo ao Ibovespa negativo: -6,51% (21d), -8,86% (63d) e -17,8% (126d), indicando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-09-27",
+      "content": "Preço 18,48 a 24,76% abaixo da máxima de 52 semanas (24,56) e 3,88% acima da mínima (17,79); volume 0,75x a média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000857,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 887
+   },
+   "latency_s": 6.61
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-09-28",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Qualidade está 3/3: lucro positivo em 7 anos, dividendos em 5 anos e crescimento do LPA de 17,1%. Balanço está 0/2 (liquidez corrente de 0,86 contra mínimo de 1,75; dívida de longo prazo acima do limite de capital de giro), e preço também está 0/2 (P/L de 26,75 contra limite de 19,23 com Selic de 6,50%; P/VP de 5,97). A regra exige P/L aprovado para compra, então o sinal não pode ser compra; a venda também não se aplica, pois a qualidade tem 3 aprovações e o histórico de lucros passa. O ponto de atenção é que o lucro líquido caiu 41,6% no último exercício, mas o caixa operacional (17.874 R$ milhões) e o fluxo de caixa livre (14.670 R$ milhões) são sólidos e a empresa tem caixa líquido, o que sustenta a qualidade do negócio apesar do preço alto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.groups.quality",
+      "date": "2018-03-01",
+      "content": "Qualidade 3/3: lucro positivo em 7/7 anos, dividendos em 5/5 anos e crescimento do LPA de 17,14% (LPA 2011-2012 de 0,04 para 2016-2017 de 0,64). Pontos fortes para o critério de qualidade."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-09-28",
+      "content": "P/L sobre média de 3 anos do LPA = 26,75 contra limite de 19,23 (1,25 / Selic de 6,5%). Reprovado; Selic está no percentil 5% de 10 anos, o que torna o limite apertado."
+     },
+     {
+      "source": "get_graham_checklist.groups.balance",
+      "date": "2017-12-31",
+      "content": "Balanço 0/2: liquidez corrente de 0,8616 (mínimo 1,75) e dívida LP de 1.231,9 R$ milhões acima do limite pelo capital de giro (-4.168,9). Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2018-03-01",
+      "content": "Lucro líquido caiu 41,56% no último exercício, com receita crescendo 5,04%; a receita de 3 anos cresce 7,95% ao ano. Queda de lucro é o principal ponto de atenção."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-01",
+      "content": "Fluxo de caixa livre de 14.670,4 R$ milhões, conversão de caixa de 2,44 e dívida líquida negativa (-7.813,4 R$ milhões), indicando forte geração de caixa e balanço líquido de caixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-09-28",
+      "content": "Preço de 18,37 R$ com dividend yield de 12 meses de 2,94% e P/VP de 5,97; o dividendo é atrativo para o objetivo de renda, mas o preço está caro na régua de Graham."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001533,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1547
+   },
+   "latency_s": 9.74
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-09-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0,0 e há apenas 1 notícia relevante, abaixo do mínimo de 2 para leitura de sentimento, então o sinal é hold. Não há notícias de hoje até o corte das 10:00 (relevant_today = 0, net_today nulo). A única notícia é de 27/09, um lançamento regional de cerveja de mandioca em Pernambuco, classificada como neutra e sem impacto financeiro claro. Não há notícia corporativa negativa grave, por isso não há gatilho de venda. Com tão pouca informação, a confiança é baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-09-28",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-09-27",
+      "content": "Ambev lança cerveja de mandioca que custa menos em Pernambuco (sentiment: neutral, relevance: company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000127,
+       "calls": 1,
+       "input_tokens": 910,
+       "output_tokens": 72
+      },
+      "decision": {
+       "usd": 0.000818,
+       "calls": 2,
+       "input_tokens": 5412,
+       "output_tokens": 553
+      },
+      "total": {
+       "usd": 0.000945,
+       "calls": 3,
+       "input_tokens": 6322,
+       "output_tokens": 625
+      }
+     },
+     "news_cutoff": "2018-09-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-09-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Ambev lança cerveja de mandioca que custa menos em Pernambuco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Lançamento regional de produto da Ambev, sem impacto financeiro claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQLVZXSjl4UVl0bHV4T2JQWjZWa25kOXdySkJPRi00WDM2N2dfN3RrVndwRGJxdGNHb0Y3N1FYMjNkeGc1RXY2eG0wemZtSjAwTEtIQ3pJSy1ib2VSRTgwNXdRSEpPbjN6MnpfWWZPSzAydTI1d3lqU2J3WEJ5MVQwY296RFFGUm45YVI0d3k2SGNkajJhazBhamYtTDEwdC02cmNwaUFzVdIBtgFBVV95cUxOUWZBLUlneTAxUmxVcUVEZVU2VlJOQTJ3OFlIbVlYS1JaRkczN3NrTnNNUk9aRWxNQVVzTWMtNnRKeHdkRVhXYXR2X1pNbk0xRVdEYTRxN1ZrbURURDZJRVdVQy0xdTlYTzlpTDAwcXk2R21VaXlGb3F1X09yZG1xSlk4aHhQbmR0T2l1R1lVRXlLcmZKaXJTdTdBTzlxSE1lYTNyMFJSd1pULWhpb0FhNlBVQy12QQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2018-09-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000945,
+    "calls": 3,
+    "input_tokens": 6322,
+    "output_tokens": 625
+   },
+   "latency_s": 13.16
+  }
+ }
+}

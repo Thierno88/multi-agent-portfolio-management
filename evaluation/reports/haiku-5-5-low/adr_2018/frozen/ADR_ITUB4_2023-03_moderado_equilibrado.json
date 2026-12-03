@@ -1,0 +1,197 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço está acima das médias de 20 dias (23,97) e levemente abaixo das de 50 (25,03) e 200 dias (25,76), o que indica tendência de médio prazo ainda fraca. O MACD teve cruzamento altista nos últimos 5 pregões e o histograma voltou a ficar positivo, sinalizando recuperação de momentum de curto prazo. O RSI em 53,7 está neutro, sem sobrecompra nem sobrevenda. A força relativa vs. Ibovespa é positiva em 63 dias (0,042), mas negativa em 21 dias (-0,0088) e 126 dias (-0,0627), e o volume está em linha com a média, então os sinais são mistos e o viés é de manutenção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-03-30",
+      "content": "Fechamento de 24,62 está 2,69% acima da SMA20 (23,97), mas 1,62% abaixo da SMA50 (25,03) e 4,42% abaixo da SMA200 (25,76): recuperação de curto prazo sem reversão confirmada da tendência de médio/longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-03-30",
+      "content": "MACD -0,3497 acima da linha de sinal -0,4668; histograma passou de -0,0767 (5 pregões atrás) para 0,1171, com cruzamento altista recente, ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-03-30",
+      "content": "RSI(14) de 53,7, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-03-30",
+      "content": "Retorno acima do Ibovespa em 63 dias (+4,2%), porém abaixo em 21 dias (-0,88%) e 126 dias (-6,27%)."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-03-30",
+      "content": "Volume de 38,19 milhões, 3,46% acima da média de 20 dias; preço 21,3% abaixo da máxima de 52 semanas (31,29) e 13,8% acima da mínima (21,64)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 902
+   },
+   "latency_s": 5.42
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham não se aplica a ITUB4, pois é uma empresa financeira: todos os 8 critérios aparecem como não aplicáveis, e os grupos qualidade, balanço e preço ficam sem pontuação. A análise se apoia no P/L sobre o lucro médio de 3 anos (9,64), ligeiramente acima do limite de 9,1 imposto pela Selic, que está no percentil 87 da sua faixa de 10 anos, o que torna o limite mais exigente. O lucro por ação cresceu de 1,93 (2020) para 3,03 (2022), e o dividend yield de 12m de 5,12% é atraente para o objetivo de renda. Como o preço está levemente acima do limite e o rubric não se aplica diretamente, a posição mais prudente é manter, com confiança limitada a 0,5 por se tratar de instituição financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-03-31",
+      "content": "Todos os 8 critérios não aplicáveis (empresa financeira); grupos qualidade, balanço e preço sem avaliação."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-03-31",
+      "content": "Selic 13,75% no percentil 87 da faixa de 10 anos; limite de P/L 9,1 e limite P/L x P/VP 18,2, mais rigorosos pelo juro alto."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-03-31",
+      "content": "P/L sobre lucro médio de 3 anos de 9,64 (preço de decisão 24,74), levemente acima do limite de 9,1."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA 2020 de 1,93, 2021 de 2,74 e 2022 de 3,03: tendência de crescimento consistente (balanço publicado em 07/02/2023)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-03-31",
+      "content": "Dividend yield de 12 meses de 5,12%, favorável ao objetivo de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001327,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1231
+   },
+   "latency_s": 8.71
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 1.0, mas ele se apoia em apenas uma notícia relevante, de hoje, sobre a empresa. Pelo critério de relevância mínima (menos de 2 notícias relevantes), a recomendação é hold com confiança baixa. A única notícia é uma análise comparativa do InfoMoney, com viés positivo, publicada às 04:00 de hoje; não há notícias dos dias anteriores para comparar nem notícias negativas. Não há sinal de virada de dia, pois net_previous é nulo. A leitura de sentimento é fraca demais para sustentar compra ou venda.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-03-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-03-31T04:00-03:00",
+      "content": "ITUB4 ou BBDC4: Análise das ações mostra banco mais promissor (InfoMoney) - sentiment positive, relevance company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 923,
+       "output_tokens": 81
+      },
+      "decision": {
+       "usd": 0.000798,
+       "calls": 2,
+       "input_tokens": 5424,
+       "output_tokens": 511
+      },
+      "total": {
+       "usd": 0.000931,
+       "calls": 3,
+       "input_tokens": 6347,
+       "output_tokens": 592
+      }
+     },
+     "news_cutoff": "2023-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-03-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "ITUB4 ou BBDC4: Análise das ações mostra banco mais promissor",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Análise que aponta o Itaú (ITUB4) como banco mais promissor entre os dois, com viés positivo para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRmlLOTJodVlIV0lad0MxLUtfNkN0TTlBSGVLQ0VLMjFQRXY3UUhJR3pVaE9EX0ljOWhNTUdVSE5tUnFMNWwxVnRSSjFTdGVLY25Kd2tmbXFidGdpMmtfRC1MY0hvNDNTWGJqeXQtMVFXdnJsNlZLVGR3Wld3d21Fd0RvbHAxQ21IVDZlMWwtWkF6RjR2bDdUUDIxbE1KZ1pr0gGmAUFVX3lxTE5Oa3hCTjRUZzBFUzhHbFVsbHBtRXR5N0VhVXAyeUZvdlhVVFRRbDRJeDVRSUtJdzNFSkhkdElVWmRCWXE2VFExb1lzMkptVXh3U3MwQUx6dzZsMU1yaFVOSTFNVDJkaGxnb0pHZGtQZGttT1Jzam9RVkp3SC1OMGNxSi1DNm5KbFZFMnFUVXZiU05DaEUzMG9Sdy1KenVBd0hwNVdTQ2c?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000931,
+    "calls": 3,
+    "input_tokens": 6347,
+    "output_tokens": 592
+   },
+   "latency_s": 13.93
+  }
+ }
+}

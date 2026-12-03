@@ -1,0 +1,278 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-06-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 51,70 está praticamente sobre a média de 200 dias (distância de 0,02%), acima das médias de 20 e 50 dias, o que indica uma tendência de curto prazo ligeiramente positiva. O MACD (0,725) permanece acima da linha de sinal (0,6208), mas o histograma caiu de 0,341 para 0,1042 em cinco pregões, sinalizando perda de força do momentum. O RSI de 57,0 está em zona neutra-positiva, sem sobrecompra. A força relativa contra o Ibovespa é negativa em 63 dias (-5,36%) e 126 dias (-14,19%), e o volume do dia ficou 21,8% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-06-27",
+      "content": "Preço 51,70 com distância de +0,02% sobre SMA 200 (51,69) e +2,24% sobre SMA 20 (50,57) e +3,62% sobre SMA 50 (49,89): tendência de curto prazo positiva, mas preço colado na média de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-06-27",
+      "content": "MACD 0,725 acima da linha de sinal 0,6208 (histograma 0,1042), porém histograma caiu de 0,341 há 5 pregões: momentum perdendo força."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-06-27",
+      "content": "RSI(14) em 57,0: zona neutra-positiva, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-06-27",
+      "content": "Retorno relativo ao Ibovespa de -1,61% em 21 dias, -5,36% em 63 dias e -14,19% em 126 dias: desempenho persistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-06-27",
+      "content": "Preço 51,70 a -17,17% da máxima de 52 semanas (62,42); volume 21,8% abaixo da média de 20 dias; volatilidade anualizada 21d de 29,98%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 928
+   },
+   "latency_s": 5.66
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-06-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: o grupo de preço está forte (2/2, com P/L de 14,3 abaixo do limite de 19,2 pela Selic de 6,5%, e P/VP de 1,55), e a qualidade tem 2/3 aprovações, mas o grupo de balanço está em 0/2 (capital de giro de 1,67 abaixo de 1,75 e dívida de longo prazo de 56.039 acima do limite de 24.926). Como o balanço não tem nenhum critério aprovado e a estabilidade de lucros falhou (prejuízo em 2015, 6/7 anos com lucro), a condição de venda é atendida. Não houve desvio da regra: os lucros mais recentes cresceram fortemente (lucro líquido +45,6% e LPA de 4,95 em 2018), então não há colapso que justifique sobrepor o checklist. Os dados fundamentais são mistos: geração de caixa livre de 33.952 e dividend yield de 2,84% são positivos, mas a alavancagem (dívida líquida/EBITDA de 0,68) e o balanço reprovado pesam contra a compra neste momento.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.balance",
+      "date": "2019-03-27",
+      "content": "Balanço 0/2: current_ratio 1,6684 (mínimo 1,75) e dívida de longo prazo 56.039,4 vs limite de 24.926,4 (R$ milhões) — ambos reprovados no exercício 2018."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-03-27",
+      "content": "Reprovado: 6 de 7 exercícios com lucro, com prejuízo em 2015, portanto não atende a exigência de lucro positivo em todos os 7 anos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-06-28",
+      "content": "Aprovado: P/L sobre média de 3 anos de 14,30 vs limite de 19,23 (1,25/Selic com Selic de 6,50%, no percentil 13 da faixa de 10 anos, o que torna o limite relativamente folgado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2019-03-27",
+      "content": "Aprovado: crescimento do LPA de 3,32 (média 2012-2013 de 0,96 para média 2017-2018 de 4,17), bem acima do mínimo de 20%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-03-27",
+      "content": "Fluxo de caixa livre de R$ 33.952 milhões, conversão de caixa de 1,87 e margem EBIT de 32,1%, indicando forte geração de caixa no exercício 2018."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-06-28",
+      "content": "Dividend yield 12 meses de 2,84% e P/VP de 1,55 no preço de decisão de R$ 52,07, com ROE de 15,95%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001536,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1554
+   },
+   "latency_s": 9.85
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-06-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,25, exatamente no limiar de venda, mas essa leitura vem apenas de notícias de dias anteriores (net_previous -0,25) e não há nenhuma notícia relevante hoje (relevant_today = 0, net_today nulo). Como a regra de venda exige net <= -0,25 e o sinal é borderline, sem notícia negativa de empresa hoje, a leitura é de hold. As três notícias relevantes são da empresa: acordos de indenização concluídos (positivo), anúncio de R$ 1,8 bi para Brumadinho (negativo) e a revelação de detonação planejada no dia da tragédia (negativo). Como a notícia negativa mais recente tem 2 dias e não há atualização hoje, não há turn of the day a considerar; o viés negativo do fluxo é moderado e pode já estar precificado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-06-28",
+      "content": "net_weighted = -0.25; net_today = null; net_previous = -0.25; relevant_news = 3; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-06-26",
+      "content": "Vale anuncia R$ 1,8 bi até 2023 para Brumadinho (negative, company, weight 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-06-26",
+      "content": "Vale concluiu 49 acordos individuais de indenização em Brumadinho (positive, company, weight 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2019-06-25",
+      "content": "Vale executou detonação planejada no dia da tragédia de Brumadinho (negative, company, weight 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000354,
+       "calls": 1,
+       "input_tokens": 1237,
+       "output_tokens": 460
+      },
+      "decision": {
+       "usd": 0.000943,
+       "calls": 2,
+       "input_tokens": 5760,
+       "output_tokens": 735
+      },
+      "total": {
+       "usd": 0.001297,
+       "calls": 3,
+       "input_tokens": 6997,
+       "output_tokens": 1195
+      }
+     },
+     "news_cutoff": "2019-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": -0.25,
+      "net_today": null,
+      "net_previous": -0.25,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-06-27T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bitcoin dispara de novo; será que vale a pena comprar agora ou é arriscado?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' sobre Bitcoin, sem relação com a mineradora Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNVhpVGtyWC10N0JMclltMzIyZ3kzd0MwSjdqT1dMeDgzSHZJUjFyWms5clhRZE4xS3NsUU5YU0NKeDNPV0FLT2hpR3RMTVBhVWZVMEkxb3lQUWNKSzVIWS1jRWZQQ3lnQnJoRjZpeXRyX3doeWNyZ3ptbktraUdpR0NUXzc2NDNaYUZGcG5XLWxWcG05OE1KLUxTLVAzVEJKX2ZRYkctN0IzMkxjRndubk9vNk9kOWllYUJnTWNXamtSQnZUU3pvVjBCOE4zQWRQRTRN?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-06-26T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale concluiu 49 acordos individuais de indenização em Brumadinho",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Conclusão de acordos de indenização em Brumadinho reduz incertezas sobre passivos da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTno0NEpvWlgyY0ttWFE0a0dvZ3dvWEJQYll0T3pqb1RTUEpRdDNUVENpOUw0OTlSU01LSlFmQWcyd0JteUpuejZqdVAwNU1vZU9aS2tDcEoyV0xMWERqN29mTmVZTjNlQ203UF9Ib2VWMTVoaWMwdGhsQl9WeXVLN2c2OExGaGFrN2E5TFRXa0FnaUdRVlk0Z0ZrNUxrcEJaTzdNNjZ2djNSakM2VlJnbk1lQ3RsRktoVmhOSw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-06-26T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Quantidade de cocaína flagrada com militar brasileiro vale R$ 5,8 milhões na Espanha",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Palavra 'vale' como verbo, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZWJYX3V5SDNhRXZ3SHk4ajIxeF9xdUpNZUNyT3ZxeGVBaHJiNXVuM3VLdUdsbkdJMmQ1WHFyOEpQVDdPU2tEMGVZSml6NTd0V2NjTngxZ01ZZHVmYVl1clh2dmJSU3VqWjFXMGRMVWtIem1SR0VjX3ltSXVTM0RoaUc2ekhGT3NLY0RfV19BUEdMOTNaVmlxZTBFVmFtaTNBc3p0d3lROUVrM0UxZWVmbVozRjlDSHp2TzlOeTNDUnjSAc8BQVVfeXFMTV9PTEJqZlEtbnhtWHVoX0dLcGpHa2lFaEcwaTBKd2ZmN1NEZWJWZ0tJaWJhSkZmSjgzajBtdGJxYndldjNFYVpHbEdFTlNEcHdmWEREV1NWelNZSmtYb28yX0lWT2pfMzhYNTRYNDQtaHlxeGIwQnpCUWgySHlyT0FveHg5eGtYRWpqOURFdnBSd0NPYXZPbmtvUFF1VWNkdHBObnlZclNxaEwxMXFnR0RKUm9LSEx1ZF9KVVFURlNkeUJFdU52ZnRGaVgtMkRB?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-06-26T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Vale anuncia R$ 1,8 bi até 2023 para Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Anúncio de R$ 1,8 bi em gastos para Brumadinho representa custo adicional relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaWZPMWR4UEdwaTFlaUVZdkVfVmZHTXk3MHNWQ3lfODZRWjNUTHhaa1RwZEYxcE1HemZjdVRPUk9Xajl2Uk1DM21La0d6aDRxd0VqdFJacllnTmViVXFETEFKeXV6UkRCWlZkWE5qbmpSY25uY1U4QmRzelh3SjJZa0U4RjJ5czFyM1c1cG53?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-06-26T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Com atores, filme da Turma da Mônica vale para ver HQ em carne e osso",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso do verbo 'valer' em crítica de filme, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNWWY0Y2FfR1dYeDJKcTNTWXJuREpPNHJsaUJ6bXZGa0dxeFh0eDhpd19fdlNkM2Y5NW54ZnkwTnA0NHFadUNZVkdWeWZPT1d3WkFUZVYtUWpKV1JnTmZrLUo0ZFFGQ2ZpcTE3dDhnUFNzWlYxOFNkS2pOUTBaRXVrTmxCMm1UYmhfOTlRMV9oQjlzeGM3YlE4cFlRRXlSbXNkaExLTnYzMkFETndGZjhYRExXMlhUdm1GOUZVV3luTdIBxAFBVV95cUxNeTQ4b0w5aExFSnBGWE82S3BqREJYRHdaUXFkWTh6aDhmS0VIX1Y3dWZsRkFPMUI0azM1OHJBZlRHXzNrck1jUmlxRlNkMmt5MWxUdVBlUFJ4RDdUZFBBYWdmcGpZWl9RcDlNb2RVUU5FTWVVX2tqNVg0eUZObkpLbDBaOVJyS0tHb0l2VnBlUUVNcm1acUJxNzlJRHdhSkRHNXJnMGhJekFzUjVVVFhadHh3MWFQVUZTSERURWZsaEJXZ3BI?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-06-25T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale executou detonação planejada no dia da tragédia de Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Revelação de detonação planejada no dia da tragédia pode gerar riscos legais e reputacionais para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZWVxZTlpOGY2SG9ZZloxdWVDVjQ3d1BNaWdUTFNjaGNhaWFHMl9KX18wZ1F0YWdfbmtVeE10aTRmcTh6NjBNVkdlMFJzU3ZkaDZJQThsYjZJeUdkUVViRC1kYjRLdDBCMlU4dW04aEgxQ3lYT2RwalFsbG1SSGhVUVA4cUp5OXF3cG8tTUpkb2Nfdmt6bnlBLVBTd3JzR3hUMjRJbTVqNTVaZVk3R1RfaEpHZDFtWGRlM3FUTzB3?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2019-06-25T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Por que vale a pena comer na Casa do Porco, restaurante que entrou para a lista dos 50 melhores do mundo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' sobre restaurante, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOTkQzZldjOEI3SHJSTENXUUpwa1loYV9xWndveVI3dHl1MUhEQUNnTU90dWRGQjdMdnpLbW9qTklaX1FSOHM2VjhGTndfeGh6RU5ubktSb0JIZzJGbnRXbnBUT0Rsc0ZGY1hXVjJMT0NuWlhGOHZDdWpuX0lFYTk3blpwdTFUMVZYWm1kUGlKa1RyeHE2dEFrV2FSajhvNVUxeUx6RUxkemdEM0dzcC13VDJGUnFNUVhhekszSFZkcHMyQkIxdGhDWHVCMzRBLThaU3BRNTFSU0M5MU1uZkHSAewBQVVfeXFMUFYxckNJZXBYNXdQX3I0YVI0aXB4bW0tb1BQUlZrMkRDOTlBVU82aDNSYklnaVpJRnp1TXhZNzlIT2lKQ1ctdkc3dFpHcm4zQVNHQWV3SE16Z2V4cDlDeVI4eWxXWDF4LTQ2dGVjaHREQkNoUkpJVTBmUjRwd09vVVJjYnBaLW9PdkxoZElrYnFzUnFVQkt1a1E0RWJVbHpVb3BEQ09XWHdtYUVrQ25icTQ5V2h3akZwdWRjQmQtYU4ydjI1c29tODhucVBaVGZYREpkUTkzdjdod1BZTkJvWUpmWUlwSWlpdXUyN20?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001297,
+    "calls": 3,
+    "input_tokens": 6997,
+    "output_tokens": 1195
+   },
+   "latency_s": 15.42
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 19,33) está abaixo das médias de 20 e 50 dias (-4,01% e -2,23%), indicando perda de momentum de curto prazo, mas ainda acima da SMA de 200 dias (+1,01%), o que preserva a tendência de longo prazo. O RSI em 43,75 é neutro-fraco e o MACD segue abaixo da linha de sinal com histograma negativo e ampliando, sinal de enfraquecimento. A força relativa frente ao Ibovespa é negativa nos últimos 21 dias (-7,14%) e neutra em 63 e 126 dias, e o volume recente está 41% abaixo da média de 20 dias. Sinais conflitantes sustentam uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-10-28",
+      "content": "Fechamento 19,33 está 4,01% abaixo da SMA20 (20,14) e 2,23% abaixo da SMA50 (19,77), mas 1,01% acima da SMA200 (19,14)."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-10-28",
+      "content": "RSI(14) em 43,75, zona neutra com viés levemente vendedor."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-10-28",
+      "content": "MACD -0,1111 abaixo da linha de sinal 0,044; histograma em -0,155 contra -0,0323 há 5 sessões, indicando aceleração da pressão vendedora."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-10-28",
+      "content": "Retorno 21d de -7,14% abaixo do Ibovespa; 63d -0,12% e 126d +0,16%, ou seja, desempenho relativo neutro no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-10-28",
+      "content": "Volume de 23,4 milhões contra média de 20 dias de 39,7 milhões (-41%), com preço 10,67% abaixo da máxima de 52 semanas (21,64)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000845,
+    "calls": 2,
+    "input_tokens": 4144,
+    "output_tokens": 861
+   },
+   "latency_s": 5.42
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o Graham checklist não é aplicável por se tratar de empresa financeira (8 critérios not_applicable; scores de qualidade, balanço e preço sem avaliação). A análise se baseia apenas em valuation por LPA e dividendos. O P/L sobre o LPA médio de 3 anos está em 9,56, acima do limite de 9,1 imposto pela Selic de 13,75% (87º percentil dos últimos 10 anos, o que torna o limite mais exigente), portanto a ação não passa no critério de preço por essa métrica. O LPA se recuperou em 2021 (2,27 contra 1,55 em 2020), mas ainda não superou o pico de 2019 (2,06 ficou abaixo de 2,27, que é o maior valor recente), e o dividend yield de 3,36% fica muito abaixo da Selic, o que enfraquece o apelo de renda. Sem sinal claro de compra, mantenho posição neutra; a confiança é baixa por ser empresa financeira e pelo dado mais recente ter 265 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-10-31",
+      "content": "Selic em 0,1375 (13,75%), percentil 0,87 da faixa de 10 anos (mín 0,02, máx 0,1425); pe_limit 9,1 e pe_times_pb_limit 18,2. Juros altos tornam o limite de P/L mais restrito."
+     },
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2022-10-31",
+      "content": "Todos os 8 critérios são not_applicable por ser empresa financeira; grupos qualidade, balanço e preço sem nenhum critério avaliável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-10-31",
+      "content": "P/L sobre LPA médio de 3 anos de 9,56 com preço de decisão de 18,75, levemente acima do limite de 9,1 da Selic; earnings yield de 0,1046."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA 2019: 2,06; 2020: 1,55; 2021: 2,27. Recuperação em 2021 após queda em 2020, com 2021 acima de 2019."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-10-31",
+      "content": "Dividend yield 12 meses de 0,0336 (3,36%), abaixo da Selic de 13,75%, com retorno em dividendos modesto."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-08",
+      "content": "Demonstração do exercício de 2021 publicada em 2022-02-08, 265 dias antes da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001467,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1514
+   },
+   "latency_s": 9.34
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-10-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000148,
+       "calls": 1,
+       "input_tokens": 909,
+       "output_tokens": 115
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000148,
+       "calls": 1,
+       "input_tokens": 909,
+       "output_tokens": 115
+      }
+     },
+     "news_cutoff": "2022-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "No Wealth do Bradesco, o legado social do cliente também é primordial",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Manchete trata de um tema de gestão de patrimônio e legado social, sem efeito claro no preço da ação; a menção ao Bradesco é apenas de contexto, sem fato relevante sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNGtsekVvc1o5N3FaY2syOC01M2hYMkJFTTd2OFpQUzdSZno1a2ZKRzRubGthcDAxeTU4M2lySmtKZU9yLWFUV0hjYml2elAwRTNfRFhXNXVXNmQxd0dyOVlaWmcyWWFGejRHTFg4a19oVEZCWnl6VVFjVHd1UHRVU2dVd2Vjb0tRTV9UcUVSam1uWlRxZ2xGVzk2bjdtMmVLdkx0NQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000148,
+    "calls": 1,
+    "input_tokens": 909,
+    "output_tokens": 115
+   },
+   "latency_s": 11.09
+  }
+ }
+}

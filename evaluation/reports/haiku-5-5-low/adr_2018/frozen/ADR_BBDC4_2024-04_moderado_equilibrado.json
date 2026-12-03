@@ -1,0 +1,218 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (14,06) está praticamente sobre as médias de 20 e 50 dias (14,09 e 14,03), o que indica equilíbrio de curto prazo, mas abaixo da SMA 200 (15,09), mantendo a tendência de médio/longo prazo fraca. O RSI em 51,37 é neutro e o MACD segue abaixo da linha de sinal, com histograma negativo (-0,0111) embora menos negativo que há 5 pregões (-0,0907), sugerindo perda de força vendedora sem confirmação de reversão. A força relativa contra o Ibovespa é negativa em 63 e 126 dias (-8,15% e -12,79%), e o volume atual está 13,86% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-04-29",
+      "content": "Fechamento 14,06 praticamente igual à SMA 20 (14,09) e SMA 50 (14,03); 6,81% abaixo da SMA 200 (15,09), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI(14) em 51,37, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD -0,1213 abaixo da linha de sinal -0,1103; histograma -0,0111 ante -0,0907 de 5 pregões atrás, com enfraquecimento da pressão vendedora, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Desempenho relativo ao Ibovespa de -8,15% em 63 dias e -12,79% em 126 dias, indicando underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-04-29",
+      "content": "Volume de 25.762.000 é 13,86% abaixo da média de 20 dias (29.906.480); preço 20,74% abaixo da máxima de 52 semanas (17,74)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 892
+   },
+   "latency_s": 6.75
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. BBDC4 é um banco, então o checklist de Graham ficou não aplicável (0 critérios avaliáveis) e as regras de decisão não podem ser aplicadas diretamente; a análise se apoia apenas em valuation por LPA e dividendos. O preço é barato pelo LPA médio de 3 anos (P/L 7,37) e o dividend yield de 12 meses é de 0,0788, o que atrai para o objetivo de renda. Porém, o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda recente que compromete a tendência de lucros e não permite concluir por compra. Sem um sinal de recuperação de lucros, a recomendação é manter, com confiança baixa por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-04-30",
+      "content": "is_financial = true; setor Bancos. Todos os 8 critérios ficaram como not_applicable, então o checklist não avalia o banco e não há contagem de grupos de qualidade, balanço ou preço."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-04-30",
+      "content": "P/L sobre LPA médio de 3 anos = 7,37 (earnings yield de 0,1358) ao preço de decisão de 14,10 BRL; indica preço baixo em relação ao lucro médio recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-04-30",
+      "content": "Dividend yield dos últimos 12 meses = 0,0788, atrativo para o componente de renda do objetivo balanceado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2021 = 2,27; 2022 = 2,06; 2023 = 1,41. Queda de cerca de 38% em dois anos, a tendência de lucros é de deterioração."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-04-30",
+      "content": "Selic em 0,1075, percentil 0,49 da faixa de 10 anos (mínimo 0,02, máximo 0,1425); juros em nível médio, sem o efeito de juros extremos sobre o limite de P/L."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001348,
+    "calls": 2,
+    "input_tokens": 7166,
+    "output_tokens": 1262
+   },
+   "latency_s": 11.92
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted de BBDC4 é 0.0, e há apenas 1 notícia relevante nos últimos dias, abaixo do mínimo de 2 pela regra. Hoje não há notícia relevante da empresa (a única notícia de hoje foi classificada como irrelevante), portanto não há turn of the day: net_today é nulo e net_previous é 0.0. A única notícia relevante é de 28/04, neutra, sobre a reestruturação da dívida da Casas Bahia com BB e Bradesco, sem impacto claro nos resultados do banco. Sem notícia negativa séria da empresa, o sinal é hold com confiança baixa por pouca informação.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-04-28",
+      "content": "BREAKING: Casas Bahia reestrutura sua dívida em acordo com BB e Bradesco: neutral, company, peso 0.3 (2 dias atrás)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "relevant_news = 1; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_today = null; net_previous = 0.0; shift_today_vs_previous = null"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000184,
+       "calls": 1,
+       "input_tokens": 984,
+       "output_tokens": 172
+      },
+      "decision": {
+       "usd": 0.000902,
+       "calls": 2,
+       "input_tokens": 5444,
+       "output_tokens": 715
+      },
+      "total": {
+       "usd": 0.001086,
+       "calls": 3,
+       "input_tokens": 6428,
+       "output_tokens": 887
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-04-30T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "CEO do C6 Bank: Itaú, Bradesco e Santander são nossos principais concorrentes",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Bradesco é citado apenas como concorrente em declaração do CEO do C6 Bank, sem efeito direto sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWpfTVExSXRtY3JDNjNEUThxT0pOV2FIUW9JOFRKenpHd3FDUGJINDFQcG1reTN3R29GSk1UbzdqVzhpajZLcVV4aGM5N0FtbTQ5anhzeGdUSjBHblgzZ1FTMERkRV9KbHpWbnFMc0EzZE1TbUJXcm1ySmhmWFBuektYUVdQa001WVlLM0NoZEZoMlFlaU1BWkFlRloyXzVJeW40cEMwTUgwLXZVQ3ZBSjEwcS1ETGVPWHBV0gHPAUFVX3lxTE1nQkZPb1lTZ2NRTkRyeU9sVGp0ZE00QkpqQjF5RmcydzI2NmN4OUNnUGNrZUdQTHZqMDJWQ1JaLUJyYXBCWWpHZWZIVV9oSkpnLUNmYkV5bDNVaGF2VGc2cnRHeHdpblFSdjlUbjhKMDVhbml1VGl6cUk0aGxzNGQ2U0VSdk1UNFJCSnRvVEQ4NFlobFp3eGxudnNwd0ZUZWx6OExGZlhTZlRpcm94NUhTc0R4eTE1U2hDU1ZReFpqanVjZ0FsRmJXbWJWUzhrbw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-04-28T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "BREAKING: Casas Bahia reestrutura sua dívida em acordo com BB e Bradesco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Bradesco participa de acordo de reestruturação de dívida da Casas Bahia, notícia envolvendo o banco mas sem impacto claro nos resultados.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSDRZN1Rla1loMzROaE1FVldIazhWZUpDWVl0VGQ0dlNMdTBaWWNydk9vaVpoSjRKVnJzZ0pyTVVjZFJuNnNVRXZYSlB5ajJXdEVqZkVtTVNjaVdQcTJXdzlnbHRyelBKX3lkeHVURXpFYjRiS1dzbFRjRXo3SGpGSF91QWlOa2Y4WG5BUFpTelg0by1ycWtFV2RiZzVjZw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001086,
+    "calls": 3,
+    "input_tokens": 6428,
+    "output_tokens": 887
+   },
+   "latency_s": 14.51
+  }
+ }
+}

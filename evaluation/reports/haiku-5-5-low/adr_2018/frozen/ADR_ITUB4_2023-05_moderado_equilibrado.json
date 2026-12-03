@@ -1,0 +1,208 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (26,54) está praticamente em cima da SMA 20 (26,60) e levemente acima da SMA 50 (25,48) e da SMA 200 (26,25), o que indica tendência de alta de médio prazo, mas sem força clara no curto prazo. O MACD (0,3467) segue abaixo da linha de sinal (0,4127) com histograma negativo e ampliando-se (-0,0661 contra -0,0367 cinco pregões atrás), sinal de perda de momentum. O RSI de 52,32 está neutro, sem sobrecompra ou sobrevenda. A força relativa vs. Ibovespa é negativa em 21 dias (-0,0195) e positiva em 63 dias (0,0166), e o preço está 15,18% abaixo da máxima de 52 semanas, o que reforça um cenário misto e pede posição neutra.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-05-30",
+      "content": "Fechamento de 26,54 praticamente em linha com a SMA 20 (26,60, distância -0,21%), 4,15% acima da SMA 50 e 1,09% acima da SMA 200: tendência de médio prazo positiva, sem rompimento de curtíssimo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "MACD 0,3467 abaixo da linha de sinal 0,4127; histograma -0,0661, mais negativo que os -0,0367 de 5 pregões atrás, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI(14) em 52,32, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Retorno relativo de -1,95% em 21 dias e +1,66% em 63 dias frente ao Ibovespa: desempenho recente abaixo do índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-05-30",
+      "content": "Preço 15,18% abaixo da máxima de 52 semanas (31,29) e 22,64% acima da mínima (21,64); volume do dia 37% da média de 20 pregões, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000875,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 924
+   },
+   "latency_s": 6.87
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. ITUB4 é empresa financeira, então o checklist de Graham ficou não aplicável em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), e a decisão se apoia só em valuation por EPS, dividendos e tendência de lucro. O lucro por ação cresceu de 1,93 (2020) para 2,74 (2021) e 3,03 (2022), e o P/L sobre a média de 3 anos é 10,32, acima do limite de 9,1 que o Selic a 13,75% (percentil 87 em 10 anos) impõe. O dividend yield de 4,78% é positivo, mas fica bem abaixo do Selic, o que pesa contra a atratividade para quem busca renda. Crescimento e dividendos existem, porém o preço não parece barato nesse contexto de juros altos, então mantenho hold. A confiança é baixa por se tratar de financeira e pela ausência de P/VP avaliável.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-05-31",
+      "content": "Oito critérios marcados como não aplicáveis por ser empresa financeira; grupos qualidade, balanço e preço sem critérios avaliáveis (0 de 3, 0 de 2, 0 de 2)."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-05-31",
+      "content": "Selic 13,75%, percentil 87 da faixa de 10 anos; limite de P/L 9,1 e limite de P/L x P/VP 18,2, ou seja, critério de preço apertado pelos juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-07",
+      "content": "P/L sobre média de 3 anos do LPA de 10,32 (rendimento de lucros 9,69%) no preço de decisão de 26,49, acima do limite de P/L de 9,1 imposto pelo Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA: 1,93 (2020), 2,74 (2021), 3,03 (2022); tendência de alta consistente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-05-31",
+      "content": "Dividend yield de 12 meses de 4,78%, abaixo da taxa Selic de 13,75%."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-07",
+      "content": "Último balanço anual (exercício 2022-12-31) publicado há 113 dias, dentro da janela considerada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001407,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1390
+   },
+   "latency_s": 9.75
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-05-31",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 977,
+       "output_tokens": 155
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 977,
+       "output_tokens": 155
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Itaú manda comprar Nvidia – e lamenta não ter entrado antes",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Itaú aparece como emissor de recomendação sobre a Nvidia, sem tratar de notícia relevante para o banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOblo1VnJTQ0xtV1VvdDN5Q2xtWG1Hdzh2VWs3UFJMd1k1NVlZVGJCRG5handJczBlSXlnQjZ3cE5YOE1zSW9Bb21GOW9qNmRLQ1JSZ0lwbFFjdmVQWkNGbzA2MFM1bUt4TEhDbmFOSWhwRVRIVVJmRkl0NlZCV3UxckJRYVVZY2FlTDM4?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-05-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Itaú BBA: Localiza é melhor \"veículo\" para trafegar rota dos juros baixos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A recomendação do Itaú BBA é sobre a Localiza, não sobre o Itaú Unibanco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPR0d3S2tZeFRzUnRkeTJCeU1PZWswU2ZMa1c4TF9QSHJydGRYbDhxOVNEWF9NVlpRLWlOak4tbHFFdHZmLXV6R3B1RkcyTVFfOEdVMzMxSmVEN3Y5ZFp5SjRZcFNpTG5WU3JBcE9YSjlzREpObmRWXzVqTWVWZWgxTWVOUTQ5Tm42cTNRNDNKblU4WnF1b202Ui1fRzdIUi1EcmJFMDJR?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000175,
+    "calls": 1,
+    "input_tokens": 977,
+    "output_tokens": 155
+   },
+   "latency_s": 10.49
+  }
+ }
+}

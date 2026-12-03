@@ -1,0 +1,197 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço está abaixo das médias móveis de 20, 50 e 200 dias, com tendência de curto e médio prazo enfraquecida. O RSI em 32,84 está próximo da zona de sobrevenda, mas sem sinal de reversão. O MACD segue negativo, com histograma ainda abaixo de zero, embora a diferença tenha diminuído nos últimos dias, o que sugere desaceleração da queda. A ação também underperformou o Ibovespa em 21, 63 e 126 dias, e o volume recente está em linha com a média. No conjunto, o quadro técnico é predominantemente negativo para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-01-30",
+      "content": "Fechamento de 15,27 está 3,76% abaixo da SMA20 (15,87), 6,02% abaixo da SMA50 (16,25) e 1,7% abaixo da SMA200 (15,53), indicando tendência de curto, médio e longo prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) em 32,84, perto da faixa de sobrevenda (30), mas ainda sem sinal de reversão confirmado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD -0,2975 abaixo da linha de sinal -0,2374; histograma em -0,0601, ante -0,1339 cinco pregões atrás, mostrando desaceleração da queda, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Retorno relativo ao Ibovespa de -5,59% em 21 dias, -5,69% em 63 dias e -12,67% em 126 dias, indicando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-01-30",
+      "content": "Volume de 35.419.800 está 5,17% acima da média de 20 pregões (33.679.325), sem sinal de volume anormal; preço 13,92% abaixo da máxima de 52 semanas (17,74)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000852,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 877
+   },
+   "latency_s": 5.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-01-31",
+    "signal": "buy",
+    "confidence": 0.35,
+    "rationale": "BBDC4 é um banco, então o checklist de Graham fica não aplicável (0 critérios avaliáveis) e a análise se baseia apenas em valuation por lucro, dividendos e tendência de lucros, com confiança limitada a 0,40 por se tratar de empresa financeira. Para o perfil moderado e objetivo equilibrado, o P/L sobre lucro médio de 3 anos de 7,77 fica abaixo do limite de P/L de 10,6 que a Selic atual (11,75%, percentil 62 em 10 anos) permite, e o dividend yield de 12 meses de 7,29% reforça a parte de renda. O ponto de atenção é que o lucro por ação caiu de 2,27 em 2021 para 2,06 em 2022, e o último balanço publicado tem 356 dias, sem dados de 2023 disponíveis, o que reduz a confiança. Sinal de compra com convicção baixa, condicionado à atualização dos resultados de 2023.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-01-31",
+      "content": "is_financial = true; todos os 8 critérios com status not_applicable (empresa financeira), score 'nenhum critério avaliável'. Avaliação feita apenas por valuation, dividendos e tendência de lucros."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-01-31",
+      "content": "Selic 11,75%, percentil 62 na faixa de 10 anos (mín. 2%, máx. 14,25%); pe_limit = 10,6 e pe_times_pb_limit = 21,3, limites um pouco mais exigentes que a média por juros ainda altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-01-31",
+      "content": "P/L sobre lucro médio de 3 anos = 7,77 (earnings yield 12,86%) com preço de decisão de R$ 15,25, abaixo do limite de P/L de 10,6."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-01-31",
+      "content": "Dividend yield de 12 meses = 7,29%, indicando forte remuneração ao acionista para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 2020 = 1,55; 2021 = 2,27; 2022 = 2,06. Lucro cresceu em 2021 e recuou cerca de 9% em 2022, sinal de tendência de lucros ainda misturada."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-09",
+      "content": "Último balanço publicado: exercício 2022-12-31, publicado em 2023-02-09, há 356 dias da data de análise; dados de 2023 não estão disponíveis na análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001556,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1692
+   },
+   "latency_s": 11.71
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-01-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000132,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 82
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000132,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 82
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-28T05:00-03:00",
+       "source": "Estadão",
+       "title": "Bradesco (BBDC4) e mais quatro empresas pagam proventos nesta semana",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Bradesco aparece apenas em uma lista de empresas que pagam proventos na semana, sem foco na companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPS3FCd2VMQzV1REowdFROTGIwTUlYVmp0SFJFSnBIa0ZVNy1KTTJ0RUs1ZmwwYjVKQ01sZ3dYZGFvRTg2X2l5dllnZFY2cUtRRVFvOUhZcDVUSzJ4dWpXRU9Zc09WbFlWRVFqS0Nwb0d3T00wVWltN1E3TkVkSW5FX2thM1M5WXNNTE5PbGJkc3pTY2pLdVpOei16SjNkOVU1WC1LaUgybS1LT1hITTBtUGZxbzdwUDBDczJtR0lWTdIBxAFBVV95cUxPcURua28xM095YTZhbFVQVFh4SVRNWldsQXE4UWRtRzU2UUFnQ0lZb2pITGZmRHhRYWREYXhYVmlTdUxURlRhQ0hELXNIa0hSMmVTVDNiSWNXQngteUJ1eHBNMEtZMTBZd2ZCak95X2MwdU9HQmZqc2JsR3ZJNzg5NUFXanJPZFRmUWp6SXhsS0laWjNoeW9QckhSUmhuZ3RDOFo1ekZUbVoyeVlMdW1MWE9nQkJLQWdFRWVlZTl2UTh4eEZH?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000132,
+    "calls": 1,
+    "input_tokens": 914,
+    "output_tokens": 82
+   },
+   "latency_s": 10.09
+  }
+ }
+}

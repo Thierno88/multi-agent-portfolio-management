@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 32,43) está abaixo da SMA 20 (R$ 33,84) e acima das SMA 50 (R$ 31,05) e SMA 200 (R$ 31,06), o que mantém a tendência de médio e longo prazo positiva, mas com enfraquecimento de curto prazo. O MACD segue abaixo da linha de sinal com histograma negativo, embora em contração frente a 5 dias atrás, e o RSI em 48,19 está neutro. A relative strength vs. Ibovespa é negativa em 21 dias (-11,74%), mas positiva em 63 dias (+8,86%), e a volatilidade de 21 dias (62,85%) está bem acima da de 63 dias (46,98%), indicando sinais mistos e falta de convicção para compra ou venda.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-08-30",
+      "content": "Fechamento de 32,43 está 4,17% abaixo da SMA 20 (33,84), mas 4,45% acima da SMA 50 (31,05) e 4,40% acima da SMA 200 (31,06): tendência de médio/longo prazo preservada, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-08-30",
+      "content": "MACD 0,4348 abaixo da linha de sinal 0,629, histograma -0,1942 (vs. -0,367 cinco pregões antes): momentum negativo, mas com perda de força; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-08-30",
+      "content": "RSI(14) em 48,19: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-08-30",
+      "content": "Retorno relativo vs. Ibovespa de -11,74% em 21 dias e +8,86% em 63 dias: desempenho recente abaixo do índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-08-30",
+      "content": "Volatilidade anualizada de 62,85% em 21 dias contra 46,98% em 63 dias: volatilidade recente elevada, com queda de 5,95% no último pregão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000864,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 902
+   },
+   "latency_s": 5.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-08-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: a balança tem 0/2 aprovações e a estabilidade de lucros falha (prejuízos em 2015, 2016 e 2017), embora o preço passe em 2/2 (P/L de 8.15 contra limite de 9.09 com Selic a 13.75%, percentil 0.87 da década, e P/VP de 1.07). A qualidade tem 0/3: dividendos falharam em 2017 e o crescimento do LPA não se avalia por ter início negativo. O snapshot é forte (ROE 0.3044, FCF de 168992 milhões, dividend yield 12 meses de 0.5197 que reflete o pico de preços de commodities), mas a regra não permite compra e não há colapso recente de lucros que justifique desvio; o lucro de 2021 cresceu 14.0% a/a. Por isso mantenho venda com confiança moderada, já que o balanço ainda pode mudar com o ciclo do petróleo e o laudo tem 189 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-12-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2. Compra exige qualidade com pelo menos 2 aprovações e balanço com pelo menos 1; ambos falham, e a regra de venda por balanço e estabilidade de lucros é acionada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "4/7 anos com lucro positivo; prejuízos em 2015, 2016 e 2017. Critério falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-23",
+      "content": "Liquidez corrente de 1.2471 contra mínimo de 1.75. Falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de R$ 277187 milhões contra limite de R$ 35001 milhões pelo capital de giro. Falha com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-08-31",
+      "content": "P/L sobre média de 3 anos de 8.15 contra limite de 9.09 (Selic 13.75%, percentil 0.87 da década). Passa, mas o limite é apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-23",
+      "content": "P/VP de 1.07, ROE de 0.3044, FCF de R$ 168992 milhões, dividend yield 12 meses de 0.5197 e EPS de 2021 de 8.18 contra 0.54 em 2020. Snapshot forte, mas baseado em um ciclo de preços elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001488,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1448
+   },
+   "latency_s": 9.77
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 0.176, abaixo do limiar de 0.25 para compra, e não há a venda por net (acima de -0.25). Hoje há apenas 1 notícia relevante, neutra (proposta política de recompra da estatal, sem efeito imediato), e net_today é 0.0, contra net_previous de 0.429, com shift_today_vs_previous de -0.429; a virada do dia enfraquece o sinal positivo dos dias anteriores. Não há notícia negativa de empresa hoje, e as três notícias relevantes são de empresa, mas em número pequeno, o que mantém o sinal misto e a recomendação em manutenção.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-08-31",
+      "content": "net_weighted = 0.176; net_today = 0.0; net_previous = 0.429; shift_today_vs_previous = -0.429; relevant_news = 3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-08-31",
+      "content": "Ciro fala em \"recomprar\" Petrobras para alterar políticas de preços da estatal (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-08-30",
+      "content": "Cade aprova venda de refinaria da Petrobras em Manaus (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-08-28",
+      "content": "Bolsonaro fala em rombo na Petrobras e Lula diz que dado não existe (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000221,
+       "calls": 1,
+       "input_tokens": 1010,
+       "output_tokens": 241
+      },
+      "decision": {
+       "usd": 0.000909,
+       "calls": 2,
+       "input_tokens": 5796,
+       "output_tokens": 659
+      },
+      "total": {
+       "usd": 0.001131,
+       "calls": 3,
+       "input_tokens": 6806,
+       "output_tokens": 900
+      }
+     },
+     "news_cutoff": "2022-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.176,
+      "net_today": 0.0,
+      "net_previous": 0.429,
+      "shift_today_vs_previous": -0.429,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Ciro fala em \"recomprar\" Petrobras para alterar políticas de preços da estatal",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fala de um pré-candidato sobre recomprar a estatal para mudar a política de preços; é uma proposta política sem efeito concreto imediato.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcjUtbnpfM2wxT3VZZ3g0TVFzdlpuaFZ0WW1KUkh4RUd0NWZEMHhKNlhIb0hpb1dxbXRDYUhKRTlNLXA4R3c4QkQtUzJtNXdJbTVrZEl0dEZNZWZHR3VPZ0EyVzhUOUpuOXlSX1plNjBySi1BSnNyRHB0TDRwRy1ibVJicHV2R2xLQjlCMEJSZ1dTMTVMendrdm4wVjlQVWh0Z2JOR1ZtODhnRlQwREV3WE9PaUxLdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Cade aprova venda de refinaria da Petrobras em Manaus",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aprovação do Cade para venda de refinaria é um passo na desinvestimento da Petrobras, geralmente visto como positivo para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcXp1djA2TlRuQThqR0pHVFlvdzJjaURzVXlOTnpMNWdKSkhFNEpqdUtCNjNZbmc0dmlaU0JOZ2JVMUZmbFFJVEVZcVZvcEYtTnpIU1MtODZEMVdITm5ydUhHQXpEV3ppN3dfM0oxVWlTYnI5TjhQUk85d1RjaGhXQUxRdWtBaWZac19JS3JFWExOTmxDX19VYlJwQVlENlE5UkE3c2hWT2JscURfR1HSAbwBQVVfeXFMT1lCU2h5M0tBRUtWU20wOF9uZ3ljNWRPamY4c2U0OWtyc25vVnEzdFNydnpTaWRNbUF5S3ItZHhJc3BCajVsdlR6OGVWbFBacmQxMUxFak9mM2s5N1BkRXRyWEd4cHNZRTdQQWU0Ql8tTUlmYTgxdjl5V1dKUl95TXJJZHRNczNONEt5blhuMzBjOU1pUUhmLThXUTJEM2JLdS1laGh2anQ2LVBPMV9LMGRmWHhHejlkYkF1YW0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Bolsonaro fala em rombo na Petrobras e Lula diz que dado não existe",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Alegação de rombo na Petrobras por Bolsonaro gera incerteza sobre a saúde financeira e a governança da estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPXzN0LTNObEJWRS1taTFaZmoyXzRHZGhNM29yMWR0UmlaWjUyWGk5TzBWS054REgzaVI4YVJOVzZwRjBLSXA4aHR4SUhUV2FRWE01YmVhclFnNWxYaEl3MnllZkdfOE5fanY3dkY5ekh5cnJMMFU2Y3FIdkJOb0FLY0U5S0swU1QtUEFxeEV3Z0tDYUFxVjFpTkZ0M1pFZi1YSmRGSHI3b1Y?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001131,
+    "calls": 3,
+    "input_tokens": 6806,
+    "output_tokens": 900
+   },
+   "latency_s": 16.69
+  }
+ }
+}

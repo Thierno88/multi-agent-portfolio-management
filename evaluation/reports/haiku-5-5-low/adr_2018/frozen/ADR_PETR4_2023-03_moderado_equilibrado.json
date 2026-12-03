@@ -1,0 +1,223 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico é misto: o preço está abaixo das médias de 50 e 200 dias (-4,88% e -14,92%), o que mantém a tendência de médio prazo de baixa, mas acima do piso de 52 semanas e com o preço praticamente na SMA de 20 dias (-0,21%). O MACD gerou cruzamento de alta nos últimos 5 pregões e o histograma voltou a ser positivo, sinal de melhora de momentum, porém o MACD continua abaixo da linha de sinal e o RSI em 47,56 é neutro. A ação também está abaixo do Ibovespa no último mês (-4,61%), embora supere o índice em 63 dias (+2,57%). Sem confirmação de rompimento acima da SMA de 50, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-03-30",
+      "content": "Fechamento de 23,97 está 4,88% abaixo da SMA 50 (25,20) e 14,92% abaixo da SMA 200 (28,17), indicando tendência de médio/longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.sma.sma_20",
+      "date": "2023-03-30",
+      "content": "Preço praticamente em cima da SMA 20 (24,02; distância de -0,21%), sem direção clara de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-03-30",
+      "content": "MACD -0,5113 abaixo da linha de sinal -0,5865; cruzamento de alta nos últimos 5 dias e histograma subiu de -0,1844 para 0,0752, indicando melhora de momentum, ainda em território negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-03-30",
+      "content": "RSI de 47,56, região neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-03-30",
+      "content": "Desempenho relativo de -4,61% em 21 dias e +2,57% em 63 dias versus o Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2023-03-30",
+      "content": "Volatilidade anualizada de 31,88% (21d) e 36,56% (63d); volume 6,39% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000888,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 948
+   },
+   "latency_s": 5.8
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-03-31",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra do checklist de Graham leva a venda. O grupo de qualidade tem 1 de 3 critérios aprovados (apenas o histórico de dividendos; a estabilidade de lucros falha por prejuízos em 2016 e 2017 e o crescimento do LPA falha por LPA inicial negativo). O grupo de balanço tem 0 de 2 (liquidez corrente de 0.9959 abaixo de 1.75 e dívida de longo prazo acima do limite de capital de giro). O grupo de preço tem 2 de 2 (P/L de 3.1088 contra limite de 9.0909 com Selic de 13.75%, e P/VP de 0.8591), o que impede a condição de venda por preço, mas a combinação de balanço sem aprovação e estabilidade reprovada aciona a condição de venda. O snapshot é misto: ROE de 0.4996, geração de caixa forte (fluxo de caixa livre de 205754) e lucro em alta de 0.7656 no ano, mas o dividend_yield de 0.6319 deve ser lido com cautela, pois reflete pagamentos extraordinários e o próprio histórico de lucros é curto. Não há colapso nos resultados recentes que justifique desviar da regra, então mantenho a venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0.9959 contra mínimo de 1.75 (exercício 2022-12-31): reprova, indicando passivo circulante acima do ativo circulante."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de 233053 milhões contra limite de 713 milhões pelo capital de giro negativo: reprova o critério de dívida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "Lucro positivo em 5 de 7 anos, com prejuízos em 2016 e 2017: reprova a estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-03-31",
+      "content": "P/L sobre média de 3 anos de 3.1088 contra limite de 9.0909 (Selic 13.75%, percentil 0.87 da faixa de 10 anos): aprova, mas o limite é apertado por juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2023-03-02",
+      "content": "ROE de 0.4996, margem líquida de 0.2937 e geração de caixa livre de 205754 milhões com conversão de caixa de 1.36: forte, em contraste com a reprovação nos critérios de balanço."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-03-31",
+      "content": "P/VP de 0.86 e dividend_yield_12m de 0.6319, com LPA de 2022 de 14.44 contra 8.18 em 2021: barato e com lucro crescente, mas o yield elevado tende a refletir pagamentos extraordinários de um ciclo de preços altos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001548,
+    "calls": 2,
+    "input_tokens": 7619,
+    "output_tokens": 1573
+   },
+   "latency_s": 9.75
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0, com apenas 2 notícias relevantes (1 hoje e 1 de três dias atrás), abaixo do mínimo de 2 notícias com sentimento definido e sem notícia séria negativa da empresa. Hoje há apenas uma análise técnica neutra da InfoMoney, sem fato novo, e net_today e net_previous são ambos 0.0, portanto não há virada de sentido. A notícia de três dias atrás sobre candidatos dos minoritários aos conselhos da Petrobras é neutra e sem efeito claro no preço. Sem sinal direcional, a recomendação é manter, com baixa confiança por falta de notícias relevantes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-03-31",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 1; relevant_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-03-31",
+      "content": "Trade hoje: PETR4 mostra indefinição de curto e médio prazos após 3 meses de governo Lula, aponta análise técnica (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-03-28",
+      "content": "Acionistas minoritários indicam candidatos a conselhos da Petrobras (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000168,
+       "calls": 1,
+       "input_tokens": 980,
+       "output_tokens": 139
+      },
+      "decision": {
+       "usd": 0.00086,
+       "calls": 2,
+       "input_tokens": 5607,
+       "output_tokens": 598
+      },
+      "total": {
+       "usd": 0.001027,
+       "calls": 3,
+       "input_tokens": 6587,
+       "output_tokens": 737
+      }
+     },
+     "news_cutoff": "2023-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-03-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Trade hoje: PETR4 mostra indefinição de curto e médio prazos após 3 meses de governo Lula, aponta análise técnica",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise técnica sem fato novo; indica indefinição de curto e médio prazos para a PETR4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPbzN3VUh3VXFERldRU2JDMENFMmhUc0Y3OGNSMndLc3NnZDFsQm8wQTNtN2Qzbk5vdi10WGJWaEEyZElsbmZGd3otWjB4WEJHRU5pTnNKSDhNN2VScmFZZjUxOVRHeldKdWxRQjRrdnBEdmRDbWpQdHFWMFBBRlFYNENpUXZjdXB3TFFFbUJDRU54VFY4bEhqVnh6R2FTZ1FYX2NJeGFPSloyUEZuY3dDcS1FRVJWcU9iZUk2UUZ5bnZ2QkpqNldwWklXTmVmWDVrRC1yQzltMFdMOW1HbzJnZkpPUTLSAeoBQVVfeXFMUGtkN2txRjVweEtFSEpka2RBZzNVUUxGTHgtazZqVTgtOTUzbTlHNDNGdWJSQncyZ3Vla0tEekowMWN0V1d6cGliUFFHOUhtR1FrSGJ4dnlqZVZQYVBhQ3JXcDdHVG1BYWNjV0ZGR2R6YVdTZjJxZHQ1OE42REQ4MWlDaklzVmRWRjdCSERuNXV3cmptd0xoT1VyWmNtYUFobXhiWmlPSTd6d0RNZGdOQkVjYkhzSXl4OXk4S0t4a2h2cERsTW0xazlqTXNfS0NNS011RmZaTlZ2Z2xIbzdpLTR1MTBSOEF3LXBR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-03-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Acionistas minoritários indicam candidatos a conselhos da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Indicação de candidatos a conselho pelos minoritários é um fato de governança sem efeito claro no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZnJpcHZ1aElWZjBXTmF4NF94UFhCV3dIOFBUWFVYS0lRazRBaHU3QnQ1ODRqdjY1NGtWMTNaMHBLU0p1Y0JyM1RxVzdfTmhhbi1RN196QlRvMUlfWjdLeDJOSWhfR3BNZkkxbEhzTWNwZFhZS0h3M1o2UENUSzVjZWNaRVhHVC1YTUZaWmlVYzh3RThFOV81MEl6X2s5YW56cTRydVlSVmVLOXR6d2dwR0F0R3B1UU1rNU1UaHFzMFg?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001027,
+    "calls": 3,
+    "input_tokens": 6587,
+    "output_tokens": 737
+   },
+   "latency_s": 15.66
+  }
+ }
+}

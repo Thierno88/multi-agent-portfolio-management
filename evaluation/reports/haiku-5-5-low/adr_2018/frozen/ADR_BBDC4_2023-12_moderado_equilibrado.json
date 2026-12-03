@@ -1,0 +1,213 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo continua positiva: o preço (R$ 17,09) está acima das médias de 20, 50 e 200 sessões, e o RSI em 62 indica momentum saudável sem sobrecompra extrema. Porém, o MACD cruzou para baixo nos últimos 5 pregões e o histograma passou a negativo, sinalizando perda de força de curto prazo. O volume do último pregão ficou 64,6% abaixo da média de 20 dias, e a força relativa contra o Ibovespa é negativa em 21 dias (-0,61%) e 126 dias (-8,85%). Com sinais mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-12-28",
+      "content": "Preço de 17,09 está 1,87% acima da SMA20 (16,78), 8,86% acima da SMA50 (15,70) e 12,09% acima da SMA200 (15,25): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) em 62,01: momentum positivo, ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 0,3944 abaixo da linha de sinal 0,4536, histograma em -0,0592 (era +0,0669 cinco pregões atrás) com cruzamento baixista recente: perda de momentum de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Volume de 14,85 mi contra média de 20 dias de 41,99 mi (-64,63%); preço 3,66% abaixo da máxima de 52 semanas (17,74)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo ao Ibovespa de -0,61% em 21 dias, +4,91% em 63 dias e -8,85% em 126 dias: desempenho recente misto."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000841,
+    "calls": 2,
+    "input_tokens": 4140,
+    "output_tokens": 855
+   },
+   "latency_s": 5.44
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Para o perfil moderado, o checklist de Graham não se aplica a bancos (oito critérios marcados como not_applicable), então a análise se apoia apenas em valuation por lucro, dividendos e tendência de lucros. O P/L sobre o lucro médio de 3 anos é de 8,71 e o dividend yield de 12 meses é de 9,91%, o que é atraente para o objetivo equilibrado. Porém, o lucro por ação caiu de 2,27 em 2021 para 2,06 em 2022, e o earnings yield de 11,48% está praticamente igual à Selic de 11,75% (percentil 62 nos últimos 10 anos), ou seja, não há margem de segurança clara frente à renda fixa. O balanço mais recente é de 2022 e tem 323 dias de defasagem. Dado o sinal misto entre valuation barato e lucros em queda com juros altos, a recomendação é manter, com confiança limitada por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-12-29",
+      "content": "Bancos, is_financial = true; os critérios de Graham (size, current_ratio, debt, earnings_stability, dividend_record, eps_growth, pe_ratio, pb_ratio) estão todos como not_applicable, então a avaliação depende apenas de lucro, dividendos e valuation."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-12-28",
+      "content": "P/L sobre o lucro médio de 3 anos = 8,71 no preço de decisão de R$ 17,09; earnings yield de 3 anos = 0,1148, indicando valuation baixo em termos de lucro."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-12-28",
+      "content": "Dividend yield de 12 meses = 0,0991 (9,91%), forte para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 2020 = 1,55; 2021 = 2,27; 2022 = 2,06. Lucros cresceram entre 2020 e 2021, mas recuaram em 2022, sinal de tendência menos sólida."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-12-29",
+      "content": "Selic = 0,1175, percentil 0,62 na faixa de 10 anos (mín 0,02; máx 0,1425); o earnings yield de 11,48% fica praticamente no mesmo nível da taxa livre de risco, reduzindo a margem de segurança."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001495,
+    "calls": 2,
+    "input_tokens": 7110,
+    "output_tokens": 1568
+   },
+   "latency_s": 12.22
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-12-29",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 1.0, acima do limiar de 0.25, e não há notícia negativa de empresa hoje, o que pela regra leva a compra. Não há notícias relevantes hoje (net_today nulo), então todo o sinal vem de duas notícias positivas de 27/12 com peso 0.3 cada, e a leitura de hoje não pode confirmar nem reverter. Ambas são notícias da própria empresa sobre expansão de crédito (solução para e-commerces e oferta de mais de R$ 1 bilhão em crédito digital para empresas), mas cada uma tem fonte única, então a cobertura é limitada. A confiança fica em 0.50 por causa da ausência de notícias de hoje e da base pequena de duas notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_weighted = 1.0; net_today = null; net_previous = 1.0; relevant_news = 2; relevant_today = 0; relevant_previous = 2; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-12-27",
+      "content": "Bradesco vai ofertar mais de R$ 1 bilhão no 1º tri para serviço digital de crédito a empresas — positive, company, n_sources=1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-12-27",
+      "content": "Bradesco lança solução de crédito 'as a service' para e-commerces, lojas on-line e ERPs — positive, company, n_sources=1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000176,
+       "calls": 1,
+       "input_tokens": 990,
+       "output_tokens": 155
+      },
+      "decision": {
+       "usd": 0.000992,
+       "calls": 2,
+       "input_tokens": 5630,
+       "output_tokens": 858
+      },
+      "total": {
+       "usd": 0.001169,
+       "calls": 3,
+       "input_tokens": 6620,
+       "output_tokens": 1013
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bradesco lança solução de crédito ‘as a service’ para e-commerces, lojas on-line e ERPs",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lançamento de nova solução de crédito do Bradesco para e-commerces, indicando expansão de negócios.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQnhtTjVfYzFpNTV3d0ZxWUpSVEgxYk56SnNlaUNYeVA4VFlmT0xmbDdTLVZOX0IxeVBhQ2YzSDVlTDJvZHVTQ2w1S0s2QzFHX3pYa3NpUkhDb1Vvc1pkdVRUakNNV2NBQ1h2c0xKWnFJbWlidlFobDdFa0tfNGZPNS12VnNPRG80dktTeE9KeFdJd3JNSlc2dXhleUQ1Rzc1X1lxTzJiVF9idnNyQjFxOUxtRG84aVh5UUJpLU0zQjNLUDcweEFJV0pWY280TGJ3ZGE4S0xmRm9JZ9IB6AFBVV95cUxOMm9HNWR3TU1KZ1BQbkpQRmlNTkI1bnNtS1NqQjZtaS1XYTVKT3FhMzZOb2JIdFRuNGtnREtPQzc1WC1PQ3kxdGxNUGZRMkcxOXFiWFpVbnQyYVhwWVFvbWxxNFVDT1oxTlN0cWhhZG1zaWFTOXUwRDMyc1pBbjFXLWY2UkhpaXc0MEdKYlcxb2RLQ045Y1pta2xlLVdYeW51SG9hUk1xSE5PQmZma0d5UEdYX2RKTl9DM2pTQVFoQUxkWVJ5NkRaa0Z5aXdELVgzVVc0LVhMc3o5aTVQZlN2TGVHcXJ5YzZ2?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Bradesco vai ofertar mais de R$ 1 bilhão no 1º tri para serviço digital de crédito a empresas",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Bradesco planeja ofertar mais de R$ 1 bilhão em serviço digital de crédito a empresas, sinal de crescimento de carteira.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaW56X3UtV3lkaHA1TVBpN29Wa3NaWTN5X25sUjZnWU83R1A0NlVHSFNWOEZIa3dhTmtGUkdnYzNvb0JBYWlfaEprdnItNkxMbjJ5dGJ5SjBZbm8wTm5NQ1RtcFlEc1o5WUVMdmRPWjEyekNkMHprYndWTmpYNUxYZjhIMkp3SWlqQ3Q0VEdKeVA5NlpyTm9BRDJCWHBUTy1SME0yUDRLSGpVbklOWks2Q3ZfQ3hWVzJmMTAzdXo1VGFOYWxRdldhX2pZRkZqS3dQT3c?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001169,
+    "calls": 3,
+    "input_tokens": 6620,
+    "output_tokens": 1013
+   },
+   "latency_s": 15.58
+  }
+ }
+}

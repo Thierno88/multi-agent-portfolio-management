@@ -1,0 +1,202 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2020-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O preço está abaixo das médias móveis de 20, 50 e 200 dias (-9,4%, -26,6% e -35,9%), o que mantém a tendência de baixa dominante. Em contrapartida, o MACD cruzou para cima nos últimos 5 pregões com histograma virando positivo (0,1702 vs -0,7559 há 5 dias), e o RSI em 40,55 não está em sobrevenda, sugerindo alívio de curto prazo. A volatilidade anualizada de 21 dias em 134,78% e o retorno de 21 dias de -29,54% indicam risco muito elevado, e a força relativa contra o Ibovespa é negativa em todos os horizontes. Sinais conflitantes, então recomendo manter com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-03-30",
+      "content": "Fechamento de 21,51 está 9,36% abaixo da SMA20 (23,73), 26,6% abaixo da SMA50 (29,30) e 35,91% abaixo da SMA200 (33,56), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-03-30",
+      "content": "MACD -2,6616 acima da linha de sinal -2,8318, cruzamento de alta nos últimos 5 dias; histograma passou de -0,7559 para 0,1702, sinal de perda de momentum vendedor."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-03-30",
+      "content": "RSI(14) em 40,55, zona neutra-baixa, sem sobrevenda clara."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-03-30",
+      "content": "Volatilidade anualizada de 21 dias de 134,78% (63 dias: 80,38%), regime de volatilidade extremamente elevado."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-03-30",
+      "content": "Retorno relativo ao Ibovespa negativo: -1,2% em 21 dias, -4,53% em 63 dias e -8,23% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.returns",
+      "date": "2020-03-30",
+      "content": "Retorno de 21 dias de -29,54% e de 5 dias de +21,73%, com volume 22,23% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000888,
+    "calls": 2,
+    "input_tokens": 4150,
+    "output_tokens": 945
+   },
+   "latency_s": 6.68
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-03-31",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios 'not_applicable'), então a análise se baseia apenas em valuation por lucro, dividendos e tendência de lucros. O P/L sobre a média de 3 anos do LPA é 9,19, bem abaixo do limite de 33,3 vinculado à Selic de 3,75% (percentil 0 da década, o limite é bem folgado). O dividend yield de 12 meses é 9,77%, forte para o objetivo de renda. O LPA caiu de 2,23 em 2017 para 1,97 em 2018 e se recuperou para 2,74 em 2019. Como o checklist não avaliou os grupos de qualidade, saldo e preço, não há pontuação formal; a recomendação de compra é uma leitura qualitativa, com confiança limitada e o P/VP não avaliado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-03-31",
+      "content": "Selic em 0,0375, percentil 0 nos últimos 10 anos (mínimo 0,0375, máximo 0,1425); limite de P/L de 33,3 e de P/L x P/VP de 66,7. Juros muito baixos tornam o limite de P/L bastante folgado."
+     },
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2020-03-31",
+      "content": "Todos os 8 critérios retornaram not_applicable por se tratar de empresa financeira (setor Bancos); nenhum critério de tamanho, liquidez, dívida, estabilidade, dividendos, crescimento de LPA, P/L ou P/VP foi avaliado pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-05",
+      "content": "P/L sobre LPA médio de 3 anos de 9,19 (rendimento de lucros 0,1088) no preço de decisão de 21,25; dividend yield de 12 meses de 0,0977."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-05",
+      "content": "LPA: 2,23 (2017), 1,97 (2018), 2,74 (2019). Queda em 2018 seguida de recuperação forte em 2019, com o último exercício acima de 2017."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-05",
+      "content": "Demonstrações do exercício de 2019 publicadas em 05/02/2020 (55 dias antes da data de análise), dado relativamente recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001436,
+    "calls": 2,
+    "input_tokens": 7105,
+    "output_tokens": 1452
+   },
+   "latency_s": 9.9
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0,0 e há apenas 1 notícia relevante, a de 30/03, classificada como neutra e de empresa. Não há notícias relevantes hoje (net_today nulo), por isso não há virada de sentimento para avaliar. Não há notícia séria negativa da empresa hoje. Com poucas notícias, a regra indica hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-03-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-03-30",
+      "content": "Bradesco avança sobre o Fleury (neutral, company, peso 0.5): notícia sobre movimento do Bradesco em negociação com o Fleury, sem efeito claro de valor definido para a ação."
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000131,
+       "calls": 1,
+       "input_tokens": 896,
+       "output_tokens": 82
+      },
+      "decision": {
+       "usd": 0.00079,
+       "calls": 2,
+       "input_tokens": 5407,
+       "output_tokens": 499
+      },
+      "total": {
+       "usd": 0.000921,
+       "calls": 3,
+       "input_tokens": 6303,
+       "output_tokens": 581
+      }
+     },
+     "news_cutoff": "2020-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-03-30T04:00-03:00",
+       "source": "Globo",
+       "title": "Bradesco avança sobre o Fleury",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre movimento do Bradesco em negociação com o Fleury, sem efeito claro de valor definido para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNzh5Wnh5WkwyTi1wN2p2LXZ0Qm5EejlDVnlCNkxlbjBHeE02UVFMOUJsT2hNNjRwakc4b2F5alZncTU2UElrNjQyY001QzhBVFc1MkdvREZ4T29jVy0wTlU3MFZoc3BLSGZHeWVDQ2NrT0pIQy1WWmdKdWd0MU5fVTlUUE5lZ09HejU3dtIBkgFBVV95cUxNYXJfaXozXy1acUtUZldaOVFCYmNhQmcyU3NDR2pIaDI0R0RINkp4bjUwRjZMaW9oNXZXc0pkQmFKMy1HMDlEeDZUM3VYOFJBeUJBSzkwdjdObncyLW1HUm1RTmJVWkpYWC00TXZDeUtRWTFDM2RhNzE4NDQxMHE3bHh0MmVYWTdyLUQxOVdXUlJ5QQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2020-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000921,
+    "calls": 3,
+    "input_tokens": 6303,
+    "output_tokens": 581
+   },
+   "latency_s": 14.9
+  }
+ }
+}

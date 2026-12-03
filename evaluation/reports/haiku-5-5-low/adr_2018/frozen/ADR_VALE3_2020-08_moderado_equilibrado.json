@@ -1,0 +1,197 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-08-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "A tendência de médio e longo prazo permanece positiva, com o preço acima das médias de 50 e 200 dias (distâncias de 2,64% e 18,2%) e a 4,35% da máxima de 52 semanas. Porém, o preço está ligeiramente abaixo da SMA de 20 dias (-0,82%), o MACD perdeu força com histograma negativo e ampliado (-0,2819 contra -0,051 cinco pregões antes), e o RSI em 50,38 indica momentum neutro. O volume na última sessão ficou 55,9% abaixo da média de 20 dias, sem confirmação de rompimento. O desempenho relativo ao Ibovespa é positivo em 21 dias (2,45%) mas negativo em 63 dias (-0,88%), o que reforça um quadro misto e favorece manutenção da posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-08-28",
+      "content": "Preço de 61,10 está 2,64% acima da SMA 50 (59,53) e 18,2% acima da SMA 200 (51,69), mas 0,82% abaixo da SMA 20 (61,61): tendência de alta de médio prazo intacta, curto prazo neutro."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-08-28",
+      "content": "MACD 0,5822 abaixo da linha de sinal 0,8641; histograma -0,2819 ante -0,051 cinco pregões atrás, sinalizando perda de momentum de curto prazo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-08-28",
+      "content": "RSI(14) em 50,38: momentum neutro, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-08-28",
+      "content": "Fechamento 61,10 a 4,35% da máxima de 52 semanas (63,88); volume de 15,04 milhões, 55,9% abaixo da média de 20 dias (34,11 milhões), sem confirmação de rompimento."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-08-28",
+      "content": "Retorno relativo ao Ibovespa de +2,45% em 21 dias e -0,88% em 63 dias: força recente com perda de tendência no trimestre."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00088,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 933
+   },
+   "latency_s": 5.48
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-08-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham gera sinal de venda pela regra: não há critério de balanço aprovado (0/2: capital de giro 1,231 contra mínimo de 1,75 e dívida LP de 54.037,9 contra limite de 13.536,5) e a estabilidade de lucros falha (5/7 anos com lucro, prejuízos em 2015 e 2019). Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 2/2. O preço é atraente pelo P/L de 26,0 abaixo do limite de 62,5 com Selic a 2,00%, e o P/VP de 2,01 passa no limite de 2,0 por pouco; o P/VP é o ponto mais limítrofe. O histórico de dividendos (5/5) e o crescimento do LPA (16,8x) ajudam o lado de renda e crescimento, mas não compensam a fragilidade do balanço e o prejuízo recente, que levou o ROE a -4,03%. A fraqueza do lucro de 2019 está ligada a evento não recorrente, e o fluxo de caixa livre de 32.509,8 é forte, mas a regra exige aprovação em balanço e estabilidade, por isso mantenho a venda. Dados do balanço têm 193 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-20",
+      "content": "Índice de liquidez corrente 1,231 abaixo do mínimo de 1,75 (critério reprovado; exercício 2019-12-31)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-20",
+      "content": "Dívida de longo prazo de 54.037,9 contra limite de 13.536,5 pelo capital de giro (R$ milhões), reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "5 de 7 exercícios com lucro, com prejuízos em 2015 e 2019; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-08-31",
+      "content": "P/L sobre média de 3 anos de 26,0 contra limite de 62,5 com Selic de 2,00% (aprovado, mas limite afrouxado por juros historicamente baixos, no percentil 1% da década)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-20",
+      "content": "P/VP de 2,01 e dividend yield 12 meses de 0,0231; LPA 2019 de -1,29 contra 4,95 em 2018."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-20",
+      "content": "Fluxo de caixa livre de 32.509,8 e fluxo operacional de 47.283,8 contra lucro líquido negativo de -6.671,4, com dívida líquida/EBITDA de 1,78."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001482,
+    "calls": 2,
+    "input_tokens": 7589,
+    "output_tokens": 1446
+   },
+   "latency_s": 9.22
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-08-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 917,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 917,
+       "output_tokens": 88
+      }
+     },
+     "news_cutoff": "2020-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-08-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Havan vale R$ 100 bi? Veja as empresas que têm valor de mercado superior a esse",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"vale\" aqui é verbo, não se refere à Vale; a empresa só aparece em lista de valores de mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNbWpnZVhyVmNKX1dUdGJ0WjJvc3luNFBkSVRLemF1RVN5S1AtZTUwOEE0TXQ0SFhUeVVpLXVzUUkxRjdjQzEwdWVFbGVoQTJOMUpJNnEySHNDejVWZy1iNUFIeDdMaUlkdzVCZDFDaDFIcjJhSTgtX0xmTDFSczVyaDJ5Z1djSWY3Q2dYeVIwUnRlMlIzRkRpd3BIN19xeVlxZmF3UnhwV21sVlpBYXZZUTNuanMwN2hDUkFrb2VqeHZYVF9pRGxKRGdn?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000136,
+    "calls": 1,
+    "input_tokens": 917,
+    "output_tokens": 88
+   },
+   "latency_s": 10.92
+  }
+ }
+}

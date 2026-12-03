@@ -1,0 +1,257 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-08-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento (R$ 100,05) está abaixo das médias móveis de 20 e 50 dias (SMA20 em R$ 104,92 e SMA50 em R$ 109,94), o que indica tendência de curto e médio prazo enfraquecida, mas ainda está praticamente sobre a SMA200 (R$ 99,73), o que sustenta a tendência de longo prazo. O RSI de 37,97 está em zona de fraqueza sem chegar a sobrevenda, e o histograma do MACD ainda é negativo, embora tenha melhorado bastante nos últimos 5 pregões, sugerindo perda de força vendedora. A força relativa contra o Ibovespa é negativa nos períodos de 21, 63 e 126 dias, e o volume do último pregão ficou 45% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-08-30",
+      "content": "Fechamento de R$ 100,05 está 9,0% abaixo da SMA50 (R$ 109,94), indicando tendência de médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-08-30",
+      "content": "Fechamento está 0,32% acima da SMA200 (R$ 99,73), praticamente sobre a média de longo prazo, sustentando a tendência de fundo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-08-30",
+      "content": "RSI(14) de 37,97, zona de fraqueza sem sobrevenda, sem sinal claro de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-08-30",
+      "content": "MACD -3,504 abaixo da linha de sinal -3,1239; histograma em -0,3801 contra -1,5146 cinco pregões atrás, com perda de força vendedora, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-08-30",
+      "content": "Retorno relativo ao Ibovespa de -6,3% em 21 dias, -7,7% em 63 dias e -7,0% em 126 dias, desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2021-08-30",
+      "content": "Volume de 13,03 milhões no último pregão, 45% abaixo da média de 20 dias (23,75 milhões), sinal de baixa convicção."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000924,
+    "calls": 2,
+    "input_tokens": 4127,
+    "output_tokens": 1022
+   },
+   "latency_s": 7.25
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-08-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, o checklist de Graham (regras intermediárias) dá 2 de 8 critérios aprovados: qualidade 1/3, balanço 0/2 e preço 0/2. Pelo rubrica, o P/L de 33,48 contra o limite de 23,81 (Selic 5,25%) reprova o critério de preço, e a regra de compra exige ao menos um critério de preço aprovado, por isso não há compra; a venda também não se aplica porque a qualidade tem 1 aprovação mas o critério de estabilidade de lucros não é o único fator de falha com balanço reprovado sem sinal de colapso. O dividend yield de 8,95% e a forte geração de caixa (FCF de R$ 52.482 milhões, cash conversion 2,82) sustentam o lado de renda, mas o prejuízo em 2019, o EPS inicial negativo e o P/VP de 2,81 impedem a aprovação. A dívida de longo prazo (72.188 vs. limite 53.516) e o capital de giro (índice 1,67 abaixo de 1,75) também reprovam. A demonstração filiada à última publicação (25/02/2021, há 187 dias) é antiga, e a alavancagem baixa (dívida líquida/EBITDA 0,12) é um ponto positivo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-02-25",
+      "content": "P/L sobre média de 3 anos = 33,48 vs limite 23,81 com Selic 5,25% (percentil 18% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-02-25",
+      "content": "Qualidade 1/3, balanço 0/2, preço 0/2; total 2 de 8 avaliados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo 72.187,7 vs limite 53.516 pelo capital de giro: reprovado; current ratio 1,67 vs mínimo 1,75."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em 5 de 7 anos (prejuízos em 2015 e 2019); EPS 2019 de -1,29 e EPS inicial da janela de crescimento de -4,20 reprovam eps_growth."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "Dividend yield 12 meses de 0,0895; P/VP 2,81; preço de decisão R$ 99,00 em 31/08/2021."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de R$ 52.482 milhões e cash conversion 2,82; dívida líquida/EBITDA 0,12, indicando balanço operacionalmente sólido."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001356,
+    "calls": 2,
+    "input_tokens": 7577,
+    "output_tokens": 1196
+   },
+   "latency_s": 7.09
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2021-08-31",
+      "content": "6 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000328,
+       "calls": 1,
+       "input_tokens": 1189,
+       "output_tokens": 419
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000328,
+       "calls": 1,
+       "input_tokens": 1189,
+       "output_tokens": 419
+      }
+     },
+     "news_cutoff": "2021-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 4
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-08-31T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Vittia leva fertilizantes e biopesticidas para a Bolsa e vale R$ 1,22 bi",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale R$ 1,22 bi' se refere à Vittia, não à Vale; o nome coincide apenas por acaso.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS2s2bmdpNlpKcUd1TTRaNWJwelhua05PQm84YWF3Q0ptY1RDNjQ2YnE3ZVJCcmVCSTlacjRVem0tbllTMDBPcmhjSlFFYUwzMDVDU0Zuc3hUem4tN1BzSU5uRi1NcUdKdnlOSjl6TUNmbm5SaEpHNTlPVlQxUlRMYmxyZEpoMXVPMVBHZWM1VUdwMFhtajNaMWw2czI?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-08-31T04:00-03:00",
+       "source": "UOL",
+       "title": "Globo resgata 'O Clone' para salvar audiência do Vale a Pena Ver de Novo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale a Pena Ver de Novo' é o nome de um programa de TV, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSmRyWVl0UjVaTFZEb1Rqb1hUVHdRUkVmU3poRTFPR05LY2NQRmd0a2xaRjl1MDhDRUhPbGVleWl4QTFhMXo1R0NNNTFiLVUzZm9Cal9iTUdLTFo1SDhSTUgybXVITGIwN2EwVzF6WnB5MFBTMDIwbGZERHFGUDNPc1dFUHFrU3k1X1Z0MXVIb3NncjlQaVgtZlRwS1A4MFZPT01NQVRLcTRpU002bXlGd1gzWGJ6bnJoTHNUTFhtMExlams5MHMxX0J6dTJtQVZSdzdz0gHYAUFVX3lxTE1TY1VVMWxzUHBQX1Zzd082aXRiWmQ0VkNTUzVZYXhVOGhxaGhHdGFnc0d0YklhdGVHbXYzdXdCbDNqRk1Xczl3ZEpjUmxyQlY3SDFJaThMaC1IczZ4a2UwUGZBUlFxZ0VPU0pFMGM0QUJKWVZ4bE1jdUVwVVVWSnZWd3ZrNUpZZjhUUjA2N3JmTzJtUGdySmdvRktKclJYdHgyb1BQZm4yWkROSFVyUzB5NVR0MUMxUjN0YUhKMlE0Y2NVOHozTEFxdXp5QXA3Q01icXdXcDFRTQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-08-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "‘O Clone’ será exibida no ‘Vale a Pena ver de Novo’ a partir de outubro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao programa 'Vale a Pena ver de novo', não à companhia Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU1FVaG1UcGlHcXBkZllzM3F6UFlHcXR6U1AzTXZzNkhLdFAtcGc4TXhvdzhudzQtbXVldWE0NUM5QVl2Vl9wNW5waVFYYlJZRWZjZklTcEhjckdlekMxZGgxLS1nU0lXTlhCUTZiY2JYS0YyTlJFYkVsTDVlZTRTbGp5SUxockhkcDlmVWpuVlpFSy1xOFNyaEYtZW5lekdhSThNOVlFONIBrAFBVV95cUxNOHNZUWhfc3BNOE5RazlXdUZ4MlloUFFvVjZfRm1ncDdBaF9xRGpETFJ4VEx4VTBjLVZjbk1ibkZfLTJrcG1UcGhFbDNlb3JiVkM2R01Qck9vZFZIWlU1QnlxUzdNYWVydHpfMXg2SzhTenMzcGpwMnpVbThZLW1pTE1WQkdFUUlaY3otOTkyTDV4Z21IZTBmUkwzMWdZS0J5YlI2S1RaRm5lcDgx?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-08-31T04:00-03:00",
+       "source": "Globo",
+       "title": "'O clone' será reprisada no Vale a Pena Ver de Novo. Veja como está o elenco 20 anos depois",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata-se de uma reprise de novela no programa 'Vale a Pena Ver de Novo', sem ligação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOajFqRHQtMVFaM1NzUzJqTWRYNk9mNWZEMlNaQ0cxLW9sakc5aTBzbzRYVFlkMjd1aUVHN25vVTZTb0dqbVJ5U29UU0tLZ01aWlhKRzlkeEZHblJsZ3E3QXpqb3YxVEo5MDBrVERuRHM2ZGVHLWlNWnJBSjgtRUJHUThHdXgwMHJDVDZWMTYzSUt4NnVGOXBuTV9rVmE5dmRGcEpWZzJkVzJETkdvSEhHYnhkSm9GdGxReGdPTGdkWTk2QXB0Y1lXdnBhdjdiZDNQVHpaTWpmdTRYSlpkM0V4cUNOeVZNZ3Fid0lIWWFuSWY?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-08-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale do Silício incentiva uso de robôs como mão de obra em fábricas dos EUA",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Silício' é uma região dos EUA, não a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdjBRWlg3NTlBNDN2dUV4U0E3SThmZHlKZHNrS240WjQxZGdPeXU3ZW4zQU9yRHpneU9SR2lIUXhmcHdNcE8zWS00eFpGZFZ2NnBlT2drWHpKNS1vUkJ0QS1KSk5GY1dPbkt2MWFxRDVZRGJHUVdsbUNnYmhjSHp4cWlpdjZFTENBQ0kxR0hocVY2eVJFdnFmV2oySDloSGtjaW1GR0pzc0ZkdzNCM3dVNTh6RHgxQnhLQXA1VXpKckJJczdRenlV?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-08-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Novo Código Eleitoral: restrição para troca de partido vale para todos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' é verbo aqui, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQanUtU1ZEc1VvSmR6ZmJDZWFGSVc4cTFQRFZjdURLc19WUHh3RVhrdVZaVG1uZkhkbEVwTHMzWFNuUFZCc0xFZFhvMHA2djNSdmM5YmQ3ZmNRU3Zwa1U0MXloM010MXBfOHBpS1JkRExGdk91Q1dtYUg3NHhmQ3dlY2tEVDhyeTlyZENpbUVYMHFZWnRONkZoMjBuQWdSYnFjVmpKUFhhczA1dHR1?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000328,
+    "calls": 1,
+    "input_tokens": 1189,
+    "output_tokens": 419
+   },
+   "latency_s": 11.53
+  }
+ }
+}

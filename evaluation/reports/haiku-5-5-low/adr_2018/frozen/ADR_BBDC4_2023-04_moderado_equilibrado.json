@@ -1,0 +1,207 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-04-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (R$ 13,76) está acima das médias de 20 e 50 dias (R$ 13,44 e R$ 13,38), o que indica recuperação de curto prazo, e o RSI em 55,64 sustenta momentum neutro-positivo. Porém, o preço segue 15,05% abaixo da média de 200 dias (R$ 16,20) e 36,41% abaixo da máxima de 52 semanas, com retorno de 252 dias de -24,73%, o que mantém a tendência de longo prazo negativa. O histograma do MACD caiu de 0,0565 para 0,025 em 5 pregões, sinalizando perda de força mesmo com a linha acima do sinal. A força relativa vs. Ibovespa é positiva em 21d (3,07%) e 63d (5,84%), mas negativa em 126d (-19,4%). Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-04-27",
+      "content": "Fechamento R$ 13,76 está 2,37% acima da SMA20 (R$ 13,44) e 2,84% acima da SMA50 (R$ 13,38), indicando recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma.close_vs_sma_200",
+      "date": "2023-04-27",
+      "content": "Preço 15,05% abaixo da SMA200 (R$ 16,20), mantendo tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-04-27",
+      "content": "RSI(14) em 55,64, zona neutra-positiva, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-04-27",
+      "content": "MACD 0,0824 acima da linha de sinal 0,0574, mas histograma caiu de 0,0565 (5 pregões atrás) para 0,025, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-04-27",
+      "content": "Retorno relativo vs. Ibovespa de +3,07% em 21d e +5,84% em 63d, mas -19,4% em 126d."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-04-27",
+      "content": "Volume do dia 66,5 mi, 33% acima da média de 20 dias de 49,9 mi; máxima de 52 semanas R$ 21,64 (-36,41%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00091,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 990
+   },
+   "latency_s": 5.39
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-04-28",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O BBDC4 é financeiro, então os critérios do checklist de Graham ficaram não aplicáveis (quality, balance e price sem critérios avaliáveis), e a análise se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre o LPA médio de 3 anos é 7,03, abaixo do limite de 9,1 calculado com a Selic em 13,75% (percentil 87 da década, o que torna o limite mais exigente). O dividend yield de 12 meses é 7,29%, relevante para o objetivo de renda. O LPA caiu cerca de 9% em 2022 (2,27 para 2,06), mas segue acima de 2020 (1,55), e os lucros permanecem positivos. A recomendação de compra é sustentada por esse conjunto, mas sem checklist aplicável e sem P/VP disponível, a confiança é limitada a 0,45.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-04-28",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios aparecem como not_applicable; não há score de qualidade, balanço ou preço."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-04-28",
+      "content": "Selic em 0,1375 com percentil 87 nos últimos 10 anos; pe_limit de 9,1 (pe_times_pb_limit de 18,2)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-04-28",
+      "content": "P/L sobre LPA médio de 3 anos de 7,03 (earnings yield 0,1422), abaixo do limite de 9,1."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-04-28",
+      "content": "Dividend yield de 12 meses de 0,0729 (7,29%), com preço de decisão de 13,79."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 2020 = 1,55; 2021 = 2,27; 2022 = 2,06 (balanço de 2022 publicado em 09/02/2023). Lucro positivo em todo o período, com queda em 2022."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001366,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1311
+   },
+   "latency_s": 9.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante no período, de hoje, classificada como neutra e de cunho macro (market). Pela regra, com menos de 2 notícias relevantes e sem notícia séria de empresa, a recomendação é hold com confiança baixa. Não há notícias dos dias anteriores, então não há virada de sentimento a considerar. A única manchete trata da declaração do CEO da Bradesco Asset de que o arcabouço fiscal é insuficiente para baixar os juros, o que é contexto setorial sem impacto direto claro no banco.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-04-28",
+      "content": "Arcabouço é insuficiente para baixar os juros, diz CEO da Bradesco Asset: neutral, relevance market, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-04-28",
+      "content": "net_weighted: 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-04-28",
+      "content": "relevant_news: 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000145,
+       "calls": 1,
+       "input_tokens": 918,
+       "output_tokens": 106
+      },
+      "decision": {
+       "usd": 0.000795,
+       "calls": 2,
+       "input_tokens": 5453,
+       "output_tokens": 500
+      },
+      "total": {
+       "usd": 0.00094,
+       "calls": 3,
+       "input_tokens": 6371,
+       "output_tokens": 606
+      }
+     },
+     "news_cutoff": "2023-04-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-04-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Arcabouço é insuficiente para baixar os juros, diz CEO da Bradesco Asset",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Declaração do CEO da Bradesco Asset (gestora do grupo) sobre juros e arcabouço fiscal; tema macro que afeta o setor, sem impacto direto claro na empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcllNU0ZwamJLakdMcTlWWUdqc0RqMzFjSXZLX2t6eEhlZmdzMUp3MFhRa3JjSUozYWVPZEFZenlzaXJRTkFzaFl5MmlnU0RIcldVYVlLYVYwaUhWY0RoeHpRTkJsWWtJeGZZa3lvTzdlQm5lVXNwOEZHck9ELWpkZExSRklmNHRZS3V4azZrMzlSS0pBVkNJVzFCZjkwX3J1Z3ZXTmo5R0w?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-04-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00094,
+    "calls": 3,
+    "input_tokens": 6371,
+    "output_tokens": 606
+   },
+   "latency_s": 15.21
+  }
+ }
+}

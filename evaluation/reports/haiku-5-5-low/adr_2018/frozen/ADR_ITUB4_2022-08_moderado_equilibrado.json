@@ -1,0 +1,305 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 26,48) está acima das médias móveis de 20, 50 e 200 dias, o que mantém a tendência de alta de médio prazo, e o RSI de 61,29 indica momentum positivo sem sobrecompra. Porém, o MACD teve cruzamento de baixa nos últimos 5 pregões e o histograma recuou de 0,0356 para -0,0991, sinalizando perda de força no curto prazo. O volume está 11,2% abaixo da média de 20 dias, sem confirmação de alta, e a ação ainda está 16,3% abaixo da máxima de 52 semanas. Force relativa positiva vs. Ibovespa (4,8% em 21 dias) favorece o papel, mas os sinais conflitantes sugerem manutenção da posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-08-30",
+      "content": "Fechamento 8,35% acima da SMA 200 (24,44), 8,57% acima da SMA 50 (24,39) e 0,81% acima da SMA 20 (26,27): tendência de alta preservada, mas com preço colado na média de 20 dias."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-08-30",
+      "content": "RSI(14) em 61,29: momentum positivo, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-08-30",
+      "content": "MACD 0,6558 abaixo da linha de sinal 0,755, cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,0356 (5 dias atrás) para -0,0991."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-08-30",
+      "content": "Volume de 30,39 milhões, 11,19% abaixo da média de 20 dias (34,22 milhões); fechamento 16,28% abaixo da máxima de 52 semanas (31,63)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-08-30",
+      "content": "Retorno de 21 dias superou o Ibovespa em 4,8%; em 63 dias, superou em 3,55%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000848,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 868
+   },
+   "latency_s": 5.34
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: os 8 critérios vieram como not_applicable, então os scores de qualidade, balanço e preço são todos n/a. Pela regra, a condição de venda seria tecnicamente atendida, mas ela foi construída para empresas não financeiras, então não a uso como sinal. A análise se apoia no EPS, nos dividendos e na tendência de lucros. O lucro por ação recente cresceu de 1,93 (2020) para 2,74 (2021) e o dividend yield de 12 meses é 0,0297. O P/L sobre a média de 3 anos (0,03) não é confiável, pois o EPS de 2019 (2780,0) parece um erro de ajuste de desdobramento e distorce a média. Com a Selic no percentil 87 da década (13,75%), o limite de P/L de 9,1 é estrito, e a demonstração mais recente tem 202 dias. Não há dados suficientes para comprar com segurança, então mantenho.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-08-31",
+      "content": "Quality, balance e price com 0 critérios avaliáveis (n/a) porque ITUB4 é empresa financeira; a regra de compra/venda não pode ser aplicada normalmente."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-08-31",
+      "content": "Selic de 0,1375, percentil 0.87 em 10 anos, pe_limit 9,1 e pe_times_pb_limit 18,2: juros altos tornam o limite de P/L mais rigoroso."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "EPS de 2020 = 1,93 e de 2021 = 2,74, mostrando crescimento recente do lucro por ação; o valor de 2019 (2780,0) é um outlier provavelmente por ajuste de desdobramento."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-08-31",
+      "content": "P/L sobre média de 3 anos de 0,03, distorcido pelo EPS de 2019; não usar como medida de valuation."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-08-31",
+      "content": "Dividend yield de 12 meses de 0,0297 (2,97%) sobre o preço de decisão de 26,66, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-10",
+      "content": "Demonstração do exercício de 2021 publicada há 202 dias, com defasagem relevante para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001447,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1471
+   },
+   "latency_s": 9.56
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-08-31",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em 0,255, logo acima do limiar de 0,25 para compra, e não há notícia negativa relevante da empresa hoje (company_negative_today = 0), então a regra de compra se aplica, mas com margem pequena. As notícias de hoje têm net_today de 0,5, mais positivo que o net_previous de 0,097, mas os dois apontam na mesma direção, então não há virada de sinal. Hoje há 2 notícias relevantes: a proposta de assumir cartões e financiamento de carros do Itaucard (positiva) e a cisão/incorporação do Itaucard (neutra, sem impacto econômico claro). Dos dias anteriores, pesa a ação judicial por falhas em contas de clientes (negativa, de 30/08), que já entra no net e não aciona venda automática. A confiança é moderada porque o net está perto do limiar e a maioria das notícias são neutras ou de baixo impacto.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-08-31",
+      "content": "net_weighted = 0.255; net_today = 0.5; net_previous = 0.097; shift_today_vs_previous = 0.403; relevant_news = 9; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-08-31",
+      "content": "Itaú (ITUB4) propõe assumir operação com cartões e financiamento de carros do Itaucard - positive"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-08-31",
+      "content": "Itaú Unibanco (ITUB4) vai cindir e incorporar parte das operações do Banco Itaucard - neutral"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2022-08-30",
+      "content": "Projeto DeFi do Itaú (ITUB) é escolhido pelo Banco Central entre propostas de inovação - positive"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2022-08-30",
+      "content": "Itaú (ITUB4) terá de explicar na Justiça motivos de falha em contas de clientes - negative"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000433,
+       "calls": 1,
+       "input_tokens": 1390,
+       "output_tokens": 588
+      },
+      "decision": {
+       "usd": 0.001204,
+       "calls": 2,
+       "input_tokens": 6852,
+       "output_tokens": 1038
+      },
+      "total": {
+       "usd": 0.001637,
+       "calls": 3,
+       "input_tokens": 8242,
+       "output_tokens": 1626
+      }
+     },
+     "news_cutoff": "2022-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 9,
+      "n_classified": 9,
+      "truncated": false,
+      "net_weighted": 0.255,
+      "net_today": 0.5,
+      "net_previous": 0.097,
+      "shift_today_vs_previous": 0.403,
+      "relevant_news": 9,
+      "relevant_today": 2,
+      "relevant_previous": 7,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 4,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú Unibanco (ITUB4) vai cindir e incorporar parte das operações do Banco Itaucard",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Reorganização societária interna do Itaú (cisão e incorporação do Itaucard), sem impacto econômico claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZkpVajhybUs0WkNtRkZhUEluU2FncTdpclVVVTRXMG1NVVdYZnNyX0hvbk5SVTJHWFhjbWNUc3VEeDVtb2ZTem8zOUhYN2owVngxa1RYb0s4elJSV3UxNlVZNjY2dXRPMkNmV0NjOGhxeU1qbVJfOGc4X1VFVklkemtQUF8zZEVrMWx4Y3FlcjJiNWdaV0lqaGFBRjlNejlSem1MWjBJSElrNzRRNEpkM3R6N1c0S0JIQnhOOA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Itaú (ITUB4) propõe assumir operação com cartões e financiamento de carros do Itaucard",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Proposta de assumir cartões e financiamento de carros do Itaucard amplia negócios do banco em crédito ao consumidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWjU0MlJDajB2Ry01eUppU21hUWlCRW9ZUlpJMmdXVmp3VUZ1SU5obkhHNnZ4Nm5HMGd6bklfOE5FTXdDaV8ySFdXVHVlOFZtNlZ1dzR4WEhOZk02Umhxem5FRjl3WTFWZlRvQkR6QWpkNUphOVctYWQ0NlEyNi14QdIBhgFBVV95cUxNZWRLcHk2VlE3MDNNMWVlRUxFbmgtMXFIbGVzbVczOUZVTV9NRTZlT2tZOHlBRTFobFFrNDlsYnVRbmoxVHo2eVo5MDlfOERaUW1sMlFGUnBaMHB2SkdiSnlGdzVpU0xOOU9lcFhNeEZJazZXZGFSTTVZS2tQcjA3blJHa0djdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Como a regionalização ganhou força no Itaú BBA",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre estratégia de regionalização do Itaú BBA, sem efeito direto relevante no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMlJScWpQcS1TandTT0hnUFlZVVc0VHA2U1JBakRmT29zYlBOdHJfT1Rsa2xpemZKaEtBSV9PTHRTbkIzanZUM3Nvd2puLWxGRUYzYk5pc1NtZXhVMnBNYjdnRFBIS3dUdWxLdFJIRDJwd05rajg1WlRpbUlIR1duMEFrRDFOMEk?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Como o Itaú faz uso de dados para entender o que o cliente quer, segundo o CIO",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Entrevista sobre uso de dados com o CIO, sem anúncio financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPN3NudTMzUTlBaHdTeXZqQzF3eDlBbUIzcVhGWm9teERqdmFCMFVUd0VJelhoaTZOdzJlbGQ4ZlJIc2N4TTZiMEU5b2hYdVg5OEhwWjNaSmRONXhHNkp2SEptT2NITUhxVG9vSzBXenFteWVGZ25Pc0VxVE5ISW5yOTE1eHRKTEFIRXUzVDBOc2lQb1oxN0doVzI4UjRvNTlRRmotZVJaWEtXX01xTW5FQS1EanU4Q3dsdWE3eFRJUHPSAdQBQVVfeXFMTzcxdXpsTDJFOTl3SXJ0Vk1BUC1xaXZOemhOTnhQQ2x5VFZwVVYyeEw5NmF2TmRIeW04N05UQmdoRkxCaFRxV3pyaGxsZmVCUTFyRlRJaWVXUW1oSUJ2Rl9GNC1VTnFYNnh5M0xscXpTbHl6TmUzZDZuVjRpbGZxU2tKYndjWXdDbHJJWHJFUjFqZ080NlhYeUxrQzZrREI4d3RMXzBtZllWWkhFcFVoTlpfY0FrN3NJTzFjSmV5LWFkSFBIWDJOZUoyRjNEeTdyaXFHQWw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Money Times",
+       "title": "Projeto DeFi do Itaú (ITUB) é escolhido pelo Banco Central entre propostas de inovação",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Projeto DeFi do Itaú escolhido pelo Banco Central, sinal positivo de inovação e reconhecimento regulatório.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSk1TV19HaW0yRFM4ejJpbUlHeDZRdjhJUU1lOHRPUFQ4dDE5SkdQU3o5SVBXbG5hZTdBTXFaYjZTaGxCaXlEODVHaHdheXNvbVA5RTJ0UWszcXh0Q1czRV9CSUU0N05pejU5WU04RG41VWZXdnh4eEZYS1hXdlhqekV6RUNWU1RZaFl4RjNhZnNaN3R3ODUzb1NjNTN2czVXdUNVSlhEOWduU0Fob3pRdGlwd0tKdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "UOL",
+       "title": "Veja fotos do leilão do Banerj, que foi comprado pelo Itaú - 10/08/2022 - Mercado",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fotos de leilão do Banerj já ocorrido, sem impacto novo relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVHQwQ29MQk43T1haUEhXbC1zSXNUVS1JbFhMYTFrR1ZmTGpWMXdfSkNHTGxEa0pYMHhzVk5UazRkWjdHalpYb2dNUE9SWTktbmFzQ0FNYktWOUFETzl1dUpmbl9xb1lqYWNBZHJBSnBockd6YUpzN2N2RElvOEVXLQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Itaú (ITUB4) terá de explicar na Justiça motivos de falha em contas de clientes",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ação judicial por falhas em contas de clientes gera risco legal e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYVY3Z3dXUDliUzc2T3NwclBvaVA0VDM1X3hPbXlEa2c0ZjlCU1lJb0RMTHU1Ql9jNjF3YmVlcTdTWkJxVDUxN3FDMU9aRG9CSmNYT0tGelhKSEdZaXZUXzBCdDduNjV2NGcxaEhad3NkYXhQek05RTJSUzhSeENOeWhzYk1TQdIBiwFBVV95cUxPd1NoN3ZjUC1JZnFIdm1OZDJjNXRkSnlfUU9vbFlQUkZwSjdJMnFWNXRhWElqcHNITGwwNFRpZzNiUGRnV2d4Tm94dDgtWWVBcElsNm9fS2o0Q1BKb0gzVjByQ2FpS0RTc05fR09WcWFfUXFHNE5SdWU0MUNmcTZnLTFqU3VmOHZTZy1J?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Itaú (ITUB4): banco lança vertical de vendas online",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lançamento de vertical de vendas online pode expandir receitas e canais do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxON19hamthNVlaUW9kaWFNbTYwY3I3eGdrekhSejZYa2pCRzdESjk4bDBCejd4czhpcm8zMnFLRWJJclFZWVdiY0JZT1E2eUNKb1VJaG5WMzA4X1J3QTJOYlN1UGpkQm5uR0pySUJPdVl5MG8ySWFGSnlTNjhLV04yU2RiZDNOMlZnODJYbtIBkgFBVV95cUxONWJxV3dYdWRHZHpmLWlpcUZXZ0Vwbzh0ckVnN2lSY2pSZngyY1hYVkpBcThQWld2VVAtdGh1YXNxcmFzNllOaHlWRV95NkpzQ2dfR1pQaUZoalJXN1F6UUZfSjRiWGhQTHRzQUNEV0xQeEI4aEI2THZzdzR1TG5EMmtYUndmbEk0YXhFbDBBc3JXQQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-08-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Empresas como Itaú e Santander vão financiar bolsas para cotistas na USP; entenda como funciona",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Patrocínio de bolsas na USP por bancos, sem efeito financeiro relevante para o Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYlQteFZqVnowQmEyb3J3OW9aNVplTVhKV29Pbk1ILWpDdmVSb0hxNnJtM01oYkd2MmNxdHpIWFVJTFVuMF9aR0RoWVZnXzd6dU9JcUczWUw0bU1YV1lhcUlsa3FTamowcGhfT2FScHRNT3hRTlBxejFteE9QbmVZMlJjTjJVc2hqSTBYRUk0cEhBTWhBQXhIT0tXc1JDSERKMUFGVVRZYkl1ak9yMngyaDJRODhMbWZ5OXNRdEczU0hfSWoyRGVvNThGd9IB0AFBVV95cUxQbVIweGVFb2xIQktNeGt1Q1JYdFMxZXlSN0RYbFZKVnZ2NFc3cks5d2pmZTQxRGxTV1pIZE8tZVZobWNRQXZYb1JVOXdld0dEX2RiamdEN2RDZmVqSnI3eXFQNnFLT3NWdms3TXhPZjFuVVdZREt1NC1xcXpEM3J4ZEd2N25pNU85eXcyRElqQjVkcDhKaEQ5TXdHb09BeXZfcnJKREl5SWlTdkJpS2l6MXh5ZDZyTEpfOS1tblRDa2hJTFM1RXNYVTFHNWNNRU94?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001637,
+    "calls": 3,
+    "input_tokens": 8242,
+    "output_tokens": 1626
+   },
+   "latency_s": 19.85
+  }
+ }
+}

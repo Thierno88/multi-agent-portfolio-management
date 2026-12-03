@@ -1,0 +1,185 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de 25,92 está acima das médias móveis de 20, 50 e 200 dias (4,55%, 0,70% e 2,30% acima, respectivamente), e o RSI de 57,93 indica momentum positivo sem sobrecompra. O MACD permanece acima da linha de sinal, com histograma positivo (0,2243), porém levemente abaixo do valor de 5 dias atrás (0,2419), o que sugere perda gradual de força. A força relativa frente ao Ibovespa é positiva em 21d (5,66%), 63d (4,35%) e 126d (6,55%), mas o preço está 24,52% abaixo da máxima de 52 semanas e o volume do último pregão ficou 51,57% abaixo da média de 20 dias. Como os sinais de tendência são positivos mas a proximidade com a SMA50 e o volume fraco limitam a convicção, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-05-30",
+      "content": "Fechamento de 25,92 está apenas 0,70% acima da SMA50 (25,74), indicando tendência de curto/médio prazo neutra a levemente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-05-30",
+      "content": "RSI(14) em 57,93, zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-05-30",
+      "content": "MACD 0,229 acima da linha de sinal 0,0047; histograma 0,2243 ante 0,2419 cinco pregões atrás, com perda leve de força e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-05-30",
+      "content": "Retorno relativo ao Ibovespa de +5,66% em 21d, +4,35% em 63d e +6,55% em 126d, mostrando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-05-30",
+      "content": "Preço 24,52% abaixo da máxima de 52 semanas (34,34) e volume do dia 51,57% abaixo da média de 20 dias, sinalizando participação fraca."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00086,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 894
+   },
+   "latency_s": 5.71
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como ITUB4 é uma empresa financeira, o checklist de Graham retornou not_applicable em todos os 8 critérios, então os grupos qualidade, balanço e preço não têm pontuação e nenhuma regra de compra ou venda pode ser aplicada; o sinal é hold por ausência de critérios avaliáveis. O único dado utilizável é a valuation por lucro: o P/E sobre a média de 3 anos (0.03) não é confiável, pois o EPS de 2019 (2780.0) parece erro de unidade ou de série, e não deve ser usado. Os EPS de 2020 (1.93) e 2021 (2.74) mostram recuperação de lucro, e o dividend_yield_12m de 0.0222 é modesto para o objetivo de renda. A confiança é baixa por ser empresa financeira e por a série de EPS estar inconsistente; a Selic em 0.1275 (percentil 0.82 em 10 anos) torna o limite de P/E mais restritivo, reforçando a cautela. Recomenda-se revisar a série histórica de EPS antes de qualquer decisão.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-05-31",
+      "content": "ITAU UNIBANCO é classificada como financeira (setor Bancos); todos os 8 critérios de Graham estão not_applicable, grupos sem pontuação, sinal limitado a hold."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-05-31",
+      "content": "Selic em 0.1275, percentil 0.82 na faixa de 10 anos (mín. 0.02, máx. 0.1425); pe_limit 9.8, indicando limite de P/E mais restritivo em juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-05-31",
+      "content": "P/E sobre média de 3 anos de 0.03, valor não confiável por causa do EPS de 2019 de 2780.0 na mesma série; não usar para decisão."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2021-12-31",
+      "content": "EPS: 2019 = 2780.0 (inconsistente), 2020 = 1.93, 2021 = 2.74; lucro por ação em alta no último exercício publicado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-05-31",
+      "content": "Dividend yield de 12 meses de 0.0222 sobre o preço de decisão de 26.2, retorno de dividendos modesto."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-10",
+      "content": "Último balanço publicado em 2022-02-10 (exercício 2021-12-31), há 110 dias da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001422,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1420
+   },
+   "latency_s": 10.13
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-05-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 15.55
+  }
+ }
+}

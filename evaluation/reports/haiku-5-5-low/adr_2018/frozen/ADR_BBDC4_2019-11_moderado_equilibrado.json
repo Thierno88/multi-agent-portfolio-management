@@ -1,0 +1,228 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2019-11-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-11-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 33,21) está abaixo das médias móveis de 20, 50 e 200 dias (-2,8%, -2,8% e -6,0%), configurando tendência de baixa de curto e médio prazo. O MACD segue negativo (-0,3737 contra sinal -0,26) e o histograma, embora menos negativo que há 5 pregões, ainda não virou, sem cruzamento recente. O RSI em 42,48 é neutro-fraco, sem sinal de sobrevenda. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d -10,36%, 126d -21,58%), e o volume ficou 20% abaixo da média de 20 dias, sem sinal de compra institucional. Assim, o quadro técnico favorece venda ou manutenção defensiva, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-11-28",
+      "content": "Fechamento de 33,21 está 2,75% abaixo da SMA20 (34,15), 2,80% abaixo da SMA50 (34,16) e 5,98% abaixo da SMA200 (35,32), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-11-28",
+      "content": "MACD -0,3737 abaixo da linha de sinal -0,26; histograma -0,1137 ante -0,2796 há 5 pregões, melhora mas ainda negativo, sem cruzamento nos últimos 5 dias."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-11-28",
+      "content": "RSI(14) em 42,48, zona neutra-fraca, sem sobrevenda que sugira reversão imediata."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-11-28",
+      "content": "Retorno em excesso vs. Ibovespa de -10,36% em 21 dias, -5,38% em 63 dias e -21,58% em 126 dias, indicando desempenho persistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-11-28",
+      "content": "Volume de 15.249.999 é 19,98% abaixo da média de 20 dias (19.056.854); preço 16,85% abaixo da máxima de 52 semanas (39,94) e 11,54% acima da mínima (29,77)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000885,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 941
+   },
+   "latency_s": 7.22
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como banco, o checklist de Graham fica não aplicável em todos os critérios (quality, balance e price sem avaliação), então a decisão se baseia apenas em valuation por EPS, dividendos e tendência de lucro. O dividend yield de 12 meses de 6,15% é atraente para o objetivo de renda, e o P/E sobre o EPS médio de 3 anos de 15,34 é razoável. Porém, o EPS caiu de 2,33 (2016) para 2,23 (2017) e 1,97 (2018), o que enfraquece o componente de crescimento. Além disso, o balanço mais recente usado é de 2018 (publicado há 302 dias), e a Selic de 5% está no piso da faixa de 10 anos, o que torna o P/E-limite mais frouxo e pede cautela na leitura do valuation. Sem sinal claro de compra, mantenho posição neutra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-11-29",
+      "content": "is_financial=true; todos os 8 critérios com status not_applicable (grupos quality, balance e price sem critérios avaliáveis); regra de decisão não aplicável, confiança limitada a 0,5."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-11-29",
+      "content": "P/L sobre EPS médio de 3 anos = 15,34 (earnings yield 3 anos de 0,0652), com preço de decisão de 33,38."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-11-29",
+      "content": "Dividend yield de 12 meses = 0,0615 (6,15%), atraente para o componente de renda do objetivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2018-12-31",
+      "content": "EPS: 2016 = 2,33; 2017 = 2,23; 2018 = 1,97, indicando tendência de queda do lucro por ação nos últimos três anos."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-11-29",
+      "content": "Selic = 0,05, percentil 0,01 na faixa de 10 anos (mín 0,05; máx 0,1425); P/L-limite = 25,0, em um regime de juros excepcionalmente baixos."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2019-01-31",
+      "content": "Demonstrações do exercício de 2018 publicadas em 2019-01-31, há 302 dias na data da análise, o que indica dados possivelmente defasados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001383,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1345
+   },
+   "latency_s": 9.11
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-11-29",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted do sentimento é 0.667, acima do limiar de 0.25, e não há notícia negativa de empresa hoje, o que sustenta a recomendação de compra. Hoje o net_today é 1.0, com uma notícia positiva, enquanto o net_previous é 0.0, com uma notícia neutra no dia anterior, então o sentimento melhorou no dia. São 2 notícias relevantes, mas ambas são de mercado (peso 0.5) e citam o Bradesco entre outros grandes bancos, não notícias específicas do banco. Por isso a confiança fica na faixa intermediária. A manchete positiva de hoje sobre os grandes bancos lucrativos e a notícia neutra sobre o cheque especial, com efeito líquido ambíguo, são as decisivas.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-11-29",
+      "content": "Itaú, Bradesco, Santander e Banco do Brasil são os bancos que mais lucram no mundo (positive, market, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-11-28",
+      "content": "Cheque especial: Itaú, Bradesco, Santander e Banco do Brasil perderão menos do que se diz (neutral, market, peso 0.25)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-11-29",
+      "content": "net_weighted = 0.667"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-11-29",
+      "content": "relevant_news = 2 (relevant_today = 1, relevant_previous = 1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-11-29",
+      "content": "net_today = 1.0, net_previous = 0.0, shift_today_vs_previous = 1.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000187,
+       "calls": 1,
+       "input_tokens": 978,
+       "output_tokens": 179
+      },
+      "decision": {
+       "usd": 0.001051,
+       "calls": 2,
+       "input_tokens": 5648,
+       "output_tokens": 973
+      },
+      "total": {
+       "usd": 0.001239,
+       "calls": 3,
+       "input_tokens": 6626,
+       "output_tokens": 1152
+      }
+     },
+     "news_cutoff": "2019-11-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.667,
+      "net_today": 1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-11-29T05:00-03:00",
+       "source": "Money Times",
+       "title": "Itaú, Bradesco, Santander e Banco do Brasil são os bancos que mais lucram no mundo",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Manchete sobre os grandes bancos brasileiros como um grupo lucrativo, com Bradesco citado entre quatro bancos, o que afeta o setor e o papel.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTWkzVy11cFk3dTFlS3lqLTB6dUdQLWVNYmhTZEp5S2Y1SU9NRVhsdXZJQmpPOXo2RnNWb1ZQUG82YlZhd2JoYTBCdmZJOVhHN25HSnVQWUhHcGs0ajJzYUlLT21wdUhhMWV3RktxRjNjekJxUHVRRk02QjU1V3BhR1JITHlmcmJVMWdsVWpBQW5ESFByRWpXTXJQMFZvN25TcklOeURTMVJfVGVMMUVKTg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-11-28T05:00-03:00",
+       "source": "Money Times",
+       "title": "Cheque especial: Itaú, Bradesco, Santander e Banco do Brasil perderão menos do que se diz",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Discute impacto de regulação do cheque especial sobre o setor bancário, com o Bradesco entre quatro bancos; efeito líquido ambíguo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNM2xCTWNUMlpubXJjRElmTFlQQlo0SmVkdm8xclB0VFFJblN2WlFka2UwOEJ0NG5HWXBZY1NXczZYZFZnOWVvWnc3cG5YZ2pxR0NpWi16N20yTlhYX1RMRFhDZURSYnVySVczeVZLZEpyZm85TUQ1X2d5NTJTdlVDOGtlVkx6cTlTcUZSZ0J6SzJXNGEydUZDRk9lajlpS2hLeldVTldpT3UwSTJBZ1ctdGJsdmRBVUtn?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2019-11-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001239,
+    "calls": 3,
+    "input_tokens": 6626,
+    "output_tokens": 1152
+   },
+   "latency_s": 16.43
+  }
+ }
+}

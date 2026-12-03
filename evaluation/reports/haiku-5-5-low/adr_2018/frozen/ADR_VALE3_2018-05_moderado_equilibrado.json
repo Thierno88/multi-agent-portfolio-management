@@ -1,0 +1,235 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2018-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-05-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "A tendência de médio e longo prazo permanece positiva: o preço está 26,8% acima da SMA 200 e 6,3% acima da SMA 50, com forte força relativa frente ao Ibovespa em 63 e 126 dias. No entanto, o preço está abaixo da SMA 20 (-2,6%), o MACD segue abaixo da linha de sinal com histograma negativo e ampliando a queda, e o RSI está neutro em 49,8, o que indica perda de momentum de curto prazo. O volume do último pregão foi bem abaixo da média de 20 dias, sem confirmação de rompimento. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-05-30",
+      "content": "Fechamento 50,63 está 26,8% acima da SMA 200 (39,93), 6,3% acima da SMA 50 (47,64) e 2,6% abaixo da SMA 20 (51,98): tendência de alta de longo prazo, mas curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-05-30",
+      "content": "MACD 0,9262 abaixo da linha de sinal 1,5522; histograma -0,626 contra -0,1773 cinco pregões atrás, indicando aceleração da pressão vendedora de curto prazo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-05-30",
+      "content": "RSI(14) em 49,82: zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-05-30",
+      "content": "Retorno em excesso vs. Ibovespa de 22,6% em 63 dias e 38,0% em 126 dias, mas apenas 14,9% em 21 dias, indicando desaceleração recente da força relativa."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2018-05-30",
+      "content": "Volume de 25,9 milhões no último pregão, 43,9% da média de 20 dias (18,0 milhões): sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000857,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 889
+   },
+   "latency_s": 6.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-05-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham reprova a VALE3: 3 de 8 critérios avaliados passam. Qualidade 1/3 (prejuízo em 2015 reprova a estabilidade dos lucros, e o crescimento do LPA de -34,25% reprova eps_growth; o histórico de dividendos passa). Balanço 0/2 (current_ratio 1,4461 abaixo de 1,75 e dívida de longo prazo de 68.758,9 acima do limite de 20.310,4 pelo capital de giro). Preço 1/2 (P/VP de 1,7775 passa, mas o P/L falha porque o LPA médio de 3 anos é negativo, pois 2015 foi prejuízo). Pela regra, a ausência de critério de balanço aprovado somada à falha na estabilidade dos lucros leva a venda. O snapshot é misto: geração de caixa forte (FCF de 28.004,2 e conversão de caixa de 2,28) e lucro líquido em alta de 32,42% no ano, mas o ROE de 12,51% e a dívida líquida/EBITDA de 1,3 não compensam a fraqueza do checklist, e o dividend yield de 1,79% é modesto para o objetivo de renda. Confiança moderada por haver sinais operacionais positivos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-05-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2; regra de venda acionada porque nenhum critério de balanço passa e a estabilidade dos lucros falha (prejuízo em 2015)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-05-30",
+      "content": "Reprovado: LPA médio de 3 anos <= 0 (prejuízo); limite de P/L de 19,23 com Selic de 6,5%, no percentil 2% da faixa de 10 anos (taxas baixas, limite frouxo)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-02-27",
+      "content": "Dívida de longo prazo de 68.758,9 contra limite de 20.310,4 pelo capital de giro (R$ milhões); current_ratio de 1,4461 contra mínimo de 1,75."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-02-27",
+      "content": "Média do LPA de 2016-2017 (2,99) ante 2011-2012 (4,54): variação de -34,25%, bem abaixo do mínimo de 20%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-02-27",
+      "content": "Fluxo de caixa livre de 28.004,2 e conversão de caixa de 2,28 com lucro líquido de 17.627,2; crescimento do lucro de 32,42% e da receita de 14,69% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-05-30",
+      "content": "P/VP de 1,78 e dividend yield de 1,79% ao preço de R$ 50,63; ROE de 12,51% e dívida líquida/EBITDA de 1,3."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001489,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1460
+   },
+   "latency_s": 8.97
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted está em 0.0 e há apenas 1 notícia relevante (de mercado) no dia, sem notícias relevantes nos dias anteriores, o que torna a leitura de sentimento muito limitada. A única notícia de hoje é neutra: o InfoMoney cita a Vale apenas como parte de uma alta do índice de ADRs Brazil Titans em Wall Street, sem motivo específico para a empresa. Não há notícia negativa de empresa hoje, então não há gatilho de venda; a ausência de notícias de empresa e de sinal positivo leva a manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-05-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-05-31T04:00-03:00",
+      "content": "Puxado por Vale e Petrobras, índice de ADRs Brazil Titans opera em alta em Wall Street (neutral, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000232,
+       "calls": 1,
+       "input_tokens": 1057,
+       "output_tokens": 252
+      },
+      "decision": {
+       "usd": 0.000792,
+       "calls": 2,
+       "input_tokens": 5430,
+       "output_tokens": 497
+      },
+      "total": {
+       "usd": 0.001023,
+       "calls": 3,
+       "input_tokens": 6487,
+       "output_tokens": 749
+      }
+     },
+     "news_cutoff": "2018-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-05-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Puxado por Vale e Petrobras, índice de ADRs Brazil Titans opera em alta em Wall Street",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Vale é uma das poucas ações citadas em um fechamento de índice de ADRs, sem motivo específico para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOejd0Z042MnliTjdaSVFCUVpyTW5rcmJ6UEFjb1pDZE1Id1hNaTFDQlR5MHJuTWtQUFhDMTVXdXdnb3NIVG15cEtvejA1bzFraEx6QkNPV0VaVlltSXR5MmkyVTdKVV9Jck1IakpkYnVPUmxFOHVyc3NrSUk5SzJRSU1MeFF3dktDeFE3RThaU0YzSm1ad2M0LW13N2xLVk9LSnY5YVZkOWo3dnpneTR0ZXYzTkJWREZnYTBSR3ZFMGlLZ9IBxwFBVV95cUxQQTA5R2FBQTdWekU3bWNzTy1tREJCWDh2bklTckJJaEZ5OHdWYW1LYi16UmhoWk0zaGhuWUM4ZGRLQU8tZkFWeXpXcE1jMTRpWGdtWkpDcWhPaVptNjROZVJFcXMyZGJ2VEFiaVpVckd5dmFERFV0SER5NHY1MU0zYS1Iang4MXlwUTVUVlc2eUJ5QV9rbTJ2d2NsZjZjelM0SS1xdVF5NU55bnZkZzhlNnRPSlZCVGNUSFBuWHNkZzZKUUJBeHhz?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-05-31T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bancos já antecipam o 13º salário; veja se vale a pena pegar o empréstimo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOVVg5TEg4MHhYQnRnam52SGNDaFJUbVNkN2NlNTk0U1I2cW90azY2anhtSW1kUHY2X2doSC0xOHBiNHpWeEhBOXZPem5PVDhyTlowOUpTVDc5NTZhWkNHemptQnU1dDBYOWtYbDZmQmEweGo0dWJMNEpFdTBNQS1ldkJMRkpNWW53Qzc2OFByWEotbnVqTkZwYzhUQkhkNTYzVUp3RFR1NHowUzdFRXpwdkphZ3lMTXFVOXJsdE00VXRCbzNKX0pibmZBRDF5bzQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2018-05-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Vale a pena ter um carro a diesel no Brasil?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdEtzSE5xekFHbWpMZjI4Z1pZZW94NFBRZTJUT0hfRE96dHY3ei1uRGpMM1ExOS1CMDAyWFVBaGxYa05ybVBkSWpJTjZmQXg1X2k0MGJud2xJemszeVBWN0QwRnBnZUpybUM5VzhNV2Rjb2N5cDBHVFU1MmdvbDFsUmhaTWtwLWN6MkpoQm5n?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-05-29T04:00-03:00",
+       "source": "Globo",
+       "title": "Natália do Vale entrará para o elenco de 'Orgulho e paixão'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O nome 'Natália do Vale' é de uma atriz, não da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcG9aRHFNS0YxZDVpQnBZRDYzYVNOcGR5QjZ3Unc3OGl3eTcwLXZSVnNtcmFpOEEyNldmcFZOUko2ei02bkZJeHZNTnkxZjNqQlFCb3BVQ2g5M3RiempOV0V2QWxzU0oxWkpINXZJaW96NGVqcXVCRlg3MU5Wb0xoak1qRFpVS09zYzUwMktqWThyZUgwcUFwbHZydjEtZy1MaHhsbjhTWXd5WmhzRnUwMTZyek1uZGY2anNYbEZkRmhyZkRLZC1zVVRHMNIB0AFBVV95cUxOcUllSFJvZXRvQVJZeGtGOEYzTDJrbnFYM1I1R19Hb3dyZldNcTlXcmFwT3F2S0xfVkF6QVJ5dkFtZUM0VWY5MWlCUi1ibnc1WUFaYi1kRjczLVcwZndUTHlVeWpuZ0Y3NnNLN1FWekljUXVHU295UkJwUDdvYnFyZXE5TVV5RThVQlpiZXVDeW5FNzNSVUg4eWhNSTRPWi1lejQtRXJkNVp6d3FFb3ZEZDl5azJ2bmpyUWpyNUdmYnA3ckJfOTIyX2pMVERhTWhI?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2018-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001023,
+    "calls": 3,
+    "input_tokens": 6487,
+    "output_tokens": 749
+   },
+   "latency_s": 16.84
+  }
+ }
+}

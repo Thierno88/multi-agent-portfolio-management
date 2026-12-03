@@ -1,0 +1,229 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2019-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-10-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência de curto e médio prazo está positiva: o preço (36,67) está acima das médias móveis de 20, 50 e 200 sessões, e a SMA de 200 dias (35,53) foi recuperada. O RSI de 64,62 indica momento forte sem entrar em sobrecompra extrema, e o MACD está acima da linha de sinal com histograma ampliando (0,2695 contra 0,1691 cinco sessões antes). A força relativa frente ao Ibovespa é positiva em 21 e 63 dias (0,0541 e 0,0139), embora negativa em 126 dias (-0,1094). O volume está em linha com a média de 20 dias, sem confirmação extra, e a ação ainda está 8,19% abaixo da máxima de 52 semanas, o que limita o potencial de alta no horizonte de quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-10-30",
+      "content": "Preço de 36,67 está 3,2% acima da SMA de 200 dias (35,53), sinal de tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-10-30",
+      "content": "RSI(14) em 64,62: momentum forte, mas ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-10-30",
+      "content": "MACD 0,7343 acima da linha de sinal 0,4648; histograma em 0,2695 ante 0,1691 cinco sessões atrás, indicando aceleração altista."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-10-30",
+      "content": "Retorno relativo ao Ibovespa de +5,41% em 21 dias e +1,39% em 63 dias, mas -10,94% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2019-10-30",
+      "content": "Preço 8,19% abaixo da máxima de 52 semanas (39,94), com volume_vs_avg_20d de -0,15% (volume em linha com a média)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000845,
+    "calls": 2,
+    "input_tokens": 4147,
+    "output_tokens": 860
+   },
+   "latency_s": 5.11
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os escores de qualidade (0/0), balanço (0/0) e preço (0/0) não são avaliáveis e a regra de decisão não pode ser aplicada diretamente. A avaliação se apoia no P/L sobre lucro médio de 3 anos de 16,31, abaixo do limite de 22,7 imposto pela Selic de 5,5% (percentil 1% da década, limite frouxo), e em um dividend yield de 5,78%, que atende ao objetivo de renda. Porém, o LPA caiu de 2,33 (2016) para 2,23 (2017) e 1,97 (2018), o que enfraquece o critério de crescimento. Além disso, o balanço mais recente tem 273 dias (publicado em 31/01/2019), sem dados de 2019 incorporados. Diante de sinais mistos, mantenho posição neutra com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-10-31",
+      "content": "BCO BRADESCO S.A. classificado como financeira (is_financial = true); todos os critérios not_applicable, sem avaliação pelo checklist."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-10-31",
+      "content": "Selic 5,5%, no mínimo de 10 anos (percentil 0,01); pe_limit 22,7 e limite P/L x P/VP 45,5, portanto limite de P/L bastante frouxo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-10-31",
+      "content": "P/L sobre lucro médio de 3 anos de 16,31 (rendimento do lucro 6,13%) e dividend yield 12 meses de 5,78% ao preço de decisão de 35,49."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-01-31",
+      "content": "LPA 2016 de 2,33, 2017 de 2,23 e 2018 de 1,97: tendência de queda de cerca de 15% no período."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2019-01-31",
+      "content": "Último balanço anual é de 31/12/2018, publicado há 273 dias; resultados de 2019 não estão disponíveis na análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001387,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1354
+   },
+   "latency_s": 8.27
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-10-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 0.667, acima do limiar de 0,25 para compra, e não há notícia negativa de empresa hoje (company_negative_today = 0). Todas as 3 notícias relevantes são de hoje, sem notícias anteriores para comparação (net_previous nulo, shift nulo). Duas são positivas: o lucro do Bradesco subindo 20% e o esforço de eficiência com fechamento de agências para conter despesas; a terceira, neutra, trata do fechamento de 300 agências. A confiança é moderada porque o volume é pequeno e tudo veio de um único dia, sem múltiplas fontes amplas.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-10-31",
+      "content": "Lucro do Bradesco sobe 20%; banco fechará 300 agências em 2020 (positive, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-10-31",
+      "content": "Bradesco vai fechar 450 agências até 2020; objetivo é conter avanço de despesas (positive, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-10-31",
+      "content": "Bradesco anuncia que vai fechar 300 agências em 2020 (neutral, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-10-31",
+      "content": "net_weighted = 0.667; relevant_news = 3; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000215,
+       "calls": 1,
+       "input_tokens": 1011,
+       "output_tokens": 227
+      },
+      "decision": {
+       "usd": 0.000906,
+       "calls": 2,
+       "input_tokens": 5779,
+       "output_tokens": 656
+      },
+      "total": {
+       "usd": 0.00112,
+       "calls": 3,
+       "input_tokens": 6790,
+       "output_tokens": 883
+      }
+     },
+     "news_cutoff": "2019-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.667,
+      "net_today": 0.667,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-10-31T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bradesco anuncia que vai fechar 300 agências em 2020",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fechamento de 300 agências é decisão da própria empresa, com efeito misto entre corte de custos e risco de receita; sem tom claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUkNIQloxeF9ndWI0Q19zaEpSVm5nampIRGFQXzNEQXlFbTRpNmZQbGFsNllwdVZXWlg3MXJHNkRab3JobzdpQ0t6STFtS2hMeXRzekV3UDQ4OGF5bXYyRVFYOVBSbXo3VC1Vd043emxWVUFJRzB2TTR5djFONUlsa2V1VVJYVnZkUkNvY1pLOTdLTWF1UEFKbWlBUFNmc3B0N2c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-10-31T04:00-03:00",
+       "source": "VEJA",
+       "title": "Lucro do Bradesco sobe 20%; banco fechará 300 agências em 2020",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro do Bradesco subindo 20% é resultado forte, que pesa mais que o anúncio de fechamento de agências.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQczc1UjhrdjhHNF9yLXpwcVBBME1PT3NBWl9FLWg1a2tQTHFlSS1UVlZ3aDN5T0RZSjZHbUgxM2dlVmtPWG1ldWU4NndQSElVVE9RR3FUSGV6TUwxRFRZNVNYTVpUZmdULXI2cnBDbm10NTlya3cxaWdRZG1jNjFUbmQ0VWJrcGdweHdCU2s2aW9iQ3pLa0JINU9MRm14YmJrbktydm1QV1M3SktI?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-10-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Bradesco vai fechar 450 agências até 2020; objetivo é conter avanço de despesas",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Fechamento de 450 agências para conter despesas indica esforço de eficiência de custos, visto como positivo para a margem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdWZvMk50eGhSMFN1S2NiSEVyN1RjZlNXemVzb3QtWlhldW1Xc0dUMzhIODNXWE85VDE0cmx6akVia2pCaTNEcFA4eGRUNThJbDBFQnBjWWZtWERWeWJaWFFsVFN0bzljRUM1OVlXNHlfNlNjSnVUTExDRTlBa1lJQUZIaGlOdHh0cU5yejJDNW5sZkJiSHM3ZVBjdWZOeFpid0NMQ1l1Wmd3YmVoWkdWRmFXa2FYbUJNYlNRcFF30gHMAUFVX3lxTFBaTW9VNGRHeDRlN2ZwQW8wOGNLMllPcXN1LTAtbHd2Smw5ajhHVmUxeUV2eUtyZURGUnNoOURQSXJDN2FCNnAxYUo3WExXUXJaLXh4b3FlNkFqQ0xRTmVfLXZqSHRGUWhBbloxSEVZS0pseEZUM1BLRmF6dlM0Z2lEbXlWLURXeER6b0M2Q0VSUy0tc2liRjA4cjFfaXRkQ21RcTJCYXg5UFRTbGUwSm5jSnVNLWxJb0t5VGppZldoa1IzOHIzd2sxMVZxQQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2019-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00112,
+    "calls": 3,
+    "input_tokens": 6790,
+    "output_tokens": 883
+   },
+   "latency_s": 16.18
+  }
+ }
+}

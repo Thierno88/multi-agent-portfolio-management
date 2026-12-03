@@ -1,0 +1,234 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2020-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 20,64) está acima da SMA 20 (R$ 19,53, +5,7%), sinalizando recuperação de curto prazo, e o MACD tem histograma positivo (0,2414) com RSI neutro em 51,72. Porém, o preço continua abaixo da SMA 50 (R$ 22,16, -6,9%) e da SMA 200 (R$ 29,04, -28,9%), a tendência de médio e longo prazo segue de baixa, e o MACD permanece abaixo da linha de sinal. A volatilidade anualizada de 21 dias é de 66,5% e a ação tem underperformance de -4,4% frente ao Ibovespa em 21 dias, o que torna o quadro misto e pede cautela.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-04-29",
+      "content": "Close de R$ 20,64 está 5,7% acima da SMA 20 (R$ 19,53), indicando recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-04-29",
+      "content": "Close está 6,9% abaixo da SMA 50 (R$ 22,16) e 28,9% abaixo da SMA 200 (R$ 29,04), indicando tendência de médio e longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-04-29",
+      "content": "RSI(14) de 51,72, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-04-29",
+      "content": "MACD -0,5715 abaixo da linha de sinal -0,8129; histograma positivo de 0,2414 (0,3554 cinco pregões atrás), sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-04-29",
+      "content": "Retorno relativo de -4,4% em 21 dias e -5,0% em 63 dias frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-04-29",
+      "content": "Volatilidade anualizada de 66,5% em 21 dias e 87,6% em 63 dias, indicando risco elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000868,
+    "calls": 2,
+    "input_tokens": 4157,
+    "output_tokens": 905
+   },
+   "latency_s": 6.79
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-04-30",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O BBDC4 é uma instituição financeira, então todos os critérios do checklist de Graham ficaram como não aplicáveis (quality, balance e price com 0 critérios avaliáveis), e a decisão se baseia apenas em valuation por lucro, dividendos e tendência de lucros. O preço de 19,05 equivale a um P/L de 9,07 sobre o lucro médio de 3 anos e a um earnings yield de 0,1103, bem abaixo do limite de P/L de 33,3 que o Selic atual (3,75%, percentil 1 da série de 10 anos) permite. O dividend yield de 12 meses de 9,9% atende ao peso que o objetivo equilibrado dá aos dividendos. O EPS subiu de 1,79 em 2018 para 2,49 em 2019, o que indica recuperação dos lucros. A confiança fica limitada a 0,45 porque é empresa financeira e a série de lucros de 3 anos ainda é curta e oscilou (2,02, 1,79, 2,49).",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2020-04-30",
+      "content": "is_financial=true; todos os 8 critérios com status not_applicable, sem avaliação do checklist de Graham para este banco."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-04-30",
+      "content": "P/L sobre lucro médio de 3 anos = 9,07 (earnings yield 0,1103) com preço de decisão de 19,05; bem abaixo do limite de P/L de 33,3 definido pelo Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-04-30",
+      "content": "Dividend yield de 12 meses = 0,099 (9,9%), sustentando o peso dos dividendos no objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-05",
+      "content": "EPS 2017 = 2,02; 2018 = 1,79; 2019 = 2,49. Lucro se recuperou em 2019 após queda em 2018, com série curta e oscilante."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-04-30",
+      "content": "Selic = 0,0375, percentil 1 da faixa de 10 anos (mín. 0,0375; máx. 0,1425); juros muito baixos tornam o limite de P/L mais frouxo, o que pede cautela na leitura do valuation."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001443,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1465
+   },
+   "latency_s": 8.51
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-04-30",
+    "signal": "sell",
+    "confidence": 0.8,
+    "rationale": "O net_weighted ficou em -0.667, bem abaixo do limiar de -0.25, e todas as 3 notícias relevantes são de hoje, sem notícias dos dias anteriores. Duas são negativas sobre a empresa: provisões de R$ 2,7 bi para inadimplência na pandemia e lucro 39,8% menor no 1º trimestre com queda de 7% nas ações, que também configura resultado ruim relevante hoje. A terceira é neutra (fechamento de 320 a 330 agências). Como não há notícias anteriores para comparar, não há virada de sentimento; a leitura é de deterioração concentrada no dia. A confiança é alta por haver mais de uma notícia de empresa apontando na mesma direção, incluindo hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-04-30",
+      "content": "Ações do banco Bradesco caem 7% com lucro 39,8% menor no 1º trimestre (negativa, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-04-30",
+      "content": "Coronavírus: Bradesco indica provisões de R$ 2,7 bi para perdas com inadimplência; ações caem (negativa, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-04-30",
+      "content": "Bradesco vai fechar entre 320 e 330 agências neste ano (neutra, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-04-30",
+      "content": "net_weighted = -0.667; relevant_news = 3; company_negative_today = 2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000203,
+       "calls": 1,
+       "input_tokens": 1024,
+       "output_tokens": 201
+      },
+      "decision": {
+       "usd": 0.000999,
+       "calls": 2,
+       "input_tokens": 5766,
+       "output_tokens": 845
+      },
+      "total": {
+       "usd": 0.001202,
+       "calls": 3,
+       "input_tokens": 6790,
+       "output_tokens": 1046
+      }
+     },
+     "news_cutoff": "2020-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.667,
+      "net_today": -0.667,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-04-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Coronavírus: Bradesco indica provisões de R$ 2,7 bi para perdas com inadimplência; ações caem",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Provisões elevadas para inadimplência na pandemia pressionam os resultados e a qualidade de crédito do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRVdKNlFmOGpSaXNpalJPWTk4TktJeUg3bDFjSnVTWktJYTNYYWJnbmdVaXR1N2xFX3RVQW9vS19ZNjFKSDcwV1NtQnFJNHZhWUxKSHN1VElWMmt4WEcydDhJcS1ZX2tKYWl1VW5ncnAzR3JNbHl0M1A0Yk9RWm83bkRWLVF0UWZhLUU0dUNDUVN3SXE1YS1SY01JTW5PaldLLW8zeTNyYVVPc0YyanExa2k4T0V4djByNU03Nmg1ZG0?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-04-30T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Bradesco vai fechar entre 320 e 330 agências neste ano",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fechamento de agências é uma medida de reestruturação com efeito incerto no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQVDVHeTk2bjRmVzhxcFRCSWU2OTVhR0dsV3hWVUNyN1lSNjhPT0h1MjczaTh0akJxREx1WjlhYTZYbWpyWUhrLVg1LWhQdGxOWFVpUnpZX2hVcnlSRlVuZ3lzMklPdHdyV2k4NTFyWGRmMXlQZFlGd1BZSUJCZTF5eUtKTDBVTzdmOUcwcUVvVmhzelNDVXdPY3QtNi1CYkVoOVhIbV85bFdaRVdzb0IybG9LZGFoSEhoeE96R19hNzE4WGxWeEgzVGRySHJIVk5sbkFhLTVyYksyc09vdzFGRzFjLTVmSmRJRDJfX29QWWpEbkl2YkF6dml1UVgtT2ZLaHhVZFJNZHBNU0JlaFF3RG1qeTZSMzN4UHkyTnhFX3BVYXA5X2dWcy1OUjJ0Q0Nz0gHqAUFVX3lxTE1tOXBTdXB2bGpmV3V3ZWZqOUJHbjUzUXc4aDFHaDFDbUd5VFJpSXVBLVVrTWFOQjBpMFRsdlhUeGxNV2VFTUdMdGJVaUVITG5xZmN2V1NjNWJTUlNzNDRhN0dYSkpMOHhvdEh4cDdHeVJJSjByeGUway00SUpnSWFPYTZOaUxiemFWcU9SMUFlbW1uOUNJX0djcUZ3TGhPVEplNklZMjA0WWNjczk0M24yM2xDLTZWMVBqLW9LWlo1SXo4MXFXemh1UksxaFR3SUtnWklZcXhrZThqREpETVBxN09nVkhQUUhsUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-04-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Ações do banco Bradesco caem 7% com lucro 39,8% menor no 1º trimestre",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Lucro 39,8% menor no trimestre é um resultado ruim que justifica a queda das ações.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ05oOUVVR3oxTUdkdU9UWTZHblhiUTFXQUF6QjJiUVVaUjBMMnUyWS1GSUtoRWJvMERrLVctWEpwUUFRUWFJNUhVSkl4OWRGM3RhU0JzLTVtRFJjTWI0dUx5b2tGSjhCQTNRVXExazUyRTI4bl9UMFZOU0ZnR2dYQ054RFpwcjBQWURfS18wbVJ6b2xQV0ZUYjhRb08zXzEt?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2020-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001202,
+    "calls": 3,
+    "input_tokens": 6790,
+    "output_tokens": 1046
+   },
+   "latency_s": 17.2
+  }
+ }
+}

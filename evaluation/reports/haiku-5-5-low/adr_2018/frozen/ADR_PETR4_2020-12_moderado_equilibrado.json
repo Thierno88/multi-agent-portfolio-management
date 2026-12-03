@@ -1,0 +1,283 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-12-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "PETR4 está em tendência de alta: fechou em 28,34, acima das médias de 20 (27,44), 50 (24,11) e 200 dias (20,92), e o RSI de 66,63 indica força sem sobrecompra extrema. Porém o MACD (1,0694 contra sinal de 1,2059) segue abaixo da linha de sinal com histograma negativo (-0,1365), sugerindo perda de momentum de curto prazo. O preço está 9,28% abaixo da máxima de 52 semanas (31,24), e o volume de 20 dias está 34,61% abaixo da média, enfraquecendo a convicção de rompimento. A força relativa vs. Ibovespa é positiva (21d: 3,24%; 63d: 17,79%). Sinais técnicos favoráveis porém mistos no curto prazo, o que sustenta uma posição neutra.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-12-30",
+      "content": "Preço 35,48% acima da SMA 200 (20,92): tendência de longo prazo claramente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-12-30",
+      "content": "RSI 66,63: momentum forte, mas ainda abaixo de zona de sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-12-30",
+      "content": "MACD 1,0694 abaixo da linha de sinal 1,2059; histograma -0,1365 (5 dias atrás -0,1311), sem cruzamento recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2020-12-30",
+      "content": "Preço 9,28% abaixo da máxima de 52 semanas (31,24)."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2020-12-30",
+      "content": "Volume de 36,97 milhões, 34,61% abaixo da média de 20 dias: participação reduzida na última sessão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-12-30",
+      "content": "Força relativa vs. Ibovespa: +3,24% em 21 dias e +17,79% em 63 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 903
+   },
+   "latency_s": 5.49
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-12-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra: não há nenhum critério de balanço aprovado (0/2) e a estabilidade de lucros falha (lucro positivo em apenas 3 dos últimos 7 exercícios). O grupo de preço é forte (2/2, com P/L sobre média de 3 anos de 16,9 contra limite de 62,5 com Selic de 2,00%, e P/VP de 1,23), mas qualidade é 1/3 (só crescimento de LPA passa) e não há dividendos nos últimos 5 anos (2/5). O snapshot é misto: FCF positivo de R$ 67.756 milhões e crescimento do lucro de 55,7%, mas receita caiu 13,6%, dívida líquida/EBITDA é 2,19 e o dividend yield de 12 meses é zero. O balanço de 2019 tem 316 dias de defasagem, o que reduz a confiança. A recomendação é de venda pela regra, não por dados de 2020 que não estão disponíveis.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Índice de liquidez corrente de 0,9652 contra mínimo de 1,75 (exercício 2019): falha, indicando liquidez corrente apertada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de R$ 310.022 milhões contra limite de capital de giro de -R$ 4.248 milhões: falha, capital de giro negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em 3 de 7 exercícios (prejuízos em 2014 a 2017): falha, o que sustenta o sell pela regra de balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-12-30",
+      "content": "P/L sobre média de 3 anos do LPA de 16,9 contra limite de 62,5 (Selic 2,00%, no mínimo da faixa de 10 anos): passa com folga, mas o limite frouxo com juros baixos deve ser lido com cautela."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-19",
+      "content": "Fluxo de caixa livre de R$ 67.756 milhões e conversão de caixa de 2,54 sobre lucro de R$ 40.137 milhões; dívida líquida/EBITDA de 2,19 e receita em queda de 13,6% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-12-30",
+      "content": "Dividend yield de 12 meses zero e preço de R$ 28,34 contra VPA de R$ 22,95; o retorno ao acionista em dividendos não aparece na janela atual."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001526,
+    "calls": 2,
+    "input_tokens": 7661,
+    "output_tokens": 1519
+   },
+   "latency_s": 8.0
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-12-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -0,083, levemente negativo e acima do limiar de venda (-0,25), sem nenhuma notícia relevante hoje (relevant_today = 0), portanto não há notícia negativa séria de empresa hoje. Todas as 7 notícias relevantes são de dias anteriores (relevant_previous = 7), com 3 positivas, 1 neutra e 3 negativas, o que indica sentimento misto. Não há virada de sentimento para comparar, pois net_today é nulo. A notícia negativa mais recente é o surto de coronavírus em quatro plataformas, que pode afetar a produção, mas já era conhecida de ontem e tem peso de 0,5. Sem sinal claro de compra ou venda, mantenho neutro.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-12-31",
+      "content": "net_weighted = -0.083; relevant_news = 7; relevant_today = 0; net_today = null; net_previous = -0.083"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-12-30",
+      "content": "4 plataformas da Petrobras têm surto de coronavírus, diz sindicato (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-12-30",
+      "content": "Petrobras recebe R$232,6 mi após acordo de leniência da Vitol (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2020-12-28",
+      "content": "Brasilcom pede ao Cade suspensão temporária da venda de refinarias da Petrobras (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000355,
+       "calls": 1,
+       "input_tokens": 1197,
+       "output_tokens": 471
+      },
+      "decision": {
+       "usd": 0.000987,
+       "calls": 2,
+       "input_tokens": 6428,
+       "output_tokens": 688
+      },
+      "total": {
+       "usd": 0.001342,
+       "calls": 3,
+       "input_tokens": 7625,
+       "output_tokens": 1159
+      }
+     },
+     "news_cutoff": "2020-12-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": -0.083,
+      "net_today": null,
+      "net_previous": -0.083,
+      "shift_today_vs_previous": null,
+      "relevant_news": 7,
+      "relevant_today": 0,
+      "relevant_previous": 7,
+      "company_negative_today": 0,
+      "company_negative_previous": 3,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 3,
+       "neutral": 1,
+       "negative": 3,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-12-30T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras recebe R$232,6 mi após acordo de leniência da Vitol",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Petrobras recebe R$232,6 mi de acordo de leniência, entrada de caixa relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQWNteGpGMmF3alU1M3BRdzh5Y1h2RHlHZjF5Z21ib1lRZk5CZnRhRndvODVtbUFISlhSS3RUZGtpQVg5LTdweFJ0UXM0Qm9WZ1BEQnNTYzN0S0REWS1GRi1BWWhvb296cXFfWjBSd1ZBYlZZVkZTYTh2dVdxR0RaanNEVm5YaTBuaGxkbm1KNUY2WDNOLVRnQ3hiS2lHNmgxMFdZdk1WYTFMT1lnNFk2WHZGYw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-12-30T05:00-03:00",
+       "source": "Poder360",
+       "title": "4 plataformas da Petrobras têm surto de coronavírus, diz sindicato",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Surto de coronavírus em quatro plataformas pode afetar a produção e operações da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeWVwOHFkU1pXOEplTjBVaWttTjZBZzg5ZlEwZFl4Y1JOcF9HaWZxTnk2NnFJR2FlQkZPdGJRZVRFV0Z0UEFGRjhPTjZzbUgyZy03STI2MTFzaWdweEFuS01rbzl6V0NGSFE3MDRFVTZJSWt0TFRkX3UxcU1xTXF3aUlNdUZrNExWbnl2T2ItWGM0dGhrRUF4Q1dJS0pIdTg2amRBSE1oZjFVUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-12-30T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Concorrentes da Petrobras dobram produção até 2025",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Concorrentes dobrando produção sugere maior pressão competitiva sobre a Petrobras até 2025.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOU3RPYUVUM3BWWGxIMlpGLUw2czNXMUJZRTdIcHpwNExHVWVUX19pRmZuMFU1LWNrYnFmc2czX2ZwaFphTVRmOERPWl8ycXIwY1ZWYkhpeWc3cVJIajVIdWNDTW8wM0lBT0VFN3VSSUlmNTlwYVNIb0UwajZSendScDdkQ0IzcFFDS1g4WWFyV1hZMFE4aFQ1M3RjOGVjbGR4eHptajVlTEdSRVZt0gG7AUFVX3lxTFBZV1k2b0xOczB1cWkwemZNQUpVR1VaUzc5OTFjaHl5c0pwYWowa1lCOUhWX1hfVkFPTF9wLV9jelRCZFlMcUZwWm9MY1hsei1aSHcwYnF2akJkcE9aWE5vWEdMU0ctSm9ydHFPT2hqb2kxV3d4a2xUUURKU2JaRHk2cTBXTUxVYVNtMVMybU85UloteEJFRk1RSjM3UVdZcnhrMTBCSE5INFZPSmdPMjV5dVZ5aVduMTdHNjA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-12-29T05:00-03:00",
+       "source": "Estadão",
+       "title": "Abertura do refino: benefícios para a sociedade e para a Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Abertura do refino é descrita como benéfica para a Petrobras, embora o impacto seja de médio prazo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdEVhekFQa20xUnJDdEtnaW9pX0dlc0kzWFctMWpUY3VKZk5lVzRRa1ZvSHp1M09FOHQ3ak9TNGlQb2pRbUxXY1gyT0V2VExKdWxVdUhKYUpEUXVod21HZ2M0T0owMHpYbV9rR0ZvbWowNnZPdVBXRllfajBNN3VLbjA3X18wYjBackZKWWlDM2JHR2dWS2QxZlFUSHNVdWladjdlS2hOeFdHeG5GMi1XNnhaVTY0X1Y2UVVrWm5UQlJ6QdIBxwFBVV95cUxOb3VtbTc3TDFvU3VMOFFMQ2lpNS1Lalo1WGFjSGQxSUNNYTh4QnJDX0UzdUpmTFFMVHI0Snp6ODlkb1hONjI3LWRuOG9ybjRZZVNnS0FfZUp4NXRWZktxOHM2ME9jNWl1QmhsUlRjVm9UaG1MNGRsSHN2eENkRmJTN0NUdnAybHV2NTA0TC01YllJd2drQzg2ellhbWJXZUZBXzFQZU42bWUzekZaNUk2YzVEdjdrX19TMzhQYU01UndsUnE3UXlZ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-12-28T05:00-03:00",
+       "source": "Money Times",
+       "title": "Brasilcom pede ao Cade suspensão temporária da venda de refinarias da Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pedido ao Cade para suspender a venda de refinarias pode atrasar ou atrapalhar o plano de desinvestimentos da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORF80ZnNydVdpeW5iTGEzRWxQckYxZGhsbm53MXYtUnFucmF0UWtTZGFfX1VFQ2tKTkMtQWRZZUktSGtQX0VRbUIzUnRCRHlETzdqdV9INWg0OFN3UVlXX2ZsSTV2cThiVWJQbGdPUVpYRzZlbngtdF9rMDBFUFFiRWN1QlNNTHR2QkNFTk0xSmZITnc4cWtMZnNmRWM4VnB5Yi1nV3NKSWlUSWdvZExB?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2020-12-28T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras eleva diesel em 4% e gasolina em 5% a partir de terça-feira",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Reajuste de diesel e gasolina tende a elevar a receita e margens da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTnFYNW16NkNaanhmRDRHNEhReU04Y29KOXVaVTJvY05MZmVSR0FBanRVUFM5X04zaGduUWw5ZjNvQUR5T0tEX0tFc1A0UnNFR2lGZXNxZkkwSTdkSlV1SFhnaGJKano4andFUkIyZ2VJTUdyWUhKVk8wS2VuNTlQVjQyWVdKVkZFSHVZLUhQMVN3OWQyLU9keld6OW1zZFo2RGVodWJsMGU4eF83NmMzTF9sRkdkWG9PUHNhZw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2020-12-28T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Saída da Petrobras do TSB abre espaço para conexão",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Saída do TSB é uma mudança operacional sem impacto financeiro claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQWEZyUGdiRC0yMVhlNHFiVGx5amhPZTJzWHZFdERJWW9XOTRkV04tbFBadE5JYWpBYU45T19CclMxZmdXX19YNl9zTlU3Ynh6akliM3k3bnA3TjVJV3lvNW10WjRqOEtlOWpIekZsbXZpRHF0NmE4Y0xZNldlem8wNEpYX3FWdkk0MURGd3Ywd3M0TjlRUTJnMGtJZUoweTZhUDZRVEowU1ZlX2o10gG7AUFVX3lxTE1YRTYzcVJWRGFGOG96dWlPTTNURWl0TEprSmpSbzA4UG9icngzQ3dnUUx4ZllqX0FPUmx0bGxzTzVOcWNwZHZQZl84Si16RlV1ZDh3MG5HalNYU2Y5SXBVQ0lRVFliUUNuUGhwSzRKVjRWam02UUs1RlUtU3E3S1lfaTBiWGktX3A2MnctbWZ3eXNKeTFhYnRGTVF1YzliQ2tIZDd1eTZZWVZRWV9lX3RGaUtQZG53eF9XWUk?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001342,
+    "calls": 3,
+    "input_tokens": 7625,
+    "output_tokens": 1159
+   },
+   "latency_s": 14.99
+  }
+ }
+}

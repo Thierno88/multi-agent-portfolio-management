@@ -1,0 +1,234 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-04-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de 50,25 está abaixo da SMA 20 (51,74) e da SMA 200 (52,16), mas acima da SMA 50 (49,83), o que indica tendência de curto prazo fraca e suporte de médio prazo. O MACD está abaixo da linha de sinal com histograma negativo e ampliando a queda, e o RSI em 45,67 é neutro-fraco, sem sinal de sobrevenda. A força relativa vs. Ibovespa está neutra no último mês (0,0002), mas negativa em 63 e 126 dias, e o volume recente está 44,8% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-04-29",
+      "content": "Preço 3,66% abaixo da SMA 200 (52,16), sinal de tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-04-29",
+      "content": "Preço 0,85% acima da SMA 50 (49,83), suporte de médio prazo ainda preservado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-04-29",
+      "content": "MACD 0,1168 abaixo da linha de sinal 0,4646; histograma -0,3478 ante -0,1343 cinco pregões antes, pressão vendedora ampliando-se."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-04-29",
+      "content": "RSI(14) em 45,67, zona neutra-fraca, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-04-29",
+      "content": "Retorno relativo vs. Ibovespa de +0,02% em 21d, mas -8,98% em 63d e -25,78% em 126d."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-04-29",
+      "content": "Volume de 8,73 mi no último pregão, 44,78% abaixo da média de 20 dias (15,81 mi), participação fraca."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000849,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 871
+   },
+   "latency_s": 5.17
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-04-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham para VALE3 resulta em 5 de 8 critérios aprovados, mas a regra de venda é acionada. Qualidade ficou em 2/3 (dividendos e crescimento do LPA passam; estabilidade de lucros falha por prejuízo em 2015), balanço em 0/2 (índice de liquidez corrente 1.6684 abaixo de 1.75 e dívida de longo prazo de 56039.4 acima do limite de 24926.4) e preço em 2/2 (P/L de 13.7967 abaixo do limite de 19.2308 com Selic a 6,5%, e P/VP de 1.4987). Como nenhum critério de balanço passa e a estabilidade de lucros falha, a regra aponta venda. O lado positivo é que o lucro mais recente cresceu 45,55% e o fluxo de caixa livre é forte, mas essas evidências não justificam desviar da regra, pois a falha histórica é o prejuízo de 2015 e o balanço continua fora dos critérios. Confiança moderada por haver sinais mistos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.groups.balance",
+      "date": "2018-12-31",
+      "content": "Balanço 0/2: liquidez corrente de 1.6684 (mínimo 1.75) e dívida de longo prazo de 56039.4 contra limite de 24926.4 (R$ milhões), ambos reprovados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-03-27",
+      "content": "Lucro positivo em 6 de 7 exercícios, com prejuízo em 2015; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-04-30",
+      "content": "P/L sobre média de 3 anos de 13.7967 contra limite de 19.2308 (Selic 6,5%, no mínimo de 10 anos); critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2019-03-27",
+      "content": "Dividendos pagos em 5 de 5 anos; critério aprovado, com dividend yield 12 meses de 0.0295."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2019-03-27",
+      "content": "Lucro líquido cresceu 0.4555 no ano e receita 0.2391; LPA 2018 de 4.95 contra 3.39 em 2017, mas o balanço segue pressionado (dívida líquida/EBITDA de 0.68 e ROE de 0.1595)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001536,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1555
+   },
+   "latency_s": 8.83
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-04-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em -0.333, abaixo do limite de -0.25 para venda. Há 3 notícias relevantes, todas de hoje (não há notícias dos dias anteriores, então não há virada de tendência). Uma é negativa: o protesto com 233 placas com os nomes dos mortos em Brumadinho, que expõe risco reputacional e jurídico. As outras duas são neutras (eleição do conselho pelos controladores e posse de Eduardo Bartolomeo como presidente), sem direção clara para a ação. A confiança fica em 0.55 porque o total de notícias é pequeno e todas são de hoje, sem cobertura de múltiplas fontes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-04-30",
+      "content": "net_weighted = -0.333; net_today = -0.333; relevant_news = 3; relevant_today = 3; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-04-30",
+      "content": "Em protesto, prédio da Vale é cercado por 233 placas com os nomes dos mortos em Brumadinho (O GLOBO) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-04-30",
+      "content": "Em assembleia, controladores da Vale emplacam 12 dos 13 membros para o Conselho (O GLOBO) - neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-04-30",
+      "content": "Eduardo Bartolomeo assume o cargo de presidente da Vale (Estadão) - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000209,
+       "calls": 1,
+       "input_tokens": 1019,
+       "output_tokens": 215
+      },
+      "decision": {
+       "usd": 0.000975,
+       "calls": 2,
+       "input_tokens": 5774,
+       "output_tokens": 795
+      },
+      "total": {
+       "usd": 0.001184,
+       "calls": 3,
+       "input_tokens": 6793,
+       "output_tokens": 1010
+      }
+     },
+     "news_cutoff": "2019-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.333,
+      "net_today": -0.333,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-04-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Em assembleia, controladores da Vale emplacam 12 dos 13 membros para o Conselho",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Eleição de conselho pelos controladores é fato de governança da empresa, sem efeito claro de alta ou queda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVEVRY1hZd2JKNGJEd3NZZEl1aDcxdmtYT1VXSzBSdGdOMlJueUZQel9IXzhzMDNaZ3VSdV9DODZvTER1TVNTcENNbFh3Y3hycjNPWHNuVFBKTWh3TGoxUW5wRnRVeVphSjlYWDNtY2V3VkRNSFZHVXBlb0dGWXA4aEpDUmdyQlE1ZFhicko5T0xVQXpBT1dScEpUM2NrT1VOSDRSVVFhMHRGdTZzQ0VKN0lPYnRlRGJFNUc00gHKAUFVX3lxTE1sUEtaUVlXcHItMTNKbnVra0ZreE9WNFlmUlJNeWhkbFRiejBxQnBPd0hFWmVCRUtpU25mcnVEcWFYNTFnUmgxYV9jMUpZUG82SW84ZHNBQUx0QWJINTZhSDhxRnphT1M2S0xyY3RIbHl1eUNVNnlWcXc0UHNjMXJ6UnBoR1cycjJIMk5kcTlRcW9HT2tJYnM2bXE3WndOSmlqT2ZHeTNzTm05bVhPWVV2R2ZZaEJTLUZDeENsYk93d1ZjamxSTjNvSGc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-04-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Eduardo Bartolomeo assume o cargo de presidente da Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de presidente é fato relevante de gestão, mas o título não indica se a mudança é boa ou ruim para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSnM4NTJpVl9ldkJjakZtOVRaYWZ2cldKSldYaTExSFVRZVVwX3hUQVdBSURXT18zSHJ2QnRLVVFhOTVVNlVpT0N1TC1mRmJTbE9CTllNNklDT292WlZ2Q19JYkZ2UU9uV2dmQjZnRlR2VEVZLWdVY0RMc3V0b2p2cDh5ZnhiYlctVTFHeHBNd3FxRk44bG9FQdIBngFBVV95cUxOQURXdVRiRHIyLWhXclFsUE9QMUJpQV8tR3JLN3g5NHlnZUN1Mm1yWXkyUi10TGhNZHNCdGpuRXl0WTFMUEtsQnZHMFNaVjc5U2tIZVhfWHRrZlhoaVpKZTFtZHg1bGU4LU5PUzVBWkFXWUxsejFkcjJ5NjFxa2RYWGpRSDAtaWszR2pzWVM3RktHdUllVVBpV29vRjVhdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-04-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Em protesto, prédio da Vale é cercado por 233 placas com os nomes dos mortos em Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Protesto ligado à tragédia de Brumadinho expõe risco reputacional e jurídico para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQ2Y2NmV0M2RHTy0wYmR3b0NkSVE4azVEVWxleW9qOFBrOXhCMUJvRkJudmpackMtSlVoeno5TmZQTVpHdVJiZkE5cnJRLS1NOXpsV05OeHZfSDBHT2NvODhfX0lwT2xrZlpGa2YwQ3Bhb0FJcXVvMnlaRzhaRGpUTElMbmNQMnEwODNacmswSW92bGxuX0xqSTk2cHdyOHh4bGs0ZkpwdUlGZkZxTUppTllfMGxueHNEVkhRSUhxS3Nadk01cWxVNVdB0gHYAUFVX3lxTE9aaWlMSE42R2lRb0l4MGtMMzAzS1FBRFZDNjJLZE1QTXdwRzNxQjh0MWw3Q3dqbTZSenZSSTQwVlhLaFhxUE5sZkh3a2lDRVp3LW9wc3IzMm5ZenBydVVLWnhiWWhKT1VpRG51RWdwVE1Fck9qUFd0NkllQjU1QlFuY0ZNejRMMHV6SFQ0anFlaENsMTh3b1JLUE4yYmlTRGI2LVNfZ2dHS0VZeWswaUxJT1Y0Ry1IUGhhbU40NC1iZ09PNGY4a1NLbjNkbVVnQ21TM3kzS2JYUg?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001184,
+    "calls": 3,
+    "input_tokens": 6793,
+    "output_tokens": 1010
+   },
+   "latency_s": 17.02
+  }
+ }
+}

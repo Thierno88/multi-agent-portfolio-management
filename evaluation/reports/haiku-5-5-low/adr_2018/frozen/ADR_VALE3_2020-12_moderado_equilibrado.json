@@ -1,0 +1,219 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-12-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de VALE3 é fortemente positiva, com preço acima das médias móveis de 20, 50 e 200 dias (distâncias de 3,33%, 19,36% e 49,08%, respectivamente) e retorno de 63 dias de 47,59%. Porém, o RSI(14) em 75,37 indica sobrecompra, e o histograma do MACD ficou negativo (-0,4586) após o MACD ficar abaixo da linha de sinal, sugerindo perda de momentum de curto prazo. O preço está a apenas 1,28% da máxima de 52 semanas, o que limita o potencial de alta imediato sem consolidação. A força relativa contra o Ibovespa segue positiva (24,6% em 63 dias), mas o conjunto de sinais de curto prazo é misto, favorecendo manutenção da posição em vez de compra adicional.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-12-30",
+      "content": "Preço de 87,45 está 49,08% acima da SMA 200 (58,66), confirmando tendência de longo prazo altista."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-12-30",
+      "content": "RSI(14) de 75,37 indica sobrecompra, risco de correção ou consolidação no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-12-30",
+      "content": "MACD 4,0801 abaixo da linha de sinal 4,5387; histograma em -0,4586 (vs. -0,0191 há 5 dias), sinal de perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2020-12-30",
+      "content": "Preço a 1,28% abaixo da máxima de 52 semanas (88,58), próximo de topo de range."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-12-30",
+      "content": "Força relativa de 24,6% em 63 dias e 3,59% em 21 dias versus Ibovespa, liderança sustentada mas desacelerando no curto prazo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000838,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 851
+   },
+   "latency_s": 6.63
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-12-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá venda pela regra: o P/L de 37,2 (limite 62,5 com Selic em 2%) e o P/VP de 2,88 passam, mas o P/VP ultrapassa 2,0 e o critério P/L x P/VP (107,1) fica abaixo do limite de 125, então o grupo preço fica em 2/2. A qualidade tem 2/3 (dividendos 5/5 anos e crescimento do LPA passam; estabilidade de lucros falha com prejuízos em 2015 e 2019). O grupo balanço fica em 0/2: capital de giro de 1,23 contra mínimo de 1,75 e dívida de longo prazo de R$ 54.037,9 milhões acima do limite de R$ 13.536,5 milhões. Como não há nenhum critério de balanço aprovado e a estabilidade de lucros falha, a regra manda vender; não há razão forte para desviar, pois o prejuízo de 2019 tem natureza pontual (a empresa teve fluxo de caixa operacional de R$ 47.283,8 milhões), mas o balanço segue fraco. A confiança é moderada porque o balanço publicado tem 315 dias e o prejuízo de 2019 pode não refletir a geração de caixa atual.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-12-31",
+      "content": "Dívida de longo prazo de R$ 54.037,9 milhões contra limite de R$ 13.536,5 milhões pelo capital de giro: falha; a alavancagem de longo prazo excede o capital de giro."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-12-31",
+      "content": "Índice de liquidez corrente de 1,231 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-12-31",
+      "content": "Lucro positivo em 5 de 7 anos, com prejuízos em 2015 e 2019: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-12-30",
+      "content": "P/L sobre média de 3 anos do LPA de 37,21 contra limite de 62,5 (Selic 2%, percentil 4% da faixa de 10 anos): passa, com limite folgado por juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-20",
+      "content": "Preço de 87,45 com P/VP de 2,88, dividend yield de 12 meses de 0,0275 e LPA 2019 de -1,29; o balanço usado tem 315 dias de publicação."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-20",
+      "content": "Fluxo de caixa operacional de R$ 47.283,8 milhões e FCF de R$ 32.509,8 milhões contra lucro líquido negativo de R$ 6.671,4 milhões; margem líquida de -0,0449, indicando que o prejuízo contábil não reflete a geração de caixa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001535,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1550
+   },
+   "latency_s": 8.74
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-12-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-12-31",
+      "content": "3 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000208,
+       "calls": 1,
+       "input_tokens": 1000,
+       "output_tokens": 216
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000208,
+       "calls": 1,
+       "input_tokens": 1000,
+       "output_tokens": 216
+      }
+     },
+     "news_cutoff": "2020-12-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-12-31T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Covid-19: Decreto de calamidade pública vale até a meia-noite de hoje",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra \"vale\" é apenas um verbo sobre decreto de calamidade, sem relação com a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSktTRkRrc1hMTmM3cHo4ZHd4dzBGRjNuOElCTkNvdHZNM1VybGhiU1VWb25zTk9VVVlobnBPTURrLWlwRzU4djUyLUVCUWdGQl9JMmNGenJ0QlBBVE1TUmZKZ3dMbXpmSDRiOFhtbXZPelBRLTdhbVR2WDA1cGJUT3ExSU1sRHp0bHYwbEx2M2JBb0FyNDlLcjRxX0xSWXZDOXZDUkpHRExOTm5tYm01UWpyLW9VeE03MVJpd3JoT3F0QQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-12-30T05:00-03:00",
+       "source": "Estadão",
+       "title": "Com a chegada do PS5, ainda vale a pena comprar o PlayStation 4?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale a pena\" é uma expressão de consumo e não menciona a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOM25kRlFZYzdaOVZaaFprbFNaTlJpUWNuQU9kTGNrSzI2RFNwdlMxUXlEVGlENXg2UmpPbTAzN2tEMk1BQXh1RzZqMGtuYW9sWTJmX0dHUXRmSHpIZ3FuaVNqbVh2OVVLNzVNZnluaG43aXo3S2NKQzU3OWw3UGFfd3FoSEx6UHlhQkxodXVSei1LNHBRX0FVdUlNdTF6ejA1UmEzdGxLVnd2a1FEM0130gG0AUFVX3lxTE1yS3M2VUhtZGVucFhkYXhoT1V1UGIxRlE2VTBZMDBqRHYtLUZ4M1JId3Z5b3JQOVk0NmJ3NjJCM2oyM25ZdlgxQk9ZLU1Va3pXRU9XQlpBLWhZb0hUam45bFF1TTJRb2M5c3o4aXdFQkZqd2ZjdUF1TTNyb2cxamVWQ1RtUlU5RnlpZ1Z6YTE0c3BmWjl0T2ttZHZBYXA3dmRTOGVPaUhXa1FuYlVxZ05yQldncA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-12-29T05:00-03:00",
+       "source": "Estadão",
+       "title": "Lâmpada inteligente Positivo: vale a pena?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale a pena\" refere-se a lâmpada inteligente, não à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbFBOZ0EweklKbmdRWlVYVWhPSU8zaXU4VC1TdXN2U204Uk95LUNuaHhpbVktSFZQY0IzOE8wWVVoZUZFTWM0Q2l2Wk1ZQjQ3ZEdpTTN3dzBuaGt3SDhXMDNrZHpmajRtYjV4Qk9ORWxUODYxTllLODRJSXFpTDFoWHB1TF84eEVqRkNGMldqQVE4bEJDZnpfS3R2SzJROWhE0gGmAUFVX3lxTE84Z1lPNzZnclVFVmMzcW5RMzNfUXRKcE1wdkRPTFRZN0tOQXp0RkFabFU4TWo5WkpZU1dKYVhvZ3ZLT1FFR1pyVHdwNG5lZEtING9CU0pMeVdmbUhCUkRoYkl3UG9fbVE3VkROYm42blNHVnptdVZNUTVySThxNnNSdlI4d0U2VGRYSkZid1haVTlmeTdyUjdYUzlMZFdJZkMxcXV0S3c?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000208,
+    "calls": 1,
+    "input_tokens": 1000,
+    "output_tokens": 216
+   },
+   "latency_s": 10.67
+  }
+ }
+}

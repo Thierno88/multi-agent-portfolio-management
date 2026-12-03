@@ -1,0 +1,228 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-11-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 29,53 está acima das médias de 50 e 200 sessões (SMA50 em R$ 28,48 e SMA200 em R$ 27,25), o que mantém a tendência de alta de médio e longo prazo. No entanto, o fechamento está abaixo da SMA20 (R$ 29,83), e o MACD segue abaixo da linha de sinal com histograma negativo, indicando perda de momentum de curto prazo. O RSI em 52,55 é neutro, sem sobrecompra ou sobrevenda, e o volume do dia ficou 23,3% abaixo da média de 20 sessões. A força relativa vs. Ibovespa é negativa nos últimos 21 dias (-0,33%), enquanto no prazo de 63 dias é positiva (+8,08%). Esses sinais mistos sugerem manter a posição, sem convicção direcional para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-11-28",
+      "content": "Preço 8,38% acima da SMA200 (R$ 27,25), confirmando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2019-11-28",
+      "content": "Preço 1,02% abaixo da SMA20 (R$ 29,83), sinal de fraqueza de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-11-28",
+      "content": "MACD 0,2443 abaixo da linha de sinal 0,3947; histograma -0,1504, ainda negativo apesar de melhor que -0,1907 de 5 sessões atrás; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-11-28",
+      "content": "RSI(14) em 52,55, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-11-28",
+      "content": "Retorno relativo vs. Ibovespa: -0,33% em 21 dias e +8,08% em 63 dias, desempenho misto no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-11-28",
+      "content": "Volume de 46,6 milhões, 23,3% abaixo da média de 20 sessões (60,8 milhões), sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 972
+   },
+   "latency_s": 5.56
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-11-29",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova a PETR4 com 2 de 8 critérios aprovados. Qualidade 0/3, com lucro positivo em apenas 3 dos últimos 7 exercícios, dividendos em 2 dos últimos 5 anos e queda do LPA médio de -43%. Balanço 0/2, com passivo circulante acima do limite, dívida de longo prazo de R$312.580 milhões contra limite de R$48.865 milhões. Preço 1/2: P/VP de 1,35 passa, mas P/L de 109,2 reprova frente ao limite de 25 com Selic de 5%. Como nenhum critério de balanço passa e a estabilidade de lucros reprova, a regra leva a venda. O dividend yield de 4,19% pesa para o objetivo de renda, mas não supera as falhas de qualidade e de preço. O balanço mais recente é o exercício de 2018, publicado há 275 dias, o que limita a leitura atual dos resultados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-11-29",
+      "content": "P/L sobre média de LPA de 3 anos de 109,22 contra limite de 25,0 com Selic de 5,00% (percentil 1% em 10 anos); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios, com prejuízos em 2014, 2015, 2016 e 2017; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida de longo prazo de R$312.580 milhões contra limite de R$48.865 milhões pelo capital de giro; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2019-02-27",
+      "content": "Média do LPA de 2 anos caiu de 1,72 (2012-2013) para 0,97 (2017-2018), variação de -43,15%; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-11-29",
+      "content": "Dividend yield 12 meses de 4,19%, P/VP de 1,35 e ROE de 9,32%; o retorno sobre o patrimônio é baixo para o preço pago."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2019-02-27",
+      "content": "Dívida líquida / EBITDA de 2,48 e dívida líquida / patrimônio de 0,95; alavancagem elevada, embora o fluxo de caixa livre de R$51.859 milhões seja positivo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001404,
+    "calls": 2,
+    "input_tokens": 7655,
+    "output_tokens": 1278
+   },
+   "latency_s": 7.05
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0, com apenas 2 notícias relevantes (1 hoje e 1 de ontem), ambas neutras e sobre o mesmo anúncio do plano de investimentos de US$ 75,7 bilhões até 2024. Não há notícia negativa de empresa hoje, mas também não há sinal positivo que sustente compra. Hoje e o dia anterior têm net_today e net_previous iguais a 0, sem virada de sentimento. Com pouca notícia e tom neutro, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-11-29",
+      "content": "Petrobras prevê investir até 2024 US$ 75,7 bilhões - neutral, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-11-28",
+      "content": "Plano de negócios da Petrobras prevê investimentos de US$ 75,7 bi - neutral, company, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-11-29",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-11-29",
+      "content": "relevant_news = 2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000178,
+       "calls": 1,
+       "input_tokens": 963,
+       "output_tokens": 163
+      },
+      "decision": {
+       "usd": 0.000838,
+       "calls": 2,
+       "input_tokens": 5614,
+       "output_tokens": 554
+      },
+      "total": {
+       "usd": 0.001016,
+       "calls": 3,
+       "input_tokens": 6577,
+       "output_tokens": 717
+      }
+     },
+     "news_cutoff": "2019-11-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-11-29T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras prevê investir até 2024 US$ 75,7 bilhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Plano de investimentos da própria Petrobras; efeito sobre a ação depende da execução, sem tom claramente positivo ou negativo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUXUxZkxrVldBTUJsRVlOdThOV2dJWHZ6WjRaMFN3a1gyMGZKRHNlaC1DMEhMSkpnbG5MWEtBY1YxbnZLclNudVpqTGhfek9ZTGdSVVE2d01xdmlYMGJxa2h4OXZsZmVxV2gyUVVSVmxZYmp1eWhBN1A0UHZveVozV1VVZEliV0ZSVl9iaHViVGZQZTkyQ0VfNnZkVnZTTUpMa3F3ckh0TFMtUdIBuAFBVV95cUxOSFAtZjEtSms4T0UzM1VubWZ2U1lDZWlmM3o4QnUwNVFXdUtyeC16ZHJPOWJCYldCXzZaSFhSeUJDS0Y3MzhUeWFFLXJpVmdyN2N4SnY0d0RWbUpTY1NBWVV4WTRNVTNLN25JcDEwLWc5REZ4TDF5NTlGQ3BqLVpfeThuVEJiRW1SMlFtblY2ZnJ0NC0tZUlxa3VzVmRYSWpEcWZuUlVyWW5oYVpiblBLRFFQTGd4R0JP?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-11-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Plano de negócios da Petrobras prevê investimentos de US$ 75,7 bi",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mesmo anúncio do plano de negócios de US$ 75,7 bi, notícia sobre a empresa sem viés claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQzVwNDY0Wjh0bVpHb24xY2lNb3p1QkhMN0lrdnphekUtRG14LXAtZ1VqbzhVTmN1MU1BQk5RWlZVWEFGei16RmhWYm1jNS1keGFiTndNajkyZldxOFdzZ21paVpUNnZjc0JlN0dGRGFjNXhzTUJMT0I4RU5uS1M1MlVMOGt0N2pfRnY4SzdobnZqczAwZ2hNanNjakJGWEE5Rm1GRUc4LW9tRFdpWGxLSjIxNzBpQ0QxOGpMdmpn?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-11-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001016,
+    "calls": 3,
+    "input_tokens": 6577,
+    "output_tokens": 717
+   },
+   "latency_s": 13.56
+  }
+ }
+}

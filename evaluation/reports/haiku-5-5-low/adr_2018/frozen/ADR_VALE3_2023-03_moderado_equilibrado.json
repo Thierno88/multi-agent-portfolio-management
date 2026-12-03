@@ -1,0 +1,251 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (81,82) está abaixo das médias de 20 e 50 dias (82,89 e 87,34), o que indica tendência de curto e médio prazo fraca, mas acima da média de 200 dias (78,68), mantendo a tendência de longo prazo positiva. O RSI de 43,69 está em zona neutra-baixa, e o MACD está praticamente em cima da linha de sinal, com histograma quase zerado e recuperando em relação a 5 dias atrás, sinalizando perda de força vendedora mas sem confirmação de reversão. A força relativa contra o Ibovespa é negativa nos últimos 21 e 63 dias, enquanto o volume recente está abaixo da média de 20 dias. Sinais conflitantes levam a recomendação de manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-03-30",
+      "content": "Fechamento 81,82 está 1,29% abaixo da SMA20 (82,89) e 6,32% abaixo da SMA50 (87,34), mas 4% acima da SMA200 (78,68): tendência de curto/médio prazo fraca e de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-03-30",
+      "content": "RSI(14) em 43,69, zona neutra com viés levemente vendedor, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-03-30",
+      "content": "MACD -2,0079 vs. sinal -2,0006, histograma -0,0073 (era -0,3146 cinco dias antes): pressão vendedora diminuindo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-03-30",
+      "content": "Retorno relativo ao Ibovespa de -7,63% em 21 dias e -2,14% em 63 dias, mas +25,16% em 126 dias: fraqueza recente contra o índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-03-30",
+      "content": "Volume de 14,25 mi vs. média de 20 dias de 21,98 mi (-35,16%); alta de 1,63% no dia, mas retorno de 21 dias de -8,27%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 911
+   },
+   "latency_s": 5.71
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-03-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra: o P/L (4,89 contra limite de 9,09 com Selic de 13,75%) e o P/VP (1,88) passam, então o grupo de preço fica em 2/2, mas o grupo de balanço fica em 0/2 (capital de giro com índice de liquidez corrente de 1,12 contra mínimo de 1,75 e dívida de longo prazo de 63.778 contra limite de 8.957,5). Como a estabilidade de lucros também falha (prejuízo em 2019), a condição de venda da regra se cumpre. Qualidade fica em 2/3, com dividendos e crescimento do LPA passando. O resultado não é uma quebra de lucros: a margem líquida é de 0,4235 e o ROE de 0,4895, com dívida líquida/EBITDA de 0,39, o que indica que o problema é estrutural de capital de giro, não de rentabilidade. O dividend yield de 6,98% pesa a favor do objetivo de renda, mas não supera a regra. A confiança é moderada porque o balanço e o perfil de caixa são mais sólidos do que o checklist sugere, e o fluxo de caixa livre de 30.017 cobre bem os dividendos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-16",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Pela regra, balanço sem aprovação combinado com falha de estabilidade de lucros resulta em sell."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Índice de liquidez corrente de 1,1177 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957,5 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-03-31",
+      "content": "P/L sobre média de 3 anos de 4,89 contra limite de 9,09 (Selic de 13,75%, percentil 0,87 da faixa de 10 anos): aprovado, mas o limite é apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2023-02-16",
+      "content": "Margem líquida de 0,4235, ROE de 0,4895 e dívida líquida/EBITDA de 0,39: rentabilidade e alavancagem fortes, o que contrasta com o balanço reprovado no checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no ano; lucro ainda alto, sem colapso. Dividend yield 12 meses de 6,98% e fluxo de caixa livre de 30.017."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001543,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1568
+   },
+   "latency_s": 8.89
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 1.0, mas ele se apoia em uma única notícia relevante (relevant_news = 1), o que é pouco para ler um sentimento confiável; pela regra, com menos de 2 notícias relevantes, o sinal é hold com confiança limitada. Hoje não há notícia relevante da empresa (relevant_today = 0, counts_today mostra apenas 1 irrelevante), e net_today é nulo, então não há virada de sentimento a considerar. A única notícia relevante é positiva e de dois dias atrás: acordo de US$ 55,9 milhões que encerra a ação de Brumadinho, reduzindo o passivo judicial da Vale. Não há notícia negativa séria da empresa hoje, então a regra de venda não se aplica.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-03-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-03-31",
+      "content": "counts_today: positive 0, neutral 0, negative 0, irrelevant 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-03-29",
+      "content": "Brumadinho: acordo de US$ 55,9 milhões encerrará ação contra Vale (positive, company, peso 0.3, 2 dias atrás, n_sources 1)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000287,
+       "calls": 1,
+       "input_tokens": 1110,
+       "output_tokens": 352
+      },
+      "decision": {
+       "usd": 0.000989,
+       "calls": 2,
+       "input_tokens": 5425,
+       "output_tokens": 893
+      },
+      "total": {
+       "usd": 0.001276,
+       "calls": 3,
+       "input_tokens": 6535,
+       "output_tokens": 1245
+      }
+     },
+     "news_cutoff": "2023-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-03-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "HBO Max vale a pena? Veja análise do serviço de streaming",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' refere-se a streaming HBO Max, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOblFYaVZYaXhUczZNbXNtT2pyemRkUHQ1M0dyYk5sckJSSGVEeEwxT25SQ0pOMXBUbzJtUUJYVHQ5Q2dGeDRNWVh1NEJnQ1RRamh0ODdacGNYbG5lZFgwVnlQaDBhSDR2UUVYT3FfMTdlY2hlWUdMMWttYWlhSGU2Mk1sV3pFVmt2Z2lvbUZFY01ma05pWFdTZFBMQ1LSAaIBQVVfeXFMUGFoNnZmRnNDX211eHNfNlVmUzNxYjFxdVY3SkoyckVBMlJWa0dhODJLLWMzUHVTMm9fUmVKZUQ1cnpITXBYbGJPX0JtNUttcEN1NEdXREgydWJrR2JQZWxIRE1TVFV3MG9kdXo4Z3M0WWNUQ3BZRHVrZW14V3FhVE1kUEN5NkxzVThYWlZrTlVKX2k0NXZudzQ0U3hESFdERXpB?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-03-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Brumadinho: acordo de US$ 55,9 milhões encerrará ação contra Vale",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Acordo de US$ 55,9 milhões encerra ação de Brumadinho, reduzindo passivo judicial da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVTNoZWpzRVA2d2Jubkw2bGNfYnpXWnNrTG92VGpKX2RpaWFhaHFHaDFza294MnVJcWt5X09pdUFORENBYkJWUHBNV1d2LUZRMjJHWmxNTzhJYTlCX01tSldxb3NGRWQxYjU2VjZhVmtrYzFYWnRtcWhibGV2NDZwZXdKZW5HZmV4YUxUUzhadGlIOGZLN0hURE9EcXlFYjhjRVVBQjhrczVzeFdpVjNWRlVURVpqQVlfUFQ0?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-03-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena comprar um processador de alimentos em 2023?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale a pena' é expressão genérica sobre processador de alimentos, não sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORDhiRmxmUE0xUVc5dUdIOE9QZHhqZmhVdDFjUnRIMkQwaDh2QVFyWFJQUGdOV1h6QTliMl9MT3RheGt0dW9oVnVUQjh6bEN0djBMQVQzckRwWk5MUW1OTmJQVGlRdUVtMGRVMlAzdHUxeURZRURnVGtvaFNHUnZKRVNRV0s1cTVlX2JWeExHOEQxTGhhV0JXaXRQZXJ1T2JtMVlPRndhMmLSAa4BQVVfeXFMT1lOZU1wRXd5alZOSFBFbEVfWUVtWVRzM1JQei1iVDFKR2ZOS1NsYmJSRXk2N0FRcGhPbmVBT01DdnNOVU1MTzVBSk5Pd3VHREpQd1lyTWIyc205V2REMlpodWlYOUlLR211a0xyYlNKQmlORFllbVFrLWU0WVRZME5ULW16Q1hueG5Rb01vN19mc2xOSGlFaEUwSGNZS2NhNk12OVJxYy13YmVaWk1B?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-03-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Garimpeiro amador encontra enorme pepita de ouro na Austrália que vale mais de R$ 800 mil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre pepita de ouro na Austrália; 'vale' é verbo, sem menção à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOR21oWWhCRWtoak51bnZMRUNXRmg3QzJkdGlpU2V2R3lTeHUtYWdKakt6WjNWUjVvOHhVRklOaDc5cTVqbElYNVJiRmI0NUtmWGNKTHlaODhyTUVZUEJQT1owVVBWVzl2UVdsbG1PSmhVWEstbEowMGtRYTlOZXhwakx4T1FYc3lqXzVWWTBkMkZzOWZDNXJ2elBsdnc5ZWlEXy1sNUZaRW1SWlh4QnNkRmZZNkpIZlAtNGtqbm02X0F6NTBWSlZhd0t4djA?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-03-29T04:00-03:00",
+       "source": "Suno Notícias",
+       "title": "Moeda rara das Olimpíadas que vale R$ 7 mil? Entenda",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre moeda rara; 'vale' é verbo, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWFhDWEJjOEVuTGNhaHRfR1A3REhtbldYbXRlSVNpSXEzdXVIWVl3b2w0ZDFkWnhCNXRfazhvWDV1bEJ5NmpoZVVNMnZNTUVodFdVcVgzMXpQWXpNTzFJUVBqVTdRMTRIMV85ckhRWUlDYmhia0k1MGJVTFN0TXlIa2ZPTUfSAYQBQVVfeXFMTVhYQ1hCYzhFbkxjYWh0X0dQN0RIbW5XWG10ZUlTaUlxM3V1SFlZd29sNGQxZFp4QjV0X2s4b1g1dWxCeTZqaGVVTTJ2TU1FaHRXVXFYMzF6UFl6TU8xSVFQalU3UTE0SDFfOXJIUVlJQ2JoYmtJNTBiVUxTdE15SGtmT01H?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001276,
+    "calls": 3,
+    "input_tokens": 6535,
+    "output_tokens": 1245
+   },
+   "latency_s": 18.47
+  }
+ }
+}

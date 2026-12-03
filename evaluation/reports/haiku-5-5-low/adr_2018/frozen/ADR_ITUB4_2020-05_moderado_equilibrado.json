@@ -1,0 +1,207 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-05-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 23,31) está acima das médias de 20 e 50 dias (SMA20 R$ 22,44; SMA50 R$ 22,68), o que sugere recuperação de curto prazo, e o MACD está acima da linha de sinal com histograma crescente (0,2561 vs. 0,1398 cinco dias atrás). Porém, o preço continua 25,97% abaixo da SMA200 (R$ 31,49), a tendência de longo prazo segue negativa, e a média de 63 dias mostra queda de 24,93%. O ITUB4 também teve desempenho inferior ao Ibovespa em 21 e 63 dias, e a volatilidade anualizada de 55,85% (21d) e 74,34% (63d) é alta. O volume do último pregão ficou 43,63% abaixo da média de 20 dias, o que enfraquece a confirmação do movimento. Com sinais mistos, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-05-28",
+      "content": "Fechamento R$ 23,31 está 3,85% acima da SMA20 (R$ 22,44) e 2,76% acima da SMA50 (R$ 22,68), mas 25,97% abaixo da SMA200 (R$ 31,49): recuperação de curto prazo dentro de tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-05-28",
+      "content": "MACD 0,0483 acima da linha de sinal -0,2077; histograma 0,2561 ante 0,1398 cinco sessões atrás, indicando momentum positivo em ampliação, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-05-28",
+      "content": "RSI(14) em 52,44, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-05-28",
+      "content": "Desempenho relativo de -7,10% em 21 dias e -7,17% em 63 dias frente ao Ibovespa, indicando subperformance."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-05-28",
+      "content": "Volatilidade anualizada de 55,85% (21d) e 74,34% (63d), indicando risco elevado."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-05-28",
+      "content": "Volume de 23,9 milhões no último pregão, 43,63% abaixo da média de 20 dias, sem confirmação de volume para a alta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000928,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 1029
+   },
+   "latency_s": 7.16
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os 8 critérios são not_applicable), então os grupos qualidade, balanço e preço não têm pontuação e a regra de decisão não pode ser aplicada diretamente. A análise se apoia apenas em dividendos e tendência de lucros. O dividend yield de 12 meses de 8,68% é atrativo para o componente de renda, e o EPS de 2017 (2,45) e 2018 (2,56) mostra crescimento. Porém, o EPS de 2019 aparece como 2780,00, claramente um erro de dados, o que torna o P/L sobre a média de 3 anos (0,02) inutilizável. Sem um EPS de 2019 confiável, não consigo confirmar valuation nem a continuidade do crescimento, então mantenho a recomendação em hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2020-05-29",
+      "content": "Empresa financeira (setor Bancos); todos os 8 critérios são not_applicable, e os grupos quality, balance e price têm 0 critérios avaliados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-05-29",
+      "content": "Dividend yield de 12 meses de 0,0868 (8,68%), sustentando o componente de renda do objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-10",
+      "content": "EPS 2017 = 2,45 e EPS 2018 = 2,56, com crescimento; EPS 2019 = 2780,00, valor inconsistente com a série, indicando erro de dados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-05-29",
+      "content": "P/L sobre média de 3 anos de 0,02 (earnings_yield_3y 40,05), resultado distorcido pelo EPS de 2019 incorreto; não é confiável para valuation."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-05-29",
+      "content": "Selic de 0,03 (percentil 0,01 da faixa de 10 anos, mínimo 0,03), limite de P/L de 41,7: nível extremo de juros baixos, que torna o limite de P/L muito frouxo e reduz a confiança em comparações de valuation."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-10",
+      "content": "Último balanço publicado: exercício de 2019-12-31, há 109 dias da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001376,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1329
+   },
+   "latency_s": 7.82
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0,0 e há apenas 1 notícia relevante no período (relevant_news = 1), que é de mercado e neutra. Não há notícia de empresa nem notícia negativa grave hoje, então a regra de sell não se aplica. Com pouquíssimas notícias e sem sinal direcional, a recomendação é hold com confiança baixa. Não há virada de sentimento entre hoje e os dias anteriores, pois não houve notícias nos dias anteriores.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-05-29",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-05-29",
+      "content": "Economia brasileira não deve ser totalmente reaberta em 2020, diz Itaú (Valor Investe) - neutral, market"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 924,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.00077,
+       "calls": 2,
+       "input_tokens": 5432,
+       "output_tokens": 453
+      },
+      "total": {
+       "usd": 0.000906,
+       "calls": 3,
+       "input_tokens": 6356,
+       "output_tokens": 541
+      }
+     },
+     "news_cutoff": "2020-05-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-05-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Economia brasileira não deve ser totalmente reaberta em 2020, diz Itaú",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Projeção macroeconômica do Itaú sobre a economia brasileira; afeta o setor bancário, mas não é um fato específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNGxpYjRHT2hvakZXNW1sM0pzekI1UWNQdWNFR0RwNUpmb040TFBfam1CeDBOSDF6UmRGM3lsU1FnbEZoZUJMU3MtM1FPQzVCV2JCUjl5cko2WC1RMHpaRmlHdWVHUnVQWlU2dlVORUs3Q2Nza3BBMXdYS0FnTzJGT1NyYzFfY1NGYnFyWFp5SUhWTzY5My02SDRKSWpHNzJiTWlvRVhYVWc4M285SDdFeXJrTUNNYklaYlc2N3FraDZwZ2lhOW0wRnNPZlBXcDNyd2NhcmllQ2JpMEFQcElnQWVKTUPSAfMBQVVfeXFMTWFZeF91a1VkSGRLNEJ4NGNENjNsRllnTWI4SThsa3pUR0RVS09LY3MtNmRoUllJQThVQlp6N3BTLXNERHFlTzBmZlJXRWN5dUFyc1J3NzhLVXFkeS1ESWpqejJRWU8wVGJoNVVkbE5XQTJGZVRaU2dBRlpqT1ZpSi03ZmgyN20zRHdCVFEtQ0o3M2kzMk0xbThvUUxxNlBraG1mbUZSZjJqdTh1ZTZ2UEJhZWJ6c2JPQS1XQi1CVFVVQV9uTlp2c0MwalVieG9lSjBuYmlWRHRwbjc4Z19sZ3ZjZ3YtZkluajlkaXlCRjdyVElz?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-05-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000906,
+    "calls": 3,
+    "input_tokens": 6356,
+    "output_tokens": 541
+   },
+   "latency_s": 13.26
+  }
+ }
+}

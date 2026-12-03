@@ -1,0 +1,241 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-05-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço de fechamento de R$ 64,28 está abaixo das médias móveis de 20, 50 e 200 sessões (SMA20 R$ 67,89; SMA50 R$ 73,84; SMA200 R$ 78,55), configurando tendência de baixa de médio e longo prazo. O RSI de 33,04 está perto de sobrevenda, mas não sinaliza reversão sozinho, e o histograma do MACD quase zerado (0,0021) após cruzamento altista recente indica perda de força da recuperação de curto prazo. A força relativa frente ao Ibovespa é fortemente negativa (-15,56% em 21 dias e -27,49% em 63 dias), e o volume de 1 dia ficou abaixo da média de 20 dias, sem confirmação compradora. O conjunto favorece venda ou manutenção defensiva, com confiança moderada-alta.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-05-30",
+      "content": "Fechamento de R$ 64,28 está 18,16% abaixo da SMA200 (R$ 78,55), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50",
+      "date": "2023-05-30",
+      "content": "Preço 12,94% abaixo da SMA50 (R$ 73,84), confirmando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI de 33,04, próximo de sobrevenda, sem sinal claro de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "Histograma em 0,0021 contra 0,2563 cinco dias antes; cruzamento altista recente perdeu força."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Retorno relativo de -15,56% em 21 dias e -27,49% em 63 dias frente ao Ibovespa, underperformance persistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000828,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 829
+   },
+   "latency_s": 6.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, a regra do checklist de Graham aponta venda. Os grupos ficaram em qualidade 2/3, equilíbrio 0/2 e preço 2/2. O P/L sobre média de 3 anos (3,85) e o P/VP (1,48) passam, mas nenhum critério de equilíbrio passa: o índice de liquidez corrente (1,12) fica abaixo de 1,75 e a dívida de longo prazo (63.778) excede o limite pelo capital de giro (8.957,5). A estabilidade de lucros falha por causa do prejuízo de 2019, o que combinado com a ausência de aprovação em equilíbrio dispara a regra de venda. O dividend yield de 8,85% e o ROE de 48,95% são pontos fortes, mas o lucro líquido caiu 20,87% no último exercício, e não houve deterioração extrema que justificasse desviar da regra; por isso mantenho a venda, com confiança moderada por causa da forte geração de caixa e do desconto de preço.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-16",
+      "content": "Qualidade 2/3, equilíbrio 0/2, preço 2/2. Pela regra, a ausência de aprovação em equilíbrio combinada com falha em estabilidade de lucros gera sinal de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de 63.778 (R$ milhões) contra limite de 8.957,5 pelo capital de giro: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Liquidez corrente de 1,1177 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "Lucro positivo em 6 de 7 exercícios; prejuízo em 2019: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-05-31",
+      "content": "P/L sobre média de 3 anos de 3,8522 contra limite de 9,09 (Selic 13,75%, percentil 87% em 10 anos): passa, porém o limite afrouxado por juros altos já é restritivo na leitura do preço."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-16",
+      "content": "Dividend yield 12 meses de 0,0885, P/VP de 1,48, ROE de 0,4895; lucro líquido caiu 0,2087 e receita caiu 0,2283 no último exercício; FCF de 30.017 e conversão de caixa de 0,61."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001462,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1406
+   },
+   "latency_s": 7.78
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-05-31",
+      "content": "5 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000293,
+       "calls": 1,
+       "input_tokens": 1128,
+       "output_tokens": 361
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000293,
+       "calls": 1,
+       "input_tokens": 1128,
+       "output_tokens": 361
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Money Times",
+       "title": "Banco do Brasil (BBAS3): Vale a pena comprar a ação para receber os próximos dividendos?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O título trata de Banco do Brasil (BBAS3) e usa a expressão 'vale a pena', sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQd0pKNHlXT0xPczV6SWJSamNPUFdDYktSaU95NVI4UDhyd0k5a0ppUjFONVA5dnRmZGNqcjNGT3dEdWs0WEdUVm5KQmR4bVhTb09CbmQ0NWxJSjg5ZVN6NTBESDdZdHdRTHkzaXBzSXRfc21Mam5xano1endRT1ZKTURHd2NuamlpOXRKRW5Eck50MmQ2bkZRalJTdUdVQ2FSQlNNdWhxdEx6eHhwSHJ6aGZwcHJYbWYzQndXeU5wVXhCX0ozOEdNLWVoSXJsaXZ6a3ZhNE5LUGxxRms?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Money Times",
+       "title": "Ex-bilionária que comandou maior fraude da história do Vale do Silício é presa",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção a 'Vale do Silício', uma região dos EUA, sem relação com a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDVBaVd2akxTcWxJdHg2b2N2UFFhYXlBak9XRlV1YVZYMlFKZFp4QWlPbkdDQ0xyOUtsdnczVlZFTVRrdGxUa3FxdV9IS0NHNjJjbWRkSDZBbndkSWtWMTBraE9mMlcxZUU1cDIzNVgyOXlPNk9nMUFIVmFhUktTQldFN3dkamxOSmlSX01SX3g5OG5tLWtPa2FuaWU5VUZXd2MyNzFKdG0yX0hxOXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Nvidia já negocia a 57x lucro e vale US$ 1 trilhão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' é verbo e se refere à Nvidia, não à mineradora Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNamw1LWttMnVWWGNxb3JqZUNCSW5pYmVmeUl6WkhqdE5zaW1UTk1HaDlvd1VwVGh6Yll0aUJsWjJqNjlHLU5KamJ2STFvQUNLdHp4MUhybzI4ODA5VnRDc2hpSE0tNXhIaV9LblpzcEJKLTJ1TGRwLTZJWUxxRkd4Nw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "VEJA",
+       "title": "Fim da saga Theranos: golpista do Vale do Silício se entrega à polícia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao 'Vale do Silício' e ao caso Theranos, sem envolver a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQY0dyaGJHcWRDMVlkRVBnNmVCYzdSUnprTkUzUEp1N0M5eHdTZmU5UFBzT3V6U002am1uUjZFMmE1OFhLRUl5RUZaNTRJSjRBc1p0NnVTR19Tbkk1UThhUXNnWWpnTXVPTTZIbWM0b1BRTVhiRVBWSVVFWUhUSjZFUlNzUGttdjBnbTNQTTVKU1lYSDdJRzRJdVlpaW5NY3dRTV9yeGZBR2pHek0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Veja como foi a audiência da estreia de 'Mulheres apaixonadas' no Vale a Pena Ver de Novo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata de audiência de programa de TV e da expressão 'vale a pena', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZjhDMkxHLVRLNUoxSW1Nd3lBVGg3YktIQ3Zwdm5JNUc2UlNDTzRFX1JzdkRWZWM0RHh2M0VfakFjbXFIRGthMk1vblZTQ1RkNlFLU0JKeUo2bjFmVUY1S2lzbHZDbXVEYURHbDVYOXNoaVl2YWllQ0Y4TjRTS3hiZ3hJU2xYdnlyN1NwTzdkQ1JCNE5XUTFMVTBLVmRwbTlLRHFzQkJMM2xyNEtySmxoTHFpX2NMWXZZU0hFdWNLMVk3ZkRsR1dGSkJDeS1kUExHZjN5SDBwUEZJbF9NTnBBVXUtdEXSAfMBQVVfeXFMT0d3YUt1bE5na1d1T0NxVElNU3djdzdGTHgtdUVnalFaMldsSlZ4SUh4dnd1UDVfaWF6WVJ4VmxwSnVhcTJLblBiZ1V2ZTZndDRsVXR2LXF0SGVxaVpPbVRWdGdvRmQ0M0g4aGdybVZRempKdnVJekJfNTVnTnZSSTEwUVZjdlNBSUhQelJjR3ltTmY0aTM0YTQ2a2hXVEoxTzVfTW9EeXh2Z2V1Z0dqaURxbjJkS21QTm5qS3lmS0FMT21nVGpqcTREMWZ4TW9xa2NoMC00ZGwtQ0tNc00wOF9DbGM0ZnJtLW1TNlk2YVVtMHNZ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000293,
+    "calls": 1,
+    "input_tokens": 1128,
+    "output_tokens": 361
+   },
+   "latency_s": 11.84
+  }
+ }
+}

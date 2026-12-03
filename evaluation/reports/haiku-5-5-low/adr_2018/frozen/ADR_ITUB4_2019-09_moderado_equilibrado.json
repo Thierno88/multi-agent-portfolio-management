@@ -1,0 +1,185 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2019-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 35,53) está acima das médias móveis de 20, 50 e 200 dias, mas por margens pequenas, o que indica tendência de alta fraca. O MACD está acima da linha de sinal com cruzamento altista recente, e o RSI em 55,63 indica momentum neutro-positivo sem sobrecompra. Por outro lado, a força relativa contra o Ibovespa é negativa nos períodos de 63 e 126 dias, e o volume do último pregão ficou 16,6% abaixo da média de 20 dias. Como os sinais são mistos e a distância para a máxima de 52 semanas (-10,7%) deixa espaço para ganhos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-09-27",
+      "content": "Fechamento 0,69% acima da SMA de 200 dias (35,29): tendência de longo prazo levemente positiva, mas com pouca margem."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-09-27",
+      "content": "MACD 0,1112 acima da linha de sinal 0,0427 (histograma 0,0685), com cruzamento altista nos últimos 5 pregões; momentum de curto prazo positivo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-09-27",
+      "content": "RSI(14) de 55,63: zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-09-27",
+      "content": "Retorno em relação ao Ibovespa de -5,21% em 63 dias e -6,93% em 126 dias: desempenho inferior ao índice no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-09-27",
+      "content": "Volume de 16,2 milhões no último pregão, 16,6% abaixo da média de 20 dias (19,4 milhões): participação fraca na última sessão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000832,
+    "calls": 2,
+    "input_tokens": 4151,
+    "output_tokens": 834
+   },
+   "latency_s": 6.36
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-09-30",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: os oito critérios vêm como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação. A decisão se apoia só na avaliação por lucro, nos dividendos e na tendência de lucros. O P/L sobre o lucro médio de 3 anos é 14,43, abaixo do limite de 22,7 implícito pela Selic de 5,5% (mínimo de 10 anos), e o dividend yield de 12 meses é 7,79%. O LPA cresceu de 2,38 (2016) para 2,45 (2017) e 2,56 (2018), tendência consistente. Pesam contra a confiança o balanço publicado há 238 dias (exercício 2018) e a Selic em mínima histórica, que tende a inflar o limite de P/L. Confiança limitada a 0,4 por ser empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-09-30",
+      "content": "ITAU UNIBANCO, setor Bancos, is_financial=true: todos os critérios Graham ficam not_applicable; grupos sem pontuação."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-09-30",
+      "content": "P/L sobre o LPA médio de 3 anos = 14,43 (earnings yield 6,93%), abaixo do limite de 22,7 implícito pela Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-09-30",
+      "content": "Dividend yield de 12 meses = 7,79%, sustentando o componente de renda do objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-02-04",
+      "content": "LPA 2016 = 2,38; 2017 = 2,45; 2018 = 2,56. Lucro crescente e sem quedas no período."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-09-30",
+      "content": "Selic 5,5%, percentil 0 em 10 anos (mínimo). Limite de P/L de 22,7 é frouxo pelo juro baixo, o que pode superestimar a margem de segurança."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2019-02-04",
+      "content": "Último balanço publicado é do exercício 2018, há 238 dias; resultados de 2019 não estão incluídos na análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001418,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1413
+   },
+   "latency_s": 9.37
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-09-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2019-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.35
+  }
+ }
+}

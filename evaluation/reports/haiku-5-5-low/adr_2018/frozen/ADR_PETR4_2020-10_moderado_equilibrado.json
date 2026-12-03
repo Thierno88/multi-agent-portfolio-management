@@ -1,0 +1,218 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-10-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-10-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento (R$ 19,29) está abaixo das médias móveis de 20, 50 e 200 dias (-2,9%, -8,2% e -9,9%), com as médias em sequência de queda e o preço distante 38,3% da máxima de 52 semanas. O MACD (-0,3437) permanece abaixo da linha de sinal (-0,3421) após cruzamento de baixa nos últimos 5 pregões, e o histograma recuou de 0,1718 para -0,0016, indicando perda de momentum. O RSI de 42,35 está em zona neutra-fraca, sem sinal de sobrevenda, e a força relativa contra o Ibovespa é negativa em todos os horizontes (21d: -3,3%; 63d: -7,4%; 126d: -13,1%). O sinal de volume (+24,9% vs. média de 20 dias) no candle de alta de 3,3% do último pregão é o único ponto positivo, mas isolado e insuficiente para reverter o viés; a volatilidade anualizada de 44,9% (21d) sugere risco elevado.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-10-29",
+      "content": "Fechamento de R$ 19,29 está 9,87% abaixo da SMA 200 (R$ 21,40), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-10-29",
+      "content": "MACD -0,3437 abaixo da linha de sinal -0,3421, com cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,1718 (5 dias atrás) para -0,0016."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-10-29",
+      "content": "RSI(14) de 42,35, abaixo de 50, indicando momentum fraco sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-10-29",
+      "content": "Retorno relativo ao Ibovespa de -3,3% (21d), -7,4% (63d) e -13,1% (126d), mostrando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2020-10-29",
+      "content": "Volume de 86,8 milhões vs. média de 20 dias de 69,5 milhões (+24,9%) no pregão de alta de 3,32%, sinal de compra modesto."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 971
+   },
+   "latency_s": 5.62
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-10-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Pela regra, o sinal é venda porque o grupo de saldo tem 0/2 aprovações e a estabilidade de lucros falha (lucro positivo em apenas 3 de 7 exercícios). O grupo de preço está forte, com 2/2 (P/L 11,42 contra limite de 62,5 com Selic a 2%, e P/VP 0,83), e o grupo de qualidade tem 1/3. Assim, a compra não se qualifica, apesar de o preço ser atraente. O snapshot é misto: a geração de caixa é forte (fluxo de caixa livre de 67.756 R$ milhões e dividend yield de 3,26%), mas a alavancagem é alta (dívida líquida/EBITDA de 2,19) e o último balanço publicado tem 254 dias. A confiança é moderada porque a regra é clara, mas o perfil de caixa e o preço baixo deixam o caso em aberto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-12-31",
+      "content": "Qualidade 1/3, saldo 0/2, preço 2/2. Estabilidade de lucros falha e não há critério de saldo aprovado, o que aciona a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em 3 de 7 exercícios (prejuízos em 2014 a 2017), bem abaixo do exigido de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Liquidez corrente de 0,9652 contra mínimo de 1,75 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de 310.022 R$ milhões contra limite de -4.248 R$ milhões pelo capital de giro (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-10-30",
+      "content": "P/L sobre média de 3 anos de 11,42 contra limite de 62,5 (Selic 2%, mínimo de 10 anos), aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-10-30",
+      "content": "P/VP de 0,83, dividend yield de 12 meses de 0,0326, e LPA de 2019 de 3,08 com crescimento de lucro líquido de 0,557 no ano."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001432,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1332
+   },
+   "latency_s": 7.49
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-10-30",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0.6, acima do limiar de 0.25 para compra, e não há notícia negativa de empresa hoje. Não há notícias relevantes hoje (net_today nulo), então o sinal vem só de notícias de dias anteriores: net_previous também é 0.6. São 2 notícias relevantes, ambas de empresa, sendo uma positiva (autorização do governo para importar gás da Bolívia, há 2 dias) e uma neutra (compra da plataforma P-71, há 3 dias). Como o número depende de poucas notícias com peso baixo e sem confirmação de hoje, a confiança fica moderada, em 0.5.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-10-30",
+      "content": "net_weighted = 0.6; net_today = null; net_previous = 0.6; relevant_news = 2; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-10-28",
+      "content": "Governo autoriza Petrobras a importar gás da Bolívia (positive, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-10-27",
+      "content": "Petrobras assina acordo para compra da plataforma P-71 (neutral, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00018,
+       "calls": 1,
+       "input_tokens": 949,
+       "output_tokens": 171
+      },
+      "decision": {
+       "usd": 0.000949,
+       "calls": 2,
+       "input_tokens": 5602,
+       "output_tokens": 777
+      },
+      "total": {
+       "usd": 0.001129,
+       "calls": 3,
+       "input_tokens": 6551,
+       "output_tokens": 948
+      }
+     },
+     "news_cutoff": "2020-10-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.6,
+      "net_today": null,
+      "net_previous": 0.6,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-10-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Governo autoriza Petrobras a importar gás da Bolívia",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Autorização do governo para a Petrobras importar gás da Bolívia pode aumentar a oferta e a flexibilidade de suprimento para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQ3hxWFRtRDJseTM1Y0I4bWdwUy1iSlVEazQyOXdkS2ZTWU5KcF9vb3VmUDFFeklQWUVfb3ljcUZsRWxnTmFWR250RzRvVjctdW1waWFhbXFCMS0ydDlCMFNDYTVLLXcza1QtYmUzNzVqamwyc01QTGdQbnR0bVB5Z1Z2d3pMWEdhM3M4UEZ2bjBRdmNWaUhWdEo2Zm84al9hYnlRZVJiM2FrLVBG?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-10-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras assina acordo para compra da plataforma P-71",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Acordo de compra de plataforma é uma operação relevante da empresa, mas sem indicação clara de ganho ou custo que defina o efeito no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdTJ1ck1PV1NoMWo4c1dKRjZ3c3FlajFYTzd4UlZkZ2pBNDNjZTRQaHFiZEZndmhSbmJNNHRVd0pVRGd5c25ldXVrelJvTFI2OFlLZmRrOVZkWGlLaFRNbDR6TjlXWnctQk9xU1A5Yms0b2dyVlc2c1ZQLWp1Ty10NW13bGFhOEJzQmxuYVptRmFFbC1xZExoNmpNTkx5THlfa1MtbWdrS1RRcW44V25Sa3Nn?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-10-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001129,
+    "calls": 3,
+    "input_tokens": 6551,
+    "output_tokens": 948
+   },
+   "latency_s": 15.68
+  }
+ }
+}

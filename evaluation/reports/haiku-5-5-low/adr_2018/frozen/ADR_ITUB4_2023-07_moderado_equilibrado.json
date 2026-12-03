@@ -1,0 +1,239 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 28,54) está praticamente sobre a média de 20 dias (R$ 28,61) e ligeiramente acima das médias de 50 e 200 dias, o que indica tendência de alta de longo prazo intacta, mas sem impulso de curto prazo. O MACD segue abaixo da linha de sinal, com histograma negativo (-0,0609) e sem cruzamento recente, e o RSI de 51,42 está neutro. A força relativa frente ao Ibovespa é negativa nos últimos 21 e 63 dias, e o volume recente está 35,8% abaixo da média de 20 dias. Os sinais estão mistos, por isso a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-07-28",
+      "content": "Fechamento 7,88% acima da SMA 200 (R$ 26,45), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20",
+      "date": "2023-07-28",
+      "content": "Fechamento praticamente na SMA 20 (R$ 28,61; distância de -0,24%), sem direção clara de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-07-28",
+      "content": "MACD 0,0948 abaixo da linha de sinal 0,1557; histograma -0,0609, sem cruzamento nos últimos 5 pregões, indicando momentum fraco."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-07-28",
+      "content": "RSI(14) em 51,42, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-07-28",
+      "content": "Retorno relativo ao Ibovespa de -1,35% em 21 dias e -4,98% em 63 dias, indicando underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2023-07-28",
+      "content": "Volume de 16,3 mi contra média de 20 dias de 25,4 mi (-35,8%), sinalizando participação fraca."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000854,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 882
+   },
+   "latency_s": 5.15
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os 8 critérios como not_applicable), então a decisão se baseia apenas na valoração por lucro, dividendos e tendência de lucros. Grupos: qualidade, balanço e preço sem nenhum critério avaliável (0/3, 0/2 e 0/2). A tendência de lucro por ação é positiva (1,93 em 2020, 2,74 em 2021, 3,03 em 2022) e o dividend yield de 12 meses é de 5,32%, o que favorece o lado de renda. Porém, o P/L sobre a média de 3 anos é 11,22, com earning yield de 8,92%, abaixo da Selic de 13,75%, que está no percentil 87 da sua faixa de 10 anos; com juros altos, o preço não oferece margem clara de segurança. Pela regra, nenhum critério de preço passa, então não há base para compra; a venda também não se sustenta, pois o lucro segue crescendo. Sinal: manter, com confiança baixa por se tratar de instituição financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2023-07-31",
+      "content": "Todos os 8 critérios com status not_applicable (empresa financeira); summary.groups quality 0 de 3, balance 0 de 2, price 0 de 2 avaliáveis, portanto a regra de Graham não pode ser aplicada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-07-31",
+      "content": "P/L sobre média de 3 anos do lucro por ação de 11,22 (earning yield 0,0892) com preço de decisão de 28,79."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-07-31",
+      "content": "Selic de 0,1375, no percentil 87 da faixa de 10 anos (mín. 0,02, máx. 0,1425); limite de P/L de 9,1, portanto a ação fica acima do limite de P/L ajustado à Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA de 1,93 (2020), 2,74 (2021) e 3,03 (2022), tendência de crescimento de lucros no balanço anual publicado em 2023-02-07."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-07-31",
+      "content": "Dividend yield de 12 meses de 0,0532 (5,32%), sustentando o componente de renda do objetivo equilibrado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00139,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1357
+   },
+   "latency_s": 10.67
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-07-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em 0.833, acima do limiar de 0.25, sem notícia corporativa negativa hoje, o que caracteriza compra pela regra. Hoje há uma notícia relevante e positiva (joint venture com a Totvs em serviços financeiros), enquanto ontem não havia notícia relevante e o net_previous foi 0.0, portanto a virada do dia é positiva. Há apenas duas notícias relevantes no total, e a mais antiga (disputa com fundadores do KaBuM!) é neutra e de peso baixo, então a confiança fica moderada, já que o sinal depende de uma única notícia de hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-07-31",
+      "content": "Itaú e Totvs concluem criação de joint venture de serviços financeiros - positive, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-07-28",
+      "content": "A dura resposta do Itaú BBA às acusações dos fundadores do KaBuM! - neutral, company, peso 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_weighted = 0.833"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_today = 1.0; net_previous = 0.0; shift_today_vs_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "relevant_news = 2; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000228,
+       "calls": 1,
+       "input_tokens": 1032,
+       "output_tokens": 250
+      },
+      "decision": {
+       "usd": 0.000898,
+       "calls": 2,
+       "input_tokens": 5620,
+       "output_tokens": 672
+      },
+      "total": {
+       "usd": 0.001126,
+       "calls": 3,
+       "input_tokens": 6652,
+       "output_tokens": 922
+      }
+     },
+     "news_cutoff": "2023-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.833,
+      "net_today": 1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Itaú e Totvs concluem criação de joint venture de serviços financeiros",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Joint venture com a Totvs em serviços financeiros é uma iniciativa de negócio que pode gerar receita nova ao Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMVZJdE9jRmVHeU9ZYlJzRVhpQW5LS3dBbkx1bzZSMnpHT3ZCV1lkZFNfbzdyM2k1N2xWTGtMZHlrME51WVBKN1Rpd0JKUzFlMWJYQllfSEgyQ3hoQ2pFYTJ5QzZnb1FocUtya1QyNjVNWVlTcEFTNVBPRWU3ekk2b1pGNThfMzIyMUVCU1QyczF2eFI5cTRHUjNueVlyZXhNZkVyYmlmZjdKZ9IBrwFBVV95cUxPSVEyaG43aXpyZkRsNmhHRVYxVGVDT1ZwbHREQ1gxU1A3bHRrNlZMdUxETTdXR2N4cGlHRWlYcmp0Y2VRRU5QX3VlY0JQaXZyelFCWHhRaV9fSmJ5WExZQ0VIdWdtRFZudVZUMU53WHd2X1RDdldVT1ptVFJVSGhLbHRCZ3hrZDNHZ3N6NXdRLUhLWWRiXzM2eFFmX0dUOURzamx5WmhwRXRfLUNDejdN?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "VEJA",
+       "title": "A dura resposta do Itaú BBA às acusações dos fundadores do KaBuM!",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Disputa jurídica e pública com fundadores do KaBuM! envolvendo o Itaú BBA, sem efeito claro e mensurável sobre o resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVGpURkZteXpqekhFUHFDczJnSHBMdGVib1c1cjNrVUdrVHJtNWpKa2JidGhsdkQwblZXVTAwRWpWYmJtMU5kLXhJcTQzYVNLR0NwN19YSGgyUEhkZFliWmFQS1RQbGpTNXZzNndiRWt3T0hZQ0cwNC1OYWNrTTdDaXE4YnZkbU13T2tERG80T29jWE9zSWZiQTBucnlFdk10NGc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Kapitalo contrata ex-Itaú Asset como gestor de ações para o K10, dizem fontes",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre a Kapitalo contratando ex-executivo da Itaú Asset; o Itaú é apenas citado de passagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUGpWZ0F3eVZjUm5EYjJNS0QzbWtIQ0c0Q01BcnFhaXhOaHJOMHFUUEx4R2NvM3BZQkowcFY2MFJPYTN4cDMxdmFOMzBRMjVCdzFwN2MwaGNVVmJqLWhSWFN6OXIwYmwwSnFnTlppcFF3eXl3U3Z4NVgzV1h3OFFudGNpX0J2aFZsZEJfZXAxbXBsRjNWZGxEaGRpV0pYWERtSGF6QzJmb052Y09Cb2ItZ9IBxAFBVV95cUxQU3ZGaDlzTEdQSTJFZ1hwNnFIckZVTkxPZm55ckZDRGpiLTY3c0ZXWFlyVVBkbE1hUUg0XzFjTFlhSUNwUTZLNlJPcW94SHRxaHhQc25wX1ZCU0cxa1pPY0swclZ4R2FqLTU3ektmSVJZZkotZERITTRnRmJlZFg0Vnp6LWRtLVlrYlBHS1FyTHlOMnpwWm1ma1VVYTZucVY3ZERSaTI3dS00T1JrdTNWd3htRlZscThnaGdiY2VJaHZhVGxZ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001126,
+    "calls": 3,
+    "input_tokens": 6652,
+    "output_tokens": 922
+   },
+   "latency_s": 15.0
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-08-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "A tendência técnica de ITUB4 é de baixa: o preço está abaixo das médias móveis de 20, 50 e 200 dias, e a média de 200 dias segue em queda, com distância de -14,76%. O RSI em 42,83 está abaixo de 50, indicando momento fraco, embora sem sobrevenda. O MACD permanece abaixo da linha de sinal, mas o histograma está se contraindo (de -0,1995 para -0,0131), sugerindo perda de força da queda e possível estabilização. A força relativa frente ao Ibovespa é negativa em todos os horizontes (-9,42% em 21 dias e -12,01% em 63 dias), o que reforça o viés vendedor, apesar de o volume recente estar bem abaixo da média de 20 dias.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-08-28",
+      "content": "Fechamento de 24,43 está 1,85% abaixo da SMA20 (24,89), 6,40% abaixo da SMA50 (26,10) e 14,76% abaixo da SMA200 (28,66), indicando tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-08-28",
+      "content": "RSI(14) de 42,83, abaixo de 50, sinalizando momento enfraquecido sem atingir sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-08-28",
+      "content": "MACD -0,6242 abaixo da linha de sinal -0,6111; histograma -0,0131 ante -0,1995 cinco sessões antes, com contração da pressão vendedora e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-08-28",
+      "content": "Retorno relativo vs. Ibovespa de -9,42% em 21 dias e -12,01% em 63 dias, mostrando desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-08-28",
+      "content": "Volume de 56,1 milhões, 42,35% da média de 20 dias (39,4 milhões); fechamento 36,11% abaixo da máxima de 52 semanas (38,24)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 897
+   },
+   "latency_s": 5.39
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-08-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. ITUB4 é banco, então os critérios do checklist de Graham são not_applicable (0 de 8 avaliáveis) e os grupos qualidade, balanço e preço não podem ser pontuados. A avaliação ficou apenas no lucro por ação, nos dividendos e na tendência de lucros. Há dividendos pagos todos os anos de 2015 a 2019 e dividend yield de 12 meses de 0,0528, o que favorece a parte de renda. O LPA de 2015 a 2018 ficou estável entre 2,38 e 2,56, sem crescimento claro. O LPA de 2019 aparece como 2780,0, valor incompatível com a série e que deve ser erro de dados; por isso o P/L de 0,03 e o pe_ratio não são confiáveis, e a avaliação de preço não pode ser validada. Com o ponto de preço indefinido e o dado de lucro de 2019 inconsistente, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2020-08-31",
+      "content": "8 critérios not_applicable por se tratar de empresa financeira; grupos qualidade, balanço e preço sem avaliação (0 de 3, 0 de 2, 0 de 2)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-08-31",
+      "content": "Dividend yield de 12 meses de 0,0528 (5,28%), com preço de decisão de 24,17 BRL; sinal favorável para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-10",
+      "content": "LPA de 2017 em 2,45, 2018 em 2,56 e 2019 em 2780,0; o valor de 2019 é inconsistente com a série e indica erro de dados."
+     },
+     {
+      "source": "get_financial_history.years.dividends_paid",
+      "date": "2020-02-10",
+      "content": "Dividendos pagos positivos em todos os anos de 2015 a 2019 (de 7250 em 2015 para 26142 em 2019, em BRL milhões), indicando histórico consistente de distribuição."
+     },
+     {
+      "source": "get_financial_history.years.eps_adjusted",
+      "date": "2020-02-10",
+      "content": "LPA ajustado de 2,61 (2015), 2,38 (2016), 2,45 (2017) e 2,56 (2018): lucro estável, sem crescimento consistente."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-08-31",
+      "content": "Selic em 0,02, no percentil 0,01 da década e limite de P/L de 62,5; o limite é muito frouxo, mas não pode ser aplicado sem um P/L confiável."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002083,
+    "calls": 3,
+    "input_tokens": 12395,
+    "output_tokens": 1686
+   },
+   "latency_s": 10.96
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é -1.0, mas ele vem de uma única notícia de mercado, de 28/08, com peso 0.1, e não de um sinal consistente. Hoje não há nenhuma notícia relevante (relevant_today = 0), então não há leitura de virada de sentimento (net_today é nulo). Há apenas 1 notícia relevante no total, abaixo do mínimo de 2, e não há notícia negativa de empresa, então a regra leva a manter, com confiança baixa. A manchete é sobre o Bradesco superar o Itaú em lucro no 1º semestre, um impacto relativo e setorial, não um evento grave do próprio Itaú.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-08-31",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-08-28",
+      "content": "Bradesco supera Itaú e registra maior lucro da América Latina no 1º semestre (Estadão) - sentiment negative, relevance market, days_ago 3, weight 0.1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000141,
+       "calls": 1,
+       "input_tokens": 922,
+       "output_tokens": 98
+      },
+      "decision": {
+       "usd": 0.00093,
+       "calls": 2,
+       "input_tokens": 5440,
+       "output_tokens": 773
+      },
+      "total": {
+       "usd": 0.001072,
+       "calls": 3,
+       "input_tokens": 6362,
+       "output_tokens": 871
+      }
+     },
+     "news_cutoff": "2020-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-08-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Bradesco supera Itaú e registra maior lucro da América Latina no 1º semestre",
+       "sentiment": "negative",
+       "relevance": "market",
+       "note": "A notícia compara o Bradesco com o Itaú e destaca o concorrente como maior lucro; afeta o setor bancário, com impacto relativo negativo para o Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeUU2Z3VZOHBaV1ltZmlTdEg0UkJrS3NySGQ1dVBkTUFISktQRFU0Vk82NVFlMW1uVDNFbGJhZTI5MUc1dWdCV0xncTJwZ3hwZDMweHVNQnB3RHJwZjhwU25FWWxhaXl6bnJBN1dqRGVrYzJyTS1INUdwQTVjZ2draC1YQVJaTTZVbFhvZV9CUFkxX3FQLTBaUXJqaE1VRjA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001072,
+    "calls": 3,
+    "input_tokens": 6362,
+    "output_tokens": 871
+   },
+   "latency_s": 17.64
+  }
+ }
+}

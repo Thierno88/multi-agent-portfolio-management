@@ -1,0 +1,261 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 18,20) está acima da SMA20 (R$ 16,24) e recuperou fortemente no último mês (21d +36,84%), com RSI em 57,66 e histograma do MACD positivo, o que sugere momentum de curto prazo melhorando. Porém o preço ainda está abaixo da SMA200 (R$ 25,76, -29,35%) e pouco abaixo da SMA50 (R$ 18,53, -1,79%), e o MACD continua abaixo da linha de sinal, indicando tendência de médio/longo prazo ainda negativa. A volatilidade anualizada de 63 dias (125,23%) é muito elevada e a força relativa vs. Ibovespa é positiva no mês (+23,57%) mas negativa em 63 dias (-7,72%). Sinais mistos, portanto manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-04-29",
+      "content": "Close 18,20 acima da SMA20 (16,24, +12,06%) mas abaixo da SMA50 (18,53, -1,79%) e da SMA200 (25,76, -29,35%): tendência de curto prazo positiva, longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-04-29",
+      "content": "RSI(14) em 57,66: momentum positivo, mas sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-04-29",
+      "content": "MACD -0,079 abaixo da linha de sinal -0,4976; histograma 0,4185 (vs 0,4761 cinco pregões atrás), sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-04-29",
+      "content": "Retorno em 21d 23,57% acima do Ibovespa, mas 63d -7,72% abaixo do índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-04-29",
+      "content": "Volatilidade anualizada 63d de 125,23% e 21d de 57,35%: risco elevado, amplitude de movimento grande."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2020-04-29",
+      "content": "Volume de 94,5 mi vs média 20d de 124,8 mi (-24,24%): alta recente com volume abaixo da média."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000891,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 956
+   },
+   "latency_s": 5.52
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-04-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham marca 4 de 8 critérios aprovados. Qualidade 1/3 (apenas eps_growth passa; estabilidade de lucros e histórico de dividendos falham), balanço 0/2 (liquidez corrente 0,97 e dívida LP acima do limite de capital de giro) e preço 2/2 (P/L 10,72 abaixo do limite de 33,3 com Selic a 3,75%, e P/VP 0,78). Pela regra, a condição de venda se cumpre porque nenhum critério de balanço passa e a estabilidade de lucros falha, mesmo com o preço barato. O rendimento de dividendos de 5,13% e a recuperação do LPA (3,08 em 2019) pesam a favor do objetivo de renda, mas não superam a regra; por isso o sinal é venda, com confiança moderada por causa de sinais mistos no snapshot.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-02-19",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. A condição de venda (balanço sem aprovação e estabilidade de lucros reprovada) está satisfeita."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2014 a 2017), reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Liquidez corrente de 0,9652 contra mínimo de 1,75, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de R$ 310.022 milhões, acima do limite de R$ -4.248 milhões pelo capital de giro negativo, reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-04-30",
+      "content": "P/L sobre média de 3 anos de 10,72, P/VP 0,78, dividend yield 12 meses de 0,0513 e LPA 2019 de 3,08 com preço de referência de R$ 17,98."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2020-02-19",
+      "content": "Dívida líquida / EBITDA de 2,19 e dívida líquida / patrimônio de 1,06, indicando alavancagem relevante; FCF de R$ 67.756 milhões com conversão de caixa de 2,54."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001447,
+    "calls": 2,
+    "input_tokens": 7659,
+    "output_tokens": 1362
+   },
+   "latency_s": 8.54
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 0.143, abaixo do limiar de 0.25 para compra e longe do -0.25 para venda, então a regra indica hold. Não há notícias relevantes hoje (relevant_today = 0) e as 4 notícias relevantes são de dias anteriores, com net_previous também em 0.143, sem virada de sentido. O sinal positivo vem do corte de R$ 6,2 bi em custos com saúde e do crescimento de 14,6% na produção do 1º trimestre, contrapondo o caso de Covid-19 em sete plataformas da Bacia de Campos, que é negativo para a operação, mas foi publicado há um dia e tem fonte única. Sem notícia negativa da companhia hoje, a leitura é de hold com sentimento misto.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-04-30",
+      "content": "net_weighted = 0.143; relevant_news = 4; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-04-29",
+      "content": "Petrobras vai mudar assistência à saúde de empregados para economizar R$ 6,2 bi (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-04-29",
+      "content": "Bacia de Campos tem 7 plataformas da Petrobras com casos de Covid-19, diz sindicato (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2020-04-27",
+      "content": "Produção de petróleo e gás da Petrobras sobe 14,6% no 1º trimestre (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000293,
+       "calls": 1,
+       "input_tokens": 1127,
+       "output_tokens": 361
+      },
+      "decision": {
+       "usd": 0.000944,
+       "calls": 2,
+       "input_tokens": 5948,
+       "output_tokens": 698
+      },
+      "total": {
+       "usd": 0.001237,
+       "calls": 3,
+       "input_tokens": 7075,
+       "output_tokens": 1059
+      }
+     },
+     "news_cutoff": "2020-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.143,
+      "net_today": null,
+      "net_previous": 0.143,
+      "shift_today_vs_previous": null,
+      "relevant_news": 4,
+      "relevant_today": 0,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-04-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Ações da Petrobras em crises do petróleo, política e COVID-19: valem a pena?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título genérico de análise sobre investir; o nome aparece apenas na expressão 'vale a pena', sem fato novo sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOY1VLWEdkZEdrcUFDVU9JSUNjbGFaQ0pMOTltSGNiSVZHdXhHMkx2UndJTmREN1NnbEZ0Sm9IU3RaTDhTOE82RkgyOVhMQUc1UnNhLUVaeFpzdlpMaXY4RTAtOGs4ZlNZMnNNLVRaNWlHVEkwc1NUXzA1SlFMTnlSOFFGWGRVWG1MMFM4ZmFral93dGM1YXdjYnpNaVQzcV9ucEZEZEM5dV9JRlN3ZklHeHppNzVMRGt3bnVv?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-04-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vai mudar assistência à saúde de empregados para economizar R$ 6,2 bi",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Plano de corte de R$ 6,2 bi em custos com saúde de empregados melhora a eficiência e a geração de caixa da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWVJsc3RDeDRCOEcwMWw4azctTjVGbWd4anVWcjMya2dZX3dySHZOZ2JTejg5NXVKX1ZBY2R2Vk4xbFI0bk5xdEhtdEpBZHg1WTNvZzZvSVZEakd5c0FUTGhZVFlZa2o5c1Z6ZjBCbEk4Z2E3Y08ySUhzNTlNaUpMbDlUcUpLVHNXSVNSSUlscjJiVExrSU5wS29JTHNWV1VsYkZ5eHhnaV9wWEZVaUkxSGpKY0VMVTTSAcYBQVVfeXFMTW1CTjExRHJrMkJuWkZvbzN0cnpGcHBLWE8zQ0RRX1lCTlQtc0lPbW0wSDFaMEJ4YzRTRVBlNVJvd2NBS2cyUGkxanFqM1BmYW9TUDRfclY3YkNlTlZELXRsdWNIcGZyZ3pjeGlVd1p1elZMTWdoN3daQU1iM1NRNE9paUVyZkh5dm9GVGVTY2ZZRzBGMzNNay1fdHN3T0xVM0hfNkpfT0d4bWZ6aXg1cE5rUUg0VU5zaVhlUlY2cjc3RllONHJn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-04-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bacia de Campos tem 7 plataformas da Petrobras com casos de Covid-19, diz sindicato",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Casos de Covid-19 em sete plataformas podem afetar a operação e a produção da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOLUoyOFFyRUZsUXdzVWRsNVRYX3U0UGJtbjZZUnphTHg1eGlxZXlmdnRXUC1qMF9QbU9BMXB3anJkZXo2WEx1OHlIbHN4ZWs4d1l0alJ0WjM4aTBxQ1VqQjJ4WndPMjhjc2ZnWE03c2lqQlZOLUU2cU1TUTFNZWk5WHhIN0hlVlZzRjluMHdINU1uTFZEMUxIZmZEVng0WUxIMHBQaG5lN2hJeWpSUFRpa0psZzZ4QkJ4U1BNaVpXTkFfLVdHejFwYUVwakJIb1hKTXZyWlVxejFDdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-04-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras adota teste rápido em trabalhadores antes do embarque",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Adoção de teste rápido é medida de protocolo sanitário sem impacto financeiro relevante declarado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLVFNYnRZbmxpY2RlRHBHeEN0WmJiSzVnb18wWEUwaDlGOEd4N2RzcEFIa29uQkRRWDBKcVZtaHowa3pwNG84RFktS0dhcmRhMngtNm9ndlhReEt1ZlBrWVFYSmMtaEZtRGF3MUNkQk1vampMUGpXeFJGMzF4SGF3MVAxNm5aZGVMV3N4ZmItM2N6bVVSSEtkTDZzYmZtVTZoM1RQNWVoSllXU3FBY01DWXU3SGZ4VEs5cEE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2020-04-27T04:00-03:00",
+       "source": "Money Times",
+       "title": "Produção de petróleo e gás da Petrobras sobe 14,6% no 1º trimestre",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Alta de 14,6% na produção de petróleo e gás no 1º trimestre indica crescimento operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQzRqOXRxbjdsS2RXX3RFOHZTMGZULWwyelVpcmlWOUhPVHB5aFlUMTZOTHJnOFRnNklNbV82SktJb2VlVTNrMG9ka0lEU0JyOXdhTzZnRGxueUNHZEx1QjRWZUtsc1dEcGhMel9ndF9SSDBWOVZtQUdMNno1aFZobmRweVc3TFd1X0Q5b3RkRC1NSEV0YlF1ODY1cw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001237,
+    "calls": 3,
+    "input_tokens": 7075,
+    "output_tokens": 1059
+   },
+   "latency_s": 17.13
+  }
+ }
+}

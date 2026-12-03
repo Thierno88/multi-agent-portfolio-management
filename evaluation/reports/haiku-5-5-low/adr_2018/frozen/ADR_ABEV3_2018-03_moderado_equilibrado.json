@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2018-03-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-03-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "O preço (R$ 24,07) está acima das médias móveis de 20, 50 e 200 dias, com tendência de alta de médio prazo intacta, e o RSI de 64,85 indica momentum positivo sem sobrecompra extrema. Porém, o MACD cruzou para baixo nos últimos 5 pregões e o histograma passou de positivo (0,0278) para negativo (-0,0316), sinalizando perda de força de curto prazo. O preço está a apenas 1,1% da máxima de 52 semanas (R$ 24,34), o que cria resistência próxima. A força relativa vs. Ibovespa é positiva no ciclo de 21 dias (0,0954), mas neutra em 63 e 126 dias, e o volume do dia ficou ligeiramente abaixo da média de 20 dias. Sinais mistos levam a recomendação de manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2018-03-29",
+      "content": "Preço 15,22% acima da SMA 200 (R$ 20,89), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-03-29",
+      "content": "RSI(14) em 64,85, momentum positivo, ainda abaixo de território de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-03-29",
+      "content": "MACD 0,4064 abaixo da linha de sinal 0,438; cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,0278 para -0,0316."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2018-03-29",
+      "content": "Fechamento a 1,11% da máxima de 52 semanas (R$ 24,34), próximo de resistência."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-03-29",
+      "content": "Força relativa de 9,54% em 21 dias, mas 0,48% em 63 dias e -0,22% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2018-03-29",
+      "content": "Volume de 12,45 milhões, -0,56% vs. média de 20 dias, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 926
+   },
+   "latency_s": 6.62
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-03-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 4 de 8 critérios. Qualidade está forte (3/3: lucro positivo em 7 anos, dividendos em 5 anos e crescimento do LPA de 17,1%), mas balanço (0/2) e preço (0/2) falham. O P/L de 35,05 está muito acima do limite de 19,2 com Selic de 6,50% (percentil 0 em 10 anos, ou seja, limite exigente), e o P/VP de 7,83 também falha. Como o P/L não passa e nenhum critério de preço passa, a regra não permite compra; a regra de venda também não se aplica, pois a qualidade tem 3 aprovações e a estabilidade de lucros passa. Por isso a recomendação é manter. Há um sinal negativo relevante: o lucro líquido caiu 41,6% no último exercício e o LPA de 2017 (0,47) ficou abaixo de 2015 e 2016, o que ameaça a tese de crescimento. Como ponto positivo, a empresa tem caixa líquido e geração de caixa forte, com fluxo de caixa livre de 14.670 R$ milhões. O objetivo balanceado não muda a decisão, já que o rendimento de dividendos de 2,24% é modesto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-03-29",
+      "content": "P/L sobre média de 3 anos do LPA = 35,05 contra limite de 19,23 (Selic 6,50%, mínimo de 10 anos). Falha: o preço está muito caro pelo critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-03-29",
+      "content": "P/VP = 7,83 (limite 2,0) e P/L x P/VP = 274,3 contra limite de 38,5. Falha."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-03-01",
+      "content": "Qualidade 3/3 (lucro 7/7, dividendos 5/5, crescimento do LPA aprovado); balanço 0/2 (liquidez corrente 0,86 contra mínimo de 1,75; dívida LP 1.231,9 contra limite de -4.168,9 pelo capital de giro); preço 0/2."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2018-03-01",
+      "content": "Lucro líquido caiu 41,56% no ano (net_income_growth_yoy = -0,4156), enquanto a receita cresceu 5,04%. O LPA de 2017 foi 0,47, contra 0,80 em 2016."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2018-03-01",
+      "content": "Dívida líquida de -7.813,4 R$ milhões (caixa líquido), dívida líquida/EBITDA de -0,39 e liquidez corrente de 0,86. A posição de caixa é forte, mas a liquidez de curto prazo é fraca."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-03-29",
+      "content": "Preço de decisão R$ 24,07; dividend yield 12 meses de 2,24%; ROE de 15,5%; margem EBIT de 34,29%; fluxo de caixa livre de 14.670,4 R$ milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001552,
+    "calls": 2,
+    "input_tokens": 7602,
+    "output_tokens": 1583
+   },
+   "latency_s": 8.75
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-03-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-03-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000131,
+       "calls": 1,
+       "input_tokens": 916,
+       "output_tokens": 79
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000131,
+       "calls": 1,
+       "input_tokens": 916,
+       "output_tokens": 79
+      }
+     },
+     "news_cutoff": "2018-03-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-03-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Ambev abre vagas para cargo de gerente; salário inicial é de R$ 7 mil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Anúncio de vagas de emprego com detalhe salarial, sem impacto relevante no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMGdmQjRscHFZVzZnQkF3TDE2TXQydERMajh4ZW54dFVwZ2YyRWxmMy1MQjVTMW5ldFIza25QbFNiYzBlaEJaY2pXTzVVbU1XV2QzUlQ4eDlvLUt4TnpUUFlScC1Lc3RfRHd1VjJBSHVvSHhESUZkTFREMWR2WkViTnBoSFpCT3ZLTG1oU1k1a3ZUVFV5MjllTzIzNHdYM21Ia2hqRTByalo1QdIBrwFBVV95cUxOU01wM01rcmxDUV9mUU5idWQtZlNESjRzb0x3ZTU2WXZSSkRPWjVxLU5BT3JsckhpVi0wM1JwcE5PZl9iLTVGWkhjUFdBaTNTRllyM2dMamM0WWZZNXNYQzFqYmlEWDVjQ1cxVS1OemlWdVdna2xHYng3cGtWcHlLcGN6TERMODQ0SUp6aU5WV253bWtFSW5yZXRvYWpzVlZ5YUpxQVVBTjIzNUZhaF9z?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2018-03-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000131,
+    "calls": 1,
+    "input_tokens": 916,
+    "output_tokens": 79
+   },
+   "latency_s": 10.81
+  }
+ }
+}

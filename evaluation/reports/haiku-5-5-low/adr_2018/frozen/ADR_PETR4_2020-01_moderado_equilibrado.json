@@ -1,0 +1,250 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "PETR4 fechou em 28,94, abaixo das médias móveis de 20 (29,74) e 50 dias (29,85), mas acima da SMA de 200 dias (27,72), o que mantém a tendência de longo prazo positiva enquanto o curto prazo enfraqueceu. O RSI de 42,71 está em zona neutra-baixista e o MACD segue abaixo da linha de sinal, com histograma negativo e ampliado (-0,1354 contra -0,1182 cinco pregões atrás), sem cruzamento recente. A força relativa contra o Ibovespa é negativa nos períodos de 21 e 63 dias, e a volatilidade anualizada de 21 dias (23,2%) é moderada. Os sinais estão mistos, então a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-01-30",
+      "content": "Fechamento de 28,94 está 3,04% abaixo da SMA de 50 dias (29,85), indicando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-01-30",
+      "content": "Fechamento 4,41% acima da SMA de 200 dias (27,72), mantendo a tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-01-30",
+      "content": "RSI de 42,71 em zona neutra a levemente baixista, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-01-30",
+      "content": "MACD (-0,3474) abaixo da linha de sinal (-0,212); histograma em -0,1354, mais negativo que os -0,1182 de 5 dias atrás, sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-01-30",
+      "content": "Desempenho relativo ao Ibovespa de -3,73% em 21 dias e -8,66% em 63 dias, indicando underperformance."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000837,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 849
+   },
+   "latency_s": 6.32
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-01-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham aprova apenas 2 de 8 critérios. Qualidade 0/3 (estabilidade de lucros falha com 3 de 7 anos lucrativos, dividendos em 2 de 5 anos e crescimento do LPA de -43%), balanço 0/2 (capital circulante de 1.48 abaixo de 1.75 e dívida de longo prazo acima do limite) e preço 1/2 (P/L de 106 contra limite de 27.8 com Selic de 4.5% falha, enquanto P/VP de 1.31 passa). Pela regra, o sinal é sell porque não há aprovação em balanço e a estabilidade de lucros também falha. Como atenuante, o último exercício (LPA 2018 de 1.98 após -0.03 em 2017), o dividend yield de 3.29% e o fluxo de caixa livre positivo de 51,859 mostram recuperação, mas o histórico ainda não sustenta a tese. O balanço de 2018 tem 338 dias de defasagem e a Selic está no mínimo de 10 anos, o que torna o limite de P/L mais exigente.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-01-31",
+      "content": "P/L sobre média de 3 anos de 106.04 contra limite de 27.78 (Selic 4.50%, percentil 1% em 10 anos): reprova o critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "3/7 anos com lucro (prejuízos em 2014 a 2017): reprova a estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida de longo prazo de 312,580 contra limite pelo capital de giro de 48,864.9 (R$ milhões): reprova o critério de balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2019-02-27",
+      "content": "Média do LPA de 2 anos caiu 43.15% (1.72 em 2012-2013 para 0.97 em 2017-2018): reprova crescimento."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-01-31",
+      "content": "Dividend yield 12m de 3.29%, LPA 2018 de 1.98 após -0.03 em 2017, P/VP de 1.31 e ROE de 9.32%: sinais de recuperação, mas ainda insuficientes."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-27",
+      "content": "Fluxo de caixa livre de 51,859 e dívida líquida/EBITDA de 2.48: geração de caixa positiva, porém alavancagem elevada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00146,
+    "calls": 2,
+    "input_tokens": 7655,
+    "output_tokens": 1389
+   },
+   "latency_s": 13.32
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted ficou em -0.227, acima do limiar de venda (-0.25) e abaixo do de compra (0.25), o que resulta em hold pela regra. Hoje há apenas 1 notícia relevante, neutra (net_today 0.0), sobre um incidente climático com a plataforma sem impacto financeiro relatado, portanto não há notícia corporativa negativa hoje. Nos dias anteriores (net_previous -0.417) pesou a notícia negativa sobre a Queiroz Galvão declarada inidônea por fraudes envolvendo a Petrobras, que foi a única negativa corporativa. Há um deslocamento de +0.417 de ontem para hoje, mas como hoje é neutro ele apenas reduz o viés negativo sem virar o sinal. Foram 4 notícias relevantes, todas da categoria empresa, com sentimento misto e sem convergência.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-01-31",
+      "content": "net_weighted = -0.227"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-01-31",
+      "content": "net_today = 0.0; net_previous = -0.417; shift_today_vs_previous = 0.417"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-01-31",
+      "content": "Temporal leva plataforma da Petrobras próximo à orla de Niterói (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-01-30",
+      "content": "GCU declara Queiroz Galvão inidônea por fraudes na Petrobras (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2020-01-28",
+      "content": "Petrobras cancela palestra de economista americana que criticou governo Bolsonaro (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000241,
+       "calls": 1,
+       "input_tokens": 1068,
+       "output_tokens": 269
+      },
+      "decision": {
+       "usd": 0.001069,
+       "calls": 2,
+       "input_tokens": 5937,
+       "output_tokens": 950
+      },
+      "total": {
+       "usd": 0.00131,
+       "calls": 3,
+       "input_tokens": 7005,
+       "output_tokens": 1219
+      }
+     },
+     "news_cutoff": "2020-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.227,
+      "net_today": 0.0,
+      "net_previous": -0.417,
+      "shift_today_vs_previous": 0.417,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-01-31T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Temporal leva plataforma da Petrobras próximo à orla de Niterói",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Incidente climático com plataforma da Petrobras sem impacto financeiro evidente relatado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcEwyVmpwZHBQUFJIUG1FNE50T01pN3M4MXBuSzJUdWxkRnBUWGZydTNYQlpYVnZMUl9JNml3RkwtUzBiV1J3bXJpdUdCcE1FY1dGdGZLY1VvelpRZmVmQzJ1UlREalp5ajkzSmtoNzdLcUpYVDdBRF90bVFoSnl3NDhsUlpCdkpkeG5TalNJRG12SnNPYkNnV0hJUlB0YnBGbGl1OFVja3UyVlBmM0NBZ2E5WWU1clk?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-01-30T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Navio-plataforma da Petrobras quase atinge orla de Niterói após forte temporal; vídeo",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Quase acidente com navio-plataforma da Petrobras, sem consequências financeiras descritas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNUduNnIyYlBMMk12a2U1d1lHM1FiYWlGVS1Xbnl5azJuLV8wTlhDbk41c1k4eHB1emY2d210Vkx3TV9fZWpaZDI3UV9OU09TYkVQUEJJUGJuSG93T2s0WXd6dmlsaUY2Q0txa0czeXVjWklMQlpzRG50VXUtMmEwMFllWmZBdVFjU21XeVh5YlBnTnNHeXd5djVlVWhpYksxODNvem5DZ3VJQ2o5bmVZWjdNUDM1elp6NjNzNDBpTdIBzgFBVV95cUxPLTZHRVJ6VWUzekRTQThFZzQxM19MRWpaSUNZMVBkb05Wc1U4bWFmVl8xSllGakdhT2hLUnZhczEwU2NXS0ZHNEUyMXVkY1ZzM2h6ZTJkTnVkYVdmWU9ILWZnVDkyMjV6VTRlSG1fVEdqR0lfMzJfQmZ4bnBSclBZNjlxdGpacXpHQ2tzenUzWjRWbGdSTTd1ZmJHZFlQNmdwX3VKTXdYSFNuU1VteTlnSDI4VTQ4czdfNmdzeTEwVXpNS3d3bmpOUnNCc1U5UQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-01-30T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "GCU declara Queiroz Galvão inidônea por fraudes na Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Fraudes na Petrobras envolvendo a Queiroz Galvão são um risco reputacional e legal para a estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDl4S2UtZ01DUm5TbDBpRzZTLVhRUHNTSC0yVXExNm9BeEcwR3FDeVI5aGNNcW9MMFJVWTVIeU1vS3ZKNUJNZGtqa0ItOWU2aWswOUp2OXNoM05mZzRMTkhocV92X01pS2dyWWRBVHJzZHNza1VibWtvbmJVWkVkZ1IxRW5YUUNrRXRobXp3VWVLeUZjUC0xSXo0T2tmSnRfY2c?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-01-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras cancela palestra de economista americana que criticou governo Bolsonaro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Decisão de evento cultural da Petrobras, sem efeito relevante sobre o negócio ou a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTWNFZlNraE9ZeEVFLWNOM2VOTnpnZFVxdkRpSHZJWlVvYTREbUJRMVVuUkpUU2l0TkM1QndMSmFNVHlLNDNkNXR1RlpTUmJNbXlFWWFsUVprLU9Da2VDNXFkQU8wTE4wblZleWtaZlpmZ2k3bHN4LW1Ed0VmdGpVNHJWcmVSMHZwb3pzb2lJZ243dElzakNoTVc3dnFONzlpeHhadlU1VlJlQzdUbFJyRGdtbzlydE1MN3FiOUJBVEFNSGtq0gHTAUFVX3lxTE91NlhSZEI1TlVQM2x5LURVZWN1dmZUTld5YUl1RW9SQ1NzbmNKbjdfUUV6SDdQNnpwTmtjU0RpblFnc1NzZUVnZDZFRUxmWjU3SVpxTnY0YllCWU51ODgzTk9RZk5veDFHY3h6LW9LY2tMbUJQV2NZejRYTzZqZ2U2SFhhNDduSG9KWWtqcW9qVUZJN2N6V3ByQ3A4dW5ucFJXWjR6TUozMUdJcjFyck1fWFBkYVEzYnlhMWNmeUJ3N21IYnVkZWE5WFJ6R2pNZE1wWWM?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00131,
+    "calls": 3,
+    "input_tokens": 7005,
+    "output_tokens": 1219
+   },
+   "latency_s": 16.27
+  }
+ }
+}

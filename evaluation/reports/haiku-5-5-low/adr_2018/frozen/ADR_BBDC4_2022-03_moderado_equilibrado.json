@@ -1,0 +1,213 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-03-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de 22,43 está acima das médias móveis de 20, 50 e 200 sessões (22,43 vs. 21,19, 21,42 e 21,95), indicando tendência de alta de curto, médio e longo prazo. O RSI(14) em 64,56 mostra momentum positivo sem entrar em sobrecompra extrema, e o MACD mantém histograma positivo e ligeiramente crescente (0,1812 vs. 0,1791 há 5 sessões). A força relativa frente ao Ibovespa é positiva em 21 dias (0,0393) e 126 dias (0,0455). Como ponto de atenção, o preço ainda está 22,2% abaixo da máxima de 52 semanas e o volume do último pregão ficou 42% abaixo da média de 20 dias, o que sugere cautela na convicção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-03-30",
+      "content": "Fechamento de 22,43 com distância de +5,85% sobre SMA20 (21,19), +4,71% sobre SMA50 (21,42) e +2,21% sobre SMA200 (21,95): preço acima das três médias, tendência de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-03-30",
+      "content": "RSI(14) em 64,56: momentum positivo, mas ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-03-30",
+      "content": "MACD 0,384 acima da linha de sinal 0,2028; histograma 0,1812 ante 0,1791 há 5 sessões, sem cruzamento recente: momentum positivo e estável."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-03-30",
+      "content": "Retorno em excesso vs. Ibovespa de +3,93% em 21 dias e +4,55% em 126 dias: desempenho relativo forte."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-03-30",
+      "content": "Preço 22,43 com volume 42% abaixo da média de 20 dias e 22,2% abaixo da máxima de 52 semanas (28,83): confirmação de volume fraca e espaço de recuperação."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4144,
+    "output_tokens": 901
+   },
+   "latency_s": 5.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios not_applicable; grupos qualidade, balanço e preço sem avaliação), então a decisão se apoia apenas na valuation por LPA e nos dividendos. O P/L sobre a média de 3 anos é 10,4, abaixo do limite de P/L de 10,6 ligado à Selic (que está no percentil 78 da faixa de 10 anos, o que torna o limite mais exigente), por isso o preço está próximo do limite sem folga clara. O LPA voltou a crescer em 2021 (2,50 frente a 1,71 em 2020), mas ainda abaixo de 2019 (2,26 foi o nível de 2019, e 2021 superou esse patamar), e o dividend yield de 12 meses de 4,46% oferece renda moderada. Sinal de hold com confiança limitada por ser empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-03-31",
+      "content": "is_financial = true; todos os 8 critérios com status not_applicable; nenhum critério avaliável pelo checklist."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-03-31",
+      "content": "Selic 11,75%, percentil 78 na faixa de 10 anos; limite de P/L (pe_limit) de 10,6 e limite P/L x P/VP de 21,3."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-03-31",
+      "content": "P/L sobre o LPA médio de 3 anos = 10,4; rendimento do lucro (earnings yield 3 anos) = 9,62%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-03-31",
+      "content": "Dividend yield 12 meses = 4,46% sobre o preço de decisão de R$ 22,43."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2021-12-31",
+      "content": "LPA: 2019 = 2,26; 2020 = 1,71; 2021 = 2,50. Última demonstração publicada em 2022-02-08 (51 dias antes da data de análise)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001186,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 952
+   },
+   "latency_s": 8.29
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-03-31",
+    "signal": "buy",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 1,0, acima do limiar de 0,25 para compra, e não há notícia negativa da empresa hoje. Porém, as duas notícias relevantes são de 28/03 (3 dias atrás, peso 0,2 cada) e ambas são positivas, sobre a fintech Digio e a estratégia digital do Bradesco. Hoje (até as 10h) não há nenhuma notícia relevante, e net_today e net_previous não permitem ler virada de direção. Como são apenas duas notícias antigas e de fonte única cada uma, a confiança é baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-03-31",
+      "content": "net_weighted = 1.0; relevant_news = 2; relevant_today = 0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-03-28",
+      "content": "Nas mãos do Bradesco, Digio estuda crédito imobiliário e investimentos (positive, company, peso 0,2)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-03-28",
+      "content": "A fintech que o Bradesco quer transformar em 'unicórnio' na guerra com bancos digitais (positive, company, peso 0,2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000177,
+       "calls": 1,
+       "input_tokens": 967,
+       "output_tokens": 160
+      },
+      "decision": {
+       "usd": 0.001006,
+       "calls": 2,
+       "input_tokens": 5612,
+       "output_tokens": 889
+      },
+      "total": {
+       "usd": 0.001182,
+       "calls": 3,
+       "input_tokens": 6579,
+       "output_tokens": 1049
+      }
+     },
+     "news_cutoff": "2022-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-03-28T04:00-03:00",
+       "source": "Globo",
+       "title": "A fintech que o Bradesco quer transformar em 'unicórnio' na guerra com bancos digitais",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Bradesco busca transformar uma fintech em unicórnio, sinal de estratégia de crescimento digital da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPVlZMNzl5Wnk0djVNUzBDaHRoTC1jMGdrVEw4cUJuSGdqZkpXWWh2XzBqdWpWYXFjQ25vQm5nOWRBR29CTkJyc21mV0pNTHUyRG5WQ1o4TS1XUlBIYm8wWE91WG03aTN3U3Y3OVZKbWNMTU5nd0Vxam5NNkpSTWJrQ19tUm1TZ2xOUGNqYl95Q282SThIUnpSU2FMYjVXSkhxUHo3T2JtVHZRbDJOeDFvaUZaOTlCbzYzUktQbFVXSXlFbnpQRjhlTjc2a9IB0AFBVV95cUxNTkZoVWE1d2RKdFE1c3J1TGk0NjBxNVJIeTBZQzZtQ3o1MEVQMHRxNTdWRS03d1JMODc2bF9hdHl6YUI3OTUwRjhkNjNISVpzWnhlZDhFUEZYLXNJTlAtbXhLdEF0MHJncXNfbWF2Z3FkaU44b25YaUg2aE1STUdWbVNQX0dpQW4zSTZYeVVIam1CS0RDOXQwOG9xNEpFWWdGVlZPaU0za01RVXR1eEJqYmdsSnJNZzJ2RXFWT0NiNjJ4Z2tpNWFadEFLVXJGV1lw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-03-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Nas mãos do Bradesco, Digio estuda crédito imobiliário e investimentos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Digio, controlada pelo Bradesco, estuda ampliar produtos de crédito imobiliário e investimentos, o que pode gerar receita adicional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQmlyUmJxZDJqUlJoRWJGOWFOeDdRb2wySFJFOVlaT1RPVHYzTzRZQzg5bUtoaGNqQ3RGRE02cVhIQlJYU2lhN0FyS1RnRlZFdk1XREo2b1RkejVHbnVzS1lnVVdLUHlORDk4VXJkamludnZLRTlpdGN4bU5RamlZUUlpRzB5QkRNNTg2WS1CbXJvSmM2VGZTa0tCcnVqNUdSZFllMG5kOWFzbEpwODN4aE8yd1FUNzJRWUthRHRzZ9IBxAFBVV95cUxPZjdkbVBYRXk4VURqUWVsdlNsMTNBb2l3Q2g0NzBCc3EtZVIzRzNZM19oWnc1U05iZXZ2X3VMRUlJYW1jYUphUkVzcWZUakViWTRWTnhIakV0N2tpZnRna1pSekxnckYxUXRHSmdtREZDQlZteUNfeDNEbGhiaE9vbzhlcWYxTVo0cTlGWXRIYmhLSzJQYTJEMmJtQmkyMm9sS2Q5WnlOd1h2UU9wY0JqQTQyUVNiTzFOa0ZicUtOUHlSZWtI?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001182,
+    "calls": 3,
+    "input_tokens": 6579,
+    "output_tokens": 1049
+   },
+   "latency_s": 24.13
+  }
+ }
+}

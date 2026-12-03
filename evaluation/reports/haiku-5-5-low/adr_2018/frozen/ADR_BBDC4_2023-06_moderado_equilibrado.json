@@ -1,0 +1,180 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 16,17) está abaixo da SMA de 20 dias (R$ 16,62), mas acima das SMAs de 50 e 200 dias, o que mantém a tendência de médio prazo positiva. O MACD está abaixo da linha de sinal, com histograma negativo e ampliando a queda, e o RSI em 47,07 é neutro, sem sinal de sobrevenda ou sobrecompra. A força relativa é negativa no último mês (-5,65% vs. Ibovespa) e positiva em 63 dias, e o volume recente está próximo da média. Os sinais estão mistos, por isso a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-06-29",
+      "content": "Fechamento de R$ 16,17 está 2,71% abaixo da SMA20 (R$ 16,62), mas 3,66% acima da SMA50 (R$ 15,60) e 3,17% acima da SMA200 (R$ 15,67): tendência de médio prazo positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-06-29",
+      "content": "MACD 0,2061 abaixo da linha de sinal 0,3722; histograma -0,1662 frente a -0,0186 cinco pregões atrás, indicando momentum de baixa ampliando; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-06-29",
+      "content": "RSI(14) de 47,07: zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-06-29",
+      "content": "Desempenho em 21 dias 5,65% abaixo do Ibovespa, mas 8,16% acima em 63 dias: força relativa recente fraca."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-06-29",
+      "content": "Fechamento R$ 16,17 com volume de 40,9 mi, 15,86% acima da média de 20 dias; preço 25,28% abaixo da máxima de 52 semanas (R$ 21,64)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000852,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 877
+   },
+   "latency_s": 6.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-06-30",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. Como o Bradesco é uma empresa financeira, o checklist de Graham fica não aplicável em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), então a decisão se baseia apenas na valorização por EPS, nos dividendos e na tendência de lucros. O P/L sobre o lucro médio de 3 anos é 8,31, abaixo do limite de 9,1 imposto pela Selic (percentil 0,87 da faixa de 10 anos, o que torna o limite mais rigoroso). O dividend yield de 6,17% é atraente para o objetivo de renda. O lucro por ação foi positivo nos três anos (1,55; 2,27; 2,06), com leve queda em 2022 frente a 2021, mas sem deterioração relevante. A confiança é limitada a 0,4 por se tratar de empresa financeira, com dados de balanço não avaliáveis e a demonstração de 2022 publicada há 141 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-06-30",
+      "content": "Selic de 13,75%, no percentil 0,87 da faixa de 10 anos; limite de P/L de 9,1 e limite de P/L x P/VP de 18,2. Juros altos tornam o limite de P/L mais rigoroso."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-06-30",
+      "content": "P/L sobre o lucro médio de 3 anos de 8,31 no preço de decisão de R$ 16,31, abaixo do limite de 9,1; earnings yield de 12,03%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-06-30",
+      "content": "Dividend yield dos últimos 12 meses de 6,17%, sustentando o componente de renda do objetivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA de 1,55 (2020), 2,27 (2021) e 2,06 (2022): lucros positivos nos três anos, com leve recuo em 2022."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-09",
+      "content": "Último balanço publicado: exercício de 2022 (fim em 31/12/2022), publicado há 141 dias; todos os critérios de Graham estão como não aplicáveis."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001427,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1434
+   },
+   "latency_s": 8.11
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-06-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2023-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.1
+  }
+ }
+}

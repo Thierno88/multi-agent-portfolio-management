@@ -1,0 +1,250 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (R$ 18,47) está acima das médias de 20, 50 e 200 dias (SMA 20 em R$ 17,73; SMA 50 em R$ 18,05; SMA 200 em R$ 18,34), o que sugere tendência de curto prazo levemente positiva. O MACD está acima da linha de sinal, mas o histograma (0,1019) quase não mudou em relação a 5 pregões atrás (0,1054), indicando perda de força do momentum. O RSI de 59,16 está em zona neutra-positiva, sem sinal de sobrecompra. Por outro lado, a ação está 16,2% abaixo da máxima de 52 semanas e teve desempenho inferior ao Ibovespa em 21, 63 e 126 dias, o que limita a convicção para compra e sustenta uma posição de manutenção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-08-29",
+      "content": "Preço 0,69% acima da SMA 200 (18,34): tendência de longo prazo apenas marginalmente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / close_vs_sma_50",
+      "date": "2024-08-29",
+      "content": "Preço 2,35% acima da SMA 50 (18,05): viés de curto/médio prazo positivo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD 0,1045 acima da linha de sinal 0,0026; histograma 0,1019 vs 0,1054 cinco pregões antes, sem cruzamento recente: momentum estável, sem aceleração."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) de 59,16: zona neutra-positiva, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Retorno relativo ao Ibovespa de -5,42% (21d), -6,48% (63d) e -6,50% (126d): desempenho persistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2024-08-29",
+      "content": "Preço 16,2% abaixo da máxima de 52 semanas (22,04); 10,7% acima da mínima (16,68)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00088,
+    "calls": 2,
+    "input_tokens": 4143,
+    "output_tokens": 931
+   },
+   "latency_s": 6.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-08-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham (regras intermediárias) cumpre a regra de compra: P/L de 3,41 abaixo do limite de 11,9 dado a Selic de 10,50% (percentil 50% da década), com grupo de preço 2/2 e P/VP de 0,78. O grupo de balanço está 2/2, com liquidez corrente de 2,59 e dívida LP de 9.095,7 abaixo do limite de 18.809,0. O grupo de qualidade está 2/3: a estabilidade de lucros falha por prejuízo em 2017, mas o crescimento do LPA (dividendos 5/5 anos e alta de 8,88 vezes) passa. A confiança é moderada porque o snapshot mostra queda recente forte: lucro líquido -34,3% e receita -16,4% no último exercício, com LPA caindo de 7,21 (2021) para 3,58 (2023), o que indica que o lucro está em fase de queda cíclica, embora ainda seja positivo e a alavancagem seja baixa (dívida líquida/EBITDA de 0,41). Dividend yield de 4,77% reforça a componente de renda do objetivo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-08-30",
+      "content": "P/L sobre média de LPA de 3 anos = 3,41 contra limite de 11,90 (1,25/Selic de 10,50%); passa com folga, mas o LPA em queda torna o múltiplo menos conservador do que parece."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-08-30",
+      "content": "P/VP = 0,78 (limite 2,0) e P/L x P/VP = 2,7 (limite 23,8); passa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-20",
+      "content": "6/7 anos com lucro, com prejuízo em 2017; critério falha e pesa no grupo de qualidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-20",
+      "content": "Receita -16,38% YoY, lucro líquido -34,34% YoY e CAGR de receita de 3 anos de 16,30%; sinal de queda cíclica do lucro no último exercício."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2024-02-20",
+      "content": "Liquidez corrente de 2,59, dívida líquida/EBITDA de 0,41 e dívida líquida/patrimônio de 0,11: balanço sólido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-08-30",
+      "content": "Dividend yield 12 meses de 4,77% e ROE de 15,7%; a rentabilidade se mantém, mas o lucro recente caiu."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001486,
+    "calls": 2,
+    "input_tokens": 7609,
+    "output_tokens": 1451
+   },
+   "latency_s": 9.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-08-30",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em 1.0, acima do limiar de 0.25, e não há notícia negativa de empresa hoje, então a regra aponta para compra. Não há notícias relevantes de hoje (relevant_today = 0, net_today nulo), e todas as 3 notícias relevantes são de ontem, com net_previous de 1.0, portanto não há virada de direção no dia. As três manchetes positivas tratam do mesmo fato, a liberação de R$ 1,77 bilhão em créditos tributários e depósitos judiciais, publicado por InfoMoney, Brazil Journal e NeoFeed, o que indica cobertura ampla. A confiança é moderada porque o sinal depende de um único evento de ontem, possivelmente já precificado, e não de notícias de hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-08-30",
+      "content": "net_weighted = 1.0; relevant_news = 3; relevant_today = 0; company_negative_today = 0; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-08-29",
+      "content": "Gerdau (GGBR4) levanta R$ 1,77 bilhão em créditos tributários e fortalece balanço (InfoMoney) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-08-29",
+      "content": "Gerdau levanta R$ 1,77 bilhão de depósitos judiciais — um presente inesperado (Brazil Journal) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-08-29",
+      "content": "O repentino ganho bilionário que destravou o valor da Gerdau (NeoFeed) - positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00025,
+       "calls": 1,
+       "input_tokens": 1093,
+       "output_tokens": 282
+      },
+      "decision": {
+       "usd": 0.001082,
+       "calls": 2,
+       "input_tokens": 5788,
+       "output_tokens": 1007
+      },
+      "total": {
+       "usd": 0.001333,
+       "calls": 3,
+       "input_tokens": 6881,
+       "output_tokens": 1289
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 3,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "O repentino ganho bilionário que destravou o valor da Gerdau",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Matéria sobre ganho bilionário que destravou valor da Gerdau, tratando de evento favorável à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZXZQRnV2emNXTlRhcDhjVzVnRFpFV1pUREpNWHNHcFlheHNpTXc4ZFJ6NERuVFYyS0N2ekdKdWZSNGpTbXMydmNpWUUtaE5fUE5WbE1xZGtQX3c1Y3dNWFRhekh5WnF6TG10TFc3em5zdVhpbE1GTmZ6VTM0TGpNcFRpaEM3NGJLbDN2eVFtQ2VZRTNxRlJLWg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Gerdau (GGBR4) levanta R$ 1,77 bilhão em créditos tributários e fortalece balanço",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Levantamento de R$ 1,77 bilhão em créditos tributários fortalece o balanço da Gerdau.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQzVxS1VMRnAwOEc1TFJhUWcxbXVRZjlCQ2FkZ2NxY2lpUGRiLXU5R0Nhb2lnWl9Eek1RNXJTYk55M0NEZmtGYU12QjNncnBDYkZoS3ZKRU9SZWR0amVvTUxzQXRkeUhNU1ZsZ2c3a2pWN1FKWFBzYzQ3cHZ1d3RFZi1UVlUyN2FtaTZNRUt3ZmU3QVl4ZnpRems4djNZa3JWa0hPV2E0MGgzTjNFZ3RZMElZT1JTSGPSAbwBQVVfeXFMT2Y4Mlp3cHdwV2Q5cmhGTlhCckVxQUZDeFhidkF0RjVvNk9TLXNQY3VqNWJxb2JWUTI1Z3hMQ2VXVTRWc3VTMzZ0dF9rYW5qTkRyOUhFMWJKeks3T2Vta1ByTXNUSXNXR1ZfRElDMGR6ZzJ1dnFvQ1RtVDBORWxQSHVIV0VBNVV1RC1YR011SXp1R2J1ZEd2MnJyc1QwSUp4aGxSY2FzRU9UWjFqeVk0SjdmMm1oa1F6bU5XS1U?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Gerdau levanta R$ 1,77 bilhão de depósitos judiciais — um presente inesperado",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Liberação de R$ 1,77 bilhão em depósitos judiciais é descrita como presente inesperado, favorável ao caixa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9vTHhBRjZwVVhETjI1Umw1bmFMb0xmMm41Vk50SmVramhmZzNnSV9GTGFySU9SLW91Yzg0a1VycE44SE55bUlvQ2VsZmYtMVlic3B0WEtjZnFwbHFldmRMNGdqTkctQ2J2aDUwSHEwV2NxQXlsbFdvbjA4QQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Projetando R$ 28 milhões de faturamento, startup que atende Ambev e Gerdau criará ‘fábrica de robôs’",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Gerdau é apenas cliente citado de uma startup, sem impacto direto na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYkRCMkhRcUstUDFURjFVM0M2ZFlRSGgwdXJMS0hlUHBXUEZVQUFrQ05rNHFjTEt2SWZoRUtRSTNyMXplS2ktZE5jZkF2M0FIZS1zUzdhbzY3ZjZkR21PSGloN3hpS3FHdll1V3AwXzRIMEI1OGNsRWhfNkt2R3R3bzNwb2FLaVR4SzdmN2pNdFRjNDdXVjJjTko5YTlwWF8yY0JsWWY1UjZfVWdianBNOFlzMm1CS2U3c3V4bnYwc2M?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001333,
+    "calls": 3,
+    "input_tokens": 6881,
+    "output_tokens": 1289
+   },
+   "latency_s": 19.18
+  }
+ }
+}

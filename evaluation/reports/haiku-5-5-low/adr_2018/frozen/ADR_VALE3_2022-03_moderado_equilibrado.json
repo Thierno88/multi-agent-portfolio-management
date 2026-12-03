@@ -1,0 +1,262 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de R$ 95,87 está acima das médias de 50 e 200 sessões (SMA50 R$ 91,18 e SMA200 R$ 90,38), o que mantém a tendência de médio e longo prazo positiva, mas está praticamente em cima da SMA20 (R$ 96,36), indicando perda de força no curto prazo. O MACD (1,2432) segue abaixo da linha de sinal (1,6295) com histograma negativo e ampliando-se, e o RSI de 53,61 é neutro. A força relativa é positiva em 63 dias (0,0974) mas negativa em 21 dias (-0,024), e o volume do último pregão ficou 36% abaixo da média de 20 dias. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-03-30",
+      "content": "Preço 6,07% acima da SMA200 (R$ 90,38), tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2022-03-30",
+      "content": "Preço 0,51% abaixo da SMA20 (R$ 96,36), praticamente na média de curto prazo, sem tendência clara de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-03-30",
+      "content": "MACD 1,2432 abaixo da linha de sinal 1,6295; histograma -0,3863 ante -0,23 cinco sessões atrás, pressão negativa crescente e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-03-30",
+      "content": "RSI(14) de 53,61, zona neutra sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-03-30",
+      "content": "Retorno relativo ao Ibovespa de -2,4% em 21 dias e +9,74% em 63 dias, força recente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2022-03-30",
+      "content": "Volume do pregão de 36% abaixo da média de 20 sessões, sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00087,
+    "calls": 2,
+    "input_tokens": 4127,
+    "output_tokens": 914
+   },
+   "latency_s": 5.43
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-03-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, a regra Graham dá sell: o P/L de 10,29 passa no limite de 10,64 (Selic 11,75%, percentil 78% da década), mas o grupo de preço fica em 1/2 com P/VP de 2,37 acima de 2,0. Qualidade tem apenas 1 de 3 (dividendos 5/5), com lucro positivo em 5 de 7 anos e LPA inicial negativo impedindo o crescimento de LPA. Equilíbrio tem 0 de 2: índice de liquidez corrente de 1,47 abaixo de 1,75 e dívida de longo prazo de 70.189 acima do limite de 41.985. Como não há critério de balanço aprovado e a estabilidade de lucros falha, a regra leva a sell. A snapshot é forte (margem EBIT de 48,15%, ROE de 64,13%, dívida líquida/EBITDA de 0,07, FCF de 109.465 e dividend yield de 14,63%), mas a regra não permite compensar isso; por isso a confiança é moderada, não alta. Não houve colapso nos lucros recentes que justificasse desvio da regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-03-31",
+      "content": "P/L sobre média de LPA de 3 anos = 10,29 contra limite de 10,64 (1,25/Selic com Selic de 11,75%): passa, mas o limite é mais frouxo porque a Selic está no percentil 78 da sua faixa de 10 anos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-03-31",
+      "content": "P/VP = 2,37 contra limite de 2,0; P/L x P/VP = 24,4 contra limite de 21,3: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de R$ 70.189 milhões contra limite de R$ 41.985 milhões pelo capital de giro: falha (balanço 0/2 com liquidez corrente de 1,47 abaixo de 1,75)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-24",
+      "content": "Lucro positivo em 5 de 7 anos, com prejuízos em 2015 e 2019: falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Fluxo de caixa livre de R$ 109.465 milhões, conversão de caixa de 1,13 e dividend yield de 12 meses de 0,1463: geração de caixa e dividendos fortes, mas o checklist não confirma a qualidade do balanço para compra."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001456,
+    "calls": 2,
+    "input_tokens": 7580,
+    "output_tokens": 1396
+   },
+   "latency_s": 7.67
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-03-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 1.0, bem acima do limiar de 0.25, e não há notícia negativa de empresa hoje, então a regra aponta para compra. Hoje e dias anteriores têm o mesmo sentido (net_today 1.0, net_previous 1.0, shift 0.0), sem virada de direção. Há apenas 2 notícias relevantes, ambas de empresa e positivas: uma de hoje sobre areia sustentável para asfalto (peso 1.0) e uma de 29/03 sobre estrada pavimentada com rejeitos (peso 0.3). A base é estreita e são notícias de projeto ESG, sem impacto financeiro direto, por isso a confiança fica moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-03-31",
+      "content": "net_weighted = 1.0; net_today = 1.0; net_previous = 1.0; shift_today_vs_previous = 0.0; relevant_news = 2; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-03-31",
+      "content": "Vale produz areia sustentável para pavimentação asfáltica (positive, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2022-03-29",
+      "content": "Vale inaugura estrada pavimentada com rejeitos de mineração (positive, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000328,
+       "calls": 1,
+       "input_tokens": 1163,
+       "output_tokens": 424
+      },
+      "decision": {
+       "usd": 0.000963,
+       "calls": 2,
+       "input_tokens": 5618,
+       "output_tokens": 803
+      },
+      "total": {
+       "usd": 0.001292,
+       "calls": 3,
+       "input_tokens": 6781,
+       "output_tokens": 1227
+      }
+     },
+     "news_cutoff": "2022-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale produz areia sustentável para pavimentação asfáltica",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Vale desenvolve produto de areia sustentável para asfalto, iniciativa de aproveitamento de rejeitos que pode gerar valor e reforçar agenda ESG.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaVBBYzZyczY5QWlPZkZDZ1RPcUdLNjY0dlF5anV5UHNjVktBRjl6emxMOElVY1ZHNGRmR2lCaENub0Y4RGhHcEMwZUVKNVlvbGZ2WHVFMXdjVnNJM1lYRF9TaC1NRVFnQmVIal9FcGxSNFR1aXhJXzVhYVZuVW5qd3pNa0t5QXRjdmFjOGtJMWd2LWFMX2hiTmpBcUIwbDV0U0Z3MFZpZlpvcEhLSUp3YUdjSVB5Zw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "Money Times",
+       "title": "Mr. Cheney: Vale a pena abrir uma franquia da famosa loja de cookies?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMEpRTHdnbFpzMUQ1eW9ZVEFCSlp0LTRkSExGRWRfSXhIeDFjUDJoWnRGbzlWUDJfUEVXWUlnRFpUTTY5ekxnNlRmanRLdkI2VjZ0ZlUzUnZsR1VRWDF1ZFhoU3lUZ0JYX0I4UE9iZXNTanlxWEwyUlZOcklVQ2FKNkZabjA1VG1IcVE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "'Expor a injustiça sempre vale a pena', diz Nobel de Literatura Abdulrazak Gurnah",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'vale a pena' é uma expressão comum e não menciona a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOdHlBZHFmUXJnSFhYV3Q0M1huOV9QenlKdUNfSkNBUlhkQU1fRzF4TDdDSW1KeWpuZ3FjdVY0bzkyN2hab0lQejNweXZFUlZaS253TTdTS3RzZk9HaUxuMzVzZ2VUcHBEeDl3d01sekg1Skc3bW5Sb0ZmN3p1SVEya2wxd29ZbTBYUUVnT1dKVzRVY3F3Y2hvbUd2RWNGS3dkcGUzekVVakhKZF9ZUGxzbEZMUVczSHpXbldVVDRRWnRLLUxObDE3SExBY1drX2o5SnNHZzl2QVpCbDlPZFHSAewBQVVfeXFMTjk4VmotSHB3eWRBbng3UENVNTZZVzI3ckNlUTFVRUhYS0tDWG1ReUMzclE4bXRTSnZfVlhycXN6SUJtdVZWSm55RW5KR1FSUm5PUnMtYXFKeWI2ZlhQUXVybDV4LV9LS3RQWHUxVG40QVZOUENxZUcydl95bXB4emtjOTUwbzBaU25OSUZockVIcVpQWGxhMHFGUzlRbVBnRlZiWnVZYVRVaXFvc0dUUEU2LUtnVEQ4VGVjc0d2UVRWbjhPeVZLZURsOHpTUENkdXYtbVA3NGphbl9mQkFRd0MySHlaT3FKMDBSX2E?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-29T04:00-03:00",
+       "source": "Globo",
+       "title": "Vale inaugura estrada pavimentada com rejeitos de mineração",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Vale inaugura estrada pavimentada com rejeitos de mineração, notícia de projeto sustentável da própria companhia com possível efeito reputacional positivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdXVRQ3ZXYzhFTEdLb3NxaTN4ZVNzSlZkaWF4UEJXLVl1X3lJeUxwSmszSjFjTV9VTkF5ZFpRV1hYRFRUQ3NURnBJdHV0Qk53enhIQmlYekJUVGFyN3NTdVZ4YXlXeDVEekhhcEhpWXAxcEhZSVdldXAwZUl1dmZLSldDM3lRNEhBZWE3YTN5YlhWTVNGMW1NYWtYeTItWDJycTRBSjNQU1RNLW0t0gGyAUFVX3lxTFBfUFlCd3RCZDhOSk51bVBTZTIzUEctLUFCUFFKQmpRUmhOTm9CNVZBZ0d3RGkwUGpCeUFPVFJOUEhlbHhEMzZ0cmJpZ01CTG96ZFJVWU1mTzc3TGU3QzZfM21nekFXUzdTUWk0bFJGcHFrM3Z2WWFtMGdRdE16M1dIdGRpVzM1ODhJcmtTTEkzcTJoalhMMXd0RmM0VGh0R3BEVXpSTml0RFNfQkFnUlpIYXc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-03-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Cavaleiro da Lua: vale a pena assistir? Veja primeiras críticas!",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Crítica de filme com a expressão 'vale a pena', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYzNzYTZyYTVMdHhNaTZ0U09kaHE1SmpmU1h5STBkRDFsT3ZqM2JNTzc5ZUxxMWtNV2pQcHp4T1NrVmNZUkFEWVNRc1N2LW9mMWpvYnhaTS1mSjYyV3U3dDg4V0Z1REs1bV8zQ3ZZLUYtSVhGaDIzRUJTcjJEOXhmRzhuR3E0UFRuZUo3QjFITUJ6VG40Rk9XdzFLVmnSAaIBQVVfeXFMTnR6TjY5VmZZTWNiMzlBZVZWbGZXRDBkOVJfTkRkVzRFZXZ1OEdxVVQ1dExsU2ZXUXNzaXlMUXRvb0xOd1VnMFVCdVZTUU1uMFV6dmFrMmVVVVVwcUxuU08xa1hodktPbmFQeThGaGZIeTJBdElodnQxVG5TZDdRX2lSMnhNeDZpeDRtdEV5LU9VRW81aUFmNHowaExNNll5UmNn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-03-28T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Começa empréstimo da Caixa para quem tem nome sujo; vale a pena pegar?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre empréstimo da Caixa usando apenas a expressão 'vale a pena'.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMm9nVHA5ZnVlWEFMLTBTZnFqaVc2ZlR6SkJiVlQ4dW5jVENwdkI5bWxmNGZyQy1xRGJQRWdWQW9XalhzdWpMUWNUVnhVbDFWLWZZQUt4OXV2bHRvb25vak9XSE1ja2swTEFTeXdWYVp3S3liVFVaRTFJVzVPMjlibW1Ucjg2eEU0ZTVoYk1Nb0YtRXhEa3MyT0J0UVZ6ZndHeklIcmQzY2l4bnNDa01scnZkT21ETnZxRVZRNmtzeVlmUQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001292,
+    "calls": 3,
+    "input_tokens": 6781,
+    "output_tokens": 1227
+   },
+   "latency_s": 17.07
+  }
+ }
+}

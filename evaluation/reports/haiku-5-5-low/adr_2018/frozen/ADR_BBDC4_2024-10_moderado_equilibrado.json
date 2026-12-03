@@ -1,0 +1,382 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 15,03) está apenas 0,43% acima da SMA 200 (R$ 14,07 ... ) e levemente abaixo das SMAs 20 e 50, o que indica tendência de longo prazo positiva, porém de curto prazo neutra. O MACD sofreu cruzamento de baixa nos últimos 5 pregões, com histograma negativo e em queda, sinalizando perda de momentum. O RSI em 48,88 está neutro, sem sinal de sobrecompra ou sobrevenda. A força relativa frente ao Ibovespa segue positiva em todos os horizontes (21d: 3,72%; 63d: 15,01%), mas o volume ligeiramente abaixo da média e a proximidade da SMA 50 sugerem falta de direção clara, por isso a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-10-30",
+      "content": "Fechamento R$ 15,03 está 6,86% acima da SMA 200 (R$ 14,07), mas 0,43% abaixo da SMA 20 (R$ 15,09) e 1,32% abaixo da SMA 50 (R$ 15,23): tendência de longo prazo positiva, curto prazo neutra/fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD 0,0115 abaixo da linha de sinal 0,0238; histograma -0,0123 (era 0,0206 há 5 pregões) com cruzamento de baixa recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI(14) em 48,88, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Retorno relativo vs. Ibovespa: +3,72% em 21 dias e +15,01% em 63 dias, indicando força relativa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-10-30",
+      "content": "Volume de R$ 28,7 mi ações, 2,68% abaixo da média de 20 pregões; 15,28% abaixo da máxima de 52 semanas (R$ 17,74)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 926
+   },
+   "latency_s": 7.02
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como banco, o checklist de Graham fica não aplicável (0 de 8 critérios avaliados, nos grupos qualidade, saldo e preço), então a decisão se apoia só em valuation por lucro, dividendos e tendência de lucros. O preço é baixo: P/L sobre o lucro médio de 3 anos de 7,57, abaixo do limite de 11,6 dado a Selic de 10,75% (percentil 54% da faixa de 10 anos). O dividend yield de 10,39% reforça o lado de renda. Mas o lucro por ação caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda de cerca de 32% no último ano, o que impede classificar como compra. O balanço publicado mais recente é de 2023, com 267 dias de defasagem, e não há dados de 2024 no conjunto disponível. Sinal: manter, com confiança limitada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company / criteria",
+      "date": "2024-10-31",
+      "content": "Empresa financeira (setor Bancos): todos os 8 critérios de Graham estão como not_applicable; nenhum critério avaliável, por isso a confiança fica limitada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-10-31",
+      "content": "Selic 10,75%, percentil 54% da faixa de 10 anos; limite de P/L de 11,6 e limite de P/L x P/VP de 23,3. Juros em nível intermediário, sem extremo de valuation."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-10-31",
+      "content": "P/L sobre lucro médio de 3 anos de 7,57 (rendimento do lucro 13,2%) no preço de decisão de 14,50, bem abaixo do limite de 11,6 pela Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-10-31",
+      "content": "Dividend yield dos últimos 12 meses de 10,39%, forte para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA de 2,27 (2021), 2,06 (2022) e 1,41 (2023): tendência de queda, com corte de cerca de 32% em 2023."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2024-02-07",
+      "content": "Demonstrações do exercício 2023 publicadas em 07/02/2024, há 267 dias da data de análise; o balanço pode estar defasado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001371,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1322
+   },
+   "latency_s": 9.22
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-10-31",
+    "signal": "buy",
+    "confidence": 0.72,
+    "rationale": "O net_weighted ficou em 0.56, acima do limiar de 0.25 para compra, e a leitura vem quase toda de notícias de hoje (net_today 0.583, net_previous 0.0), com 15 notícias relevantes, 12 delas de hoje. A cobertura do balanço do 3º trimestre é ampla e aponta na mesma direção: lucro recorrente de R$ 5,2 bi com alta de 13,1%, crescimento de crédito e queda da inadimplência. Há uma notícia negativa hoje (\"Bradesco entrega o combinado, mas mercado esperava mais\"), mas ela fala de resultado abaixo da expectativa e não de perda grande, corte de guidance ou outro evento grave, então não impede a compra pela regra. A confiança é limitada porque parte das notícias de hoje são de comunicação de segmentos e de executivos, sem impacto financeiro claro.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-10-31",
+      "content": "net_weighted = 0.56; net_today = 0.583; net_previous = 0.0; relevant_news = 15; relevant_today = 12; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-10-31",
+      "content": "Lucro líquido recorrente do Bradesco é de R$ 5,2 bi no 3º tri, alta de 13,1% (CNN Brasil) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-10-31",
+      "content": "Bradesco aumenta oferta de crédito, reduz inadimplência e vê lucro chegar a R$ 5,2 bilhões (O GLOBO) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=11]",
+      "date": "2024-10-31",
+      "content": "Bradesco entrega o combinado, mas mercado esperava mais (Exame) - negative, company; não é perda grande nem corte de guidance, portanto não é negativa grave pela regra"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2024-10-31",
+      "content": "Bradesco Vida e Previdência cresce em contribuições e captação (VEJA) - positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000665,
+       "calls": 1,
+       "input_tokens": 1775,
+       "output_tokens": 976
+      },
+      "decision": {
+       "usd": 0.001413,
+       "calls": 2,
+       "input_tokens": 7832,
+       "output_tokens": 1259
+      },
+      "total": {
+       "usd": 0.002078,
+       "calls": 3,
+       "input_tokens": 9607,
+       "output_tokens": 2235
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 16,
+      "n_classified": 16,
+      "truncated": false,
+      "net_weighted": 0.56,
+      "net_today": 0.583,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.583,
+      "relevant_news": 15,
+      "relevant_today": 12,
+      "relevant_previous": 3,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 8,
+       "neutral": 3,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 3,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Bradesco amplia lucro com avanço em crédito e rentabilidade; e mira alta renda",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro com avanço em crédito e rentabilidade é resultado positivo para o banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNR2wzS0FHQnZadlhwa05aR1ZQMG9qRmEzMlgwLVhfcnM3aGJDTE1nam9FZ3RJZW5yU1ZZLW45ajg4dmtOY1VFczQ2MVhvUmN0VXlqSml3NEFWSDU4THJpQm5ZZlNwNl9DWlk0eGJuYWx3N0I5VnVZRTZhVWpUdmswSElzcXdmd3g2aXZYQVd4V0E0eVBvdEhwNkRreFZzY0t6amNpa3ZZc1k5MzllcmRKc2JKQjZlSkZWMmx3Z3Jn0gHSAUFVX3lxTE9XNTc1VWt1SUZmNTJnMHNuMWdDZmduSXdlYUpnRHZUbGh6YmJfT25GTk53ZHZBMEpSVEtqRVNlNWdZZmxZaWxOeVI3Skl0bFhCSzRfeERteklPZGRIOXZ2Ty14UWlIbHRVYnZtUzJsUG1peE5BUEd6WExNSklFSUotdEV0c0hQeUF4Ny00MHVwOW0xLS1NcERWM1EtMnpBaS0zNktzRlh2TnlGSmE3SlYxOVlhLS1jcmRaX2t0cWg0eGRNWmh3Tnl1YVd3MXlESGpHdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Lucro líquido recorrente do Bradesco é de R$ 5,2 bi no 3º tri, alta de 13,1%",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro recorrente de R$ 5,2 bi com alta de 13,1% é forte resultado trimestral.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeUVvWGk1OXFveGsxTzdRbmdkalN5cnUtajg0NVBrRWNtTDFlLWZaNEtlUU5OTUlDLUE1cURFZUdhcTBmOExxOWRvZFE4YlBzOEJuaEFvdkVPUjd0aHFoLUJtd3NJZW9WNTRCd0hMRnBjeFluUmMtOUdYdm5JRFl0d3F6bEJNWi0yV3VWV0JCZy1VZnl3dGRHYzI2cENpandQTVBuMVF4T1VjWVpSNUlFcVk3QXgzc0hzV0Nr?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Bradesco aumenta oferta de crédito, reduz inadimplência e vê lucro chegar a R$ 5,2 bilhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Ampliação de crédito, queda da inadimplência e lucro maior indicam boa saúde do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxONEhEZnhCbktlVElXQ2w5aGwwM0dIMTVFczZ4REwtbm9nMnVzMkY1aGtkWl9Tb0hEblpIdVdDQUF0aGRhU0RUTXJKOWJjRWtLWUJQbVdmckxVMGJjZjVVMzFSX2RPUVdoc0VDclpsMmYyekotTXJpNTU3QzV1UE1VTXdvcTJUTDNjTVkzUjlYYTJMWWNlS25kcFBmQmF2Qkd0UTZvMnpUUzVHaHJWZGtMSXVpSV92c3ZERjFxeW9uUzJsaFcwbDZvUXhaendoRDN4V2MxVkMzVlpEMmNsZTRyQmZPcFNnSXpIQ1Iw0gH6AUFVX3lxTFBTRUllSG9MTUg1WnR1cEE4WFJzd0dqXzhBYS1GdDh2NUJEOUxrUVdwaWlmNVMtR3RjUm0zUWVINFBLS043aDdUcExuMnluNWdmQXVBX2xXUDI5cE5aUW1BdmNGVHUxcURUbGJITkxOc20yb1lNa2R3N19wSXlXT2tUOWxuZTZlX1FBTGZjRUlObi1neEpaR3FzX28yckJDOEoycHljY0dYY3d0a19oLXotbkFmenREY0NjZVhjSXdSd3R2Nzc2ejU0dnZCS2Z5Y29JeWNTNFU1ejB0OTBMb3FaMDBtbzFBMF92dnZybWtlU3YySFZiZ1Vla3c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Lucro do Bradesco cresce para R$ 5,2 bilhões no 3º trimestre",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Crescimento do lucro no trimestre é notícia favorável aos resultados do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTW9XXzg5Y1NkdXR3THlHM2dMTTRRUmEtSFVaOGYxUXJLSE4wSlU0ZFNkdHpzV2E3dm1teWw0dXZfQmNPTXdBZXV2V2xrLWc0VkFRcnFZZVVlVnZKbVUyc0tYTUJfZHhnV0dsVUV3YWp6OXN5QXB6SjI5Mnd4SklSQTVrbFBUNTNyNkp4UEFtSkhoejdTMU81Y1ZuVS1ERll2ekRad05mU0tPS0c0d0dn0gG0AUFVX3lxTE9yYUpBUVBvcGo0S2Y1RElkVlpfVTNEOWxxbUM2WjNEdVdoTkFoT1JhTkl2aVRBWktLdENsZ0JoWlRpbkk1cUlENl9WanBxSUhvVkZSRWFBRHBhMXpuSWVaYV91TTBnaFB3MGEwQVVVa2JYMFVmZ0h1ZzFSRkoxMTdYbDIxcS11WC1EVGxfM3RsRURvcGpuRDRwTUJ0UGpsMmQyVGhnOEJBWUhxM3h5UWtNbVpDYw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Bradesco evita o risco e lucro cresce 13,1% no terceiro trimestre",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro com alta de 13,1% e gestão de risco sinaliza resultado sólido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZ2FSellCb1VYUXJITUtXTHNrY3poYWprQUcxUWc3WkVEZjU5b2ZVZzh3MDZYVmZzUUJ2YWVfYVkzOXJVaTNHRFBHdlIyTUZyb010R1oxNTBSYW5aTHI3OG5Hc2J5SjNWcjZoQ3dyNEE5NmJKMGN1ZnBscGVkVFJfZklhUGRXeXZWVXdxNVRucm5NVnhvZjdSVVJKU2N4TVA3UXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "O que explica o otimismo do CEO do Bradesco com a economia",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fala do CEO sobre a economia é opinião de gestão, sem impacto direto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSW52YTRIYVdLcWpYMGJSalNfVmNoaTNQSkwxN1g5a19mTERveU5JaGxXZzZLdEhpTk5INHRKaUQ5REtTbVZTZjlIWVY1SF9HVW1LNTgzQWtWbGw1X1JsTk56aEljNl93TTRFMDV1X1RTeWUwM3NldFVRNkZBaUVwWlFuWVVENjhWblVYUEQ2b3FoVENnRmRnb21Wa0tlZ9IBowFBVV95cUxNb1NmWVVMOFNZSmZMR0VybkJkb0w2U1dFTzFjUTMwZlpwRHdHOGZGOC1iZHV3WW9KaEFkNGJpcEJfbElRNHdQdG9lZVFhRk9yV3JuYlhqT1RKMTZvNTRwM1VKUzZXRXYtVEo1WktoSFQ2bTViQk5xOWlHX0luRTAyazdSQlZtNmh6R182YW45N3Ayd0cwSkZMVVJZTzg2UjdKUW1F?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "De colete vermelho 'bordô', CEO do Bradesco relança segmento de alta renda, batizado de Principal",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Relançamento de segmento de alta renda é estratégia comercial sem efeito imediato claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUEtmYXh6ODZkM3dfWGxFUVlaODVtWmRiTlkzVFRWQUphQ3BZM1Ztb3ZOT0otSUhxQVIweVlzODFhcG1vWjExaFdkUTVjZ3BnSF9vZ2FGRUJEeGt4WkNJblZRLVM4czFUdkdDM3N1bHdkUHl6OTVNUGFueFIycm8yZXNnd0RFSVFtT25CbUYyUFdyOWxLcm5iMTA2b2J0ZmJ3QjhPdjlEU04xTjBsek8tNFJ0VlJKWi1lejc0MdIBywFBVV95cUxNVHk1SVp2YmgtNEJPcHFoNEZtZmhZSW1faWlHaFAxOTlCNGdkMVRsdlZydnBPN0dPOXZoeEJzNmhzR3VNanc0YkpxSmU2a083bS1Yb0hQVE9MeHZRUVAzLVNnOHEtWmxndFgyS2ljeVgwQVVqb0FsRUNhRC1ENmhPa2xGZVhPMVBYNVdKUkVVTnA2UnlZbEtqcHE5WWtOUzVJQWFOelI1YTdndTlrZGo3YzRDVE03LUdOOWVSU3N4WGVjVWZoUUZDZndvNA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Marca Bradesco Principal vai acelerar expansão na alta renda, diz Marcelo Noronha",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Plano de acelerar expansão na alta renda sinaliza crescimento de negócios.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWJtVzdEaVFDQ2RwTDBaRkNYVmNUMURWMUhBVUgtTFhkV0RzUldva2RsQWloc1g1MlRMNE1veHd4d2NCcEowYVY2TFNjM2hEem5oR2RvNWZVUnAyejY5TWxwRHdhRWFHXzJuN3dtbDVYZzY3YXZBXzBCTUVDNnVMMUcwd25xd3FCMlhVOUNybF9jVkoxS2dPcVhDR29BdXdzZUZsV2k1bXNWZ1BtU0tRNWRwV28ySEN2S0lF0gHPAUFVX3lxTE5taGZFdkprSnJuTS16elJSbWZqUEEzZjBxX3NPLS1XdG5QZ1lmMjlZNEtHLUlJUEE4RF8tQWlZb20yWDFDSnRUMEFOUDBEV2xGM19NVTc3MkpWMVRWTDRVQnV2LUZMZ3BOdUwxYklXbGh0ZGQ2U1JVb1pCczc4V1Q0ak9lMDZ6MENaZWpOWlVvUVh4OHBMdnRrNlVXakFuTTZwMWgyZkd1cFZ2SHA3R1dWRU5uVV9WeEZ3UjlGTTM5aUZBSjl1OHBNd0NtMXI3SQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "VEJA",
+       "title": "Bradesco Vida e Previdência cresce em contribuições e captação",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Crescimento em contribuições e captação da subsidiária de seguros e previdência é favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQk9oR0NkaGpqb3M5d21jc3ktOFR4Z211TWJNek9nejJwUTg1NU4xdVJ1c3ZaVGgwTVFiOGF1VlZLQUp4UzBEVG9GTWYzbHZmRW92cll4Tzd6Tkl4WXphWERUc1JHV28zM0lBaWctXzlXRnlWdkNJUUtQc3Bpa01aSVc0MXB0MU5zY0FqcnN4UzNYaHdNSGIxWFpLdWl2V2VSdlZud2lrTTFxX09MUlZtNk1R?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Poder360",
+       "title": "Bradesco registra lucro de R$ 5,2 bi no 3º trimestre e alta de 13,1%",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro de R$ 5,2 bi com alta de 13,1% é resultado positivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUjhWYzh0WGFMVFRtS3RsVXdHTzZrZnRqeGJQRXR0aVBQWUhSTGVlc2luSHJtMjB1Ukw0bnVxM1hKUnhfS3NqWXd0bVhsNm5OMjJBMUNpQjNrMHQtZ212Z0VISkotQnd4bzEzcDI1czRaNldZYVM3N1pOX2FyMDRqTUZvSUZhNFg4SXhDLWJfVGotRGNSS3EtdmR3TFF3WThfOEQ2WTNFN2FiYTVzMEg4?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Exame",
+       "title": "Bradesco entrega o combinado, mas mercado esperava mais",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Mercado esperava mais, o que sugere resultado abaixo das expectativas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQT2dZaXlwTDZRRW44emZNX2NNem5lOHh6SEFNbVdEQ1prT1lSQTdVOHhablJzRjZfYm1XWmg5MWlGQ2l2bDBDVTkzX1psZE5wZDJHN1BVQ0t0bDhzN0o5T3FrRG1sMW5JNzlQSm14aEFvMi1PUWhwbTNsR3AtN0JRYVFqT2plaDNFcG54dVh2S3NIWTJIYVHSAZYBQVVfeXFMUE9nWWl5cEw2UUVuOHpmTV9jTXpuZTh4ekhBTW1XRENaa09ZUkE3VTh4Wm5Sc0Y2X2JtV1poOTFpRkNpdmwwQ1U5M19abGROcGQyRzdQVUNLdGw4czdKOU9xa0RtbDFuSTc5UEpteGhBbzItT1FocG0zbEdwLTdCUWFRak9qZWgzRXBueHVYdktzSFkySGFR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bradesco lança nesta quinta-feira novo segmento afluente, entre o Prime e o private",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Lançamento de novo segmento é notícia comercial sem impacto financeiro imediato claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQSjN4Zk9oZS1VYU1pZnA0VTZsRnM5Z2d0S0tnYm5yY01VX0YtQWlyQUkzYVdnUVdVWld3dmhzbGNqYUFoejlIckZrUkdWekhPem1VNFhkNHoybGYwZWhjLXp2OHFWQndDYUF4WmR6LVI1RE1mUEZMQzRwS1paeXRsZmdkYzhjbTRVYVluVXBINGZKSTFkZ0lneE51OC1ZRlYzRDV1ZW9Nc1JXUG16enp3UWtyWXJkMnY0Vl92bEdOUTczNnppcjNTWEZna1h4akpuWjZWSU1nQmR1UFFpd1hKOXkxUkRhUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Bradesco (BBDC4): quem investiu R$ 1.000 há 10 anos; quanto ganhou e bateu Ibovespa?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria de rentabilidade histórica para investidor pessoa física, sem fato novo da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRWRiSkhhWWZJOHZIZU92R285ZW1La3NRS3lJakVJNlUyT1pDVE0xR3lqNWVRMl81ZlZncGlZS2NrYWhnQXg2ZzNFeDdFREZrRTIwSlg3UUhQaEpQNTRRR3FxZHl2WUVwRUp6NmRHSFZVcThlRkEyZ2VLWmZ4Rmo1b2h4cjZYZENydWUwSDhzLUNNZmdISERBeXp6Q1k4SU82TGdrRzl2Q2h4eWJuWXlNVE5ad1d6QXNG0gG-AUFVX3lxTE84VEhMWl9iSE5UbFpqY2xFanpwZHc5VHh1NG9DOW5DTHgzbTlYbnV3WG5WQ2NRZmVWVnlrdUo5NkZ6NzBnU3cweXNnN0RrRDZHNEdwNmdsMTFCMzRWWWVmZ0ZKT2dNZFNvd0MxZGJmVzlhckNMVmE2ZDBwMEdiU1NndTdzQzN2a0NxbDMwNXI2cE9qblc4UUpXaHFNajVkX3lxb2drUkFsZkpZTHliMjVUTG85b2lqaGdJS1IzdGc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Bradesco BBI promove troca de cadeiras no comando",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de executivos na BBI, subsidiária de investment banking, tem efeito pouco relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQekphY0RsZUN1UlZYX005anpNUTRjSlNmTGNFZ2VWekJ1ZUJsWVU2Rnh5NklFNFNkRlFySTJPZGdCSEU1Q3Q5TjhiUWE3dXA0SlFVdzV0XzBFQV9ZRGdTSC1IZTI0QTgxWGQ2cHd2VEJNYlNDeUVheEs3QVBkRWg3OW11MXcwemRKalE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-10-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Bradesco traz ex-Itaú Marcos Cavagnoli para liderar produtos para pessoas físicas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Contratação de executivo para pessoas físicas é mudança de gestão sem impacto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOQk1aUUZ2bmNCMVJMRjBrV2dPV1B1M1VSenc4ZzRGTXhNMjVHRDIxRDROLWNpUUY4RTlzZnh3T0lrWkFWUm1ZeEdlTS1WM2gxY2c2UHdWa3FfWXM5MWhoWEJkTTMtT2NTeHVCRmRhenc3a0tWQVJiQ19xRzhfUVA4YzEzR3JCdlRGdmlLNi1ZN1REVmVVaGhmUGNNRUlMel80SjhpSTNzNUt4RG5GbnVEU0FlempLVmU1TmEtakU4WjUwZHZiRUdUQWJ1SGxwR2PSAdQBQVVfeXFMTkRjZFFwUFRGbGhqZVVKczZGMmxOWUJQWFZKX09sakRBbFBHSkxvQlFxazZWUG5SRzl5bkxOcDFaN3laVUp2dlZuQjJRNm9IRXBIbDBXbEd3WVA3WU1aZklNRmdWSVV1YjkzR25nRlJPQUN5VWR5dGswS2F1cFRmZkJvcFY5c0oza2lwWUxOTjlfdGxrVjdWWFF2SE1HSWJJVlM2WTZfZGNiazNFVUx0Q1JaMTFMM1hob3Y1anQ1WGpLNFhxNFhVVGtsRmxzYzg0NjV4TnU?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-10-28T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Itaú no topo, Santander e Bradesco remando e Banco do Brasil na berlinda: o que esperar dos lucros dos bancões no 3T24",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Prévia de lucros do setor bancário com Bradesco citado entre outros grandes bancos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMkdJVmkyOFZPVndDakEzTjNXZmpXUlMzajhMV05zSENZNUNOdHg3TU1YZzg2SGZDWndoWTRzY0xHY2RwcTdsTFRkMWdPcHRwMmNEbC00eHdDQVNGNlMzN3ZPNEZ1aXQ1X3BEZlZRWVpmT21lcTVSdFNvMnh4QVZ3LXBSV2N2RnZXdTNDQlA3YkxGTkVRaG1tY1IxazdkdUI4dEtrUG5uWlVaUmc5QmZr?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002078,
+    "calls": 3,
+    "input_tokens": 9607,
+    "output_tokens": 2235
+   },
+   "latency_s": 21.32
+  }
+ }
+}

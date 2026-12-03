@@ -1,0 +1,223 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-02-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-02-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "BBDC4 está abaixo das médias móveis de 20, 50 e 200 dias, com preço cerca de 10% abaixo das SMA 50 e 200, o que caracteriza tendência de baixa de médio prazo. O RSI em 40,46 está em zona neutra-fraca, sem sinal de sobrevenda, e o retorno de 21 dias de -10,05% mostra fraqueza. Há um cruzamento altista recente do MACD e o histograma virou positivo, mas o movimento ainda é fraco frente às médias longas. A relative strength contra o Ibovespa é negativa em todos os horizontes (21d, 63d e 126d), e o volume do último pregão ficou 67,2% abaixo da média de 20 dias, sinal de pouca convicção compradora. Assim, o quadro técnico favorece venda ou manutenção defensiva, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-02-28",
+      "content": "Fechamento de 13,96, 10,27% abaixo da SMA 200 (15,56), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-02-28",
+      "content": "Preço 10,14% abaixo da SMA 50 (15,54), confirmando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-02-28",
+      "content": "RSI de 40,46, abaixo de 50 e sem sobrevenda, indicando momentum fraco mas não extremo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-02-28",
+      "content": "MACD -0,4644 acima da linha de sinal -0,5256 com cruzamento altista nos últimos 5 dias; histograma 0,0613 ante -0,0583 cinco dias antes, sinal de melhora ainda inicial, mas MACD segue negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-02-28",
+      "content": "Desempenho relativo ao Ibovespa de -10,97% em 21 dias, -17,29% em 63 dias e -19,47% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2024-02-28",
+      "content": "Volume do pregão de 22,07 milhões, 67,2% abaixo da média de 20 pregões, indicando baixa convicção."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000902,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 977
+   },
+   "latency_s": 6.95
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o Checklist de Graham não se aplica a BBDC4 porque é uma empresa financeira (todos os 8 critérios estão como not_applicable; grupos qualidade, balanço e preço sem avaliação, 0 de 3, 0 de 2 e 0 de 2). A avaliação se baseia apenas em lucro por ação, dividendos e tendência de resultados. O preço é barato sobre a média de 3 anos (P/L de 7,28 e earnings yield de 0,1374) e o dividend yield de 12 meses é de 0,0798, o que favorece a parte de dividendos do objetivo. Porém, o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda forte no último exercício, o que enfraquece a tese de crescimento e a sustentabilidade do dividendo. Com lucros em queda e sem o checklist aplicável, a recomendação é manter, com confiança limitada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-02-07",
+      "content": "Empresa financeira (Bancos): critérios do checklist não aplicáveis; resumo sem critérios avaliáveis (quality, balance e price com 0 avaliados)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-02-29",
+      "content": "P/L sobre o LPA médio de 3 anos = 7,28 (earnings yield de 3 anos = 0,1374), abaixo do limite de P/L de 11,1 sugerido pela Selic, mas o checklist não é aplicável a bancos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-02-29",
+      "content": "Dividend yield de 12 meses = 0,0798, um retorno de dividendos relevante para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2021 = 2,27; 2022 = 2,06; 2023 = 1,41. Tendência de queda, com forte recuo no último exercício."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-02-29",
+      "content": "Selic de 0,1125, percentil de 0,58 na faixa de 10 anos; contexto de juros relativamente altos, o que pressiona o múltiplo de avaliação."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001402,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1383
+   },
+   "latency_s": 9.38
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,5, acima do limiar de compra, mas há apenas 2 notícias relevantes, ambas de hoje e de uma única fonte (NeoFeed), o que deixa a leitura frágil. Não há notícias dos dias anteriores para comparar (net_previous nulo, shift nulo). Uma notícia é positiva sobre a estratégia do Bradesco no segmento de alta renda e a outra é neutra, sobre a gestora Bradesco Asset e seus fundos multimercados, sem impacto direto na ação. Não há notícia negativa da empresa hoje. Pela regra, a cobertura é insuficiente para um sinal de compra com confiança, então mantenho neutro com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "net_weighted = 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "relevant_news = 2, relevant_today = 2, relevant_previous = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2024-02-29",
+      "content": "id=1: A estratégia e os planos do Bradesco para buscar a liderança na alta renda (NeoFeed) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2024-02-29",
+      "content": "id=2: Para a Bradesco Asset, chegou a vez dos fundos multimercados (NeoFeed) - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000172,
+       "calls": 1,
+       "input_tokens": 959,
+       "output_tokens": 153
+      },
+      "decision": {
+       "usd": 0.000881,
+       "calls": 2,
+       "input_tokens": 5597,
+       "output_tokens": 642
+      },
+      "total": {
+       "usd": 0.001053,
+       "calls": 3,
+       "input_tokens": 6556,
+       "output_tokens": 795
+      }
+     },
+     "news_cutoff": "2024-02-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": 0.5,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-02-29T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "A estratégia e os planos do Bradesco para buscar a liderança na alta renda",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Matéria sobre a estratégia do Bradesco para liderar o segmento de alta renda, sinal de crescimento de negócios.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbktad2ZnMDkyWTZQZENrcU53aUFrSE9FdU5VWUpidWYyOWg2V25zQ1EwUDFFdmtTSXBLQUJacmRaTEN2ZDZ1bFJHVzBEVEs4RE1fZXdCMUF1RUNoaHRFYXJ0Y1YyeWZ0LXdQVWYxOG1GaW5SY2FTSEhqOTZUSS15NlNKX0YzclpiVjRlc0x6LWxOZDkxZ0FrOUhCNDBzX0F5ckdFVl9ka2c4SmZ0X0ZhSlc2MWszSWM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-02-29T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Para a Bradesco Asset, chegou a vez dos fundos multimercados",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fala sobre a gestora Bradesco Asset e seus fundos multimercados, sem impacto claro e direto na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYi1RdjdlZkZUTnl6WWV3U2E4MjhDRzMxa01SeWVGNS1zMXJwc3V4WTZ5Rld6QnJOX0NpSVlnSnFmbjVTUlJGa2g0ZnZ1Qzg1VE1YQkpJT2lMQ2RLOWN4MktYWEMwdGZUVURZWkVuV2JSYklVSGFRcTh4WWxrdkNic05LcHhlNFpsck5DNVJhZE5uZEZTYlAybEctd2Z1TjNEckV4X01nR2ZzYlV0a0lwS3lXTm1zcHV1VURVT0JXLXJzUjRmeHBZ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-02-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001053,
+    "calls": 3,
+    "input_tokens": 6556,
+    "output_tokens": 795
+   },
+   "latency_s": 14.12
+  }
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-01-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-01-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo permanece positiva, com o preço acima das médias de 50 e 200 dias (mm50 em 85,04 e mm200 em 63,63) e força relativa forte frente ao Ibovespa em 63 e 126 dias. No entanto, o fechamento de 91,10 está abaixo da média de 20 dias (94,37), o MACD está abaixo da linha de sinal com histograma negativo e ampliando-se, e o preço está 11,85% abaixo da máxima de 52 semanas. O RSI neutro em 50,45 não indica sobrecompra nem sobrevenda. Os sinais de curto prazo estão mistos, o que sustenta uma posição de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-01-28",
+      "content": "Fechamento de 91,10 está 3,46% abaixo da SMA 20 (94,37), mas 7,12% acima da SMA 50 (85,04) e 43,17% acima da SMA 200 (63,63): tendência de médio e longo prazo positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-01-28",
+      "content": "MACD 1,66 abaixo da linha de sinal 3,09; histograma em -1,43, mais negativo que os -1,11 de 5 dias atrás, sem cruzamento recente: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-01-28",
+      "content": "RSI(14) em 50,45: momentum neutro, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-01-28",
+      "content": "Retorno acima do Ibovespa de 27,31% em 63 dias e 38,16% em 126 dias, indicando forte força relativa no médio prazo; 21 dias em +3,04%."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-01-28",
+      "content": "Fechamento 91,10 com volume de 35,9 mi, 7,78% acima da média de 20 dias; preço 11,85% abaixo da máxima de 52 semanas (103,35)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000861,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 895
+   },
+   "latency_s": 5.45
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-01-29",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, a regra do checklist de Graham gera venda: não há critério de balanço aprovado (0/2) e a estabilidade de lucros falha (5/7 anos com lucro, com prejuízo em 2019). Os grupos ficam em qualidade 2/3, balanço 0/2 e preço 2/2. O preço passa com folga (P/L sobre a média de 3 anos de 38,29 contra limite de 62,5 com Selic a 2%, e P/L x P/VP de 113,4 contra limite de 125), mas isso não compensa a fragilidade do balanço e a volatilidade dos lucros. O circulante de 1,23 está abaixo de 1,75 e a dívida de longo prazo (54.037,9) excede em muito o limite de capital de giro (13.536,5). O objetivo balanceado foi considerado: o dividend yield de 2,68% e o histórico de dividendos em 5 anos são pontos positivos, mas o lucro líquido negativo e o ROE de -4,03% pesam contra. O checklist está baseado em balanço de 2019, publicado há 344 dias, o que reduz a confiabilidade da leitura atual; por isso a confiança foi limitada a 0,7.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "5/7 anos com lucro (prejuízo em 2015 e 2019), falha frente ao critério 7/7; indica lucros instáveis."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-20",
+      "content": "Current ratio de 1,231 contra mínimo de 1,75; falha de liquidez de curto prazo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-20",
+      "content": "Dívida de longo prazo de 54.037,9 contra limite de 13.536,5 pelo capital de giro; falha, com dívida muito acima do permitido."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-01-29",
+      "content": "P/L sobre média de 3 anos de 38,29 contra limite de 62,5 (Selic 2%); passa, mas o LPA de 2019 foi negativo (-1,29)."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2020-02-20",
+      "content": "Margem líquida de -4,49%, ROE de -4,03% e margem EBIT de 1,51%; rentabilidade do último exercício é negativa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-01-29",
+      "content": "Dividend yield 12 meses de 2,68%; histórico de dividendos em 5/5 anos, único ponto de apoio ao objetivo de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001521,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1523
+   },
+   "latency_s": 8.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-01-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em -0.667, bem abaixo do limiar de -0,25, e o único news de empresa é negativo e de hoje. A nova proposta de indenização por Brumadinho, apresentada pelo governo de MG, sinaliza risco de passivo e litígio para a Vale. Há apenas 2 notícias relevantes, e a outra é de mercado e neutra (liquidez da IRB na B3), então a confiança fica moderada. Não há notícias de dias anteriores, portanto não há turn of the day a considerar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-01-29",
+      "content": "Vale traz nova proposta para indenização por Brumadinho, diz governo de MG (negative, company, peso 1.0): proposta traz risco de passivo e litígio para a Vale"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-01-29",
+      "content": "IRB Brasil supera Vale, Petrobras e Itaú e é a ação mais negociada na B3 (neutral, market, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-01-29",
+      "content": "net_weighted = -0.667"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-01-29",
+      "content": "relevant_news = 2, company_negative_today = 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000357,
+       "calls": 1,
+       "input_tokens": 1199,
+       "output_tokens": 474
+      },
+      "decision": {
+       "usd": 0.000924,
+       "calls": 2,
+       "input_tokens": 5596,
+       "output_tokens": 728
+      },
+      "total": {
+       "usd": 0.001281,
+       "calls": 3,
+       "input_tokens": 6795,
+       "output_tokens": 1202
+      }
+     },
+     "news_cutoff": "2021-01-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": -0.667,
+      "net_today": -0.667,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-01-29T05:00-03:00",
+       "source": "Exame",
+       "title": "IRB Brasil supera Vale, Petrobras e Itaú e é a ação mais negociada na B3",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Notícia sobre liquidez na B3 que cita a Vale em comparação, sem fato específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZG1Hc25hUUhVWXB6V0l4aVJXQ0hRTEV6b0txUmgtMm84SnM4cEF6MGxYYUx2dmszOWkwcklZZlVJSUJiWi1IWmZHNS1aTFd0ZmJHTDNabGw4NzdORHVmQm9CNGtiVTRtRUhuWm13U1FXblB2OXZWTFhWTlBhekctTnRRanFhTzNGSy13Vml0eTMzMlhkSm1nTGxNSlJwQXJYUjRQYl9ueWl0Zw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-01-29T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale traz nova proposta para indenização por Brumadinho, diz governo de MG",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Proposta de indenização por Brumadinho traz risco de passivo e litígio para a Vale, embora seja uma nova oferta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa2FyTi1Ib2cxZm9STUZWbmtGMklWei0yQ3JUYTdjcW5IMGM5VS1XcDl4LXhUeDVDVjdjS09mZVBBVHJ3clNmN2cxU1VjOUd0UHpqWVNEZV85Sm44ZHUxX25lTzdKVlAwQUNvRzdTcFBRNnU3YUV6alRWVDN0ZmVrU1JxR2sySXR0T25hdW95aEhwbVRsczZnUTZyV2J1aDI5SUpyM1ZBQUxEVUZUendrZ3lWY3pyaVktNmk3NlF4Z2NXRUZY?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-01-29T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Pix vira rede social, local de flerte e vale até para 'nudes'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso do verbo 'vale' como palavra comum, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQb2hIUTVwb1JTdGVVRnF4ZFRaUUVtRnJId1VXTHcyNHlvZnY1cEZuTGVnbFg2cFFtYkhSODFVU2xZTTJEYkhXNGhETlZZbVhFNGcxd3g2dTVUZllKYlFlZ3A5S0N0X0FUSF9sT3VJdTk4QmtUQ0NQTkRDZnpZS0hGME4wN3NSVlBveGtybzZBY2toWm0yRXdIU1JQTEpDYXpk0gGvAUFVX3lxTE01VUREeHJ3THQ3RE11MjZTYW1fcVRFeTVJdkw1Q2NKU3NLQmRTb2h1LXhjb1RBLUdpQ3l3Z0Y0MFpMZUNMbndmZHpxR0dCZGgyTDBDZnBmT2pFYURlUmJoWlduUVJmb3dHaDN1R0JHQl85bjJxNUpTRGJ3VWp4V25hZE10eVQ4c2UtS2JoQl8tb3FkTmY1SVEzOTFHLW1tSzVQbGg1TUhyZ3FHcUZFRFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-01-28T05:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Nubank vale US$ 25 bilhões em rodada pré-IPO",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao verbo 'vale' referindo-se ao Nubank, não à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE93dDlIOUN5YVRNRi0wcG5RdXRPVnRjNUZiaWpSY1VWOUxQSnFoM2k0QnBxdW12WjRCX3JBakphRF9PbUJJUUVrU3BiRW95c0JVZ010b21FZlR3YzhUakZXUVFOSTVwVTBMTDMzNlpmTXZ4MC1VcFBSZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-01-28T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Nubank vale US$ 25 bi e vira 4º maior banco da AL | InvestNews - InvestNews",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso do verbo 'vale' referindo-se ao Nubank, não à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaXk5X1gtYlpoaEtuYVlMZHZaN21PY2ZJb00wdXE3YUNYbnpTd1ktYU8xeERVYjJaSnA2UXp2NzZmV2pFc3dOeFJpT0VKaTl6djkyVWZVUzJZX3pFZ2RYdkc5WU5fSnRrcU5Eb29qdW53bW5XamxUeWdyZ1gtX1ktYmwtMVZ3ZTJBOHpuaFJPdlEwVFRSakxaSWFva1pTQlJLY0VlVmtfc2IyWHVW0gGyAUFVX3lxTE5UVG5Ec3dPTjB0OFdyOE14eU5LeWZldHRRUGNUcE5SSFl2dVYzU0NPLXFiWlhNRXZSMFZ0LW95eFczWWdLajl5YklaUy0zNFVyRy1GblkxY2hYRUNlVG5RVjk0by16eEczOE1Vajk3SFZ6dzh1Q2luQktxMHR4SW5uMUhYSEVlOGFCdk9DcUFwVmZuZVo5cmJ4NkhSaVBCdy1mWTZXdmN2dUFXYzdQQWV6RUE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-01-28T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Vale a Leitura: um elogio ao óbvio para quem faz acontecer",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso do verbo 'vale' em sentido comum em coluna geral, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQXRYQVp3ZkluZ3hhdGRQSUFXejUxNWJpc2pNQTZiQnRRWXFwdWlrVUZicGNWN3FIWWNHaUlUTDA1YlhoYmZtczZjMmtVdzJNU2xsZk1RWU5TYnFUdTc2MW9TS2VDM2wxM0FKWmdQRDIzME5VNElsNE5WRWluejZ2NFNpVV9waUl2Y2dTd0toYXZETWxkRFctWjNnQdIBoAFBVV95cUxNOENDb0xqNEFqUGRVVWZpRVF1Y3Vabm1VU1FLYkJjTTFGMzNNcGM2cFF4YUNEMHpEc2RqM1V5M3Y2QU9XeEM2TnJLVnU2Z3A3SUh6TmFiLXp4cURhQkRhOEx3eVQtaVdPMnRRWU1pVXlSdmViSmE0TGFjam5PcF9ZaG5yZld5aXdkNDk2LUt1akNKUFp3bmRYZXVvS3pmVXFP?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-01-28T05:00-03:00",
+       "source": "VEJA",
+       "title": "Nubank já vale mais do que o Banco do Brasil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso do verbo 'vale' referindo-se ao Nubank e ao Banco do Brasil, não à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOR0UtSE92YkRLTE9wM3c1ZVRlSUtNcVhtNVpFNkMxbHZlQkFuRmdJc2ZNYmRFclNWUktMNFVyWHJKYmVKMnlCN1FnMGpmVkhMZFRGQnlLelVmU1E3Vk5zQm1SamhGUGc0UWdCT3pWSVhMTWVYRlUwc2xrYjl1anB6RTZTNlk1WG9tU3pLOWhwVjZRWE5aVFlfaXBR?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-01-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001281,
+    "calls": 3,
+    "input_tokens": 6795,
+    "output_tokens": 1202
+   },
+   "latency_s": 16.57
+  }
+ }
+}

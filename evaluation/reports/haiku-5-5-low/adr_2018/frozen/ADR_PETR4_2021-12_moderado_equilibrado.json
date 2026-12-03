@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-12-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento de R$ 28,45 está acima das médias móveis de 50 e 200 períodos (sma_50 R$ 28,13 e sma_200 R$ 26,91), o que sustenta a tendência de alta de longo prazo, mas está abaixo da SMA de 20 períodos (R$ 28,88), indicando fraqueza de curto prazo. O MACD segue abaixo da linha de sinal com histograma negativo e ainda em contração, e o RSI de 48,59 é neutro. A força relativa vs. Ibovespa é negativa nos últimos 21 dias (-6,18%), embora positiva em 63 e 126 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-12-30",
+      "content": "Fechamento R$ 28,45 está 1,49% abaixo da SMA20 (R$ 28,88), 1,15% acima da SMA50 (R$ 28,13) e 5,74% acima da SMA200 (R$ 26,91): tendência de longo prazo positiva com fraqueza de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-12-30",
+      "content": "MACD 0,0645 abaixo da linha de sinal 0,1777; histograma -0,1133 (vs. -0,1813 há 5 pregões), contração do momentum negativo sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-12-30",
+      "content": "RSI(14) em 48,59: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-12-30",
+      "content": "Retorno relativo vs. Ibovespa: -6,18% em 21 dias, mas +10,34% em 63 dias e +15,17% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2021-12-30",
+      "content": "Volume do dia 43,2 mi vs. média de 20 pregões 65,5 mi (-33,97%): participação fraca no último pregão, queda de -0,32% no dia."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 897
+   },
+   "latency_s": 5.41
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-12-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado (regras intermediárias), o checklist de Graham reprova PETR4: quality 0/3 (lucro positivo em apenas 3 dos últimos 7 exercícios, dividendos em 3 dos últimos 5 anos e crescimento do LPA não avaliável por LPA inicial negativo), balance 0/2 (current ratio de 1.04 contra mínimo de 1.75 e dívida de longo prazo acima do limite pelo capital de giro) e price 1/2 (P/VP de 1.19 passa, mas P/L de 15.24 excede o limite de 13.51 imposto por Selic de 9.25%). Como não há critério de preço aprovado no P/L e a estabilidade de lucros e o balanço reprovam, a regra indica venda. O objetivo balanceado valoriza dividendos, e o dividend yield de 19.87% é atraente, mas o histórico de dividendos é descontinuo e o ROE de 2.33% e o lucro líquido de 2020 em queda de 82% enfraquecem essa tese. A confiança é moderada porque o balanço publicado tem 309 dias e o exercício de 2021 ainda não foi divulgado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-12-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 1/2: não há critério de preço de P/L aprovado e o balanço e a estabilidade de lucros reprovam, o que ativa a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "3/7 anos com lucro positivo; prejuízos em 2014, 2015, 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-12-30",
+      "content": "P/L sobre média de 3 anos de 15.24 contra limite de 13.51 com Selic de 9.25% (percentil 59% da faixa de 10 anos): preço caro para o cenário de juros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de R$ 341.184 milhões contra limite de R$ 6.337,8 milhões pelo capital de giro; current ratio de 1.0443 abaixo de 1.75."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-12-30",
+      "content": "Dividend yield de 12 meses de 0.1987 e P/VP de 1.19, mas EPS de 2020 de 0.54 ante 3.08 em 2019 e ROE de 0.0233."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 0.8229 no ano e receita caiu 0.0998; geração de caixa operacional de 148.106 e FCF de 118.132 milhões ainda sustentam a distribuição."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001478,
+    "calls": 2,
+    "input_tokens": 7651,
+    "output_tokens": 1425
+   },
+   "latency_s": 9.2
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-12-31",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 0,625, acima do limiar de 0,25, e não há notícia corporativa negativa hoje, então a regra aponta para compra. Não há notícias relevantes hoje (relevant_today = 0), e todo o sentimento vem de notícias de 2 e 3 dias atrás (relevant_previous = 3), por isso não há virada de direção entre hoje e os dias anteriores (net_today e shift são nulos). As três notícias relevantes são da empresa e duas são positivas: a conclusão da venda de 27 campos terrestres no Espírito Santo e a recuperação de mais de R$ 6 bilhões da Lava Jato. A confiança fica em 0,55 porque o sinal se apoia só em contexto antigo, sem notícia de hoje para confirmá-lo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-12-31",
+      "content": "net_weighted = 0.625; net_today = null; net_previous = 0.625; relevant_news = 3; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-12-29",
+      "content": "Petrobras conclui venda de 27 campos terrestres no Espírito Santo para a Karavan Seacrest (positive, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-12-28",
+      "content": "Petrobras supera R$ 6 bilhões em recursos recuperados da Lava Jato (positive, company, peso 0.2)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-12-29",
+      "content": "Pré-sal: tecnologia da Petrobras evita emissão de gás para atmosfera (neutral, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000216,
+       "calls": 1,
+       "input_tokens": 1030,
+       "output_tokens": 226
+      },
+      "decision": {
+       "usd": 0.001044,
+       "calls": 2,
+       "input_tokens": 5794,
+       "output_tokens": 929
+      },
+      "total": {
+       "usd": 0.00126,
+       "calls": 3,
+       "input_tokens": 6824,
+       "output_tokens": 1155
+      }
+     },
+     "news_cutoff": "2021-12-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.625,
+      "net_today": null,
+      "net_previous": 0.625,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-12-29T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras conclui venda de 27 campos terrestres no Espírito Santo para a Karavan Seacrest",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Conclusão de venda de campos terrestres é um desinvestimento concluído que pode reforçar o foco e o caixa da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbUV5Y1NldlZkQlllX0pNdDZaamQzZ3p3UzlNZFFySmVIaHhCLVlUdmVYUVlJdjJVY1F0QmNsWUUxOFhRa0g2aC1jVTRWZ3ltcGhtOFhSTXl4cW13cndWUUNrRU5udnJLSjZWUlhDbm5INVN2TmhEdC1WVnJ6YkFKZDVxYUJpUTh6dk9wQzhIZVdtTUo2WWw4S085UXRZY1BMUVpvVmlRa2gxamtiUmZnWTlTQXZwUkZSWFRlbG5PX2tSdmdLZy0tbDlOWGhDdw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-12-29T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Pré-sal: tecnologia da Petrobras evita emissão de gás para atmosfera",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia técnica sobre tecnologia de pré-sal sem impacto financeiro direto claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTjZEQ2ZGTlNwYXpNUFVvTnloT2dDVnljTDlrWVVvc0tzM3o3bUR5ZjlIeXBha1hUR2V4Z0pnS21Dcm51VmttYlc5TUlFM2V6MVdlWkh1WnlVTHBHUTZPdXdJeG5HdkV1VkJ1NS1mOV96blp0aXYzenhhaVFET3FoX2lPVnBycjFnQm4tMC1tbkdrLTRpQzhiUHBqcDhZMjVlNWE4NUZNV3BTVDBtdWgwdTZjdzVXVW12aXlTVjBSNWc0VDQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-12-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras supera R$ 6 bilhões em recursos recuperados da Lava Jato",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recuperação de recursos bilionários da Lava Jato representa ganho financeiro e reduz passivos reputacionais para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMmVPT1lKVk8zZVVqZ0U5MzZnOXpRSnhZYW5NZUJVdFE2RXRBbkM2aWJmQ1lWM05aMlFDYmZxSXV3aVdtaVFWemMyRjRuT1ZDdnB4N0RBLXNHemIxdENoLUhBeHl4OTZhQkFOV0NZRWZnRzNnV1hfU3pmUDVXV0JEUEZlSnpRbEFDZXpUYkFta3Z2V3pWZ1B2SkFrNDNPbW5aclRSQTFLZVZoZGR5QVp4R1U5bUQwLWsxSWRlcmJSU3Y?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00126,
+    "calls": 3,
+    "input_tokens": 6824,
+    "output_tokens": 1155
+   },
+   "latency_s": 16.16
+  }
+ }
+}

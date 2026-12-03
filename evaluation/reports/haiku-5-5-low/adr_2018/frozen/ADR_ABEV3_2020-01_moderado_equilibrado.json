@@ -1,0 +1,207 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2020-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento (18,34) está abaixo das médias móveis de 20 e 50 dias e praticamente em cima da SMA 200 (-0,37%), o que indica tendência de curto prazo fraca e neutra no longo prazo. O MACD está abaixo da linha de sinal, com histograma negativo e ampliando a queda (-0,0797 frente a -0,053 cinco pregões antes), sinal de momentum baixista. O RSI em 43,28 não está em sobrevenda, e a força relativa contra o Ibovespa é negativa em todos os horizontes (21d -1,39%, 63d -3,40%, 126d -22,07%). Como os sinais estão mistos, com preço ainda em zona de suporte de longo prazo, a recomendação é manter com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2020-01-30",
+      "content": "Fechamento de 18,34, 2,55% abaixo da SMA 20 (18,82): curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-01-30",
+      "content": "Fechamento 0,37% abaixo da SMA 200 (18,41): preço em torno da média de longo prazo, sem tendência definida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-01-30",
+      "content": "MACD -0,0519 abaixo da linha de sinal 0,0279; histograma -0,0797 contra -0,053 cinco pregões antes, com momentum baixista ampliando-se."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-01-30",
+      "content": "RSI 43,28: zona neutra-baixista, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-01-30",
+      "content": "Retorno relativo ao Ibovespa de -1,39% em 21 dias, -3,40% em 63 dias e -22,07% em 126 dias: desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2020-01-30",
+      "content": "Volume do dia 3,98% acima da média de 20 dias: sem confirmação de movimento por volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000867,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 907
+   },
+   "latency_s": 5.23
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 5 de 8 critérios aprovados. Qualidade está em 3/3: lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 50%. Preço está em 1/2: o P/L sobre a média de 3 anos (27,41) passa no limite de 27,78 com a Selic a 4,5%, mas o P/VP (4,93) reprova. Balanço está em 0/2: liquidez corrente de 1,02 (mínimo 1,75) e dívida de longo prazo de R$ 862,1 mi acima do limite de R$ 526,3 mi. Como o P/L passa e há ao menos um critério de preço e de qualidade aprovados, a regra de compra só não se cumpre por causa do balanço (0 aprovações). A regra de venda também não se aplica, pois o P/L passa e a estabilidade de lucros passa. Por isso, a recomendação é manter. O objetivo equilibrado ajuda a sustentar a posição pela geração de caixa forte (FCF de R$ 14.340 mi) e pelo dividend yield de 2,73%, mas o yield é modesto. A confiança é média porque o balanço reprova e o último balanço publicado tem 337 dias, o que enfraquece a leitura.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-01-31",
+      "content": "Qualidade 3/3, balanço 0/2, preço 1/2. Com balanço zerado e P/L aprovado, a regra de compra não se cumpre e a de venda não se aplica, resultando em manter."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-01-31",
+      "content": "P/L sobre média de 3 anos de 27,41 contra limite de 27,78 (Selic 4,5%, percentil 1% em 10 anos): aprovado, mas o limite está muito folgado por causa da Selic baixa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2020-01-31",
+      "content": "P/VP de 4,93 contra limite de 2,0; P/L x P/VP de 135 contra limite de 55,6: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-12-31",
+      "content": "Liquidez corrente de 1,02 contra mínimo de 1,75 (exercício 2018, publicado em 2019-02-28): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de R$ 862,1 mi contra limite de R$ 526,3 mi pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de R$ 14.340 mi, conversão de caixa de 1,62 e dívida líquida negativa (-0,43x EBITDA): geração de caixa forte e balanço líquido de caixa, apesar do critério de dívida reprovado. Dividend yield de 0,0273."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001482,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1445
+   },
+   "latency_s": 7.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted do snapshot é 1.0, mas ele vem de uma única notícia relevante (relevant_news = 1), publicada há 3 dias, sem nenhuma notícia de hoje (relevant_today = 0, net_today nulo). Como a regra exige no mínimo duas notícias relevantes para leitura de sentimento, o caso cai em hold com confiança limitada. A notícia é positiva e de empresa: a Ambev pretende zerar a poluição por plásticos de embalagens até 2025, mas o peso dela é baixo (0.2) por ser antiga. Não há notícia negativa de empresa hoje, então não há gatilho de venda.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-01-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-01-28",
+      "content": "Ambev pretende zerar a poluição por plásticos de embalagens até 2025 (VEJA) - positive, company, weight 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000137,
+       "calls": 1,
+       "input_tokens": 909,
+       "output_tokens": 92
+      },
+      "decision": {
+       "usd": 0.000799,
+       "calls": 2,
+       "input_tokens": 5431,
+       "output_tokens": 512
+      },
+      "total": {
+       "usd": 0.000936,
+       "calls": 3,
+       "input_tokens": 6340,
+       "output_tokens": 604
+      }
+     },
+     "news_cutoff": "2020-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-01-28T05:00-03:00",
+       "source": "VEJA",
+       "title": "Ambev pretende zerar a poluição por plásticos de embalagens até 2025",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Meta ambiciosa de sustentabilidade em embalagens da própria Ambev, tende a ser vista como positiva para a reputação e gestão de riscos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQR1dwZ3A2WklsTmNWZllqeW16VWF6b2UzOF9BTXh0ZWxhU2s0d2tJeHNEWjd2dkNjc2pWYzFyT2V3RE1vZHhzWDRDZnB6dWRwSmVMRGFWLUtuUG1lbkZjOUhPWGROaUxzQU9wdVZxNHpTa3ZoV2lDRHItMGZpZFhyaTAwUEt4V05yV3JvNU5IcUpfc1AybWpVNFBHSWNZNkpO?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2020-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000936,
+    "calls": 3,
+    "input_tokens": 6340,
+    "output_tokens": 604
+   },
+   "latency_s": 15.23
+  }
+ }
+}

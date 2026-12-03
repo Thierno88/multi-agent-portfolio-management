@@ -1,0 +1,185 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2018-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2018-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (15,80) está praticamente sobre as médias de 20, 50 e 200 dias, sem tendência definida: fica 0,09% acima da SMA20, 1,36% abaixo da SMA50 e na linha da SMA200. O MACD acaba de cruzar para cima (histograma positivo em 0,0022, ante -0,0689 cinco pregões antes), o que sugere melhora de momentum de curto prazo, e o RSI em 49,39 está neutro. Em contrapartida, a força relativa frente ao Ibovespa é negativa em 21 dias (-17,59%) e 63 dias (-14,95%), e o papel está 14,73% abaixo da máxima de 52 semanas. Sinais mistos levam a manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-10-30",
+      "content": "Fechamento 15,80 praticamente igual à SMA20 (15,79), 1,36% abaixo da SMA50 (16,02) e na SMA200 (15,81): preço sem tendência clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-10-30",
+      "content": "MACD -0,1696 acima da linha de sinal -0,1718, histograma 0,0022 (ante -0,0689 cinco pregões antes) com cruzamento altista nos últimos 5 dias: momentum de curto prazo melhorando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-10-30",
+      "content": "RSI(14) em 49,39, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-10-30",
+      "content": "Retorno relativo ao Ibovespa de -17,59% em 21 dias e -14,95% em 63 dias: desempenho inferior ao índice no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-10-30",
+      "content": "Fechamento 15,80 com volume 17,3 mi, em linha com a média de 20 dias (17,2 mi); 14,73% abaixo da máxima de 52 semanas (18,53)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000854,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 881
+   },
+   "latency_s": 6.53
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2018-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados e a regra resulta em manter. Os grupos somam qualidade 1/3, balanço 1/2 e preço 1/2. O P/L não pode ser avaliado porque o LPA médio de 3 anos é negativo, o que reprova o critério de preço. O P/VP de 1.14 aprovado e o índice de liquidez corrente de 2.33 sustentam a análise. A dívida de longo prazo (14505.2) excede o limite pelo capital de giro (10781.4), e a estabilidade de lucros falha com prejuízos em 2015, 2016 e 2017. A Selic de 6,5% está no mínimo da década, o que deixaria o limite do P/L mais folgado, mas não há lucro para aplicá-lo. O dividend yield de 1,76% e os 5 anos de dividendos pagos atendem ao lado de renda, enquanto o crescimento do LPA (-1.93) e o ROE negativo (-1.49%) pesam contra. Não há base para compra com esses dados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-10-31",
+      "content": "Reprovado: P/L indisponível porque o LPA médio dos últimos 3 anos é negativo (prejuízo); limite do P/L com Selic de 6,5% é 19,2."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-02-28",
+      "content": "Reprovado: 4 de 7 exercícios com lucro, com prejuízos em 2015, 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-02-28",
+      "content": "Reprovado: dívida de longo prazo de 14505.2 contra limite de 10781.4 pelo capital de giro (R$ milhões)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-10-31",
+      "content": "Aprovado: P/VP de 1.14 abaixo do limite de 2.0, ou seja, preço próximo ao valor patrimonial."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-02-28",
+      "content": "Margem líquida de -0.97%, ROE de -1.49% e cash conversion de -5.78; fluxo de caixa livre de 1164.9 (R$ milhões) mostra geração operacional mesmo com prejuízo contábil."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-10-31",
+      "content": "Dividend yield de 12 meses de 1.76%, com dividendos pagos em 5 de 5 anos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001456,
+    "calls": 2,
+    "input_tokens": 7612,
+    "output_tokens": 1390
+   },
+   "latency_s": 8.18
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2018-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre GGBR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-10-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2018-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2018-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.41
+  }
+ }
+}

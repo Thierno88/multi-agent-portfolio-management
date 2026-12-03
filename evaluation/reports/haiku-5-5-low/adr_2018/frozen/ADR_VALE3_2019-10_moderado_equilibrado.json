@@ -1,0 +1,197 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de 48,59 está acima das médias de 20 e 50 dias (SMA20 47,16 e SMA50 46,94), e o MACD cruzou para cima nos últimos 5 pregões com histograma em expansão, o que sugere momentum de curto prazo positivo. Porém, o preço está praticamente sobre a SMA200 (48,74, distância de -0,31%), o RSI de 57,72 está em zona neutra e a ação continua 17,3% abaixo da máxima de 52 semanas. Além disso, o desempenho relativo contra o Ibovespa é negativo em todos os horizontes (21d -2,34%, 63d -4,02%, 126d -16,51%), o que limita a convicção. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-10-30",
+      "content": "Fechamento 48,59 está 3,03% acima da SMA20 (47,16) e 3,52% acima da SMA50 (46,94), mas 0,31% abaixo da SMA200 (48,74): tendência de curto e médio prazo positiva, porém preço no nível da média de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-10-30",
+      "content": "MACD 0,3358 acima da linha de sinal 0,131, histograma 0,2048 ante 0,0197 cinco pregões atrás, cruzamento altista recente: momentum de alta em aceleração."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-10-30",
+      "content": "RSI(14) em 57,72: zona neutra-positiva, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-10-30",
+      "content": "Desempenho relativo ao Ibovespa negativo: -2,34% em 21 dias, -4,02% em 63 dias e -16,51% em 126 dias, indicando underperformance frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-10-30",
+      "content": "Fechamento 48,59 está 17,32% abaixo da máxima de 52 semanas (58,77); volume 15,33 mi versus média de 20 dias de 15,88 mi (-3,49%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000875,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 923
+   },
+   "latency_s": 6.91
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham gera venda pela regra: o P/L (13,2 contra limite de 22,7 com Selic de 5,5%) e os dois critérios de preço passam, mas o grupo de balanço tem 0/2 (capital de giro 1,67 abaixo de 1,75; dívida de longo prazo de 56.039 acima do limite de 24.926) e a estabilidade de lucros falha (6/7 anos com lucro, prejuízo em 2015). Como a regra de venda exige ausência de critério de balanço aprovado somada à falha de estabilidade de lucros, a recomendação é venda. Grupos: qualidade 2/3, balanço 0/2, preço 2/2. Os pontos favoráveis são o crescimento do LPA (3,32 de 2012-13 para 2017-18), o histórico de dividendos 5/5 e a geração de caixa (fluxo de caixa livre de 33.952). Porém, o dividend_yield_12m está em 0,0 e o último balanço publicado tem 218 dias, o que reduz a confiança. Não houve deviação da regra, pois os lucros de 2018 cresceram e não há colapso recente.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-10-31",
+      "content": "P/L sobre média de LPA de 3 anos = 13,21 contra limite de 22,73 (Selic 5,50%, percentil 1% da década): passa, preço barato frente aos juros baixos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-03-27",
+      "content": "Dívida de longo prazo de 56.039 milhões contra limite de 24.926 milhões pelo capital de giro: falha, com balanço fraco para o critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-03-27",
+      "content": "Liquidez corrente de 1,67 contra mínimo de 1,75: falha por pouca margem."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-03-27",
+      "content": "Lucro positivo em 6 de 7 exercícios, com prejuízo em 2015: falha, o que combinado ao balanço fraco dispara a regra de venda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-10-31",
+      "content": "Dividend yield de 12 meses = 0,0 apesar de histórico de dividendos 5/5 anos, sinal de corte recente de proventos que pesa no objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-03-27",
+      "content": "Fluxo de caixa operacional de 47.931 e fluxo de caixa livre de 33.952 milhões, com conversão de caixa de 1,87: geração de caixa forte que sustenta o crescimento e a capacidade de pagar dívida."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001507,
+    "calls": 2,
+    "input_tokens": 7587,
+    "output_tokens": 1496
+   },
+   "latency_s": 9.57
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-10-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 906,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 906,
+       "output_tokens": 88
+      }
+     },
+     "news_cutoff": "2019-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-10-31T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Portabilidade de financiamento imobiliário: quando vale a pena?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"vale a pena\" é apenas um termo genérico sobre financiamento imobiliário, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQa2ZUVThPd19jRzlMc0pINVkxcEY5Q09scFJDNzhBNnBjTVZ4Vm9oWnNsOTdVUmNjOUtFaEViQ0cyQ1kwWDQ0T0R5VGpVZjY4MWxUbDdkWEl5bnpsU2hmQ21Kc0JEcVlibDJ1LWNIYnk4dGtjUWs4amRnZXhfRnAzUkhqQTJJQWdaelE5ZWdDcXlGUlNHanhkNUFqVzlrN3FCYmR4V05OdmpHbW55NFpRZTBaOFFrbVVEQ3ZtN2xSa2tuWGR5RExR0gHWAUFVX3lxTFA5eVNnVkp0ZU9qNmlESEo3UHFPRDFIUXczNFByaEhibkFXV3RxQldhMkFndU52aXl4c0JoOXhKeWRDM3A1ampoR3BPbHhVaF96Qm1fbnBLLWprbkxsaGRWdjVpeEZnSHhvM2NLZkVISHFqVzlEdlMzNHRNbjhIOENpcGg0Y1QzWDZTV1hNcHhWa21oc3BBczNFSnkyZ01IOVUwbjJqRHJjVF9YNUROWUdvMWp2QmptaEJSTlViNlZEVkFtMWpnUkZxd2FEWC1oOGxRTFlOVHc?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000135,
+    "calls": 1,
+    "input_tokens": 906,
+    "output_tokens": 88
+   },
+   "latency_s": 10.19
+  }
+ }
+}

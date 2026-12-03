@@ -1,0 +1,207 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (46,83) está acima da SMA 20 (45,08) e a MACD histogram é positiva e crescente (0,557 contra 0,382 há 5 pregões), sinalizando recuperação de curto prazo. Porém, o preço segue abaixo das SMA 50 (48,87) e SMA 200 (52,25), indicando tendência de médio e longo prazo ainda de baixa. O RSI em 49,94 é neutro, sem sobrecompra ou sobrevenda. A força relativa vs. Ibovespa é positiva em 21 dias (0,0783), mas negativa em 63 dias (-0,1984) e 126 dias (-0,389). O volume de ontem ficou 43,5% abaixo da média de 20 pregões, reduzindo a convicção no rompimento. Sinais mistos justificam manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-02-27",
+      "content": "Preço 10,37% abaixo da SMA 200 (52,25), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-02-27",
+      "content": "Preço 4,18% abaixo da SMA 50 (48,87), tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2019-02-27",
+      "content": "Preço 3,89% acima da SMA 20 (45,08), sinal de recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-02-27",
+      "content": "MACD -0,598 abaixo da linha de sinal -1,1551, histograma positivo e crescente (0,557 vs 0,3823 há 5 dias), sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-02-27",
+      "content": "RSI(14) em 49,94, zona neutra."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-02-27",
+      "content": "Volume de 15,0 milhões, 43,48% abaixo da média de 20 pregões, sugerindo falta de convicção no movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4126,
+    "output_tokens": 892
+   },
+   "latency_s": 5.35
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-02-28",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova VALE3: 3 de 8 critérios avaliados passam. Quality ficou em 1/3 (dividendos 5/5 anos aprovados, mas lucro positivo em apenas 6 de 7 anos por causa do prejuízo de 2015, e crescimento do LPA de -34,25%, reprovado). Balance ficou em 0/2 (liquidez corrente 1,45 abaixo de 1,75 e dívida de longo prazo de R$ 68.758,9 milhões acima do limite de R$ 20.310,4 milhões pelo capital de giro). Price ficou em 1/2: o P/VP de 1,64 passa, mas o P/L não pode ser calculado porque o LPA médio de 3 anos é negativo por causa de 2015. Como não há critério de balanço aprovado e a estabilidade de lucros falha, a regra de venda se aplica. O snapshot é parcialmente favorável (margem EBIT de 31,8%, fluxo de caixa livre de R$ 28.004,2 milhões, dividend yield de 4,23%), mas o último balanço publicado tem 366 dias, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-02-28",
+      "content": "Quality 1/3, balance 0/2, price 1/2. Pela regra de venda, sem critério de balanço aprovado e com earnings_stability reprovado, o sinal é sell."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-02-27",
+      "content": "6/7 anos com lucro, com prejuízo em 2015 (valor -8,58 por ação). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-02-27",
+      "content": "Dívida de longo prazo de R$ 68.758,9 milhões contra limite de R$ 20.310,4 milhões pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-02-27",
+      "content": "Média do LPA de 2016-2017 (2,99) contra 2011-2012 (4,54), variação de -34,25% contra mínimo de +20%. Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-28",
+      "content": "Preço/valor patrimonial de 1,64, dividend yield de 4,23% e LPA de 2017 de 3,39. O P/L sobre o LPA médio de 3 anos não é calculável porque 2015 foi negativo."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-02-27",
+      "content": "Fluxo de caixa livre de R$ 28.004,2 milhões, conversão de caixa de 2,28 e dívida líquida/EBITDA de 1,3. Geração de caixa forte, mas o balanço usado tem 366 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001452,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1386
+   },
+   "latency_s": 8.02
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -1,0, mas ele se baseia em uma única notícia relevante, publicada há 3 dias (peso 0,2), e não há nenhuma notícia de hoje até o corte das 10h. Com menos de 2 notícias relevantes e sem notícia corporativa negativa de hoje, a regra indica hold, com confiança limitada a 0,40. A notícia é o marco de um mês do rompimento da barragem de Brumadinho, um risco grave para a empresa, mas já é antiga e provavelmente está precificada, então não justifica sell por si só. Não há sinal de virada entre hoje e os dias anteriores, pois hoje não há notícias relevantes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-02-28",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0; company_negative_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-02-25",
+      "content": "Atos lembram um mês do rompimento da barragem da Vale em Brumadinho (negative, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000139,
+       "calls": 1,
+       "input_tokens": 911,
+       "output_tokens": 96
+      },
+      "decision": {
+       "usd": 0.001002,
+       "calls": 2,
+       "input_tokens": 5435,
+       "output_tokens": 916
+      },
+      "total": {
+       "usd": 0.001141,
+       "calls": 3,
+       "input_tokens": 6346,
+       "output_tokens": 1012
+      }
+     },
+     "news_cutoff": "2019-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-02-25T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Atos lembram um mês do rompimento da barragem da Vale em Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "A notícia trata de um mês do rompimento da barragem da Vale em Brumadinho, tragédia ligada diretamente à empresa, com riscos de multas e passivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMmhQVDVTeEp6ZzZSVlNxcVJXMjB4Qzlab2s3Z3FNOEZURFNvdXpLaWJpTXVsazZ6cVh3QUgwMVJFT3pua1lRU3lCa2JBYk9wZWNQa0d3SEl6SktPOHE0c1pzbG11M2ZaZzFmNFhTX3AzSHM1WmdYMVFDeWpUSUFEbGlFQWkySHZ6NTZRaWxfZmRuUHBvbTdEWDF5RVlaVkdNaVpCZ0l2WEFsa3NPeGFyNDhyQ3UxX1pVSVozZFdzMA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001141,
+    "calls": 3,
+    "input_tokens": 6346,
+    "output_tokens": 1012
+   },
+   "latency_s": 16.62
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico de VALE3 é misto: o preço (R$ 47,66) está acima da SMA 50 (R$ 47,05) e logo abaixo da SMA 20 (R$ 47,78), mas segue abaixo da SMA 200 (R$ 49,21), o que mantém a tendência de longo prazo fraca. O RSI em 51,39 está neutro, sem sinal de sobrecompra ou sobrevenda. O MACD teve cruzamento de baixa nos últimos 5 pregões, com histograma caindo de 0,2548 para -0,0619, indicando perda de momentum de curto prazo. No retorno de 21 dias a ação superou o Ibovespa em 1,15 p.p., mas em 63 dias ficou 14,85 p.p. atrás, e o volume atual está 24,55% abaixo da média de 20 pregões. Sem confluência clara de sinais, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-09-27",
+      "content": "Fechamento 47,66 está 0,25% abaixo da SMA 20 (47,78), 1,30% acima da SMA 50 (47,05) e 3,14% abaixo da SMA 200 (49,21): tendência de curto prazo neutra e longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-09-27",
+      "content": "RSI(14) em 51,39, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-09-27",
+      "content": "MACD 0,3591 abaixo da linha de sinal 0,421, cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,2548 (5 dias atrás) para -0,0619, perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-09-27",
+      "content": "Retorno relativo ao Ibovespa de +1,15 p.p. em 21 dias, mas -14,85 p.p. em 63 dias e -16,55 p.p. em 126 dias: desempenho recente melhor, porém fraco no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-09-27",
+      "content": "Volume de 13,45 milhões, 24,55% abaixo da média de 20 pregões (17,83 milhões); preço 23,65% abaixo da máxima de 52 semanas (62,42) e 17,65% acima da mínima (40,51)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000921,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 1015
+   },
+   "latency_s": 5.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-09-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá sell pela regra: o grupo de balanço tem 0/2 (current_ratio 1.6684 abaixo de 1.75 e dívida LP de 56039,4 acima do limite de 24926,4 milhões de capital de giro) e earnings_stability falha (6/7 anos com lucro, prejuízo em 2015). O preço é atraente: P/L de 13,09 abaixo do limite de 22,73 com Selic de 5,5%, e P/VP de 1,42, ambos aprovados, então o grupo de preço fica 2/2. A qualidade tem 2/3, com dividend_record e eps_growth aprovados (LPA de 0,96 para 4,17). O snapshot é misto: FCF de 33952,2 milhões e cash_conversion de 1,87 são fortes, mas dividend_yield_12m é 0,0 e o balanço do último exercício (2018) tem 187 dias. Como o balanço e a estabilidade de lucros falham juntos, a regra de venda se aplica; a confiança é moderada porque o preço e a geração de caixa são bons.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-03-27",
+      "content": "Current ratio de 1.6684 contra mínimo de 1.75 (exercício 2018-12-31): reprova liquidez corrente, grupo balanço 0/2."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-03-27",
+      "content": "Dívida de longo prazo de 56039,4 milhões contra limite de 24926,4 milhões pelo capital de giro: reprova, indicando alavancagem alta frente ao capital de giro."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-03-27",
+      "content": "6/7 anos com lucro positivo, com prejuízo em 2015: reprova estabilidade de lucros, o que combinado com balanço 0/2 aciona a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-09-30",
+      "content": "P/L sobre média de 3 anos de 13,09 contra limite de 22,73 com Selic de 5,5% (no mínimo da faixa de 10 anos): aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-03-27",
+      "content": "FCF de 33952,2 milhões, cash_conversion de 1,87 e net_debt_to_ebitda de 0,68: geração de caixa forte e alavancagem líquida moderada, o que pesa contra a leitura de venda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-09-30",
+      "content": "dividend_yield_12m de 0,0 e P/VP de 1,42 com LPA de 2016 a 2018 de 2,58, 3,39 e 4,95: sem dividendo nos últimos 12 meses no snapshot, o que limita a leitura de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001504,
+    "calls": 2,
+    "input_tokens": 7586,
+    "output_tokens": 1491
+   },
+   "latency_s": 9.43
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-09-30",
+    "signal": "sell",
+    "confidence": 0.45,
+    "rationale": "O net_weighted é -1,0, bem abaixo do limiar de venda de -0,25, mas ele se apoia em uma única notícia relevante de hoje, o que limita a confiança. A manchete negativa de hoje trata da defesa de executivos da Vale no caso Mariana, um processo judicial que envolve a reputação da empresa, e pode ser lida como um caso de investigação. Não há notícias relevantes nos dias anteriores (net_previous nulo), então não há virada de tendência a considerar. Com apenas uma notícia, o sinal é fraco e depende da leitura de que o caso Mariana é um fato grave para a empresa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-09-30",
+      "content": "net_weighted = -1.0; net_today = -1.0; relevant_news = 1; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-09-30T04:00-03:00",
+      "content": "Joaquim Barbosa ajudou defesa de executivos da Vale no caso Mariana (VEJA) - negative, company, weight 1.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000241,
+       "calls": 1,
+       "input_tokens": 1062,
+       "output_tokens": 270
+      },
+      "decision": {
+       "usd": 0.000971,
+       "calls": 2,
+       "input_tokens": 5420,
+       "output_tokens": 858
+      },
+      "total": {
+       "usd": 0.001212,
+       "calls": 3,
+       "input_tokens": 6482,
+       "output_tokens": 1128
+      }
+     },
+     "news_cutoff": "2019-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": -1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-09-30T04:00-03:00",
+       "source": "VEJA",
+       "title": "Joaquim Barbosa ajudou defesa de executivos da Vale no caso Mariana",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia sobre defesa de executivos da Vale no caso Mariana, ligado a processo judicial e reputação da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRHozM3dZdGVKNmpxVThUR1JTUlJuWUtDN0Y5Q3p4U3NCMTNYWTZhRk16ampVdjVsMzhBUDVxdFVaWjF3M3VRZFhfcWtQb0NZSDllMndoWFJfenBVZDBRZjBGbkJoNlpvNlZ3TTFjUGxISHlDZHlOQklWRTJtUVZwQkZBOFVUQXVFT3pzNmIxNXhjaEVReXVzQ0xibi1DT3UzSXNn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-09-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ainda vale a pena comprar o Ford Ka com a chegada dos novos Onix e HB20?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à Vale, é apenas um termo do português.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVDZGaEE3WDNuenJkU0tYWXMyUVVwVU5WLVdIcDhIUDVuNjZ2dDdqcWxxQzNVZXdKanRfUWViaURQYVpZTHlEXzZpcU9jZmNBUEE4YmtQNTJrUmliTnBpMUlvVTlXX25OM3VsTjRYZk1UWjd3U1k5Y3otWnBBRVFjWURHNjkyUdIBiwFBVV95cUxNYlNnNjlRWnNaNkpmQXVsYU03eUUtYk5GOWRnLVJMVzFjcXZPMXBXOWdieUJtRWdUZkZXYV9CaV8tSUwtaFNrc2JnaFFhXzV5MFo3NEx6V3FOYWMzSGFRc0xPX0ZOWDNCT0ZMSDlMeVdDbzNEUEdqU2g1SENoek9SVE11ZEFEMU5yUjJr?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-09-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Vale tudo para chegar ao Rock in Rio... até de bicicleta",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' aqui é uma expressão comum, sem relação com a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZzAwWThVcHZQY1daa2VqYlY2c1pFdVpWSkxrTHF0SVhWNzI3MExRUGR1dTlTU3ZoU2tUZE5rd2xsRWF2M05EZU1EZGJHdmRPZHVfeWhlcHVuOHFoSUJ2ZmRTRVJ6STNXMmQza2xkWWNVUXhwNTd6ZzMyMmpiY3lNdzJHZHpQUVE0VkQyZWNjcTJoS2VuaXEwTXZUUdIBqgFBVV95cUxORUlwZFZiZnZOc1ktYjZxcFJrWDJHcmZsbUFudzRmY2tKQUdNUnRfNUFCMThwNGhaanlVVi1GSkJOTzdrMFI1UUZyVUtHU2tkV1lNOEF2V1AzRHktYmF6MzRMNEdRS01VRnZ5VGtDN3owU1Q2VENSUTBqaDU5OW9SY0lkVFJjSG5jdmFTYWdLaUpydkFpVGI2R2RkTkJ3QTB3bUlNa2NCNFNGdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Review Galaxy Note 10+: o melhor smartphone da Samsung vale o preço?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' é um verbo, sem relação com a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZlJkNUs3R0g4RGFFLTU4TXZ5aFZ5X0R4XzNwYTJRd3drakFEcHNROXFhdHZnM1dLcFpUN1BvdURmSDlJWnlqaThvaVZaOWM2ZEFQT0drMW5sNUR4Um1nOVB0cVNnaEM0ZDZ0bzV1bjUwMHFkcFlQYk9CdWZDUkhJQWNhZ1dUdlpudkUwVEhMTGZlcnkxUEluZXdOLVF3VEp2cUVRandWLTRUdW43aTFWOHhUS2M0MGNjTTVPZWVR0gHDAUFVX3lxTE9LTmJPaWhQckd2OE9xeFVoa2tqNjJfQUxzcXJ0R3k4cWZ0MF9rd0RnNjQtMlotR2s5N0F5ZW5pNXBjM3BadkJ0cFBpSWNnX1lxWGdLOTByM3IzaVZxOGtXT1dERGtyeFNwTmJFbDlfWDlZTU9oazhhbm5LTHhjdHJxLU1FTDZLOHdsNXZsNVR1SWU0Yl9GRzlwYURMTHhfWlBXQnd1cXFvZXBmdFJraDlBNmdDdVBiaGdJT3NGM3ZvdUxaMA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001212,
+    "calls": 3,
+    "input_tokens": 6482,
+    "output_tokens": 1128
+   },
+   "latency_s": 16.33
+  }
+ }
+}

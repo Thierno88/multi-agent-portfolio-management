@@ -1,0 +1,266 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está levemente abaixo da SMA 20 (-2,78%) e apenas acima das SMA 50 (+0,15%) e SMA 200 (+2,24%), o que indica uma tendência de longo prazo ainda positiva, mas com perda de força no curto prazo. O MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,2104) após estar positivo (0,57), sinal de momentum enfraquecendo. O RSI em 47,24 é neutro, sem sobrevenda ou sobrecompra. A relação de força contra o Ibovespa é positiva no mês (+5,66%) mas negativa em 63 dias (-15,65%), e a volatilidade anualizada elevada (55,39% em 21 dias) reforça a cautela; o conjunto de sinais é misto, o que sustenta uma posição neutra.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2022-10-28",
+      "content": "Fechamento de 32,57, 2,78% abaixo da SMA 20 (33,50), indicando perda de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-10-28",
+      "content": "Fechamento 2,24% acima da SMA 200 (31,86), mantendo viés de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-10-28",
+      "content": "MACD 0,456 abaixo da linha de sinal 0,6664; histograma caiu de 0,57 para -0,2104 com cruzamento baixista nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-10-28",
+      "content": "RSI(14) de 47,24, zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-10-28",
+      "content": "Retorno relativo de +5,66% em 21 dias, mas -15,65% em 63 dias, força recente em recuperação e fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-10-28",
+      "content": "Volatilidade anualizada de 55,39% em 21 dias, alta, o que amplia a incerteza para o horizonte de 4 semanas."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000881,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 936
+   },
+   "latency_s": 6.76
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova a PETR4: pontuação 3 de 8. Quality está em 0/3 (estabilidade de lucros falha por prejuízos em 2015-2017, histórico de dividendos falha com 4/5 anos e crescimento do LPA não pode ser avaliado porque o LPA inicial é negativo). Balance está em 0/2 (liquidez corrente de 1.2471 abaixo de 1.75 e dívida de longo prazo de 277187 acima do limite de 35000,7). Price está em 2/2 (P/L de 7.7822 abaixo do limite de 9.0909 com Selic de 13.75%, e P/VP de 1.0249). Como não há critério de balanço aprovado e a estabilidade de lucros falha, a regra aponta venda. Não há deviação da regra: o lucro de 2021 se recuperou fortemente, então não há colapso recente que justifique sobrepor o sinal. O objetivo equilibrado valoriza dividendos e crescimento, mas o crescimento do LPA não é avaliável e o histórico de dividendos está incompleto, por isso não altera o resultado. A confiança é moderada porque o balanço do exercício 2021 tem 250 dias de defasagem e o forte desempenho operacional recente (margem de 23.56% e FCF de 168992) sugere que a análise pode estar desatualizada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-10-31",
+      "content": "Quality 0/3, balance 0/2, price 2/2. Pela regra, venda ocorre quando não há balanço aprovado e a estabilidade de lucros falha, o que se confirma."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "4/7 anos com lucro, com prejuízos em 2015, 2016 e 2017. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de 277187 contra limite de 35000.7 pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-10-31",
+      "content": "P/L sobre média de 3 anos de 7.7822 contra limite de 9.0909 com Selic de 13.75% (percentil 0.87 em 10 anos). Aprovado, mas o limite está mais apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-23",
+      "content": "Dividend yield de 12 meses de 0.5445 e LPA dos últimos 3 anos de 3.08, 0.54 e 8.18; P/VP de 1.02 sobre valor patrimonial por ação de 29.87."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "Margem líquida de 0.2356, ROE de 0.3044, FCF de 168992 e conversão de caixa de 1.9. Geração de caixa forte, mas o balanço é de 250 dias atrás."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001553,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1579
+   },
+   "latency_s": 10.07
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted ficou em 0.0, bem abaixo do limiar de compra (0.25) e longe do de venda (-0.25), então a regra indica manter. Há 4 notícias relevantes, sendo 1 de hoje e 3 de dias anteriores. Houve virada no dia: net_today foi -1.0 contra net_previous de 0.833, com shift de -1.833, e o movimento negativo de hoje decide o viés para o lado vendedor sem disparar a regra de venda. A única notícia negativa de hoje é de mercado (queda de 10% no exterior após a vitória de Lula), não um fato específico da empresa, então não há gatilho de venda. As notícias positivas da empresa (venda de ativos maduros e descoberta no pré-sal) são de dias anteriores e já pesam pouco.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-10-31",
+      "content": "net_weighted = 0.0; net_today = -1.0; net_previous = 0.833; shift_today_vs_previous = -1.833; relevant_news = 4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-10-31",
+      "content": "Petrobras (PETR4) derrete 10% no exterior após vitória de Lula; Bolsa cai 5% — negative, market (não é fato específico da empresa)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-10-29",
+      "content": "Para ficar mais competitiva, Petrobras foca na venda de ativos maduros no país — positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2022-10-28",
+      "content": "Petrobras anuncia descoberta de óleo em poço no pré-sal da Bacia de Santos — positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-10-31",
+      "content": "company_negative_today = 0; counts_today: negative 1, positive 0, neutral 0, irrelevant 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000283,
+       "calls": 1,
+       "input_tokens": 1129,
+       "output_tokens": 340
+      },
+      "decision": {
+       "usd": 0.001092,
+       "calls": 2,
+       "input_tokens": 5959,
+       "output_tokens": 993
+      },
+      "total": {
+       "usd": 0.001375,
+       "calls": 3,
+       "input_tokens": 7088,
+       "output_tokens": 1333
+      }
+     },
+     "news_cutoff": "2022-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": -1.0,
+      "net_previous": 0.833,
+      "shift_today_vs_previous": -1.833,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4) derrete 10% no exterior após vitória de Lula; Bolsa cai 5%",
+       "sentiment": "negative",
+       "relevance": "market",
+       "note": "Queda da ação ligada ao resultado eleitoral e ao mercado geral, não a fato específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBHVG0zRW5vVEZIT3BabVEwbklKOEFpZFFEYmotUm0tY2tjQnZaRVNjZmtVRHdCeHN0MUZLLXR5UVM0V0JxbFlJdXVNWm5KUjF6ZGlrVWhCaGpwM003OGpYbzBaaGhUX3Y4dTBuR1RNZGhueVpjdFHSAXtBVV95cUxPdEIzdGVJU2dWSHNVMHlTMmJ4ZlR5d0JwSkRrNF8tRDNJWE1fM2dPRE5oaHV2Vkc2b2U4bU1IMFBRZC0wc1JJaUpnTFRQNEtoUC0yQ3RHZ2pqeWVFQVZLUWRBV0g1NmxlZDVWYzNZRHg2cmJkZmdOVEhIQlE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-10-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Para ficar mais competitiva, Petrobras foca na venda de ativos maduros no país",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Foco na venda de ativos maduros busca tornar a Petrobras mais competitiva, sinal estratégico favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPb1NyWVJGTTIyY3RaNjlnZHhQU2c4TGI3dUd2OEhOblBZSjgyMnBGS1NGN19PajZTNHdFVTJxUElVZmdaOGVzallfOTRtZXN6M1ljSnJpbEdvMm1WTHF0cTR4UDhFbFlEUjVqY0N6a1I5V0F1VlFlMzcwdS1oSGI4VGpyc0hDZWpKQ3MtUm90eEhsUnphbDFVTWZtSFZxZGNiRC1OS0hNeTl6WW9DdWhUN3MzbTFRTE9kZU52STE1Z2NScllqNV9hUWEwZkM?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-10-29T04:00-03:00",
+       "source": "Poder360",
+       "title": "Governo quer esconder verdade sobre aposentados da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata de aposentados e governo; impacto financeiro direto incerto e pouco claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSzRZb19WRXNra2lNX1hvTXYwa3p2cUNBcDFuZks0VWNpbGNwV0xpOE5CTk96alhGRWVSOUlVeU1GeDdZNTNueXQzOGNxMGktdllxTi1HeG9NekluVFZrQ180UUlCSU1FZm1yZXhYNnVfbWExQWt3aGRPSEJMUDFXb0NWNGRvYVFBQmRVeHF1TWF5QnhzWl96SkFhdExjdw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-10-28T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Petrobras anuncia descoberta de óleo em poço no pré-sal da Bacia de Santos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Descoberta de óleo no pré-sal pode aumentar reservas e perspectiva de produção.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOHI3aFBoYlZQUjEzSGQta3N1MUM4dFd0VU1GN0h3VlZsQ2NxV05fbEQzWlh2MWV5d2hocGUtS1VtRGhYendsT0dQWHg1SU9pam9oaGlseVZqVTJKbnNBcV9ieG1LNHEwSkpPZEdDeWs3MllmUEQ4ZHRPc1R5R3VNYkhtc29rejY3UkVJZmJUV0dFY19jcmFIa3E1eXYzaVFSNEpReFl4ZUJyU0ExZE840gG0AUFVX3lxTE5rRVZzbGxTZmV5cDUzOGpJbnB5eTZtQ2dVaDhfSW1VSGFHSXpQaG82YWx6ejZoa1E1NUw5YWNTaktyZDZJc2QyLUFwYVhVMHNwQTc5VHB2Qm55VjAxZ1RmaElIaU1DZmtxZ28yUXNxM3lwdUhKc1BRWFVmVlpxYnRqVVRRaVFyTG9LUUR1WTF4UlV1amdQcWVTWnM3WXVLRFdMcU1XUTBUWjdRVGV6blk1RlBHbA?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-10-28T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "O que esperar de Petrobras e BB sob Lula ou Bolsonaro",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Análise prospectiva sobre cenário eleitoral que afeta Petrobras, sem fato concreto definido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMm5wSHZIQl9LY2FYUGRpc0dnUndIVnBZc0UzM0RMbzBTWFgyUDZsZ1ZVTEJUN2Vpekx0eDBQbE5mWWEtOGJMb243YW5wTTlibk5TZk1BZDY2YTBtN3hIMFhqTUEwenpPUzZOWjFJY2hDQ1pSU0psN2NsTkhSbnNoZFd5OExMZHFEZm5tSmRDTm0wVGhQcVlxTmJlWG5NQVZIcjFIZnpUb09yMFNKS01mRTExUzlLaUItaGxna0Izbm4zR03SAdIBQVVfeXFMTm5KbVFVZkhGNUg2RTNvTTlKaGZVTzJ1RWd6YmU2QVAxNFozT3VoRUlnSVZhd0VpWS1DMWh4REdpMXNuc1d2MmRqZm5lT0diMng4MW5xVVhjVkloMGtXR1FUS3oxRE1UeFhDNVl5VV8wRlFEN3RjOXg5M09QcWRiWlpMaklXR3VvYW9pOFFXRkc0Vk5tRExvbWVOc3RLNDVRSFp0OVlDNVZHTS1GZ0wwclp3RHBLSkRzdlJ1bXM0Z2dWV1oyRVFLS3FwTGNtT2lMSkRn?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001375,
+    "calls": 3,
+    "input_tokens": 7088,
+    "output_tokens": 1333
+   },
+   "latency_s": 18.75
+  }
+ }
+}

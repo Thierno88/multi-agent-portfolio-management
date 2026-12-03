@@ -1,0 +1,218 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-04-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de 18,35 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 5,15%, 5,52% e 4,43%), e as SMAs estão em ordem ascendente sustentando a tendência de alta. O MACD (0,2507) está acima da linha de sinal (0,1206) e o histograma ampliou de 0,0338 para 0,1301 em 5 pregões, indicando momentum crescente. O RSI de 64,99 está forte, mas ainda abaixo de zona de sobrecompra, e a força relativa frente ao Ibovespa é positiva em 21 e 63 dias (7,65% e 8,46%). Ponto de atenção: o preço ainda está 22,41% abaixo da máxima de 52 semanas e o volume de hoje ficou 19,79% abaixo da média de 20 dias, o que sugere cautela na continuidade do movimento.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-04-29",
+      "content": "Fechamento de 18,35 está 4,43% acima da SMA 200 (17,57), sinal de tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-04-29",
+      "content": "MACD 0,2507 acima da linha de sinal 0,1206; histograma subiu de 0,0338 (5 pregões atrás) para 0,1301, momentum de alta acelerando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-04-29",
+      "content": "RSI(14) em 64,99, momentum firme sem entrar em sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-04-29",
+      "content": "Força relativa de +7,65% em 21 dias e +8,46% em 63 dias frente ao Ibovespa, porém -4,51% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-04-29",
+      "content": "Fechamento 18,35 está 22,41% abaixo da máxima de 52 semanas (23,65); volume 19,79% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000845,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 864
+   },
+   "latency_s": 6.52
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-04-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, a regra da Graham resulta em manutenção (hold). A qualidade é forte, com 3/3 critérios aprovados: 7/7 anos com lucro, 5/5 anos com dividendos e crescimento do LPA de 0,5039 (limite 0,20). O grupo de balanço tem 0/2, pois o índice de liquidez corrente ficou em 1,02 (mínimo 1,75) e a dívida de longo prazo de R$ 862,1 milhões excede o limite de R$ 526,3 milhões. O grupo de preço tem 0/2: o P/L sobre a média de 3 anos é 27,99, contra um limite de 19,23 com Selic em 6,50%, e o P/VP é 5,03 (limite 2,0). Como o P/L falha, a condição de compra não se cumpre, e a venda também não se aplica porque a estabilidade de lucros passa. O objetivo equilibrado não é suficiente para inverter a regra, já que o dividend yield de 2,61% é modesto. A Selic está no mínimo de 10 anos (percentil 0,11), o que torna o limite de P/L mais exigente e reforça o caráter caro da ação.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-04-30",
+      "content": "P/L sobre média de 3 anos de 27,99 contra limite de 19,23 (Selic 6,50%, percentil 0,11 em 10 anos): reprova no critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-04-30",
+      "content": "P/VP de 5,03 contra limite de 2,0; P/L x P/VP de 140,8 contra limite de 38,5: reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-02-28",
+      "content": "Liquidez corrente de 1,02 contra mínimo de 1,75 (exercício 2018): reprova no balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-28",
+      "content": "Dívida de longo prazo de R$ 862,1 milhões contra limite de R$ 526,3 milhões pelo capital de giro: reprova no balanço."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2019-02-28",
+      "content": "Dívida líquida negativa (-9.054,1 milhões; -0,43 vezes EBITDA), o que indica caixa líquido e mitiga o risco de alavancagem apesar das reprovações formais."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de R$ 14.340,2 milhões, conversão de caixa de 1,62 e margem líquida de 0,2195, indicando geração de caixa muito sólida."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00145,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1381
+   },
+   "latency_s": 7.36
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-04-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 0.0 (net_previous também 0.0 e net_today sem valor), com 2 notícias relevantes, ambas de ontem (29/04) e ambas neutras. Não há notícias de hoje até o corte das 10h, então não há virada de sentido entre hoje e os dias anteriores. As duas notícias são campanhas de marketing sobre consumo consciente de álcool, sem impacto financeiro claro, e não há notícia negativa séria da empresa. Com pouca cobertura e sentimento neutro, a leitura é hold com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-04-30",
+      "content": "net_weighted = 0.0; net_previous = 0.0; net_today = null; relevant_news = 2; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-04-29",
+      "content": "Cervejaria Ambev troca nome de todas suas marcas em campanha de alerta: neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-04-29",
+      "content": "Ambev 'muda' nome das cervejas em ação pelo consumo consciente de álcool: neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000172,
+       "calls": 1,
+       "input_tokens": 962,
+       "output_tokens": 152
+      },
+      "decision": {
+       "usd": 0.000835,
+       "calls": 2,
+       "input_tokens": 5600,
+       "output_tokens": 550
+      },
+      "total": {
+       "usd": 0.001007,
+       "calls": 3,
+       "input_tokens": 6562,
+       "output_tokens": 702
+      }
+     },
+     "news_cutoff": "2019-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-04-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Cervejaria Ambev troca nome de todas suas marcas em campanha de alerta",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Campanha de marketing da Ambev sobre consumo consciente; impacto financeiro incerto e sem efeito claro no resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOW1RdHVjUHZpWUQzNTlaZUdSdGxqcGpWMlNET1M4SzdKYTdvbENRbDFZRmduWGZ6c3RsZFg4TUhmQ2FSN2E1VXp5RUZFTjVUbndDRVZoZXlpTzUwQzduX1RlTUptX0paaFpLXzI2RUpNQnZtU0xvcFNnV3I4OTlsREcwQnFTYUY1ZU8yM0dYNHFZR3lpRkxMZjdTaGNCaTFY?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-04-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Ambev 'muda' nome das cervejas em ação pelo consumo consciente de álcool",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Ação de marketing social da Ambev sobre consumo de álcool, sem impacto financeiro claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNFdfSzZ1ZjgyOWVSZlRiaHNyTGtEZG5DUUpXZUlIdXNwNFFuR0pOQXg4NmN3QW5FZThPdHhEcS1VdVBRS2NVbFpqWWFqSXRZV21WQy1ScmlNZVBzS0VmWmRyWjJwMGJNMmsxYm5mTGR5ZDJLUDkxMWZjdXROTTA2Nk9Xa3ZfSVV2SGoxaVBSOUtuNDRqMUFGdEVPRUYzdWZNclJBZV9TTHY4ZVR1amhvMkJ4UUw3Q2FIb0xnYVVCRHdLVEpWbkE?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001007,
+    "calls": 3,
+    "input_tokens": 6562,
+    "output_tokens": 702
+   },
+   "latency_s": 15.41
+  }
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 sessões, e a força relativa frente ao Ibovespa é forte nos últimos 21, 63 e 126 dias. Em contrapartida, o MACD teve cruzamento de baixa nos últimos 5 pregões e o histograma passou de positivo para negativo, sinalizando perda de momentum de curto prazo. O RSI em 58,76 está em zona neutra-positiva, sem sobrecompra. O volume do último pregão ficou abaixo da média de 20 dias, o que enfraquece a confirmação do movimento de alta. Como os sinais estão mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-09-29",
+      "content": "Fechamento de 27,93 está 2,27% acima da SMA20 (27,31), 6,66% acima da SMA50 (26,19) e 12,06% acima da SMA200 (24,92), indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-09-29",
+      "content": "MACD 0,4978 abaixo da linha de sinal 0,5356, com cruzamento de baixa nos últimos 5 pregões e histograma caindo de 0,1481 para -0,0378, indicando perda de momentum de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-09-29",
+      "content": "RSI(14) em 58,76, na zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-09-29",
+      "content": "Retorno relativo ao Ibovespa de +7,98% em 21 dias, +13,43% em 63 dias e +11,92% em 126 dias, mostrando forte desempenho relativo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-09-29",
+      "content": "Volume de 51,9 milhões vs. média de 20 dias de 37,9 milhões (0,372 da média, na verdade acima: razão 1,37x); preço está 6,49% abaixo da máxima de 52 semanas (29,87)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000867,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 907
+   },
+   "latency_s": 5.68
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado, objetivo equilibrado. ITUB4 é empresa financeira, então o checklist de Graham retorna not_applicable em todos os critérios (qualidade, balanço e preço sem avaliação), e a regra de decisão não pode ser aplicada; a recomendação de hold reflete essa falta de critérios avaliáveis. A única evidência utilizável é o EPS recente, que subiu de 1,93 (2020) para 2,74 (2021), e um dividend_yield_12m de 0,0285. O P/L sobre a média de 3 anos (0,03) não é confiável, pois o EPS de 2019 (2780,0) parece distorcido por ajuste ou erro de dados, e por isso não deve ser usado para julgar o preço. Com a Selic em 13,75%, no percentil 87 da faixa de 10 anos, o limite de P/L (9,1) é mais restrito, o que pesa contra a compra por valuation. A demonstração mais recente foi publicada em 2022-02-10 (232 dias antes da data de análise), o que também limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2022-09-30",
+      "content": "Todos os 8 critérios com status not_applicable (empresa financeira); grupos quality, balance e price sem critérios avaliáveis, impossibilitando a aplicação da regra de decisão."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-09-30",
+      "content": "Selic de 0.1375 no percentil 87 da faixa de 10 anos; limite de P/L de 9.1 e de P/L x P/VP de 18.2, indicando um limite de valuation mais restrito pelo juro alto."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "EPS: 2019 = 2780,0 (provável distorção de dados), 2020 = 1,93, 2021 = 2,74; o crescimento recente de 2020 para 2021 é positivo, mas o histórico de 2019 é inconsistente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-09-30",
+      "content": "P/L sobre a média de 3 anos de 0,03 (earnings_yield 33,38), valor não confiável por causa do EPS de 2019; não serve para avaliar o preço."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-09-30",
+      "content": "Dividend yield de 12 meses de 0,0285 (2,85%), um retorno de dividendos modesto que pesa a favor da componente de renda do objetivo equilibrado."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-10",
+      "content": "Último balanço publicado: exercício fiscal de 2021-12-31, publicado em 2022-02-10, há 232 dias na data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001434,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1445
+   },
+   "latency_s": 9.49
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-09-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em -0.303, abaixo do limite de -0.25 para venda, com 4 notícias relevantes (3 de hoje e 1 de dois dias atrás). As notícias de hoje são negativas no saldo (net_today -0.333), contra net_previous 0.0, então o sinal de hoje piora o quadro. Há duas notícias negativas da empresa hoje sobre a instabilidade do aplicativo do Itaú, mas são problema operacional e não se enquadram nas condições graves de venda, então a decisão vem do net. A única positiva é a recorde de vendas de consórcio, e a neutra de dois dias atrás tem peso baixo. A confiança é moderada porque o net está perto do limite e as duas negativas vêm da mesma história de instabilidade com cobertura de uma fonte cada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-09-30",
+      "content": "net_weighted = -0.303"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-09-30",
+      "content": "net_today = -0.333; net_previous = 0.0; relevant_news = 4; company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-09-30",
+      "content": "Correntistas relatam instabilidade no aplicativo do Itaú (negative, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2022-09-30",
+      "content": "Aplicativo do Itaú sofre instabilidade e usuários reclamam nas redes (negative, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-09-30",
+      "content": "Com novo boom, Itaú Unibanco (ITUB4) bate recorde na venda de consórcio (positive, company, peso 1.0)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000417,
+       "calls": 1,
+       "input_tokens": 1276,
+       "output_tokens": 578
+      },
+      "decision": {
+       "usd": 0.001052,
+       "calls": 2,
+       "input_tokens": 5931,
+       "output_tokens": 917
+      },
+      "total": {
+       "usd": 0.001468,
+       "calls": 3,
+       "input_tokens": 7207,
+       "output_tokens": 1495
+      }
+     },
+     "news_cutoff": "2022-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 8,
+      "n_classified": 8,
+      "truncated": false,
+      "net_weighted": -0.303,
+      "net_today": -0.333,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": -0.333,
+      "relevant_news": 4,
+      "relevant_today": 3,
+      "relevant_previous": 1,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Na previdência privada, os multimercados do Itaú estão fazendo a diferença",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata dos fundos multimercados da previdência do Itaú, produto de gestão e não sinal claro sobre o banco na bolsa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRmwwQTJEX25uM2VDcEtfYUJIRFVGRVlLd2pXUnlpYlhmZHdjNF9BaER3b0htZzRsNldxZXVtRFZoYTRuQU9sNzhmcHBmNzZhZlRDN3Z5VkN2UHYwTk56dy0tamZoQjh5UFFkNEpSWlZ6X1pzazV0TUR3cHZDOGJqU0djbnNDRjJqVjBuLWtfWFVjOFBVQWdsN2tFRzVTcWQzSTJaSlhpb3phUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Com novo boom, Itaú Unibanco (ITUB4) bate recorde na venda de consórcio",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recorde de vendas de consórcio do Itaú Unibanco é notícia operacional favorável ao negócio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTEh1WGZiV2N1ZEYyUmdKV2ZuY1hKTDRmbHRZdVFZTm45TmF5T190Nnc1bmZlTldoT21sUWthM0tycjd2NFNJdGdSQWFQLXBaQnhpdGU4UWFBWDBpRVNpZ2ZkX1prSHd6V2hNanJoM3k2bEV0dDA1SjYycHNxcWZXR0Y1Q21Uam4wSEFHWlJuS3lZME1SMi1hM3dzX09Lckw1RF9aWGRlTnU4RGtYcDln?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Correntistas relatam instabilidade no aplicativo do Itaú",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Instabilidade no aplicativo do banco gera reclamações de clientes e possível desgaste de imagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOLUJsd1FkS2t2U0VGNmVHYXdjcmtoZnlqN3hMcVBLeWYtVDhQX3U5cnlQcjZ1aEVvZkg1VkNZSS1lei1VWXM1bDdZX1c2YVlEVW8zRDAya2c3cXc2ZnZRLUFZT1l2UUNRYWZEWGtlby1Uc0E2MHBqMVRwdVN1TndabUl1VUtsSURLeFdzeFZ3TlJJaTdUODJYZW1B?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Aplicativo do Itaú sofre instabilidade e usuários reclamam nas redes",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Falha no aplicativo do Itaú com reclamações de usuários é problema operacional da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSE01TWltcmF3cW5tc1hrSkQybC1sYVlLd2dGcDZjRm40S1IwY3dJSElJUnhKcTN1VjhmQkxMUXQwSElqRXVLN3paVnV5Rk9sZ3c3Z1hwX09HNkZ2dGhlQ01aVWx6bHBPeW9fN1l1QWtaY3drVzhCendCNHQ0OHNheE00LUFhQWdRSGdjSGxwekIwMk5faHBmMGs0dUMyWnRwc1NXNFpyb2FxVmRwX3NuTkpnZ0lmdUF4bGgzVU14cDU3RmI3NHBj?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-09-29T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Itaú recomenda par: long Hapvida/short Rede D’Or",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Recomendação de pair trade envolvendo Hapvida e Rede D'Or; Itaú aparece apenas como autor da recomendação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Fc3djTWtUbE1ic1RTOHhxWnMwOVpSam84YmxWVjA2TU9aaUdGUWNjV2Z2NHpiTjVoX3k3aTUtOGMwbWZ4Vl9TajNMZnhOWU9DenRlZUhMdmtlaE5Ub1pVX25IWE9JaTU4MnhmZ0V5dGo2bU1xb1kxRUtaWWs?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-09-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Corporate venture capital do Itaú está \"no forno\", diz Milton Maluhy Filho",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Planos de corporate venture capital ainda em estruturação, sem impacto financeiro claro no momento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTmJoLWVxamlTZmdidnlLd3RhdnBKNHdOUXR5ak5pMEZqN3dGQjVFVldkNXVxcUpldnFMVHhhaXpyUWQyUXRvTDhkTG9EN2lKNVU4MWRyUUU0dTJEdnduTUJ6T1JHMmUwMFpMZFkxTERjbUw3cEhDcVloQ0ExaUthNFl4QUpHRmUtelRUdG9hY2pjVWIzYVctWkpMd004NUNjZUZYZTlIcFg?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-09-28T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Aegea vence leilão de saneamento no Ceará; Itaú vê retornos “muito baixos”",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre leilão de saneamento vencido pela Aegea; Itaú é citado apenas como opinião sobre retornos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVkMtVUVxUzAwaWZXcG5xX1FOT0RGUF9zd3ZCcE0xYmxvb3N1QnFTS3VQRDg5UldDQ01lSFc3d3FlU0dkU2NMODg4V3N3UTRkRTV4WWxfNFFNWkFRTHRDU2tGejF6aDVjaHRBRVFUOXVnaHYxQ2J2SHh6MWJyZEp2VEhGZGVFVGREeFJwcmduT2ltYjZTbXRhLWVMUm5Bdw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-09-27T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "O que o head de Data do Itaú busca em profissionais da tecnologia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria sobre perfil de contratação de profissionais de tecnologia pelo head de Data, sem efeito no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZXJFOFZBMi1DeFRZU3ZvS2l5MzlwdlhvQ2xJdU1jQWUzaUFLeGQzQmhZUHJSR3NRSTJ4Qy1Yblg3blBfdldLaHpKalJBNHhuQnNZc1otR21NeVJ5czdTUGFIZVF1RTdnUEs4bDN5ZU42ckd2WlZ0MXE4RHM4dVlhbVRqdFFUX3Y4RDJiaUlkZ0F5Z3BHeWYzdkdsOGRiZmZhOWhUYk5TeHhhS1VvTWJNMNIBxAFBVV95cUxQRUNXdm0xV3FBalpqbWpSaU10Z29ra1FSTjdhYXhpQnVja0dwT3lnVXU0d3pEZkk1dlNrQ1ZFTWViV0ktNGItX3BoS1BBTktoN1prd2o2WnljejZ0UkFJSmhRZ0RPNllQU1JVYUhSclJqRk1HVEJ4R0tXcmU3bG53clMwZWhPRHA1T09IamFFek1EdWYxVGpuODVhcEdDMXg3d25zdC01MmNWZnlQTEx3VTNPWFctN3RlMmRWdFduQW11SG1v?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001468,
+    "calls": 3,
+    "input_tokens": 7207,
+    "output_tokens": 1495
+   },
+   "latency_s": 18.31
+  }
+ }
+}

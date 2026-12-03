@@ -1,0 +1,239 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-11-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento (R$ 25,17) está acima das médias de 50 e 200 dias (SMA50 R$ 24,58; SMA200 R$ 21,13), o que mantém a tendência de médio e longo prazo positiva. No curto prazo, porém, o papel está abaixo da SMA20 (R$ 25,84), o MACD segue abaixo da linha de sinal com histograma negativo e o retorno de 21 dias é de -8,8%, com desempenho relativo ao Ibovespa de -13,5% nesse período. O RSI em 49,28 é neutro e o volume de ontem ficou 23,4% abaixo da média de 20 dias. Sinais mistos, portanto recomendo manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-11-29",
+      "content": "Fechamento 25,17 está 2,6% abaixo da SMA20 (25,84), 2,4% acima da SMA50 (24,58) e 19,1% acima da SMA200 (21,13): tendência de médio/longo prazo positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-11-29",
+      "content": "MACD -0,0084 abaixo da linha de sinal 0,1722; histograma -0,1806 (ante -0,3253 há 5 dias), sem cruzamento recente: momentum ainda negativo, mas com melhora."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-11-29",
+      "content": "RSI(14) em 49,28: zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-11-29",
+      "content": "Retorno de 21 dias de -8,8% contra -13,5% de desempenho relativo; 63 dias com +19,4% de força relativa: liderança recente perdida no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2018-11-29",
+      "content": "Volume de 65,6 milhões vs média de 20 dias de 85,7 milhões (-23,4%): participação fraca no último pregão."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-11-29",
+      "content": "Volatilidade anualizada de 21 dias em 48,4%, elevada, o que aumenta a amplitude esperada do movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000893,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 961
+   },
+   "latency_s": 5.6
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-11-30",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham para a PETR4 em 30/11/2018 aponta sell. Qualidade 0/3: prejuízos em 2014 a 2017 (apenas 3 de 7 anos com lucro), dividendos ausentes em 2015 a 2017 e LPA em queda (-1,28). Balanço 1/2: a liquidez corrente passa (1,89), mas a dívida de longo prazo (338.239) excede o limite de capital de giro (77.043). Preço 1/2: P/VP de 1,38 passa, porém o P/L não é calculável porque o LPA médio de 3 anos é negativo, o que reprova a regra do P/L frente à Selic de 6,5%. Pela regra, não há critério de preço aprovado com qualidade de no máximo 1 aprovação, e a estabilidade de lucros também falha. O snapshot confirma: margem líquida de -0,16%, ROE negativo, dívida líquida/EBITDA de 3,5 e dividend yield de apenas 0,8%. Há geração de caixa operacional (FCO 86.467, FCO livre 42.853), o que sustenta a tese de recuperação futura, mas o checklist não a reconhece e o último balanço publicado tem 260 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "3 de 7 anos com lucro; prejuízos em 2014, 2015, 2016 e 2017 — falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2018-03-15",
+      "content": "2 de 5 anos com dividendos; sem dividendos em 2015, 2016 e 2017 — falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-03-15",
+      "content": "Média do LPA 2016-2017 vs 2011-2012: -1,28 (exigido >= 0,20) — falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida LP 338.239 vs limite pelo capital de giro 77.043 (R$ milhões) — falha; liquidez corrente 1,889 passa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-11-30",
+      "content": "P/L não calculável (LPA médio 3 anos negativo); limite 19,23 com Selic 6,5% (percentil 7% em 10 anos) — falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-03-15",
+      "content": "Margem líquida -0,0016, ROE -0,0017, dívida líquida/EBITDA 3,5, dividend yield 12m 0,008; FCO 86.467 e FCO livre 42.853 (R$ milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00134,
+    "calls": 2,
+    "input_tokens": 7651,
+    "output_tokens": 1150
+   },
+   "latency_s": 7.0
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-11-30",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0.333, acima do limiar de 0,25 para compra, e não há notícia negativa de empresa hoje. Não há notícias relevantes hoje (relevant_today = 0), então todo o sinal vem de notícias de 2 dias atrás (net_previous = 0,333), o que dá menos peso à leitura. São 3 notícias relevantes, todas de empresa, com uma positiva (crescimento de 8% na produção) e duas neutras (venda de campos de petróleo por US$ 823 milhões e recebimento de US$ 820 milhões). Como o sinal depende de uma única notícia positiva e as demais são neutras, a confiança fica na faixa intermediária. Não há virada de sinal no dia, pois net_today é nulo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-11-30",
+      "content": "net_weighted = 0.333; relevant_news = 3; relevant_today = 0; relevant_previous = 3; net_previous = 0.333; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-11-28",
+      "content": "Produção de petróleo e gás natural cresce 8%, anuncia a Petrobras (positive, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2018-11-28",
+      "content": "Petrobras vende US$ 823,1 milhões em campos de petróleo (neutral, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2018-11-28",
+      "content": "Petrobras deve receber US$ 820 mi por 37 campos (neutral, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000216,
+       "calls": 1,
+       "input_tokens": 1005,
+       "output_tokens": 230
+      },
+      "decision": {
+       "usd": 0.001038,
+       "calls": 2,
+       "input_tokens": 5773,
+       "output_tokens": 922
+      },
+      "total": {
+       "usd": 0.001254,
+       "calls": 3,
+       "input_tokens": 6778,
+       "output_tokens": 1152
+      }
+     },
+     "news_cutoff": "2018-11-30T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.333,
+      "net_today": null,
+      "net_previous": 0.333,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-11-28T06:00-02:00",
+       "source": "Agência Brasil",
+       "title": "Produção de petróleo e gás natural cresce 8%, anuncia a Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Crescimento de 8% na produção de petróleo e gás anunciado pela própria Petrobras é positivo para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVWoyUVhuLXdLY1g1SXFRQzVncXlxSWU2RVJmaGJXZ1pTVDFaeFVqb0RKbHlrUThqOG1adktaS20xOWNPZkg2eVU0aE00aUV1cXllRWJqX2c2d2N1MHNCSS1JOFdTb01lNU80QmdJQkJaNzlLQ1pPUlpDU0NpaHE5OTNUR0FDRllkeWdqZjJaRy1SN3ZOWmxBNnBIT1BmR3JDcTNQbjB4eXRFeHNBWjVsRnNyZ29UZHozUVhN?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2018-11-28T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vende US$ 823,1 milhões em campos de petróleo",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de campos de petróleo é uma operação de portfólio cujo efeito líquido sobre a ação não é claro pelo título.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNLUpCNkkwZUZpRlppeW5kNXRVUXNZZDE4UndVVjgyZjdNQkJsekN2aVNhMHd0U0ZETi1PczY5WVJnOG9rWHVoZjdlcHJDcS1sb21hb01QU0RqVFFUbzM3WGtPWjVybzBaWlJEQ1NBMzlpMVRuZG4tWm02X3lNdXMzSUhhYW13cjhISTF5SDFnOFoyZmJkVDdRU0NzUUjSAasBQVVfeXFMTzJCV29RbDZIb0J0Y3RiWmsyeF8xZzdNcGJsMWJBWjhaVnFhWVNYWjN6bHFfRG9mSG9VMGxSQVRZbWFYUjVjRWVtOEc3ckFFb1g1aElLV1dlSkEwUWNIRnpqSVI4YUx1YlVDc0wySkdycFYwYy1nYmdWcG5zcFEzamt0QzNSRHRwdGNXNWpEdzVNa08wYkVTSldVNVlLcU4wTnNpenF0TUVCN2Rr?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2018-11-28T06:00-02:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras deve receber US$ 820 mi por 37 campos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Recebimento de US$ 820 mi pela venda de campos é uma operação de desinvestimento sem indicação clara de ganho ou perda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSWQ3bS1fT05GR3dxSmExdWNyRTlLSFllN29kZUM3cVZtVTZJSzh2eVphZ3lQR21hNG9HbldOejQ1MTJ1M3RnZHJqUnk2dXNNcGVGWklIZGxPZHB3VVRGU3RDcWx2cF9RUC1LYmR1VjI4OEFJYV9GbUx1OFBJUWJHUmRMVTlMN1VMdkdEMXNGdw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001254,
+    "calls": 3,
+    "input_tokens": 6778,
+    "output_tokens": 1152
+   },
+   "latency_s": 17.5
+  }
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-03-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (16,75) está abaixo das médias móveis de 50 e 200 dias (17,65 e 17,69) e levemente abaixo da SMA 20 (16,92), o que mantém a tendência de médio prazo negativa. O RSI de 44,46 está em zona neutra-fraca, sem sinal de sobrevenda, e o MACD segue abaixo da linha de sinal, com histograma negativo porém encolhendo (-0,0094 vs -0,0109 há 5 pregões). A força relativa contra o Ibovespa é negativa nos últimos 21 e 126 dias, mas o retorno de 63 dias é quase neutro, e o volume do último pregão ficou 18,7% abaixo da média de 20 dias. Sinais mistos, sem gatilho claro de compra ou venda para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-03-28",
+      "content": "Close 16,75 está 5,07% abaixo da SMA50 (17,65) e 5,34% abaixo da SMA200 (17,69); 1,01% abaixo da SMA20 (16,92), tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-03-28",
+      "content": "RSI(14) em 44,46, zona neutra-fraca, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-03-28",
+      "content": "MACD -0,2541 abaixo da linha de sinal -0,2447; histograma -0,0094 ante -0,0109 há 5 dias, sem cruzamento recente, viés negativo com perda de força."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-03-28",
+      "content": "Retorno relativo ao Ibovespa de -5,99% em 21 dias e -31,38% em 126 dias, mas -0,57% em 63 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-03-28",
+      "content": "Volume de 21,09 mi vs média de 20 dias de 25,93 mi (-18,66%); fechamento 16,75 a 31,8% abaixo da máxima de 52 semanas (24,56) e 15,2% acima da mínima (14,54)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 916
+   },
+   "latency_s": 5.38
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-03-29",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá HOLD: qualidade 3/3 (lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 0.5039), mas balanço 0/2 (liquidez corrente 1.0202 abaixo de 1.75 e dívida LP de 862.1 acima do limite de 526.3) e preço 0/2 (P/L sobre média de 3 anos de 25.69 contra limite de 19.23 com Selic de 6.5%, no piso da faixa de 10 anos; P/VP de 4.617 contra limite de 2.0). Não há compra porque o critério de P/L falha, e não há venda porque a qualidade e a estabilidade de lucros passam. O snapshot reforça a qualidade (margem EBIT de 0.3382, ROE de 0.2089, caixa líquido e FCF de 14340.2), mas o preço já desconta esses fundamentos e o dividend yield de 0.0285 é modesto. Os dados estão atualizados (balanço de 2018 publicado em 2019-02-28), sem critérios insuficientes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-03-29",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2. Pela regra, compra exige P/L aprovado e nenhum está aprovado; venda não se aplica porque qualidade tem 3 aprovações e estabilidade de lucros passa. Resultado: hold."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-03-29",
+      "content": "P/L sobre média de 3 anos de 25.69 contra limite de 19.23 (Selic 6.5%, percentil 0.10 da faixa de 10 anos, o que torna o limite mais exigente em termos relativos)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de 862.1 (R$ milhões) acima do limite de 526.3 pelo capital de giro; liquidez corrente de 1.0202 abaixo de 1.75."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-28",
+      "content": "P/VP de 4.62, dividend yield de 0.0285, LPA dos últimos 3 anos de 0.8, 0.47 e 0.7; oscilação relevante de lucros por ação entre 2016 e 2018."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de 14340.2 e conversão de caixa de 1.62; ROE de 0.2089 e margem EBIT de 0.3382, indicando forte geração de caixa e rentabilidade."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001442,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1366
+   },
+   "latency_s": 9.13
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-03-29",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 909,
+       "output_tokens": 85
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 909,
+       "output_tokens": 85
+      }
+     },
+     "news_cutoff": "2019-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-03-29T04:00-03:00",
+       "source": "VEJA",
+       "title": "Autoconhecimento é essencial para entrar na Ambev, dizem participantes",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A manchete trata de um processo de recrutamento de pessoas, sem informação financeira ou estratégica sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNDRVWUtJeUxZQUp1X3ZOU2thN3hGWnQ2cDBFNEM5ZWZteUlVZ1lQcVlpdjZyQnROSFd0VVQ0emZQWW5EMXhsX3dzNUdMTjI5VDdxT3o0eWRuck1EcGN4bUVFS1IycEl3b1BxSkFtUF9ZSGM2VUJYUFlFZ2NEdno0aXFxY09JWHdKQW12d01xZndMcjlUdGt1eVhLQmtPSmxMV2FKWFV0aVQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000133,
+    "calls": 1,
+    "input_tokens": 909,
+    "output_tokens": 85
+   },
+   "latency_s": 9.69
+  }
+ }
+}

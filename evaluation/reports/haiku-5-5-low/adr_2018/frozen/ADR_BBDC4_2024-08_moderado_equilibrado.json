@@ -1,0 +1,250 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva, com o preço acima das médias de 20, 50 e 200 dias e forte força relativa frente ao Ibovespa nos últimos 21 e 63 pregões. Porém, o RSI em 73,93 indica sobrecompra e o MACD teve cruzamento de baixa nos últimos 5 pregões, com histograma já negativo, sinalizando perda de momentum de curto prazo. O volume do último pregão ficou 35,67% abaixo da média de 20 dias, sem confirmação de força compradora. Com sinais mistos entre tendência favorável e momentum enfraquecido, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-08-29",
+      "content": "Preço de 15,63 está 16,15% acima da SMA 50 (13,46), confirmando tendência de alta de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-08-29",
+      "content": "Preço está 9,16% acima da SMA 200 (14,32), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) de 73,93 está em zona de sobrecompra, sugerindo risco de correção no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD (0,6808) abaixo da linha de sinal (0,6871) com histograma de -0,0063, cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,1329 para negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Retorno de 21 dias superou o Ibovespa em 19,17% e o de 63 dias em 11,11%, mostrando liderança relativa."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-08-29",
+      "content": "Volume de 29,56 milhões está 35,67% abaixo da média de 20 dias (45,95 milhões), sem confirmação do movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000861,
+    "calls": 2,
+    "input_tokens": 4140,
+    "output_tokens": 895
+   },
+   "latency_s": 4.92
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios estão como not_applicable), então o rubrico de decisão não pôde ser aplicado e a análise se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre o LPA médio de 3 anos (8,12) está abaixo do limite de P/L ligado à Selic (11,9, com Selic a 10,5%, no percentil 50 da década), e o dividend yield de 12 meses (8,43%) é atraente para o objetivo de renda. Porém, o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), e o último balanço foi publicado há 205 dias; a queda recente de lucros impede uma recomendação de compra. Por isso, mantenho HOLD, com confiança baixa por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-08-30",
+      "content": "BCO BRADESCO S.A. (setor Bancos, is_financial=true): todos os 8 critérios retornaram not_applicable; rubrico de quality, balance e price não avaliável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-08-30",
+      "content": "Selic 10,5%, percentil 50% da faixa de 10 anos (mín 2%, máx 14,25%); pe_limit 11,9 e pe_times_pb_limit 23,8."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-08-30",
+      "content": "P/L sobre LPA médio de 3 anos = 8,12 (earnings yield 3 anos 12,32%), abaixo do limite de 11,9 vinculado à Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-08-30",
+      "content": "Dividend yield de 12 meses = 8,43%, forte para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2,27 (2021), 2,06 (2022), 1,41 (2023). Tendência de queda nos lucros, com a última queda mais acentuada."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2024-02-07",
+      "content": "Demonstrações do exercício encerrado em 31/12/2023, publicadas em 07/02/2024 (205 dias antes da data de análise)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00143,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1440
+   },
+   "latency_s": 10.79
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-08-30",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 0,7, bem acima do limiar de 0,25, e não há notícia negativa da empresa hoje, então a regra aponta para compra. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e todo o sinal vem de notícias dos dias anteriores (relevant_previous = 3, com 2 positivas e 1 neutra), por isso a confiança fica na faixa intermediária. Os temas são periféricos ao banco: crescimento do time de crédito privado da Bradesco Asset, diversificação da gestora e parcerias com novos hospitais, todos com fonte única. Não houve virada de sinal entre hoje e os dias anteriores, pois o net de hoje não existe.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-08-30",
+      "content": "net_weighted = 0.7; net_today = null; net_previous = 0.7; relevant_news = 3; relevant_today = 0; relevant_previous = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-08-29",
+      "content": "Bradesco Asset dobra time de crédito privado e vai lançar fundos, diz Bruno Funchal (Valor Econômico) - positive, company, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-08-27",
+      "content": "Bradesco busca parcerias com novos hospitais (Valor Econômico) - positive, company, peso 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-08-28",
+      "content": "No crédito privado, a Bradesco Asset aposta as suas fichas na diversificação (NeoFeed) - neutral, company, peso 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000255,
+       "calls": 1,
+       "input_tokens": 1055,
+       "output_tokens": 299
+      },
+      "decision": {
+       "usd": 0.001039,
+       "calls": 2,
+       "input_tokens": 5784,
+       "output_tokens": 921
+      },
+      "total": {
+       "usd": 0.001294,
+       "calls": 3,
+       "input_tokens": 6839,
+       "output_tokens": 1220
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.7,
+      "net_today": null,
+      "net_previous": 0.7,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "VEJA",
+       "title": "Estande do Bradesco despenca e deixa feridos na ConaRH",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Estande do Bradesco que despencou num evento é um acidente sem efeito relevante no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSVB3M1RmeXYwcVAwVWZRTm5XSlVTZUNpS1oxaU1ZdW5Hai1TVUR4dXdvcFRuM3BrQkJfQkJ2UmtJbWtDMmRUT3FSa05EcGpXY01pcVo0aE5weUZPaEpYakRBQ3ZBOFFiOXI4b1lUVG84X29GVEpXWUF2T1lPbXlROFhpSkdYUGlvTVg1empJeWFNODRl?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bradesco Asset dobra time de crédito privado e vai lançar fundos, diz Bruno Funchal",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Expansão do time de crédito privado e novos fundos da Bradesco Asset tendem a ser vistos como crescimento de negócios da gestora do grupo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQVFIXzQ2MHZSUVJvTVVnQ2xvWlFkUDd3N1NnMmFOcVZBNnV2YTJ5LVNKakhWaXlmLTRmRWg1NEI3Z2h4ZkJScFRUdUVwNGxDQm5TQ3gxVVJaUjBNMEpESVZnMm9pSDlwdlNMbU5yNUpLdW42VzFoNjFZZEFBOTdPV2JZN09nMHMzRnkxWExhd1RrTEwyOW83Zkl0eWlKU0V6VGdvM2UxWmFnN19zZHRMVnhhb0l1aWJBMFFRTHg4V25RMmJpajVXZFN0a1pOMHF0NFpuZ2NHUdIB5gFBVV95cUxNQnJVTDl1SjFULTdBZ20yaUpYQ1UzekxMVHJHQzFDcEdDV1hGWU9NbVpya2lfU1RaU2NsV3BVMl9fcmxwUGpzTjZUb09qRnJ1NGJMQ2FkMVRVdGNBcHNsUWx3cHZBbnJpTjZoRy1EQXcteVRDV1Uyb2JabjdxYVJkalMycVdiYnBuNHpkelpQcnY2c2FsN0s3R3VOQWZlWmxxT0hzQ2UzVW50cmQ4NXVDVktSRzJYbjQzUXN1UG1ZaUVUWVhJSTljTEhUM1RzWFQ0YjJVSTV1cEVQWlptWllrZnE0MW9aUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "No crédito privado, a Bradesco Asset aposta as suas fichas na diversificação",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria descreve a estratégia de diversificação da Bradesco Asset sem anúncio financeiro concreto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZkdsa21iTGF0UEJvUWlsUmZRTl9RdXJVaVFnRjJ0d0lIdE9RTHR3RmFLdkp6R3ItazJZa3loU2k4b2piUThsUXJualZOeE9lTTZYN2drWW85NU5sakxSMWxmRTdLRGt5RVpjcW0wREQwc3RmT1Z3NC1rb1dnSVpPUkdsTEI1WFZ4c1N4cGYwWU5pT3dna25KbmQwcnNGcXV4aVp2TzFkQUlQdFFhNEV4M1hzcXhORmRRd2ZQN1o4MHh0cXc0N3F1bUVKdEVNU2x4WHl5Vjd4NjhoSjdj?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bradesco busca parcerias com novos hospitais",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parcerias com novos hospitais sinalizam expansão do braço de saúde do Bradesco, tema de potencial crescimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcmp2OC1ka0h4TjZYcTlRNW5VbmtYMUhNMGpxZXN4T01yaDREU0dNRWZwRjFVbTNZT1FFZ0VNTGFtczlERi1mMHJTd29HNFJadkp0cXNhdUFpX3NacG5Rbm10TVlGZk94V29iUllvT1hERUFZaTVmTXd3OEkyVTVCZlFDS3dSODZJVUprRnAxRGlVRjRkX2JVWDFNZFhVdEtNajZLatIBswFBVV95cUxNTmRFZFRtLTZxeWNTSHBMWXpKOG15V05VTHp3LTRZSExHZHdIZVlmN281aE9TM2p5c2Y2QzBXZnFIR2p2NXN5UURaUzE1eC01WW5fcEhVQVgtTnI1RFRMRURUTUd6UEVoUFgyUXJ6WjhsOVNkV1lEVmV4UkJJN2U0TjBMTlBTWndNeFVLNjAxeE5JOHlWa3ZERzF0ZkZkUW5SSklpVVdYWXFLeWNSN1E2QmlvRQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001294,
+    "calls": 3,
+    "input_tokens": 6839,
+    "output_tokens": 1220
+   },
+   "latency_s": 17.44
+  }
+ }
+}

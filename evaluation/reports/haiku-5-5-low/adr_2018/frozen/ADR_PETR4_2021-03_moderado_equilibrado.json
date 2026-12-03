@@ -1,0 +1,223 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-03-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 23,83) está acima da SMA 20 (R$ 22,95) e da SMA 200 (R$ 23,64), mas abaixo da SMA 50 (R$ 25,28), o que indica tendência de curto prazo positiva dentro de um quadro de médio prazo ainda misto. O RSI de 50,05 é neutro e o MACD segue abaixo da linha de sinal, embora o histograma esteja positivo e levemente menor que cinco pregões atrás, sem cruzamento recente. A força relativa contra o Ibovespa é positiva em 21 dias (0,0241), mas negativa em 63 dias (-0,1308) e 126 dias (-0,0646), e a volatilidade anualizada de 63 dias (0,6633) é alta. Os sinais estão conflitantes, por isso recomendo manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-03-30",
+      "content": "Fechamento 5,74% abaixo da SMA 50 (R$ 25,28), indicando fraqueza no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-03-30",
+      "content": "Fechamento 0,78% acima da SMA 200 (R$ 23,64), praticamente sobre a média de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-03-30",
+      "content": "RSI de 50,05, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-03-30",
+      "content": "MACD -0,3685 abaixo da linha de sinal -0,6257; histograma positivo de 0,2572 (0,2742 cinco pregões antes) e sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-03-30",
+      "content": "Retorno relativo ao Ibovespa de +2,41% em 21 dias, mas -13,08% em 63 dias e -6,46% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-03-30",
+      "content": "Volatilidade anualizada de 45,57% (21d) e 66,33% (63d), elevada para o período."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000881,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 936
+   },
+   "latency_s": 6.55
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-03-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de manutenção, não de compra. Grupos: qualidade 0/3, balanço 0/2, preço 2/2. O preço passa com folga (P/L sobre média de 3 anos de 12,75 contra limite de 45,5 com Selic de 2,75%, percentil 8% da década, e P/VP de 0,998), mas a regra exige ao menos 2 aprovações em qualidade, e há 0/3. Falham a estabilidade de lucros (prejuízos em 2014 a 2017), o histórico de dividendos (sem pagamento em 2016 e 2017), o crescimento do LPA (LPA inicial negativo) e os dois critérios de balanço (liquidez corrente 1,04 contra 1,75 exigido; dívida de longo prazo acima do limite pelo capital de giro). O snapshot confirma a fragilidade recente: lucro líquido caiu 82% no ano, ROE de 2,3%, dívida líquida/EBITDA de 2,91 e dividend yield de 12 meses zero, embora o fluxo de caixa operacional (R$ 148 bilhões) e o FCF (R$ 118 bilhões) sejam fortes. Como o preço é barato, mas a qualidade e o balanço não atendem, a decisão é manter.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-03-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2. Regra exige qualidade com ao menos 2 aprovações para compra; não atendida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-03-31",
+      "content": "P/L sobre média de 3 anos = 12,75 contra limite de 45,45 (Selic 2,75%, percentil 8% em 10 anos). Passa com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-03-31",
+      "content": "Lucro positivo em apenas 3 de 7 anos; prejuízos em 2014, 2015, 2016 e 2017. Falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-03-31",
+      "content": "Liquidez corrente 1,0443 contra mínimo de 1,75 (exercício 2020). Falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 82,3% no ano; receita caiu 10,0%; ROE de 2,33%. Ganho recente muito fraco."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2021-02-25",
+      "content": "Dívida líquida/EBITDA 2,91 e dívida líquida/patrimônio 1,06; FCF de R$ 118.132 milhões. Geração de caixa forte, mas alavancagem elevada; dividend yield 12 meses zero."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001363,
+    "calls": 2,
+    "input_tokens": 7643,
+    "output_tokens": 1197
+   },
+   "latency_s": 6.64
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-03-31",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é -1.0, abaixo do limiar de venda de -0.25, mas vem inteiramente de duas notícias de empresa negativas de 2 dias atrás (29/03), cada uma com fonte única. Hoje não há notícia relevante (relevant_today = 0), então não há virada de direção a considerar (net_today e shift são nulos). Pelo rubrico, a venda decorre do net e não de notícia grave de hoje; como as notícias são antigas e podem já estar precificadas, a confiança fica no meio da faixa. Os títulos são a crise de confiança que pressiona as ações e a demissão de um gerente de RH por negociar ações antes do balanço, um fato de governança negativo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-03-31",
+      "content": "net_weighted = -1.0; relevant_news = 2; relevant_today = 0; company_negative_previous = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-03-29",
+      "content": "Crise de confiança gera descompasso entre ações da Petrobras e petróleo (negative, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-03-29",
+      "content": "Petrobras demite gerente de RH por negociar ações às vésperas do balanço (negative, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000168,
+       "calls": 1,
+       "input_tokens": 961,
+       "output_tokens": 143
+      },
+      "decision": {
+       "usd": 0.000935,
+       "calls": 2,
+       "input_tokens": 5586,
+       "output_tokens": 753
+      },
+      "total": {
+       "usd": 0.001103,
+       "calls": 3,
+       "input_tokens": 6547,
+       "output_tokens": 896
+      }
+     },
+     "news_cutoff": "2021-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-03-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Crise de confiança gera descompasso entre ações da Petrobras e petróleo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "A crise de confiança afeta diretamente as ações da Petrobras, indicando pressão negativa sobre a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQc1daUGJjNGFZZGhfUEhiMGZ2dFZ6SGlXUkhxU0pLTmd4M1JxeHhWTWM5M0Z2NkdscjNXYmpFN01vMnROVVhQRGMwQWxDcVdWN1JIb3c5eHNxUWV6dE43cTJSbU9UNXN2cEpIX05Qd0Z4RmF3T3pDUEdpay1pQmdQM2VmdTIyaTVTdnR0aXM1S29qSmFYUW9aQl9OcUZfTFpuSENNeEExQU9fdHdpanpwVkZ5clRyU3JqNmkyNjdyWnNIczA3bjBRctIB1wFBVV95cUxQWDVXMGhuYmVhc2t5a1hGdl9xZ0hfZ0VySzdybHhuTTJhbHpfdmdMZG9YWGFGMUFnTk9XY0tvMUZKcTZneUVjWXR6N0lYUDdhYnpBZkNsY2U5Qjdxd2tnZW9adkxfZzVjVk4wTFVRQ1U2aUEzVDJ1S3pYWVRLYVNSMHdDU194VTkzb0UxWktxc1NPMFJRblpCNmpBYXBMUVlYVjhWYnR2X3JWbk0yZmZyTFdGRU91TjBDeXNaYllBc0FtZmo3aUt4dWcxVmZqWF9kY0Z5WFg5Yw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-03-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras demite gerente de RH por negociar ações às vésperas do balanço",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Demissão por negociação de ações antes do balanço é fato de governança negativo envolvendo a própria empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdVduN1JnY1Z5NVI1U3pnOC1TTEdTNjBSZjFRTEg0aFRuSzNHSGdHYVlNX3V1ZlpWa2N0ejlVUG01NzRSRVhqZlF5TWp2Y2I1N0ViWkh6aW8xOXl5NXpIVUZwTWtFMkpmOHlSc1JqQ1FCMEhDXzdoTUZYTlJOZ0lib2YzV3dxbmZhZ1NtUTRVNmNUZGVPby1rWmVqcUpEWWRYLTBVS1dnZGdxRTg?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001103,
+    "calls": 3,
+    "input_tokens": 6547,
+    "output_tokens": 896
+   },
+   "latency_s": 14.66
+  }
+ }
+}

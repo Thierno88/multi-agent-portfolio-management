@@ -1,0 +1,185 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 14,94) está acima das médias de 50 e 200 dias (SMA50 R$ 14,65; SMA200 R$ 14,25), o que mantém a tendência de médio e longo prazo positiva, mas abaixo da SMA20 (R$ 15,29), sinalizando perda de curto prazo. O MACD segue abaixo da linha de sinal com histograma negativo e ainda em aprofundamento, enquanto o RSI em 48,36 é neutro. O desempenho relativo ao Ibovespa é negativo nos últimos 21 dias (-1,98%), embora positivo em 63 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa; o último pregão disponível é 27/09, e a ação está 15,78% abaixo da máxima de 52 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-09-27",
+      "content": "Close R$ 14,94 está 2,32% abaixo da SMA20 (R$ 15,29), 1,99% acima da SMA50 (R$ 14,65) e 4,82% acima da SMA200 (R$ 14,25): tendência de médio/longo prazo positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD -0,0799 abaixo da linha de sinal 0,0591; histograma -0,139, ainda mais negativo que os -0,1862 de 5 pregões atrás (melhora parcial); sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI(14) de 48,36 em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Retorno relativo ao Ibovespa de -1,98% em 21 dias e +15,79% em 63 dias; desempenho recente mais fraco que o índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-09-27",
+      "content": "Volume de 44,0 mi no último pregão, 31,92% acima da média de 20 dias (33,4 mi); 15,78% abaixo da máxima de 52 semanas (R$ 17,74)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00088,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 933
+   },
+   "latency_s": 6.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como o Bradesco é financeiro, o checklist de Graham fica não aplicável (quality, balance e price sem critérios avaliáveis), então a decisão se baseia só em valuation por LPA, dividendos e tendência de lucros. O preço é barato: P/L de 7,8 sobre o LPA médio de 3 anos, abaixo do limite de 11,6 com a Selic em 10,75% (percentil 53 da série de 10 anos). O dividend yield de 12 meses é de 8,77%, o que favorece o lado de renda. Porém o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda recente forte. Além disso, o último balanço publicado tem 236 dias. Com esse sinal misto, mantenho hold, com confiança limitada por ser empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-09-30",
+      "content": "is_financial=true; todos os 8 critérios de Graham como not_applicable; checklist não aplicável a bancos, então a regra de decisão não pode ser aplicada diretamente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-09-30",
+      "content": "P/L sobre LPA médio de 3 anos = 7,8 (earnings yield 0,1282), barato frente ao limite de P/L de 11,6 associado à Selic de 10,75%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-09-30",
+      "content": "Dividend yield 12 meses = 0,0877 (8,77%), atrativo para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2021 = 2,27; 2022 = 2,06; 2023 = 1,41. Tendência de queda, com forte recuo em 2023 que enfraquece a tese de crescimento."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-02-07",
+      "content": "Último balanço publicado em 2024-02-07 (exercício 2023-12-31), há 236 dias da data de análise, o que deixa o dado defasado."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-09-30",
+      "content": "Selic 10,75%, percentil 53 da série de 10 anos; limite de P/L 11,6 e limite de P/L x P/VP 23,3."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001391,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1361
+   },
+   "latency_s": 8.09
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-09-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.24
+  }
+ }
+}

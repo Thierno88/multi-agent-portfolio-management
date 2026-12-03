@@ -1,0 +1,327 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "O preço (R$ 32,99) está acima das médias móveis de 20, 50 e 200 dias, e o MACD teve cruzamento de alta recente com histograma positivo, o que indica tendência de alta de médio prazo. Porém, o RSI em 55,02 é neutro, sem sinal de sobrecompra, e o retorno de 21 dias (-2,97%) com desempenho relativo ao Ibovespa de -9,26% no mesmo período mostra perda de força no curto prazo. O preço também está 6,52% abaixo da máxima de 52 semanas, e o volume do dia ficou 14,84% abaixo da média de 20 sessões. Os sinais combinados sugerem manutenção da posição, sem convicção suficiente para compra ou venda.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-03-30",
+      "content": "Fechamento de R$ 32,99, 2,62% acima da SMA20 (32,15), 1,35% acima da SMA50 (32,55) e 13,38% acima da SMA200 (29,10), indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-03-30",
+      "content": "MACD -0,082 acima da linha de sinal -0,1761, com histograma em 0,0942 (era -0,1532 cinco pregões atrás) e cruzamento de alta nos últimos 5 dias; momentum melhorando, ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-03-30",
+      "content": "RSI(14) em 55,02, zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-03-30",
+      "content": "Retorno de 21 dias de -2,97% com desempenho relativo de -9,26% frente ao Ibovespa; em 63 dias o desempenho relativo está em -0,05%, indicando perda recente de força."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-03-30",
+      "content": "Preço 6,52% abaixo da máxima de 52 semanas (35,29) e volume 14,84% abaixo da média de 20 dias; volatilidade anualizada de 21 dias de 42,22%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 911
+   },
+   "latency_s": 5.34
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. No checklist de Graham (regras intermediárias), PETR4 passa em preço (P/L de 8,28 contra limite de 10,64 com Selic de 11,75%, no percentil 78 da década; P/VP de 1,09) e em PRECO 2/2, mas falha em qualidade (0/3: prejuízos em 2015-2017, dividendos ausentes em 2017, crescimento de LPA não avaliável por LPA inicial negativo) e em balanço (0/2: circulante 1,25 contra mínimo de 1,75 e dívida LP de 277.187 contra limite de 35.001). Pela regra, a compra exige pelo menos 2 aprovações em qualidade, que não ocorrem, então o sinal é manter. O snapshot é forte: lucro de 2021 com LPA de 8,18, margem EBIT de 46,6%, ROE de 30,4%, dívida líquida/EBITDA de 0,95 e dividend yield de 17,4%, o que favorece o objetivo de renda, mas o histórico de prejuízos e a alavancagem em caixa limitam a convicção. Os dados são de balanço publicado em 23/02/2022, há 36 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-03-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2; a regra de compra exige ao menos 2 aprovações em qualidade, então o sinal não chega a compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-03-31",
+      "content": "P/L sobre média de 3 anos de 8,28 contra limite de 10,64 (Selic 11,75%, percentil 0,78 da década): aprovado, porém com limite folgado apenas pela Selic alta."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-03-31",
+      "content": "Lucro positivo em 4 de 7 anos, com prejuízos em 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-03-31",
+      "content": "Dívida de longo prazo de 277.187 contra limite de 35.001 pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-23",
+      "content": "Dividend yield 12 meses de 0,1736; LPA 2021 de 8,18 contra 0,54 em 2020; P/VP de 1,09; ROE de 0,3044."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "Fluxo de caixa livre de 168.992 e geração de caixa operacional de 1,9 vez o lucro líquido; dívida líquida/EBITDA de 0,95."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001343,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1159
+   },
+   "latency_s": 8.56
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-03-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em -0.252, logo abaixo do limiar de venda (-0.25), e há uma notícia negativa relevante da empresa hoje: a derrota em ação judicial de R$ 1,9 bilhão, que é um passivo relevante mesmo com recurso. O net_today (-0.25) e o net_previous (-0.255) têm a mesma direção (shift de 0.005), então não há virada no dia. São 11 notícias relevantes, sendo 4 de hoje (3 neutras, 1 negativa) e 7 dos dias anteriores, com a saída do presidente da Petrobras, a abertura de processo da CVM e a demissão pelo governo, todas negativas. A decisão é de venda, mas o net está muito perto do limiar e a maioria das notícias são neutras ou de análise, então a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-03-31",
+      "content": "net_weighted = -0.252; net_today = -0.25; net_previous = -0.255; shift_today_vs_previous = 0.005; relevant_news = 11"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-03-31",
+      "content": "Petrobras perde ação judicial de R$ 1,9 bilhão, mas vai recorrer (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2022-03-30",
+      "content": "Silva e Luna deixa Petrobras dizendo-se traído por Bolsonaro (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2022-03-30",
+      "content": "Petrobras é alvo de abertura de processo da CVM após troca de comando (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=11]",
+      "date": "2022-03-28",
+      "content": "Bolsonaro demite presidente da Petrobras. Adriano Pires assume o cargo (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000491,
+       "calls": 1,
+       "input_tokens": 1411,
+       "output_tokens": 700
+      },
+      "decision": {
+       "usd": 0.001192,
+       "calls": 2,
+       "input_tokens": 7103,
+       "output_tokens": 964
+      },
+      "total": {
+       "usd": 0.001683,
+       "calls": 3,
+       "input_tokens": 8514,
+       "output_tokens": 1664
+      }
+     },
+     "news_cutoff": "2022-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 11,
+      "n_classified": 11,
+      "truncated": false,
+      "net_weighted": -0.252,
+      "net_today": -0.25,
+      "net_previous": -0.255,
+      "shift_today_vs_previous": 0.005,
+      "relevant_news": 11,
+      "relevant_today": 4,
+      "relevant_previous": 7,
+      "company_negative_today": 1,
+      "company_negative_previous": 3,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 3,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 2,
+       "negative": 3,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Combustível ficaria mais barato ou mais caro com Petrobras privatizada?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Discussão hipotética sobre privatização e preços de combustíveis, sem fato concreto novo para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUEgwZEo2ZTRfeGZLSjlXbnN4MkdPblBiMW5CWnBxQXBZUlh1amY0SFVLLWdBUWhGUTNQam92RXJNMlVNMXRJX3ZHbmdnNE8wblR4Tlh3MVFOUlBYa21ad2ZtZTZ0dnZLakRjQVptVktJZUtvMk5scldwMEpEN1pNVktUSnpjQ1JwX3g0RUhjRlJVYVJlekJFRUNxaGJxa3V5OXFaYVNmTkVuSUJUUUJEemkwLWR0cGdxa0o3ZzdsUGR2aVRTT2c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras perde ação judicial de R$ 1,9 bilhão, mas vai recorrer",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Derrota em ação judicial de R$ 1,9 bilhão é um passivo relevante, mesmo com recurso.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVGhfd2ZIa21CNTg4bF8waFg1d1lHMUMyWTlNZ3k2bXBETm1mNlVGZzdReGJXcF9HWUw2VEtKcWVTNFZIcTF6QmtiM1BUS1VGVFpYd3o0TVlsVktMckUtTEpVZTZuT28yTVlzdng5UVFrQWp0UHJyN2Z5Zjd4dWROVTJYUXZJUGNmbTYxTm50cm5tcFAtMjF3UXc3a3dtRThiWHFtUFR6ekloNjVTeUVJUEJvNA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "Globo",
+       "title": "As mentiras de Bolsonaro e Lula sobre a Petrobras e o povo",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria política sobre declarações de candidatos a respeito da Petrobras, sem impacto direto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcjRKWFRyMjFRa3RmQ0RJMDB5cVhtaW5HS3g3a3h5MnVaR2dYS2NUa3RJa19yczZHcTFBN29ZV253b0ZvVnA5aWpLMV9yNmJDX3VfSmdDclkwZ24yd2p4YUdYQktJQ0xQemduNHc0aTY5ZFd5aWxxRU1aUUdPTEpURFpaZ3gyQ0tlZ1NmR3RZTDNCR3hQQTFNZGY3RWw0Q3RFaXVBT3RyRGJTQdIBrwFBVV95cUxQMlh0WFM3dzg1R19zVDZvSXA4U3hTVWNiZm5TYnFwN0dmd3d0YVJLU0trcjlyRDBrelp1NEVBTkdDR3NhNS1OX080Y2k0bjZmNzFPY3hnUkY4NzlaY0ZTNTFaOWctN05JVzEzUk03UzNOQTR4Skp6b1B5UnFNUXJKWXJZVTRwa1Q3eWNQT2RLYnR0X1NHSEpoMUZHZ2RUN0FVbUhDR21fSE1uQnE1RE40?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "A Constituição e o propósito da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise jurídica sobre o propósito da estatal, sem fato novo que mude o valor da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTmlzemEwVEJEdlVDcWhYU0VjNDFtU2tsS1FkU0x3dEFjOHhzM2JuNnUycDBTa2NiQk9BSEhjSVJGS1gyQVFIeFNxd25YT1pIQTE3Y01HOFF5S3h5eXJ1YURDcThlNmNiZ0ZjWWxEMjNEaGt0RndsbEk3N3V5MFUxejYyZ0dKSGpYWGYxRVpBTdIBngFBVV95cUxNVEFFWm9tbFVpMERMYUpMcVRET25iRkxYeEp4ejdlWmcxWmh2bHBUaVM3X25jOFhUV3BKcEZDY2w1bGdzMDQyMF9iRFRQNHFvc21xUkNmX3VkTU1jYTJxOUNVRlNDbElvbXBtMlNHN2NXQXZtWklnMUVtcmdEd21lU004Y1phWnBQS3V1cm9MaVZjLWxzT0VQZm1vSzdHZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-03-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Refinaria privada, rival da Petrobras, já aumentou combustíveis cinco vezes neste ano",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Trata de reajustes de uma refinaria rival, referindo-se ao mercado de combustíveis de forma indireta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNN1BuVXNVMEVMVnVCaXYzWDZWLXZXQjdGc0xTTWNnTWtqRlg3RE03S1JBTnV2alY3MmJwejZjcnhPcm9KeXVySHNUVEFnQmp2R2JXUEFBOWw4WDhveTh4NUpyUVZjenhzMDV0S2lXNlNsSWVrNGNMMV9yTUx2TmRlY01aeFBUaVVKSl9JZDhSMjJORW80OW5NRUZWbnhkVXMyMHFRYXo5c2JreGZLWTdvYnhuLUF3SzhremFBWFBjY21qMThzTUlNb3QxREFnTlZyTjRpdm9wb9IB5gFBVV95cUxPdjBxYUN6ZXNBV19tRzJQdFp0dmhkZVdkOFFMbEpZelFjYlVRMjMwSzdSRDZDTWV2TzZWQ3U2M18xTTR1QzYtaDA3Q0YzVE9NWmlNRTE2djJhOG0wZ01QektXYU1XOS1DMVAzTlFlU2FvWEhfWkxHTFJTZVhKdXFIYTdSbG1oUEk4NEpVMlNpLTJPdFk3bWtUYjdmZDVIM0ZhZUdteVp6dS1rcWZSZEdQd3pWSlNqWlZyNkNvQ0xRRkZkdU5vdGFWSGhtWEo2d0pzQmZvbG5uemdJZ3RLV0JFS2x0dldvZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-03-30T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Silva e Luna deixa Petrobras dizendo-se traído por Bolsonaro",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Saída do presidente da Petrobras alegando traição do governo gera incerteza sobre a gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdW5EXy0wUlByelFHQkdFdXlYR1pmOHBlNHZhZWJ0aHlXaFRDQU9wc0VySnFZUUFERERDWWpuek5ORWhEMVBXODhPdU5QeWVMZWdmNG1vQm0yUDlSVXd3UDdaMGNrNGk5Ny1wOVZBZkstM2Y2YUdNeDUyanlFemFxZXNkcUxST0ROQTJ1RGRJdHEtTDlVUTNlWEZkRUNQUEExUV9FM3hHbGZCbEY0eDV3SFhn0gG3AUFVX3lxTE1rbTZEZmdPSXk0WThJRC1iZ3hlY3gtNWdKXzFONnF6NWNVdFd6OXdkNXlheHZRTXRsdFptRlBRTmhvalMxaDU2M05ETVE5ZG1Mc2g4Y0JqYWs3Uk9NN241ZGRmSTJ4eG9KNFBySnpkLTliS0RKOGFBcy1wNTVITkdrZ193Zk9RQ1hRUWxtd1pRbXdsV29qemZ5YlNmdld2N1dJck9OOS1OTjExX0gtNzBidnBuaEUyNA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-03-30T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Petrobras é alvo de abertura de processo da CVM após troca de comando",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Processo da CVM após troca de comando indica risco regulatório e de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPcVRKNmRqa2xKdHRzb09aV04ta3NTaEpFd2kwZGVWOF8wZEZxdkxobmlxZ2VkQ19JVnZ4UElFdVFpZGRmMUNWODIxOHltZ0FnSUIxSFczazdweEhDVVZ1ME0wWDVOMnR0VnFxclJaS1Y3ZGtkYXQ2SnIxUjJIYlRKRWd1RnM3RTVIN2pEU202dU9pcmZrRXZ2d3MyWDE0U0VuSlFHcFVKUG92dWNWemxraEtNQzZOdXJUUXFGczVhVmR6WEFlTGx5eFd0QTFNQVdlWmNTMnpjZDdPSVZuM0FjaVdTSVpicTFuV1lNTWFjd9IB_gFBVV95cUxQXzdiYUpSVENjQTJtMFEta1NsaXFITEhQTmktNWZFeWVoNUhnR2kwcFg5bGNxX3JKZGU2UzBHRnZVRTNJTUtrTW1HUC1fX0VKVHZmWGZMdjAxNnJlM2hJbVJzdjFHYVJYbVYzZVB2MDhQWEh4eVc1VUtqX3Zwd2J1ZDRGNFh6cEFENS01S1BlMHI3cjRlNnVVWk93TThKNzR1V2JIWjdXSEp1UG1rdnJMU1VGbWg3Slg3aUQ0SG5lUkdtUEdNakN6c081YnBIeUFhOEJZekJISjJzM2JCNlVxWkhtbDhELTFINmZyQmk2Tmg1QUUxNjFtRGRJd09EQQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-03-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Privatização da Petrobras não está prevista neste mandato, diz Guedes",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Descarte de privatização no mandato reduz incerteza sobre o controle e a estratégia da estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdkpKRGhMS2Eya1V3ajZYZGJqSXU2QW5VQWJmRURrOWdudHhsYTVOWUdZZkdXY3RlWEVkSU03WEZhM0pyMWkyRFh6SWR2STNzQ1Q0MWRLMG81WkVfbElrem9Bbm9iV0xyYXFMMm9tSmJ5Sy1pMGJMM1ZXNl9tVVNubXI5bDN2SU1feDRYVDV4bUMxQUlYVVhaR082NDEyb0hKY0s3RUl3eWl0Tk04R0xkTEFwaDVsS1hoWV9zekFMTkZNNC1D?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-03-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "O que muda na Petrobras com Adriano Pires como CEO?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Pergunta sobre o impacto de nova gestão, sem resultado concreto ainda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPd0RTM3hYeTBUY2lqNFNUOFF6OGZIRXRlSkNzdDFuZ1BkZGJMOWJ4S3BZaTNhcDI3cmZnZlZESHozUTBkcW1kcFhNTGhtQlE4Z2pvNHpxc1RSenA5QmhkWC1ONzFLb05WN3R3U3M5RWJiN05YRW9VZjBET0VtUWk1OTVQOUFLaDRJeExWcQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-03-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4): mercado vê “indicação técnica” e ações sobem",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Indicação técnica para presidência é vista pelo mercado como sinal positivo, com alta das ações.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNmprb0Nkai1TbVlVY29sb2kyYjNac1NjZ2xFM1ptc0ZxLVZIYjZXTmtuU2FZOGJIUnF1b2U0eVo3R1ZGOGh0X0ZpSHQyeTBSWG9xeHE1WktPdVJQWmFxRUYzWldzbzBsTURXalUxMjJMODMzOVQ2NjZEVzdLVEdKUmtCX0dLa2xmVnlJekVzNW7SAZYBQVVfeXFMT2tXY3VRWlBvTXU3Tk5pemlkTGpVUms0dDlYNTg3Qm05T0toUFZRdXQ3SlA4R3l5Sk8tVFI0dDJqWWNHSHpFck9DRWJwTHV1NDJtVVlxWmlaZFc3MXRpazBKTkJ2WWFxaTNwWUlBMEdmMTJsSlZ4T3E4WjZTdFdXX0ZuXzRGd3FTZWZRTGJFaUdxUmlIUm5B?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-03-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Bolsonaro demite presidente da Petrobras. Adriano Pires assume o cargo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Demissão do presidente pelo governo aumenta a percepção de interferência política na estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbnFnS2tDLVV4QnNrZkxxRWV2d2pFa3RVWVdOR1JpM0dHY1VaajdNdzI4NXBnTDI1ZmdJYjgxNXA1Slo4MU04U0VLOEVQVVJuR0hoZlMtdUNLTERQVThwMEU0ZHp3OHdSNmVIU25kM2l2QVRDb2tZQUYzTF9mcnRpNmxEenFnaDRDaGtrVGEySXRRcG9INVZ6MDN0cHRQMEFrZEFqNm01WlY3OHdsbFFRblM5ZG50Z0VlajMwRUxjWXFDd9IB0AFBVV95cUxQTFY0OFhXWnZhblZvSHlVUFZveTZRV3Ztd0x1Rk9IRkhZR0prUVY4aFRoZFgybnJCT1ZZNk5sTHZUTFRjSHEydk1FLW5EQXpLQlNFaXJEVVB6ZEdPVUwyclcwVVpGeWp3VGs4eDdKbWk3WHVWUVl0UXZrREhNcDNOaFhhVXptaTlzdjk3ek1KRWlOQ3lTMHlDOC1RcHM1WDBuMWNrNEJqamRPN0RtWXMwMHpwOVBDTy1VUlF3MkxGZ19KTDZjeVJiZl9ScFI1U2ox?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001683,
+    "calls": 3,
+    "input_tokens": 8514,
+    "output_tokens": 1664
+   },
+   "latency_s": 17.35
+  }
+ }
+}

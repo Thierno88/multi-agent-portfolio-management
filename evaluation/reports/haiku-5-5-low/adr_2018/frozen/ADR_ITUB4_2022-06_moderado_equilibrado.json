@@ -1,0 +1,197 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-06-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 23,08) está abaixo das médias móveis de 20, 50 e 200 dias (R$ 24,33, R$ 24,66 e R$ 24,71), o que caracteriza tendência de baixa de curto e médio prazo. O RSI de 33,98 está próximo de sobrevenda, mas ainda sem sinal de reversão, e o MACD permanece abaixo da linha de sinal com histograma negativo (-0,109), sem cruzamento recente. A força relativa contra o Ibovespa é negativa no período de 21 dias (-0,68%) e neutra no de 63 dias (+0,1%), e o volume não mostra pressão compradora relevante (volume 1,95% acima da média de 20 dias). Os sinais convergem para viés negativo, mas com a ação já 10,4% acima da mínima de 52 semanas, a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-06-29",
+      "content": "Fechamento de R$ 23,08 está 5,12% abaixo da SMA20 (R$ 24,33), 6,41% abaixo da SMA50 (R$ 24,66) e 6,61% abaixo da SMA200 (R$ 24,71), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-06-29",
+      "content": "RSI(14) em 33,98, próximo da zona de sobrevenda (30), sem sinal claro de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-06-29",
+      "content": "MACD -0,4987 abaixo da linha de sinal -0,3897; histograma -0,109 (vs -0,1124 cinco dias atrás), sem cruzamento nos últimos 5 dias, viés negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-06-29",
+      "content": "Retorno relativo ao Ibovespa de -0,68% em 21 dias e +0,10% em 63 dias, desempenho em linha a levemente inferior ao índice no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-06-29",
+      "content": "Retorno de -10,96% em 21 dias e -16,89% em 63 dias; preço 28,17% abaixo da máxima de 52 semanas (R$ 32,13) e 10,38% acima da mínima (R$ 20,91); volume 1,95% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000901,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 976
+   },
+   "latency_s": 6.81
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada; a análise se apoia só em lucro por ação, dividendos e valuation. O LPA de 2020 (1,93) e 2021 (2,74) mostra recuperação recente, e o dividend yield de 12 meses é de 0,0256. Porém, o P/L sobre o LPA médio de 3 anos (0,02) e o earnings yield (40,68) são valores incoerentes, provavelmente por erro de dados no LPA de 2019 (2780,0), então não podem sustentar uma avaliação de preço. Com a Selic em 13,25%, no percentil 84 da faixa de 10 anos, o limite de P/L (9,4) é bem mais restrito e o dividend yield de 2,56% fica abaixo da taxa livre de risco. Sem um valuation confiável e com sinais mistos, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-06-30",
+      "content": "ITAU UNIBANCO HOLDING S.A., setor Bancos, is_financial=true; todos os 8 critérios retornaram not_applicable, então o checklist não é avaliável para este banco."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-06-30",
+      "content": "Selic de 0,1325, no percentil 84 da faixa de 10 anos (mín. 0,02; máx. 0,1425); pe_limit de 9,4 e pe_times_pb_limit de 18,9, ou seja, limites estritos por juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-10",
+      "content": "P/L sobre LPA médio de 3 anos = 0,02 e earnings_yield_3y = 40,6759, valores incoerentes que indicam problema nos dados (LPA de 2019 = 2780,0), por isso não usados na avaliação."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "LPA de 2020 = 1,93 e de 2021 = 2,74, indicando crescimento de lucro por ação no último ano fiscal publicado (exercício 2021-12-31)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-06-30",
+      "content": "dividend_yield_12m = 0,0256 (2,56%), abaixo da Selic de 13,25%, o que enfraquece o apelo de renda."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-10",
+      "content": "Último balanço publicado: exercício 2021-12-31, publicado em 2022-02-10, há 140 dias na data da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001442,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1461
+   },
+   "latency_s": 10.19
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-06-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 925,
+       "output_tokens": 96
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 925,
+       "output_tokens": 96
+      }
+     },
+     "news_cutoff": "2022-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-06-28T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "A 8x lucro, Pão de Açúcar deveria dobrar, diz Itaú",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A manchete trata de uma recomendação sobre o Pão de Açúcar; o Itaú aparece apenas como fonte da análise, não como tema do fato.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5mbS0wX3J2Q2JlQm9DUmhJODAwaFFhUkQxd2pBejBTaWtmS0N4ekZISU96OFM5Z1gzY0NnaXVLN05DemtnamJMYWhtdExxdWlHaE95cEVtSFQxamJlclUzQ1dOd05YUlhkb0h6aU9XSjRSNUZNMTNiek5uSHZ3a0E?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00014,
+    "calls": 1,
+    "input_tokens": 925,
+    "output_tokens": 96
+   },
+   "latency_s": 10.37
+  }
+ }
+}

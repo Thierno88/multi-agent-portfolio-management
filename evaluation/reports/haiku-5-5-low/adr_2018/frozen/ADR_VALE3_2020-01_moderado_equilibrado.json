@@ -1,0 +1,223 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (51,50) está acima da SMA 200 (49,68) e da SMA 50 (52,67 com preço 2,23% abaixo), indicando tendência de longo prazo ainda positiva, mas abaixo da SMA 20 (54,19), o que sinaliza enfraquecimento de curto prazo. O RSI de 40,97 está neutro-fraco e o MACD (-0,2957) abaixo da linha de sinal (0,3989), com histograma em -0,6946 e sem cruzamento recente, apontando momentum negativo. A força relativa frente ao Ibovespa é negativa em 21 dias (-3,0%) e 126 dias (-9,26%), e a volatilidade de 21 dias (34,21%) está acima da de 63 dias (26,86%). Os sinais estão mistos, por isso recomendo manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-01-30",
+      "content": "Preço de fechamento 51,50, 3,67% acima da SMA 200 (49,68): tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2020-01-30",
+      "content": "Fechamento 4,96% abaixo da SMA 20 (54,19): enfraquecimento de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-01-30",
+      "content": "RSI(14) de 40,97: momentum neutro-fraco, sem sobrevenda clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-01-30",
+      "content": "MACD -0,2957 abaixo da linha de sinal 0,3989, histograma -0,6946 e sem cruzamento nos últimos 5 dias: momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-01-30",
+      "content": "Retorno relativo ao Ibovespa de -3,0% em 21 dias e -9,26% em 126 dias: desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-01-30",
+      "content": "Volatilidade anualizada de 34,21% (21d) vs 26,86% (63d): volatilidade recente elevada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000873,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 919
+   },
+   "latency_s": 5.11
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham dá 5 de 8 critérios aprovados, mas a regra de decisão aponta venda. Preço: 2/2 aprovados (P/L de 14,0 abaixo do limite de 27,8 com Selic a 4,50%, percentil 1% da década, e P/VP de 1,52), o que é forte. Qualidade: 2/3, com o histórico de lucro falhando por causa do prejuízo de 2015. Balanço: 0/2, com passivo circulante de liquidez corrente de 1,67 (abaixo de 1,75) e dívida de longo prazo de 56.039 acima do limite de 24.926 pelo capital de giro. Como não há nenhum critério de balanço aprovado e a estabilidade de lucros falha, a condição de venda é atendida. A rentabilidade atual é sólida (ROE de 0,1595, geração de caixa livre de 33.952 e dividend yield de 0,0278), mas o relatório mais recente é de 2018, publicado há 310 dias, então o FY2019 não entra na análise. Não há colapso nos lucros recentes que justifique desviar da regra, por isso a recomendação é venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-03-27",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Sem aprovação em balanço combinada com falha em estabilidade de lucros (prejuízo em 2015) aciona a condição de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-03-27",
+      "content": "Dívida de longo prazo de 56.039,4 R$ milhões contra limite de 24.926,4 pelo capital de giro (exercício 2018): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-03-27",
+      "content": "Liquidez corrente de 1,6684 contra mínimo de 1,75 (exercício 2018): reprovado por pouca margem."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-01-31",
+      "content": "P/L sobre média de 3 anos de 14,0 contra limite de 27,78 com Selic de 4,50% (percentil 1% da década): aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-03-27",
+      "content": "Geração de caixa livre de 33.952 R$ milhões e conversão de caixa de 1,87: forte capacidade de pagamento de dívida e dividendos."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2019-03-27",
+      "content": "Último balanço publicado há 310 dias (exercício 2018): dados possivelmente defasados para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001531,
+    "calls": 2,
+    "input_tokens": 7587,
+    "output_tokens": 1544
+   },
+   "latency_s": 10.2
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-01-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 1.0, mas ele vem de uma única notícia relevante de empresa (a aprovação da venda de ativos ao Grupo AVG, publicada em 2020-01-30 e classificada como positiva). Hoje não há notícia relevante: a única notícia de hoje foi classificada como irrelevante, então net_today é nulo e não há turn of the day. Com menos de 2 notícias relevantes e sem notícia séria negativa da empresa, a regra manda manter (hold) com confiança de no máximo 0.40. Não há notícia negativa hoje, então não há sinal de venda; a notícia positiva de ontem é pouco contexto para uma recomendação de compra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-01-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-01-30",
+      "content": "Mineradora Vale tem aprovação para venda de ativos ao Grupo AVG (Money Times) - positive, company, weight 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-01-31",
+      "content": "counts_today: positive 0, neutral 0, negative 0, irrelevant 1; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000166,
+       "calls": 1,
+       "input_tokens": 960,
+       "output_tokens": 140
+      },
+      "decision": {
+       "usd": 0.00092,
+       "calls": 2,
+       "input_tokens": 5420,
+       "output_tokens": 757
+      },
+      "total": {
+       "usd": 0.001086,
+       "calls": 3,
+       "input_tokens": 6380,
+       "output_tokens": 897
+      }
+     },
+     "news_cutoff": "2020-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-01-31T05:00-03:00",
+       "source": "Estadão",
+       "title": "PS4 e Xbox One: quanto vale a pena pagar pelos consoles em 2020?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à mineradora Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZXpIYjNMYWhCcWJHOU5sd0pSZ2xtZ0NrMTVZT3ZOZjJDSkJJR1ctNjJNNFFaMGo4V3hwOFozbUF3NTc4VTRYazY4S096cEdNT24zM3hLNTRwUG5qM0RNR1prcmladkhXaHZOeWFLZ1M2SUFYcTMwMmY5TGNTd1pnY1Y0anJvT28wVU1nTjIwUjJQYV82U3hxWk00WVZhWkFqVkVUajBPLWw5eG9jUXJwSVotONIBuAFBVV95cUxON2UtRlJzWDBNc2VFTGUxaDlmZVV6akVleHBYTEg1YkNnS05IUVV6NG5TNHFLd3pzUklKU1YtdEl6SzVPTldLeE93RlBuMTF4UE1KYl8tSVdjaGdyRVBDMEg0NC12SW40MjhMcjNVQURBdjUxeVRmMkFpb1F2di0zSVBhUUo4cnNwM2t6MEJ6M0lfWW5rXzFqckk3alJjYXE1VC1rYk9EaUYyb3p4NU5rU3l1dVFISDhG?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-01-30T05:00-03:00",
+       "source": "Money Times",
+       "title": "Mineradora Vale tem aprovação para venda de ativos ao Grupo AVG",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aprovação para venda de ativos à AVG é notícia corporativa da Vale que tende a ser vista como positiva para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUGJPaTFaZ1cweTljTnBTN1hraWgyVXVlUDR1RUtpNUpzcGhJMU9EclFMM1Y2Nl9icExlMUk2WHJ3Qkk2TVoybG9TS2dPQ2FSemFBRkFPdlNudEZOSjYzLVhFRWZYOTBDNTBvd3pYTjZNSG5HcWhKeTU2R0dvUC1GMU5xeEd2UElvTWFxS3NkX3VDcGx4aVdfV1Nn?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001086,
+    "calls": 3,
+    "input_tokens": 6380,
+    "output_tokens": 897
+   },
+   "latency_s": 16.23
+  }
+ }
+}

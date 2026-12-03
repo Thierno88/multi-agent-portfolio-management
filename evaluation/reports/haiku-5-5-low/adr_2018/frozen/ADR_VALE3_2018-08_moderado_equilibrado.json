@@ -1,0 +1,190 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2018-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-08-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "VALE3 está em tendência de alta clara: o fechamento de 54,57 está acima das médias de 20, 50 e 200 dias (52,73; 51,21; 45,74), e o SMA 200 fica 19,3% abaixo do preço. O MACD (0,9441) permanece acima da linha de sinal (0,6428) com histograma crescente (0,3013 contra 0,0287 cinco pregões antes), indicando momentum positivo. O RSI de 59,62 está em zona de força sem sinal de sobrecompra, e a força relativa frente ao Ibovespa é positiva em todos os horizontes (21d: 0,065; 63d: 0,0451). Como pontos de atenção, o preço está 3,84% abaixo da máxima de 52 semanas (56,75) e a volatilidade de 63 dias é de 34%, o que sugere cautela no tamanho da posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-08-30",
+      "content": "Fechamento 54,57 está 3,48% acima da SMA20 (52,73), 6,56% acima da SMA50 (51,21) e 19,3% acima da SMA200 (45,74): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-08-30",
+      "content": "MACD 0,9441 acima da linha de sinal 0,6428; histograma 0,3013 ante 0,0287 cinco pregões atrás, com momentum positivo em expansão."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-08-30",
+      "content": "RSI(14) de 59,62: momentum firme, ainda abaixo de território de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-08-30",
+      "content": "Retorno relativo ao Ibovespa de +6,5% em 21 dias e +4,51% em 63 dias: ação com desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-08-30",
+      "content": "Fechamento 54,57 a 3,84% da máxima de 52 semanas (56,75); volume 14,43 mi, 4,3% abaixo da média de 20 dias; queda de 1,18% no dia."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-08-30",
+      "content": "Volatilidade anualizada de 63 dias em 34,02% contra 26,16% em 21 dias: risco de oscilação elevado no médio prazo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000908,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 991
+   },
+   "latency_s": 5.78
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-08-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado (limites intermediários), a VALE3 recebe sinal de manter. O grupo de qualidade tem 1/3 aprovações (earnings_stability falhou por prejuízo em 2015 e eps_growth caiu 34,25%; apenas o histórico de dividendos passou), o grupo de balanço tem 0/2 (current ratio 1,4461 abaixo de 1,75 e dívida de longo prazo de R$ 68.758,9 milhões acima do limite de R$ 20.310,4 milhões pelo capital de giro) e o grupo de preço tem 1/2 (P/VP 1,9141 passa, mas o P/L não pode ser calculado porque a média de LPA de 3 anos é negativa por causa de 2015). Pela regra, a ausência de critério de preço aprovado no P/L e a qualidade com apenas 1 aprovação impedem a compra, e o critério de estabilidade falhou com balanço sem aprovação, o que tecnicamente se aproxima de venda; porém, o LPA de 2016-2017 se recuperou (2,58 e 3,39) e o lucro líquido cresceu 32,42%, o que torna a leitura mista e justifica manter em vez de vender. O dividend yield de 4,38% sustenta a tese de renda, mas a alavancagem e a irregularidade de lucros impedem uma recomendação de compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-08-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2; 3 de 8 critérios aprovados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2017-12-31",
+      "content": "Dívida de longo prazo de 68.758,9 vs limite de 20.310,4 (R$ milhões): reprovado; alavancagem pelo capital de giro acima do permitido."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2017-12-31",
+      "content": "Current ratio de 1,4461 vs mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-02-27",
+      "content": "6 de 7 anos com lucro; prejuízo em 2015 reprovou o critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-02-27",
+      "content": "Média de LPA 2016-2017 de 2,99 vs 4,54 em 2011-2012: variação de -34,25%, reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-02-27",
+      "content": "P/VP 1,91; dividend yield 12m de 4,38%; LPA 2015 -8,58, 2016 2,58, 2017 3,39; ROE 12,51%; dívida líquida/EBITDA 1,3; geração de caixa livre de 28.004,2 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001347,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1176
+   },
+   "latency_s": 6.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-08-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2018-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2018-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.26
+  }
+ }
+}

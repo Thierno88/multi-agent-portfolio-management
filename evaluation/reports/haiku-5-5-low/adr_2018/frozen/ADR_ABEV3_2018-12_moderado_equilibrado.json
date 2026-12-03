@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2018-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-12-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "A tendência técnica é negativa: o preço (15,38) está abaixo das médias móveis de 20, 50 e 200 dias, sendo a distância para a SMA 200 de -0,1995, e a média de 200 dias segue em queda. O MACD (-0,3349) permanece abaixo da linha de sinal (-0,2549) com histograma negativo (-0,08), embora menos negativo que há cinco pregões (-0,0625), o que sugere perda de ímpeto mais lenta, mas ainda sem reversão confirmada. O RSI de 38,74 está em terreno fraco, sem sinal de sobrevenda extrema. A força relativa contra o Ibovespa é muito negativa (-0,2907 em 63 dias), e o volume do último pregão ficou 20,6% abaixo da média de 20 dias, sem sinal de acumulação. O preço está próximo da mínima de 52 semanas (14,54), o que pode oferecer algum suporte, mas o conjunto de sinais favorece venda ou cautela.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2018-12-28",
+      "content": "Preço 15,38 está 19,95% abaixo da SMA 200 (19,21), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-12-28",
+      "content": "MACD -0,3349 abaixo da linha de sinal -0,2549; histograma -0,08 (era -0,0625 há 5 pregões), momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-12-28",
+      "content": "RSI 38,74, zona fraca abaixo de 50, sem sobrevenda extrema."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-12-28",
+      "content": "Retorno de 63 dias 29,07 p.p. abaixo do Ibovespa (-16,37% vs. índice), desempenho relativo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2018-12-28",
+      "content": "Volume de 15,5 mi, 20,6% abaixo da média de 20 dias (19,5 mi), sem confirmação de alta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000863,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 899
+   },
+   "latency_s": 6.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-12-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados: qualidade 3/3, balanço 0/2 e preço 0/2. Pela regra de decisão, não é compra, porque o P/L (22,4 contra limite de 19,2 com Selic em 6,5%) e o P/VP (5,0) falham e o balanço também não passa; também não chega a venda, porque a estabilidade de lucros e os dividendos são sólidos. Os dados são de exercício 2017 publicado em março de 2018, com 305 dias de defasagem, e o lucro líquido caiu 41,6% no último ano, o que enfraquece a leitura de crescimento. O rendimento de dividendos de 3,58% e o caixa operacional forte sustentam o interesse pelo lado de renda, mas o preço alto mantém a recomendação em manutenção.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-12-28",
+      "content": "P/L sobre média de 3 anos do LPA de 22,4 contra limite de 19,2 (Selic 6,5%, no piso de 10 anos); falha de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-12-28",
+      "content": "P/VP de 5,0 (limite 2,0); P/L x P/VP de 112,0 contra limite de 38,5; falha de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-03-01",
+      "content": "Liquidez corrente de 0,86 contra mínimo de 1,75; falha de balanço, embora a empresa tenha caixa líquido negativo de R$ 7.813 milhões."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-12-31",
+      "content": "Qualidade 3/3 (7/7 anos com lucro, 5/5 anos com dividendos, crescimento de LPA de 17,1%); balanço 0/2; preço 0/2."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-03-01",
+      "content": "Margem EBIT de 34,3%, ROE de 15,5% e geração de caixa livre de R$ 14.670 milhões; lucro líquido caiu 41,6% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-12-28",
+      "content": "Rendimento de dividendos de 12 meses de 3,58%; LPA 2017 de 0,47 contra 0,80 em 2016."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001285,
+    "calls": 2,
+    "input_tokens": 7602,
+    "output_tokens": 1050
+   },
+   "latency_s": 6.34
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-12-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante no período, de 28/12, classificada como neutra (manchete sobre a marca Skol, sem impacto financeiro claro). Não há notícias relevantes hoje (net_today nulo), então não há virada de sentimento a considerar. Com pouca informação relevante, a leitura de sentimento é insuficiente para compra ou venda, e a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-12-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-12-28",
+      "content": "Ambev consolida Skol como celeiro de inovações; relembre ações da marca — label: neutral, relevance: company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 911,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.000756,
+       "calls": 2,
+       "input_tokens": 5429,
+       "output_tokens": 427
+      },
+      "total": {
+       "usd": 0.000892,
+       "calls": 3,
+       "input_tokens": 6340,
+       "output_tokens": 515
+      }
+     },
+     "news_cutoff": "2018-12-31T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-12-28T06:00-02:00",
+       "source": "UOL Economia",
+       "title": "Ambev consolida Skol como celeiro de inovações; relembre ações da marca",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Manchete sobre a marca Skol e inovações da Ambev, sem impacto financeiro claro ou novidade relevante para o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNHBLcHg3aWVHbmJBV0xta0l1SGZGS2IySnFCTVdXY2J1SExEY3AxWS1IeE5sUi15aHpHT1BOUXJkSjd2UTlTWF9WX0JyMzlIbERMcHRvdDdGRzEyaTF3d3Itdl9ac29BLWNlQzlKV1BEM1k5WFhSbDNhQ1ptWVNKZThDVlBZUUQ1YW5uVmZtRERqYy1HaVFxdGQ3dkd2ckFPekJR?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2018-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000892,
+    "calls": 3,
+    "input_tokens": 6340,
+    "output_tokens": 515
+   },
+   "latency_s": 13.69
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 23,66) está acima da SMA 20 (22,69) e o RSI(14) em 50,37 é neutro, com MACD acima da linha de sinal (histograma positivo de 0,2723), o que sugere recuperação de curto prazo. Porém o preço segue abaixo da SMA 50 (25,85) e da SMA 200 (32,87), com tendência de médio e longo prazo ainda de baixa, e a relação de força com o Ibovespa é negativa em 21d (-10,26%) e 126d (-11,51%). A volatilidade anualizada elevada (cerca de 67% em 21 dias) e o volume 19% abaixo da média de 20 dias reforçam a falta de convicção. Sinais mistos levam a manter a posição, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2020-04-29",
+      "content": "Fechamento 4,28% acima da SMA 20 (22,69), sinal de recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-04-29",
+      "content": "Fechamento 8,46% abaixo da SMA 50 (25,85), tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-04-29",
+      "content": "Fechamento 28,02% abaixo da SMA 200 (32,87), tendência de longo prazo em baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-04-29",
+      "content": "RSI(14) em 50,37, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-04-29",
+      "content": "MACD -0,7561 acima da linha de sinal -1,0284; histograma 0,2723 positivo, mas sem cruzamento recente nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-04-29",
+      "content": "Desempenho relativo de -10,26% em 21d e -11,51% em 126d frente ao Ibovespa, underperformance persistente; volatilidade 21d de 67,08%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000866,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 905
+   },
+   "latency_s": 5.45
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então os grupos qualidade, balanço e preço ficam sem pontuação (0/3, 0/2 e 0/2 avaliáveis). A análise se apoia apenas em valuation por EPS, dividendos e tendência de lucros. O dividend_yield de 8,9% e a sequência de EPS 2,45 (2017) e 2,56 (2018) indicam boa remuneração e lucro crescente. Porém, o EPS de 2019 veio como 2780,0, valor claramente inconsistente com a série, o que distorce o P/L sobre média de 3 anos (0,02) e impede validar o preço. Sem um valuation confiável, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company.is_financial",
+      "date": "2020-04-30",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios retornaram not_applicable; o checklist não pode ser usado para decidir."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-04-30",
+      "content": "Dividend yield de 12 meses de 0,089 (8,9%), indicando forte remuneração ao acionista para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-10",
+      "content": "EPS de 2,45 (2017) e 2,56 (2018), com 2019 registrado como 2780,0; o valor de 2019 é implausível e provavelmente um erro de unidade ou dado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-04-30",
+      "content": "P/L sobre média de 3 anos de 0,02, resultado distorcido pelo EPS de 2019 inconsistente; não é confiável para avaliar preço."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-04-30",
+      "content": "Selic em 0,0375, no mínimo da série de 10 anos (percentil 0,01); limite de P/L de 33,3, muito frouxo, o que exige cautela na leitura de valuation."
+     },
+     {
+      "source": "get_graham_checklist.decision_price",
+      "date": "2020-04-30",
+      "content": "Preço de decisão de 22,59 (abertura de 30/04/2020); último balanço publicado em 10/02/2020, há 80 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00138,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1336
+   },
+   "latency_s": 8.5
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-04-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000139,
+       "calls": 1,
+       "input_tokens": 920,
+       "output_tokens": 94
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000139,
+       "calls": 1,
+       "input_tokens": 920,
+       "output_tokens": 94
+      }
+     },
+     "news_cutoff": "2020-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-04-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Santander contrata de Biase, do Itaú BBA, como chefe de banking",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A notícia trata da contratação de um executivo pelo Santander; o Itaú é citado apenas como origem do executivo, sem impacto direto na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxORGk3a2VwTGhhZllsSkhXLXlLa3dFYXNFTXgyeHZxSzFEVS1SUHBfaWVqMVdCTm04RmZfblN0b2piUWRxcC1XT3VzZFpveFd5Tmdyb2pSQU9YdWJjWGxhT1pJNUlES191aklaeDN2aDVESkx4RXk0MGwwSGtqWXR1UFlNT2o4aEVEckVjSzZtQ2hqNkw4UFpDSy1LTUxJNFlrUVR6eG8tZlVyUHB4M2c2NlJxdmFHREFkd2NpQUNOUzY?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000139,
+    "calls": 1,
+    "input_tokens": 920,
+    "output_tokens": 94
+   },
+   "latency_s": 10.7
+  }
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-07-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-07-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de PETR4 (R$ 27,81) está praticamente em cima da SMA 50 (distância de -0,0001) e 9,3% acima da SMA 200, o que mantém a tendência de médio prazo positiva, mas sem força clara de curto prazo. O MACD cruzou para cima nos últimos 5 pregões e o histograma melhorou de -0,228 para 0,0326, sinal de momentum em recuperação, enquanto o RSI em 52,66 está neutro. Em contrapartida, o retorno de 21 dias é -4,69% e a força relativa contra o Ibovespa nesse período é -3,4%, além de o volume do último pregão estar 23,6% abaixo da média de 20 dias. Os sinais estão mistos, então a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-07-29",
+      "content": "Fechamento a R$ 27,81, praticamente igual à SMA 50 (-0,0001): preço neutro em relação à média de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-07-29",
+      "content": "Preço 9,32% acima da SMA 200 (25,44): tendência de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-07-29",
+      "content": "MACD -0,1811 acima da linha de sinal -0,2137, cruzamento de alta nos últimos 5 pregões; histograma subiu de -0,228 para 0,0326, momentum melhorando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-07-29",
+      "content": "RSI(14) em 52,66: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-07-29",
+      "content": "Retorno de 21 dias de -4,69% com força relativa de -3,4% vs. Ibovespa; desempenho recente abaixo do índice, embora 63 dias seja +13,07%."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2021-07-29",
+      "content": "Volume de 43,9 milhões no último pregão, -23,6% vs. média de 20 dias: participação menor no movimento recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000883,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 940
+   },
+   "latency_s": 7.07
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-07-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios avaliados: qualidade 0/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (14,79) fica abaixo do limite de 29,4 com a Selic a 4,25% (percentil 15% da década), e o P/VP de 1,16 também passa, mas a regra de compra exige ao menos 2 aprovações em qualidade, e há 0 aprovações. Os critérios de estabilidade de lucros (3/7 anos com lucro), dividendos (3/5 anos) e crescimento do LPA falham, assim como o índice de liquidez corrente (1,04 contra 1,75) e a dívida de longo prazo frente ao capital de giro. O snapshot mostra ROE de 0,0233, margem líquida de 0,0261 e lucro caindo 82% no ano, o que reforça a cautela; a fraqueza é recente e a geração de caixa é forte (fluxo de caixa livre de 118.132 milhões), com dividend yield de 0,0287. Como o balanço é de 2020 e publicado há 155 dias, a leitura é de manutenção, não de compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-07-30",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2: a regra de compra não é atendida por falta de aprovações em qualidade e balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-07-30",
+      "content": "P/L sobre média de 3 anos de 14,79 contra limite de 29,41 com Selic de 4,25% (percentil 15% em 10 anos): critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014 a 2017. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,0443 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 82,29% no ano e receita caiu 9,98%; ROE de 2,33% e margem líquida de 2,61%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de 118.132 milhões e dividend yield 12m de 2,87%, indicando capacidade de geração de caixa apesar do lucro fraco."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001325,
+    "calls": 2,
+    "input_tokens": 7645,
+    "output_tokens": 1121
+   },
+   "latency_s": 8.47
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-07-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 1,00, bem acima do limiar de compra de 0,25, mas não há nenhuma notícia relevante hoje (relevant_today = 0), então o sinal vem apenas de notícias dos dias anteriores, que já podem estar precificadas. Todas as 4 notícias relevantes são positivas e de empresa: venda da Gaspetro por cerca de R$ 2 bi, anulação da condenação trabalhista bilionária do TST e anulação da correção salarial de R$ 46 bi. Como não há notícia de hoje para confirmar a tendência, e o regulamento exige net positivo sem negativo de empresa hoje, a leitura mais prudente é manter (hold) com confiança moderada. Não houve virada de dia, já que net_today é nulo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-07-30",
+      "content": "net_weighted = 1.0; net_previous = 1.0; relevant_news = 4; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-07-29",
+      "content": "Compass fecha acordo para comprar fatia da Petrobras na Gaspetro por R$ 2,03 bilhões (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-07-28",
+      "content": "Petrobras vende Gaspetro, subsidiária de distribuição de gás, por R$ 2 bilhões para empresa da Cosan (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-07-28",
+      "content": "Moraes anula condenação trabalhista bilionária imposta pelo TST à Petrobras (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-07-28",
+      "content": "STF anula correção de salários de empregados da Petrobras que custaria R$ 46 bi à estatal (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000311,
+       "calls": 1,
+       "input_tokens": 1144,
+       "output_tokens": 393
+      },
+      "decision": {
+       "usd": 0.001007,
+       "calls": 2,
+       "input_tokens": 6012,
+       "output_tokens": 812
+      },
+      "total": {
+       "usd": 0.001318,
+       "calls": 3,
+       "input_tokens": 7156,
+       "output_tokens": 1205
+      }
+     },
+     "news_cutoff": "2021-07-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 4,
+      "relevant_today": 0,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 4,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-07-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Compass fecha acordo para comprar fatia da Petrobras na Gaspetro por R$ 2,03 bilhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de participação na Gaspetro por R$ 2,03 bi é desinvestimento que gera caixa e foca o negócio, sobre a própria Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPeTdzbEV4dEZXNzRyNEtiY0swcy1vb1laa2FlekFJalFzcXJNUmVmdE4xY3MzVV9Ocmpka0Nieng2aWZKQzBISTJPelZKZElSOFpJYzRJX2I0OG9QLURZVlV2ZWZCcUcwYjgzdkpWV0ZFNVIzLVZKUTByRUNYVXlHX3JJZWozZmZwQjRhQlN5aEQ0YWQxd1JRdmlhOUJNdmJuMUxLWF9oeS0xQ0VNSk1TbS05eTFURmdEYXhQMVE5LVZabXBH?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-07-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vende Gaspetro, subsidiária de distribuição de gás, por R$ 2 bilhões para empresa da Cosan",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda da subsidiária Gaspetro por cerca de R$ 2 bi para a Cosan é entrada de caixa relevante para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOcE1oRl92Z01mNEQzeW9SUkJISG1WWi1TWFFveTFuQjFCcGxzc19UZ19INlQ1U1JjZ1dXUE9PdUxZQzFENzhpX3RPc05RZXA0T183c0tibzJsUTQ0eDZwVS1Pa05WZlNvMXZLeVZYaFRITUJBZmx1bXFfQ1lJV0hpZXB6NHU3X1VfMFE2LXBVc25jWWtDMFJjWUplZjNqdWVTRmxKZ25aQm1VbHpyTWlEMkpaNjFjYVJPdVg4UWV2dkRsZmJEU2xwRDZTNWNXZzhUYWhVenVNa9IB5gFBVV95cUxPVVdMNXhkaTIxU3JaTnVZdk5McGtTQVhvdjR5V2duajZTRFFjdUl4QTd4SnNJbm05UjdxekRsS2lfU1NwYUVuZjhRdEdIYlBMcXVqdDctUmJNY0xPX1JCOExOQ1JSZUdmOUdHWmJCV3VnVDNMR0JZalhpNnhmZTlQem5acDlCaF9iUnVuYUdQc1JEVzdlTmh1dDl1Y0JSUTM1cFVqOUluMlloSndDUUs4R0JVNGJNZmFGLTVhZ3pOWXV0bnB1elJTdERzRzh4akxBazFBRk5NRmNrOUM2VWRyYTY4Uk5jUQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-07-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Moraes anula condenação trabalhista bilionária imposta pelo TST à Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Anulação de condenação trabalhista bilionária imposta à Petrobras reduz passivo potencial da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOUp1Z0dXVk5HUEYzRWpIaE5ycVd4YTNLbGFBVnJycUlxbF9SUEdzVWJnaXk5MjBQdGlhdjlOSlVMNERGXzR4WXV4MXBxeHI3aTdOc0k5Q3ZSeXRrZ3pWTXFvbXhqZXRJU3U1WXBtbzlEZWNDOVFTVnlEeVU1ZGVBbERncnhqRVNZUVpMWVhjTmp1Qm82VmNzdV92OXYxcGU5RUNlTkFEYjR1eDVPOHV5N2EyV0gyVENUQmFpVkluSUMycHJYYXcw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-07-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "STF anula correção de salários de empregados da Petrobras que custaria R$ 46 bi à estatal",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "STF anula correção salarial que custaria R$ 46 bi à estatal, aliviando risco financeiro relevante para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTXFrV3h3Z2JVMnkzWXdzN0toSnJlWWZGdzhIbWlraE5FY21uNlkzQjh6QzNQbUx5ZWhremxNOHlFcW5aUndUR3l5ME13NDFMeUJlM2thTG13VU55WDRnZlJPU3lYYUFUZ3dhNnM5TmdkUm1abGFadmRFVTM2V2EzVmU0dkViUzFyTVRlT2phT014a3RjWXN1QWVnM2kybEM4LTJEMHVuaEpqOHhJVWswVEdDYnNiQUhQOVNncEI2MUg1VXh5SkHSAdQBQVVfeXFMUGZuMFZLaUhHZHFmT1RSanQtVkFfVjExZGxNQVdPM2VranU3MHVwZ1NDVE9pMXR2WW1KcFQ2TVVVUThmNnkwQ0xLczhTQm5LaktjTWRXRHVTcGlMNll6SWs0WkVPQUhRVnZ2SlVaZDhfVlkwTVQ0dHRjWF9wQTAzNGJEOVFyQzJsbXhvWTlELU14V1IyN21QZDZBUGxrenlOUWh0RDc2b1VpR2lIS19wX3EyTWdScGdBUjdObU8yVURucmZkcUxBTmVqcTAzRHlvd3FXUzM?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-07-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "5º ano de Petrobras De Carona Com Elas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título de coluna sem informação concreta sobre a empresa; a menção à Petrobras é apenas no nome de uma seção ou série.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPd0NETGdRVDNmV2g2Z3JFaFprWU5IdXBvWUg0MjNOdk5mREV0SUpWVGROWlJlOU9GUVNuT3ZQbEpNbU9OOEQxVHR1RURBdkhrZmNGQlRjcXg1ZWNMcjhnT2x0U3V6amU4MFp5OS1xNmlhd3NnLXR3WkxPR216QmxPRVY0T1p3SEJadmpyMFBESEhNa3h3a19n0gGmAUFVX3lxTE0tTE9uTGZ0c0xrSFVSQy0tS0l6Q0ttdnZzZUlQVjhpZlBvRUZCLVpIWFNmaUNiZU9HLUhVRFkzZjMzMUJfU1J0ZTVXcWVPeE9ZdE1CZEZOS3l3Qmg5eXFqaFhSY1pCS3dEekVVX3VfY2VZV2dnajZkRmxfQi1MUC1OSjBuQXhYVzRfX3gxWFIyc1BZMnc4TThJbWNsU0x4M0cxb2lNaWc?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-07-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001318,
+    "calls": 3,
+    "input_tokens": 7156,
+    "output_tokens": 1205
+   },
+   "latency_s": 16.6
+  }
+ }
+}

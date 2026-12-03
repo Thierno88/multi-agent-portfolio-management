@@ -1,0 +1,213 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-12-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 25,00) está acima da SMA 20 (24,71) e a MACD histograma é positivo e crescente (0,212 vs 0,1356 cinco pregões antes), sinalizando recuperação de curto prazo. Porém, o preço continua abaixo das SMA 50 (26,72) e SMA 200 (25,94), a tendência de médio prazo segue fraca e o RSI em 47,41 é neutro. A força relativa frente ao Ibovespa é negativa em 21d (-0,0166) e 63d (-0,1061), e o volume do último pregão ficou 40,78% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-12-29",
+      "content": "Close de 25,00 está 1,19% acima da SMA 20 (24,71), mas 6,43% abaixo da SMA 50 (26,72) e 3,61% abaixo da SMA 200 (25,94): recuperação de curto prazo sem confirmação de tendência de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-12-29",
+      "content": "MACD -0,4411 abaixo da linha de sinal -0,6532, histograma 0,212 positivo e crescente frente a 0,1356 de cinco pregões atrás; sem cruzamento recente, indicando momentum melhorando a partir de patamar negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-12-29",
+      "content": "RSI(14) em 47,41, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-12-29",
+      "content": "Retorno relativo ao Ibovespa de -1,66% em 21 dias e -10,61% em 63 dias: ação underperformando o índice no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-12-29",
+      "content": "Volume de 24,8 milhões no último pregão, 40,78% abaixo da média de 20 dias (41,9 milhões); preço 20,1% abaixo da máxima de 52 semanas (31,29)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000868,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 910
+   },
+   "latency_s": 6.74
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os grupos qualidade, balanço e preço não têm pontuação e a regra de decisão não pode ser aplicada diretamente. A leitura depende de dividendos e tendência de lucro. O dividend_yield_12m de 4,07% é razoável, e o EPS de 2020 (1,93) para 2021 (2,74) mostra crescimento. Porém, o P/L sobre a média de 3 anos (0,03) é distorcido pelo EPS de 2019 (2780,0), que parece erro de unidade ou ajuste de desdobramento, por isso não o uso como sinal de barato. O balanço mais recente tem 323 dias e a Selic está no percentil 87 da sua faixa de 10 anos, o que torna o limite de P/L (9,1) mais rígido. Sem dados que sustentem compra com segurança, mantenho posição neutra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-12-30",
+      "content": "is_financial=true; todos os 8 critérios not_applicable (balanço sem ativo/passivo circulante); regra de Graham não avaliável para bancos."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-12-29",
+      "content": "Selic 0.1375, percentil 87% em 10 anos, pe_limit 9.1 e pe_times_pb_limit 18.2: juros altos tornam o limite de P/L mais estrito."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-12-29",
+      "content": "dividend_yield_12m 0.0407 (4,07%) com preço de decisão 25.0; pe_on_3y_avg_eps 0.03 não é confiável devido ao EPS de 2019 de 2780.0."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "EPS 2020 = 1.93 e 2021 = 2.74, indicando crescimento de lucro por ação no último ano publicado."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-10",
+      "content": "Demonstrações do exercício 2021 publicadas em 2022-02-10, há 323 dias da data de análise; informação defasada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001363,
+    "calls": 2,
+    "input_tokens": 7125,
+    "output_tokens": 1300
+   },
+   "latency_s": 7.95
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0, com 2 notícias relevantes, ambas neutras e de dias anteriores (net_previous 0.0). Não há notícias relevantes hoje (relevant_today 0, net_today nulo), portanto não há virada de sentimento a considerar. Não há notícia corporativa séria negativa, e as notícias disponíveis são de caráter operacional sem impacto claro no preço, o que justifica um hold com confiança baixa por pouca informação.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-12-30",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-12-29",
+      "content": "Antigo prédio-sede do Itaú, em São Cristóvão, é vendido (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-12-28",
+      "content": "Alexa ganha dicas contra golpes e fraudes do banco Itaú (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00017,
+       "calls": 1,
+       "input_tokens": 967,
+       "output_tokens": 146
+      },
+      "decision": {
+       "usd": 0.000811,
+       "calls": 2,
+       "input_tokens": 5589,
+       "output_tokens": 505
+      },
+      "total": {
+       "usd": 0.000981,
+       "calls": 3,
+       "input_tokens": 6556,
+       "output_tokens": 651
+      }
+     },
+     "news_cutoff": "2022-12-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-12-29T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Antigo prédio-sede do Itaú, em São Cristóvão, é vendido",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de imóvel antigo do Itaú é fato corporativo sem impacto relevante claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWjFCUjBQMk82WU9GeUJXVURYU3F6dmJpSWR5OVo3S2JWRW8tdEI4NldUNEhDcnY1YW90UTBZWDFFZWpOQlBGX0ZPVGctaGpxcURDWnpjbWotamtGWTQ3ZnJiclpMODlNaXlkOUFvWjhPakFMb2FHSDd3VkJlM0xIRk5pUmFUbUpkc3dJMGJzUVNHbFJJSFFCQTJBd0NmZ1BJY09fZXdRSlUwM0kzb0ItXy1jOTNvTUh1Z210bVJpVHFLSU9LUFNZOGF5VWJUNXRfTTdTU0Roc9IB5gFBVV95cUxNd0V3YWgteThsU05NbmJ0VUhNaUN2Wlh6UXQzWnVmdnlVUk5nR0llWkJDRjdVRXpqRk92MzU4dTlVQmtRMTgxbk1PX3BBWE1yZHotbWxXMFV2ajU1aTV5aGF1XzU0RFBpVTEtV1BFYUQ5N0NvS2RfbWtyX1RBMFM4RXd5NnBGM0xRNzZhZGJZX2tGTnVEQmFhZUtmdmQ3OWFCc2JSMjBWc180RllSQkdjWXBiUnNiTWxBMjJyYkhpLVljTl9EOEFxM0hVSldCRDFvUXFZdWZQa3hyYmtmQ2FJallYQTgydw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-12-28T05:00-03:00",
+       "source": "Estadão",
+       "title": "Alexa ganha dicas contra golpes e fraudes do banco Itaú",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Parceria de segurança com a Alexa é ação de relacionamento do banco, sem efeito financeiro evidente.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOa0VJazQxaWxBemxXV0d0RHBLbktTd05rZUJEMTFwZjNpWC1janpCdEVNYm1PZ0FXMHlnY01IOGZyd1lFMEdoLTdObHBkT1ZJSURWN2V2RE5tcWJvbUtDdkpVNEJVUjdfU1VWUXM2ZDFKSmtMRFNJRF9JcDREelhwMEt1TW1adEdpUGhUaDJfQWRCRG9wUmhwUUFlSHZKZndTc3hWSTRsTdIBrAFBVV95cUxOMTNiZmRnOU4xcExBSFA5YTgtY29ud0tuTW9WZnVZd3FBTjZZdWRFLVhSWmlJb1FoMGNkQVVTVUU4TFM4OXphbmp5QVRadFB3SDZQSkJ2bm13Q2xrR29sdFBxNjBGZTBPeW00ZHQwd3VBS1RrWkxZY2ktWUpoYklJTWQ5T1dfZkJTSXl1Y3J5cFhTRC1jVVlhTXJBUnpoc2dwRTlrVEpXNmN3VFNM?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-12-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000981,
+    "calls": 3,
+    "input_tokens": 6556,
+    "output_tokens": 651
+   },
+   "latency_s": 15.26
+  }
+ }
+}

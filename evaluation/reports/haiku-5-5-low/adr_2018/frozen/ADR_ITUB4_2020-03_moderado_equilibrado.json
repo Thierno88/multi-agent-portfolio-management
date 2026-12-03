@@ -1,0 +1,185 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O quadro técnico está misto: o preço (24,11) segue abaixo das médias de 20, 50 e 200 sessões (SMA20 25,54; SMA50 30,30; SMA200 34,18), o que mantém a tendência de baixa de médio prazo. Em contrapartida, o MACD teve cruzamento altista nos últimos 5 pregões com histograma voltando para território positivo (0,1712 contra -0,6254 cinco sessões atrás) e o RSI em 41,96 está fora de sobrevenda, sem sinal claro de exaustão. A volatilidade anualizada de 21 dias (96,96%) é extrema e o volume do último pregão ficou 43% abaixo da média de 20 dias, o que reduz a confiança em uma reversão sustentada. Force relativa vs. Ibovespa é levemente positiva no curto prazo (21d: 3,69%), mas negativa em 126 dias, então recomendo manter a posição até confirmação de recuperação acima da SMA20.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-03-30",
+      "content": "Fechamento de 24,11 está 5,61% abaixo da SMA20 (25,54), 20,43% abaixo da SMA50 (30,30) e 29,47% abaixo da SMA200 (34,18): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-03-30",
+      "content": "MACD -2,3006 vs. sinal -2,4718, histograma 0,1712 (era -0,6254 cinco sessões atrás) com cruzamento altista recente: sinal de melhora de momentum, ainda em terreno negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-03-30",
+      "content": "RSI(14) de 41,96: momentum enfraquecido mas fora de sobrevenda, sem sinal de reversão definitiva."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-03-30",
+      "content": "Volatilidade anualizada de 21 dias de 96,96% (63 dias: 59,76%), indicando regime de estresse extremo e alto risco de oscilação."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-03-30",
+      "content": "Volume de 30,2 milhões no pregão, 43,06% abaixo da média de 20 dias (53,1 milhões); alta de 4,96% no dia e de 17,5% em 5 dias, com preço 36,95% abaixo da máxima de 52 semanas."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000914,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 1001
+   },
+   "latency_s": 6.44
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "Perfil moderado e objetivo equilibrado. ITUB4 é banco, então o checklist de Graham fica não aplicável em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), e a decisão se apoia só em valuation por EPS, dividendos e tendência de lucro. O P/L sobre a média de 3 anos (0,03) e o EPS de 2019 (2780.0) não são confiáveis: o valor destoa de 2,45 (2017) e 2,56 (2018), indicando erro de unidade ou dado nos registros. Sem essa base, não é possível confirmar o preço justo. O dividend yield de 12 meses de 8,4% e o histórico de dividendos pagos crescentes (7.766 em 2016 para 26.142 em 2019, em R$ milhões) são pontos favoráveis. Por isso a recomendação é manter, com confiança baixa, até que o EPS de 2019 seja verificado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2020-03-31",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios marcados como not_applicable; checklist não avaliável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-10",
+      "content": "EPS de 2017 = 2,45; 2018 = 2,56; 2019 = 2780.0. O valor de 2019 é claramente inconsistente com a série, o que torna o P/L de 0,03 inválido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-03-31",
+      "content": "Dividend yield 12 meses de 0,084 (8,4%), sinal favorável para o perfil de renda."
+     },
+     {
+      "source": "get_financial_history.dividends_paid",
+      "date": "2019-12-31",
+      "content": "Dividendos pagos: 7.766 (2016), 10.727 (2017), 20.247 (2018), 26.142 (2019), em R$ milhões; trilha de crescimento consistente."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-03-31",
+      "content": "Selic em 0,0375, no mínimo de 10 anos (percentil 0,0); limite de P/L de 33,3, frouxo pelo juro baixo, mas não aplicável sem EPS confiável."
+     },
+     {
+      "source": "get_financial_history.eps_adjusted",
+      "date": "2019-12-31",
+      "content": "Lucro por ação ajustado de 2,38 (2016), 2,45 (2017), 2,56 (2018) e 2780.0 (2019); o último ponto precisa de verificação antes de qualquer decisão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001981,
+    "calls": 3,
+    "input_tokens": 12321,
+    "output_tokens": 1498
+   },
+   "latency_s": 11.79
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-03-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2020-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.31
+  }
+ }
+}

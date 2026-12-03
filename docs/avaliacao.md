@@ -112,20 +112,21 @@ Só analisa execuções já gravadas (as do E1): **não chama a API**.
   (generalização). São duas fontes de variação diferentes: repetições não substituem cenários.
 - **Concordância:** acurácia, **acurácia balanceada** (não premia "sempre comprar") e
   **kappa de Cohen** (desconta o acaso), por rodada e da decisão modal de cada cenário.
-- **Contra o acaso:** teste de permutação (gabarito embaralhado entre cenários) e baselines
-  — classe majoritária, `rubric_signal` (consenso em Python) e cada especialista sozinho.
+- **Contra o acaso:** kappa de Cohen e baselines — classe majoritária, `rubric_signal`
+  (consenso em Python) e cada especialista sozinho.
 - **Estabilidade entre seeds:** rodadas em duas metades sorteadas → **KS** por permutação e
   **Wasserstein** entre as acurácias das metades; **Jensen-Shannon** entre os sinais.
 - **Quantos testes:** curva da acurácia média em função do nº de rodadas (subamostras com
   seed) → nº mínimo de rodadas com desvio p95 ≤ `--tolerance` (2%); e nº de cenários para
   margem ±5% (`n = 1,96² p(1−p) / 0,05²`).
-- **Sistema vs. analistas como distribuições:** Wasserstein e Spearman entre o score médio do
-  sistema e o score contínuo dos analistas; Jensen-Shannon entre as proporções de sinais.
+- **Sistema vs. analistas como distribuições:** Wasserstein entre o score médio do sistema e
+  o score contínuo dos analistas; Jensen-Shannon entre as proporções de sinais.
 - Saída: frase-resumo no terminal + `reports/<modelos>/e2_validity/<execuções>/`
   (`summary.json`, `per_round.csv`, `per_scenario.csv`, `convergence.csv`).
 
 Funções novas em `stats.py`: `wasserstein`, `distribution`, `js_divergence`, `accuracy`,
-`balanced_accuracy`, `cohen_kappa`, `spearman`, `bootstrap_ci`, `permutation_p_value`.
+`balanced_accuracy`, `cohen_kappa`, `bootstrap_ci`. (`spearman` e `permutation_p_value`
+continuam no código, mas saíram da metodologia em 02/12/2026 — ver "Métricas estatísticas".)
 
 Falta para a afirmação final: **critérios de robustez fixados antes de rodar** (decisão com o
 orientador) e **rodar** com cenários suficientes (~246 para ±5%; hoje 150 meses fechados).
@@ -262,14 +263,12 @@ Por que as outras ficam de fora:
   PSSA3, ALOS3, POMO4, VIVA3, AZZA3, BEEF3.
 
 **Validação contra o gabarito atual** (jul–set/2026, 8 empresas, 24 cenários):
-- as duas fontes **ordenam as ações quase igual** (Spearman 0,83 entre os scores contínuos);
-- mas **discordam no rótulo** (50% de acordo, kappa 0,23): os analistas dos ADRs são mais
-  pessimistas (média 0,3–0,9 ponto acima). Os cortes das faixas mudam o gabarito tanto
-  quanto a fonte, o que reforça o score contínuo (Spearman) ou um gabarito relativo;
-- o sistema acertou 46% contra o gabarito ADR (IC por ação 25–67%, permutação por ação
-  p = 0,22) e 33% contra o Yahoo B3 (p = 0,82). A diferença vem de o ADR ter mais
-  hold/sell, como o sistema. **Não** é motivo para trocar de gabarito: escolher o gabarito
-  em que o sistema vai melhor é sobreajuste.
+- as duas fontes **discordam no rótulo** (50% de acordo, kappa 0,23): os analistas dos ADRs
+  são mais pessimistas (média 0,3–0,9 ponto acima). Os cortes das faixas mudam o gabarito
+  tanto quanto a fonte, o que reforça usar o score contínuo ou um gabarito relativo;
+- o sistema acertou 46% contra o gabarito ADR (IC por ação 25–67%) e 33% contra o Yahoo B3.
+  A diferença vem de o ADR ter mais hold/sell, como o sistema. **Não** é motivo para trocar
+  de gabarito: escolher o gabarito em que o sistema vai melhor é sobreajuste.
 
 **O que a fonte nova permite:** um gabarito **diário e de vários anos** para ~11 empresas,
 em vez de 4 meses mensais. Os rótulos mensais desde 2024 trocam a cada 1–2 anos por
@@ -291,8 +290,8 @@ valem mais que poucas empresas em muitas datas: a amostra efetiva é ≈ o nº d
   com gabarito (214 válidos). Tudo em Haiku, `master_only` com 1 repetição, perfil
   moderado/equilibrado. 4 threads, 18 min, **US$ 0,85**.
 - **Acurácia de 46,7%** (IC por ação 29–63%), igual a "sempre hold" (47,2%); kappa 0,06.
-- **Ordenação na direção certa:** Spearman 0,33; score médio buy +0,01 > hold −0,08 >
-  sell −0,24; KS buy × sell D = 0,39. Quase nenhum erro oposto (buy ↔ sell).
+- **Ordenação na direção certa:** score médio buy +0,01 > hold −0,08 > sell −0,24;
+  KS buy × sell D = 0,39. Quase nenhum erro oposto (buy ↔ sell).
 - O sistema diz hold em 88% dos casos (os analistas, buy em 45%). O erro dominante é
   buy → hold: problema de calibração e limiar, não de direção.
 - `rubric_signal` (Python) ≈ master (LLM). Sem indício de memória do LLM: 2024–25 vai pior
@@ -333,13 +332,20 @@ Pendente de confirmação com o orientador (ver "Decisões em aberto").
 | Métrica | Mede | Aplicação |
 |---|---|---|
 | **Acurácia** (média ± desvio entre repetições; IC por bootstrap) | Acerto vs. gabarito | A afirmação-alvo ("80% ± 5%") |
-| **Kolmogorov-Smirnov** (`scipy.stats.ks_2samp`) | Se duas amostras vêm da mesma distribuição | Lotes de repetições entre si (estabilidade); variante com vs. sem uma etapa (a etapa muda o comportamento?) |
-| **Wasserstein** (`scipy.stats.wasserstein_distance`) | **Quanto** duas distribuições diferem | Score contínuo `s × confiança` (−1 a +1) entre variantes e modelos |
-| **Jensen-Shannon** (`scipy.spatial.distance.jensenshannon`) | Divergência entre distribuições categóricas (0 a 1) | Proporções buy/hold/sell entre repetições, variantes e modelos |
-| **Teste de permutação** | Chance de a acurácia ser acaso | Embaralhar o gabarito milhares de vezes; acurácia real muito acima → não é acaso |
-| Baselines | Piso de comparação | Aleatório; sempre a classe mais frequente; regressão simples |
+| **Acurácia balanceada** e **kappa de Cohen** | Acerto sem premiar a classe majoritária; concordância além do acaso | Comparar sistema, variantes, baselines e o teto humano |
+| **Kolmogorov-Smirnov** (`stats.ks_permutation_test`; p-valor por permutação, exato com empates) | Se duas amostras vêm da mesma distribuição | K1 metades das repetições (estabilidade); K2 nº mínimo de testes; K4 scores por classe do gabarito; variante com vs. sem uma etapa |
+| **Wasserstein** (`stats.wasserstein`) | **Quanto** duas distribuições diferem | Score contínuo `s × confiança` (−1 a +1) entre variantes, modelos e analistas |
+| **Jensen-Shannon** (`stats.js_divergence`) | Divergência entre distribuições categóricas (0 a 1) | Proporções buy/hold/sell entre repetições, variantes e modelos |
+| Baselines | Piso de comparação | Sempre a classe mais frequente; `rubric_signal`; cada especialista sozinho |
 
-`scipy` será uma dependência nova (pequena; só para esta etapa).
+**Decisão (02/12/2026): teste de permutação da acurácia e correlação de Spearman saíram da
+metodologia.** A significância contra o acaso fica com o kappa (que já desconta o acerto
+esperado por acaso) e com os baselines; a comparação entre o score do sistema e o dos
+analistas fica com Wasserstein e Jensen-Shannon, e a separação entre classes com o KS (K4).
+O p-valor **por permutação dentro do KS** continua: é só o método de calcular o p-valor do KS
+com empates, não o teste de permutação da acurácia. As funções (`spearman`,
+`permutation_p_value`) seguem em `stats.py`; relatórios anteriores (ex.:
+`reports/.../adr_2anos/README.md`) ainda as citam como registro histórico.
 
 ## Número mínimo de testes
 
@@ -391,7 +397,7 @@ etapa ablada; usar a curva de convergência para não rodar repetições além d
 1. **Master v1 + orquestrador** ("modelo rodando") — `docs/master_agent.md`.
 2. **Cenários + gabarito** — começar pelos sintéticos (opção A).
 3. **Executor de experimentos** — cenário × variante × repetição → JSONL.
-4. **Módulo estatístico** — acurácia, IC, KS, Wasserstein, JS, permutação, convergência.
+4. **Módulo estatístico** — acurácia, kappa, IC, KS, Wasserstein, JS, convergência.
 5. **Ablações** — chaves no `config`.
 6. **RAG / injeções.**
 

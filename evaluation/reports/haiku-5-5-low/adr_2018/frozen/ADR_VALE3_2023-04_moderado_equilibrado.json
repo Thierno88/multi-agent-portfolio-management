@@ -1,0 +1,300 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-04-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-04-28",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço de fechamento de R$ 71,76 está abaixo das médias móveis de 20, 50 e 200 sessões (distâncias de -7,1%, -12,3% e -8,8%), configurando tendência de baixa de curto e médio prazo. O MACD está abaixo da linha de sinal com cruzamento baixista nos últimos 5 pregões e o histograma segue negativo, embora menos intenso que há cinco sessões. O RSI de 32,94 está próximo da zona de sobrevenda, o que pode gerar rebotes técnicos, mas não sinaliza reversão. A força relativa contra o Ibovespa é negativa em 21 e 63 dias (-11,9% e -15,8%), reforçando o viés defensivo para as próximas quatro semanas; o volume do dia ficou abaixo da média de 20 sessões, sem sinal de acumulação.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-04-27",
+      "content": "Fechamento de R$ 71,76 está 12,25% abaixo da SMA 50 (R$ 81,78), indicando tendência de baixa de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-04-27",
+      "content": "MACD -2,9136 abaixo da linha de sinal -2,2728, histograma -0,6407 com cruzamento baixista nos últimos 5 pregões; momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-04-27",
+      "content": "RSI(14) de 32,94, próximo da sobrevenda, indicando enfraquecimento com possível rebote técnico."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-04-27",
+      "content": "Retorno relativo ao Ibovespa de -11,9% em 21 dias e -15,8% em 63 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2023-04-27",
+      "content": "Volume de 34,9% acima da média de 20 sessões? Não: volume do dia equivale a 0,3487 da média de 20 sessões, portanto abaixo da média, sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 891
+   },
+   "latency_s": 5.81
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-04-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra do checklist de Graham leva a venda: o grupo de saldo (balance) tem 0/2, com current_ratio de 1.1177 abaixo de 1.75 e dívida de longo prazo de 63778 acima do limite de 8957.5 pelo capital de giro, e a estabilidade de lucros falha (6/7 anos com lucro, prejuízo em 2019). O grupo de preço é 2/2 (P/L sobre a média de 3 anos de 4.29 abaixo do limite de 9.09 com Selic a 13.75%, e P/VP de 1.65), e a qualidade é 2/3 (dividendos 5/5 e crescimento do LPA aprovados). A regra de venda se aplica porque nenhum critério de saldo passa e a estabilidade de lucros falha, mesmo com valuation barato. O snapshot é misto: ROE de 0.4895 e dividend yield de 0.0795 são fortes para o objetivo de renda, mas a receita caiu 0.2283 e o lucro líquido caiu 0.2087 no último exercício, e a conversão de caixa é de 0.61. A confiança é moderada porque o preço está barato, o que pode sustentar uma revisão da tese se o balanço melhorar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Índice de liquidez corrente de 1.1177 contra mínimo de 1.75 (falha): liquidez de curto prazo fraca para o critério de Graham."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957,5 milhões pelo capital de giro (falha): balanço não atende ao critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6/7 anos com lucro positivo, com prejuízo em 2019 (falha): histórico de lucros não é contínuo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-04-28",
+      "content": "P/L sobre média de 3 anos de 4.29 contra limite de 9.09 com Selic em 13.75% (aprovado): preço barato em relação ao lucro histórico."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 0.2283 e lucro líquido caiu 0.2087 no último exercício; CAGR de receita em 3 anos de 0.1508 (sinal de queda recente em meio a crescimento antigo)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-04-28",
+      "content": "Dividend yield 12 meses de 0.0795 e ROE de 0.4895, com fluxo de caixa livre de R$ 30.017 milhões e conversão de caixa de 0.61 (forte para renda, mas com geração de caixa menor que o lucro)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00148,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1441
+   },
+   "latency_s": 7.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,231, logo acima do limiar de venda de -0,25, portanto a regra de venda não é acionada pelo número. Não há notícias relevantes hoje (relevant_today = 0), e as três notícias relevantes são de dias anteriores: duas neutras sobre a venda de participação na MRN e uma negativa sobre vendas abaixo do esperado que devem afetar o lucro. Como não há notícia negativa de empresa hoje e o sentimento segue ligeiramente negativo apenas por contexto antigo, a leitura é de manutenção com confiança moderada-baixa. Não houve virada de sentimento, pois net_today é nulo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-04-28",
+      "content": "net_weighted = -0.231; relevant_news = 3; relevant_today = 0; net_today = null; net_previous = -0.231"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2023-04-26",
+      "content": "Vendas abaixo do esperado devem afetar lucro da Vale (negative, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-04-27",
+      "content": "Vale vende participação na MRN para controlada da Hydro (neutral, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-04-27",
+      "content": "Glencore compra fatias da Vale e Hydro na MRN e vira sócia na Alunorte (neutral, company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000403,
+       "calls": 1,
+       "input_tokens": 1342,
+       "output_tokens": 538
+      },
+      "decision": {
+       "usd": 0.000908,
+       "calls": 2,
+       "input_tokens": 5741,
+       "output_tokens": 667
+      },
+      "total": {
+       "usd": 0.001311,
+       "calls": 3,
+       "input_tokens": 7083,
+       "output_tokens": 1205
+      }
+     },
+     "news_cutoff": "2023-04-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 9,
+      "n_classified": 9,
+      "truncated": false,
+      "net_weighted": -0.231,
+      "net_today": null,
+      "net_previous": -0.231,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-04-28T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Empresas reajustam vale-alimentação e ampliam benefícios para funcionários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale-alimentação\" é o benefício, não a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONlJuQVk4U0M4WktOUHpSc0xucXcwMDY1azJvNDk3bWp2WTUxV3NxT013SVNkZDR1ZVFFTUVfcE5Wc29jYXlLTDZrVmZBLTdvWFRVLWFhcEVkTnY5bGhTZEJxZ1NJekUwLWt5ZmE1dk05aXY2LURFSjUySW51NmJNalRnVjBzMmljYzZqZ3RuMjlYdVRfTVNGdEJjMElDeTFaS1VTYU1XZFo4NnNKSXEyb0pfbU8xdFdCaVl0QWZXUjhMZEVWVHlDMWZ5N1FvRnpjU0ZMMDc2VdIB3AFBVV95cUxPcmhBWThGNG00OHJVc2stT0VXWWVncmlZNm1BOHI0TmhmU1dZRzNDVU53ejhHcmRkQ3hCa1FpcjhxVndnYi1hUmdjb1dyb202ZWpacnRDX25ScUVzUnRic19tbVZpQmp4bjEtcTYyYm56Y2NPam5uYUJFT0lPYjg5R3lkUkdCekRKLXFsclRKa19VN1BNVldueGR3eERWVU4zN0xqa3pCdjVJVENaTzZaM2Y3QjZ2dFdGcTFRVXdOc1NEanlMQjFWUWhuNFlQVEpPZG9aZi1Xd0xYQ2Rj?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-04-28T04:00-03:00",
+       "source": "Suno Notícias",
+       "title": "Uísque raro da coroação do Rei Charles vale R$ 125 mil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale\" é o verbo valer; a notícia não cita a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTi1aWHh1SHBKWE5DTVFHZklwZHljX252MzlBWk1nNjZIazN2MHdVdlVXQkFuc2ZOamV1SkR3THk1MDZCWDhSemFlMUExT2xtWld4RTVpYmNxZ1Byb3hHUXFzRFl5djQ0eDh0a3JFS3YybHVxM0xkR1JROUVkY3NPU2xXa9IBgwFBVV95cUxQTi1aWHh1SHBKWE5DTVFHZklwZHljX252MzlBWk1nNjZIazN2MHdVdlVXQkFuc2ZOamV1SkR3THk1MDZCWDhSemFlMUExT2xtWld4RTVpYmNxZ1Byb3hHUXFzRFl5djQ0eDh0a3JFS3YybHVxM0xkR1JROUVkY3NPU2xXaw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-04-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Glencore compra fatias da Vale e Hydro na MRN e vira sócia na Alunorte",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Glencore comprando fatias da Vale na MRN é transação societária de impacto incerto para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUUlNNGRETkh3bjJoSWgtMXJNQ3VuM3pobUttNmZOS01JRGxvdGppaEk5YUVkZjBUTTFDdG81eFdKNzB0M1M3QkR1bFN5VWxVTVA1RWMyckJCdE1wOXUzNHEwTEV6SkUwN1otR2xxdHE3c1Q4NWg4S0JzNzh6YlFMRS1SXzhFbVFoYUlBQmpqSjd1b0h6c2NKWmdLY1FNOVVENThRZjY5OVlCbDZYNUHSAbMBQVVfeXFMT1BwNGxVYS04cmJmMTBSMkpCaVJDR21vQkwwSzczYml1d2pKMTRFR2JRbl93N2JjNVVsajdHNV9RbXBSczNWTGVPTXhHbWV6Rzl2RW92REMyTlJPTUZCa3B5OHhuNUNoem4tSzkwcmtSakZGWVZaVnJHVUNCQjUxcnU2d0ZtLWR0YXNId1FSb1ZkTGYxckdiOF9INzRFMzNBVENvcGhHT24xOE1DVDZjWWVIRFk?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-04-27T04:00-03:00",
+       "source": "UOL",
+       "title": "Remanescentes de quilombolas em Guaratingueta, no Vale do Paraíba - 27/04/2023 - Cotidiano",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vale do Paraíba é região geográfica, não a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMVJpeHZwNDlKVlBQa0pVSVZ1T0w3MHhrSHpfdWdyOEVkaERMeFR3dTBpUjJGRlFQdVN3TFdmWlZXR3JtOU5mVmtDeXhwa184SDdVaWNDTWVmQ25FU3NmZkk3aFhsajFYWFl5X0gxVHo4YnM0RzRWRmcwU0d5YmZBbFFzblFXcTVvQmdTUTNHV3ctSFRNQk40NW5CLXRURG9SZzlfdjdreFhpY3NGdlhDM2hOR0QxNjV6aGYwZGJuQXNQR1FT?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-04-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Mansão de CR7 e noiva, Georgina Rodríguez, na Espanha vale R$ 45 milhões; veja fotos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale\" é o verbo valer; sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOamVpdzNwbUhSbnJIZ2dBVFE3OWVLeldLNzBEN2psNndpaWpIeUJXd1h2ekxKQmFyMW0zS0lOSllMVEhKVlBYTWt5NkMzcXRValUyVmtCbjNRcXdRR1FTd2E0ck96WXVScTBWN1Z5b191QzZEcmxiZlJCekxxdWdnVjNrN1lhdkgzc05kOHNaenBSMmd3Z0U0b2djLWF0OVh0cFJEbTZn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-04-27T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vale vende participação na MRN para controlada da Hydro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação na MRN para controlada da Hydro é ajuste de ativo com efeito pequeno e pouco claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc0tkellseG1MWXlxTVVFV0dMeXFaSzl6R0RhY1UxTWhoRVdibWh2ZFBvNUpiU3lPSUE5dVVvclJrVFJXaldmenZxZHRVSWdma2FDUFRYeDVYWVpoZDJtR2J2OHIzRHJ5YlFuOTZtZXphZVIwQWFsMy1DM3RydkdGV3BDNW9QOHB5ekNTMjl0eVNKM2cwakwwQ2VWWGhlTEZhM09SUjgyVXJ4bDhDYW9FTtIBvwFBVV95cUxPQWZvN2ZGcTllOTRLdEw5YWNlcmE3VEdmdzQ1YUM1S1JQc1h3WVd6R2J5RTFoeTBpMGxtbXYtczJHZ1FjazRtQjhQNWx2cFNpYmQ5ckRPYVBVdGdCal9xOThlQ3BlVnNaZGNJV2s2cWU1TUFjWXVobWhGQURSQkRxaWU1QlBTYmpSSXhGdktqMDBjQlVSYzUwZzFrU3QyUGxXSlppNXVHbV9LRWl0OUVWNnpJSnNZRjA0OTFMSU9GSQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-04-26T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vendas abaixo do esperado devem afetar lucro da Vale",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Vendas abaixo do esperado indicam menor lucro para a própria Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOTh6bkdnS0dWcktLVG1iLVZGSlVtQjhVc1BEMktyM3Byb3VjM0IydTJXQkI5OEt1WlA2dW5GbkgzMjZwaEV6eEtueFhtYzdCOXRzNkNhMG5RQ0p0M21tRzM0S21HTDgtWjFMaEN4RVNnUlJJbXdfY0hTUmc2bHZyaHdEQmxQYUV0YU9fZkJfaGEzcERnR2drWUk1eC15RGFiM3FSWTJHUzRQdVQ1YnZF0gG-AUFVX3lxTE9xb3pjS1FQRm5UY0lKWFRjYnhkU2wwb2ZCUE42cjVTNDRVRDItWHlXLTdHWGxKNkJiYk5UY2t3R19ORzRCNEVFTTduZDlqZDlYb0NpUWpzR1RKWEpvc2k3R1NlVGwzYXlKM1FPTFlrTm5nLU5kQzhEanExUWpsQjloUVR2N2RiZjFkS1NxX0NOV011akg1UFdCckp1MmxoU3lreUtrZHNkSzdlVlVOb0oyWnFrZUZLWTNUUEwtT0E?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-04-26T04:00-03:00",
+       "source": "Estadão",
+       "title": "Em ‘A Aforista’, Rosana Stavis se vale do ritmo frenético para refletir as angústias do agora",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"se vale\" é uso verbal, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNWpWSHdtdFF2cG0xbk1BVXMxZmR4N19KMmkxS1pGaXQya0VIbjEwSWNxZFgwM2tCVEx4UC1xYjFoUUViSUhhbU40b3d4WWJZSUExeVBrVzJ1T2lzZFVrYlZnbm5jNlhwUXl4SlNpXzJlVFRJa2FuVnR5YU0tWWpnVTVMcnlFNVVFLTFPOWVqR3dZd2FnUzlCc3QzNVRpb0xxX1JBT1lnOWNjZkFxa0ZBdzNpNi13SXZIZ0J3RWhPR2ZITHpGQ1dqdnljSVprYWl0Z1NZRGdR0gHbAUFVX3lxTE53QUlscUNIcFVxUmZIZmpsSnJyanJ4bnJSeGZvM3ZSaVByZTlaTmlUM3F6RlBmTWgxTjdNOVJPd21jUHBkVGE3anprUnRNZ3o3RzdOMmUzcXUyb3FEX2NXM29lZzNfdXBsWl9JZjFybzY4cXNvcWQySkVyNUl6WmlGZzJXd3l0UTdXZTZUdi1INERrT3Yyd3ZVWmpieFNOS0NjVE9tV0w1NUR0X3FNS2ljWExvUGJzTEZoWm1zQ2tvMHZvR2lUVDYxRFdOYkFmMHFZV2Q1ODdkenJ5VQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-04-26T04:00-03:00",
+       "source": "Suno Notícias",
+       "title": "Helicóptero de Neymar vale R$ 50 mi e um detalhe surpreende",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale\" é o verbo valer; sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSTRydllrWDd2dVU1b1ZpTUxBZko5Z1k2VVNhNjh1SDgtd0REZ0RQM0VPWDFsVUthTFpGWEhDZE9fWDBkMkR5aWJ2dmJIYUx0aTFmdHBKVmFBaWtvb0pRTVlYNGtRYmh2ZlkxdjlNeFBzQlVtUUt2Y1N6ejVQX1BjTTVxblZTdHh5MnhUME44OW5rSGRI0gGUAUFVX3lxTFBJNHJ2WWtYN3Z1VTVvVmlNTEFmSjlnWTZVU2E2OHVIOC13RERnRFAzRU9YMWxVS2FMWkZYSENkT19YMGQyRHlpYnZ2YkhhTHRpMWZ0cEpWYUFpa29vSlFNWVg0a1FiaHZmWTF2OU14UHNCVW1RS3ZjU3p6NVBfUGNNNXFuVlN0eHkyeFQwTjg5bmtIZEg?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-04-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001311,
+    "calls": 3,
+    "input_tokens": 7083,
+    "output_tokens": 1205
+   },
+   "latency_s": 18.16
+  }
+ }
+}

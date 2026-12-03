@@ -1,0 +1,233 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento (R$ 50,01) está abaixo das médias móveis de 20, 50 e 200 dias, o que indica enfraquecimento de tendência de curto prazo, e o RSI de 40,17 está em zona neutra-fraca, sem sinal de sobrevenda. O MACD permanece abaixo da linha de sinal, com histograma negativo e ampliando a queda em relação a 5 pregões atrás, sinalizando momentum baixista. Por outro lado, o preço está 23,45% acima da mínima de 52 semanas e as médias de 50 e 200 dias estão próximas do preço, o que sugere suporte em torno de R$ 50-51. A força relativa frente ao Ibovespa é negativa em todos os horizontes (21d, 63d e 126d), e o volume recente está 43,57% abaixo da média de 20 dias, sem confirmação de compra. Sinais conflitantes levam a recomendação de manutenção com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2019-07-30",
+      "content": "Fechamento de R$ 50,01 está 3,01% abaixo da SMA 20 (R$ 51,56), indicando fraqueza de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-07-30",
+      "content": "Preço 2,19% abaixo da SMA 200 (R$ 51,13), tendência de longo prazo ainda sem confirmação de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-07-30",
+      "content": "RSI de 40,17 em zona neutra-fraca, sem sobrevenda que sugira reversão imediata."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-07-30",
+      "content": "MACD -0,1728 abaixo da linha de sinal 0,1671; histograma -0,3399 contra -0,0627 cinco pregões atrás, momentum baixista se intensificando."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-07-30",
+      "content": "Retorno relativo ao Ibovespa de -5,44% em 21 dias, -7,49% em 63 dias e -16,32% em 126 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-07-30",
+      "content": "Volume de 10,18 milhões, 43,57% abaixo da média de 20 dias, sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00091,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 995
+   },
+   "latency_s": 7.11
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-07-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: o grupo de balanço tem 0/2 (capital de giro 1,67 abaixo de 1,75 e dívida de longo prazo de R$ 56.039 mi acima do limite de R$ 24.926 mi), e a estabilidade de lucros falhou (6/7 anos com lucro, prejuízo em 2015). Pelo grupo de preço (2/2, P/L de 13,84 abaixo do limite de 19,23 com Selic em 6,5%, e P/VP de 1,50) a ação parece barata, e a qualidade está em 2/3 (dividendos 5/5 e crescimento do LPA de 3,32 aprovados). Os dados mais recentes são fortes (lucro líquido +45,6%, FCF de R$ 33.952 mi, dívida líquida/EBITDA de 0,68), mas não há colapso de resultados que justifique desviar da regra. O balanço fraco e o histórico com prejuízo pesam mais do que o preço baixo; a demonstração é de 2018, publicada há 126 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de R$ 56.039 mi contra limite de R$ 24.926 mi pelo capital de giro: falha, balanço não atende ao critério defensivo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-12-31",
+      "content": "Liquidez corrente de 1,6684 contra mínimo de 1,75: falha por margem pequena."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-12-31",
+      "content": "6/7 anos com lucro positivo (prejuízo em 2015): falha no critério de estabilidade."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-07-31",
+      "content": "P/L sobre média de 3 anos de 13,84 contra limite de 19,23 (Selic 6,5%, no mínimo da década): passa com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2018-12-31",
+      "content": "Dívida líquida/EBITDA de 0,68 e dívida líquida/patrimônio de 0,22: alavancagem líquida moderada, o que atenua a falha de dívida de longo prazo."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-12-31",
+      "content": "Fluxo de caixa livre de R$ 33.952 mi e geração de caixa operacional de 1,87 vezes o lucro: forte capacidade de pagar dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001424,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1330
+   },
+   "latency_s": 7.78
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-07-31",
+    "signal": "sell",
+    "confidence": 0.45,
+    "rationale": "O net_weighted está em -1.0, abaixo do limiar de -0.25 da regra de venda, mas ele vem de uma única notícia relevante de 2 dias atrás (29/07), sobre a paralisação de obras em Itabira após o rompimento de barragem, com custos e risco operacional. Não há notícias de hoje (net_today nulo, relevant_today = 0), então a leitura se apoia só no contexto anterior e não há virada de direção no dia. Como há apenas 1 notícia relevante e ela já tem 2 dias, a convicção foi limitada a 0.45 e o sinal é de baixa fraca, que o gestor deve cruzar com a análise técnica e fundamentalista.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-07-29",
+      "content": "Vale paralisa obras em Itabira e Itaú divulga balanço — label: negative, relevance: company, n_sources: 1, weight 0.3, days_ago 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_weighted",
+      "date": "2019-07-31",
+      "content": "-1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_news",
+      "date": "2019-07-31",
+      "content": "1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_today",
+      "date": "2019-07-31",
+      "content": "0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.company_negative_today",
+      "date": "2019-07-31",
+      "content": "0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000182,
+       "calls": 1,
+       "input_tokens": 972,
+       "output_tokens": 169
+      },
+      "decision": {
+       "usd": 0.001066,
+       "calls": 2,
+       "input_tokens": 5416,
+       "output_tokens": 1048
+      },
+      "total": {
+       "usd": 0.001247,
+       "calls": 3,
+       "input_tokens": 6388,
+       "output_tokens": 1217
+      }
+     },
+     "news_cutoff": "2019-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "BB aprova plano de reorganização; lucro da Hypera sobe 21%, Vale suspende obras de barragem e mais notícias",
+       "sentiment": "negative",
+       "relevance": "irrelevant",
+       "note": "Manchete de resumo com vários assuntos; a Vale aparece só como um item, e a suspensão de obras de barragem é negativa, mas a menção é secundária.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOOUJTNll0Q0lrU2RIaW56UHhEUnlBU0loenRfNkk5LWhiSTQ4N0tPb213djM3RmxHQnV1aC1sNjgzd1VvZ0ZiME5IRTMzVzBVM3ZrU1NXLUZ6SE53S1Nya0JtOWJpbnUwcmI2WDJ0Q0syMk5HMFpCSm5odzJPX185c1ZVR2diaU42TG1qNERCNEh3SmhMT2FYVG55cm5tejBNQnJ0OTMybGlpb0J1X2ZVeEpxREVwa1hyZ2dyblhoYzkwVk9QdTQwWk84UGFSNUxoVFU2SFE4dDlZNkXSAeABQVVfeXFMTmdZdE5OM2lJS1JPMVVjTWtjMkVjdkV0ekk4R1oxYzJUcWVYQzRCT0RVdHZQOWdoZ2FCcGlrVzBtemhjbDA2Q05rWkxla19OUGY5OUZSVlM0NnBsQ1NiRXUtYVhuWERhc2NRaTB4WnJCMDJiVWx2V1hkLXNZTGNwbXZRN1pxTXBhZGMwdGFONTBwRWMwRVNPUjVJUW9yeHZsWlRTbGR2ZFc5RVM2dzB1bkI3eG9uSjFXQWVLVUEyeFVxWmRrVFJtamtUUlJsQW9KNlN1M0RFWVlDQXF0YkxVdnc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Vale paralisa obras em Itabira e Itaú divulga balanço",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Paralisação de obras da Vale em Itabira, após o rompimento de barragem, traz custos e risco operacional para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYi1KNFRTT3NJQ2xkRVE4NUU0Z1Zhb3FiejcyQXNmOHdXa2RYZ3QwM0gzSGlpdXVJS25IN1ZKLXhSamtFQ1pJRHFSbnpqZ1V2OVViclhVdUxkUVJuaXpOa3VlSnFJYWdaMUM5SG96cXpIejNCbElBazBJMjdaMzB3YXBBVDdoZF9DWHNCT3NFblo2VnlhSkRabDIwcVhrNUFmeXVWTGRCUHZ2aV9qTDkwZVpYR0VLR0FiYmJkLXU2WnVHSFpHdHNFWUVtdDdtYmx2NVBadE04dW1lQdIB6AFBVV95cUxNQ0RBbVhsSGlTRTBySlFXTnE3Ym1pRVk5MkZTbEtfNUFxbUM5MEk5VzFTNm1rS0c1NnFua0RWZkxPbkdJdFZrYVFvQW1WaFYzOGpxT09KcldFT3hNbnl0WHczQ3lFWXNNWlFMSlMwWjdGdm4zOWZZSE9wR2taT1RXMWNQalNYQUhuUWhCUmYtanFndW1ESUdjT2IzVl9rVGREaTdudDV6UjNXQm5veGY2blNzM1p0RFhIVlZEUEk2S1Z2OGlmcTl2Wkg1c3M5YV9oQjZadDV0Wk95a1VUUUFBbWRiRmVxcW8z?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001247,
+    "calls": 3,
+    "input_tokens": 6388,
+    "output_tokens": 1217
+   },
+   "latency_s": 17.61
+  }
+ }
+}

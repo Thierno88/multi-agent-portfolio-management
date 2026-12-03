@@ -1,0 +1,202 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-04-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 25,79) está acima das médias móveis de 20 e 50 dias (SMA20 R$ 25,17; SMA50 R$ 24,93), o que sustenta um viés de alta de curto prazo, e o RSI de 59,27 está em zona positiva sem sobrecompra. Porém, o preço ainda está levemente abaixo da SMA de 200 dias (R$ 25,93), o MACD está acima da linha de sinal mas o histograma caiu de 0,1852 para 0,0362 em 5 pregões, indicando perda de força, e o volume do último pregão ficou 28,6% abaixo da média de 20 dias. A força relativa vs. Ibovespa é positiva no curto prazo (21d: 5,92%) mas negativa em 126 dias (-1,74%). Sinais mistos, com leve viés positivo, justificam manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-04-27",
+      "content": "Preço de R$ 25,79 está 0,55% abaixo da SMA de 200 dias (R$ 25,93): resistência de longo prazo ainda não superada."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20 / sma_50",
+      "date": "2023-04-27",
+      "content": "Preço 2,48% acima da SMA20 (R$ 25,17) e 3,46% acima da SMA50 (R$ 24,93): tendência de curto e médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-04-27",
+      "content": "RSI de 59,27: momentum positivo, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-04-27",
+      "content": "MACD 0,3168 acima da linha de sinal 0,2805, mas histograma caiu de 0,1852 (5 pregões atrás) para 0,0362: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-04-27",
+      "content": "Volume de 20,88 mi está 28,57% abaixo da média de 20 dias (29,24 mi): participação fraca no último pregão de alta de 1,78%."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-04-27",
+      "content": "Retorno 21d de 9,19% vs. Ibovespa com força relativa de 5,92%; em 126d a força relativa é -1,74%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000907,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 986
+   },
+   "latency_s": 5.66
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os critérios estão como não aplicáveis, então os grupos qualidade, balanço e preço ficam sem pontuação (0 de 3, 0 de 2 e 0 de 2 avaliáveis). A decisão se apoia apenas em lucro por ação, dividendos e valuation. O lucro por ação cresceu de 1,93 (2020) para 2,74 (2021) e 3,03 (2022), e o P/L sobre a média de 3 anos é 10,1, com dividend yield de 4,88%. Porém, com a Selic em 13,75% (percentil 87 da década), o limite de P/L implícito é 9,1, e o P/L de 10,1 fica acima dele, o que reduz a atratividade de preço. Pelo equilíbrio entre crescimento de lucro e dividendos, mas com preço ainda não claramente barato frente à Selic, a recomendação é manter, com confiança baixa por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-04-28",
+      "content": "Empresa financeira (setor Bancos): todos os 8 critérios de Graham estão como não aplicáveis; a decisão não pode ser derivada da regra formal e a confiança é limitada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-04-28",
+      "content": "Selic em 0,1375 com percentil 87 na década e limite de P/L de 9,1 (P/L x P/VP de 18,2): juros altos tornam o critério de preço mais rígido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-07",
+      "content": "P/L sobre lucro médio de 3 anos de 10,1, lucro por ação de 3-anos de 1,93 (2020), 2,74 (2021) e 3,03 (2022); earnings yield de 0,099, abaixo da Selic de 13,75%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-04-28",
+      "content": "Dividend yield de 12 meses de 0,0488 (4,88%), com dividendos como sustentação de renda."
+     },
+     {
+      "source": "get_graham_checklist.decision_price",
+      "date": "2023-04-28",
+      "content": "Preço de decisão de 25,93 (abertura de 28/04/2023)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001361,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1298
+   },
+   "latency_s": 9.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante no período, abaixo do mínimo de 2 para leitura de sentimento, então a regra leva a manter. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e a única notícia é de 25/04, positiva e com peso 0.2: o Itaú apresentou um pool de liquidez cripto no Lift. Não há notícia corporativa negativa grave hoje. A confiança é baixa porque o volume de notícias é insuficiente.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-04-28",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-04-25",
+      "content": "Itaú apresenta ‘pool de liquidez’ cripto e mais empresas mostram soluções com tokenização no Lift (positive, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000182,
+       "calls": 1,
+       "input_tokens": 938,
+       "output_tokens": 177
+      },
+      "decision": {
+       "usd": 0.000829,
+       "calls": 2,
+       "input_tokens": 5443,
+       "output_tokens": 570
+      },
+      "total": {
+       "usd": 0.001012,
+       "calls": 3,
+       "input_tokens": 6381,
+       "output_tokens": 747
+      }
+     },
+     "news_cutoff": "2023-04-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-04-25T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú apresenta ‘pool de liquidez’ cripto e mais empresas mostram soluções com tokenização no Lift",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Itaú apresenta uma iniciativa própria de pool de liquidez cripto, sinal de inovação e expansão de produtos do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbmQtNjVjeTBFbXNsRzd4MjlKbWRRV09sc3U2S3VYZGU2c0dBcVB6LXZkNzF3NjExVFZ3VG5OZXFoa0YwcENzOFNhSF9fQXZSYVI2YjEzZHhJNnNUd3hFLVJUdHExeTgyUWZkczM1UWpNcDNDNmYyaWxBNlpDSzg4Q1NGWktKellpVWhacXRhQk1CelN1T2hDX3NxaXpDTlFjRXBHNllpOEJIWXhvNTBGSWgzbGxjMzVET0JvMjMxMWtmZ21rTXduSVZrV1dseGg2azM2NEUyazlSWnNOVlp4cVdxRlUwdnNTdmZFMU83WGEyRGvSAYICQVVfeXFMT3RONmdrbDZGLXVmejRGT2ZTX2pCVXVNNzcwM20xMEFQZk92TzNHSExBOGJLREsxWmlEMjIwZzl5MVhHbi1rOFR6RFFfdW1ERkhaRm9JTHpSdjA3SmtPX1BscmNiN3R5eVVaMTVVUC16VDgzWk1WcDdOOHJ0ME1LdzRORnk0X25mWm1WaWkxaHFnTEZJcmtMbzE1c182MzY0QmZ5V3VXOFdQUnYzT1NMdV9aMV9RLXFUUDNJazJZY050RUFUenhQSUVISDdBUDZiUzVlTEFEY0tid1djaHczQXJETGdWZ2tUcWotdmNmYkZMQk9pZGxZU3NSMC1XSjMzUDJn?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-04-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001012,
+    "calls": 3,
+    "input_tokens": 6381,
+    "output_tokens": 747
+   },
+   "latency_s": 16.47
+  }
+ }
+}

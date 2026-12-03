@@ -1,0 +1,234 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está praticamente sobre as médias de 20 e 50 dias (distância de 0,01% e 0,68%), mas ainda 13,5% abaixo da SMA de 200 dias, o que mantém a tendência de longo prazo negativa. O MACD está acima da linha de sinal com histograma levemente crescente, sugerindo recuperação de momentum de curto prazo, enquanto o RSI em 48,41 é neutro. A força relativa frente ao Ibovespa é positiva em 21 dias (0,0171), mas muito negativa em 63 e 126 dias, e a queda de 3,96% no último pregão ocorreu com volume abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-07-28",
+      "content": "Close 67,63 praticamente igual à SMA 20 (67,62) e 0,68% acima da SMA 50 (67,17), mas 13,54% abaixo da SMA 200 (78,22): tendência de curto prazo neutra e de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-07-28",
+      "content": "MACD 0,7547 acima da linha de sinal 0,4516, histograma 0,3031 (vs. 0,2706 há 5 pregões), sem cruzamento recente: momentum positivo e levemente crescente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-07-28",
+      "content": "RSI(14) em 48,41, região neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-07-28",
+      "content": "Retorno relativo de +1,71% em 21 dias, mas -21,67% em 63 dias e -34,95% em 126 dias: recuperação recente frente ao índice, porém desempenho relativo ainda fraco no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-07-28",
+      "content": "Queda de 3,96% no dia com volume de 45,9 mi, 74,6% do volume médio de 20 dias (26,3 mi); preço 31,19% abaixo da máxima de 52 semanas (98,29)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000875,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 923
+   },
+   "latency_s": 5.37
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil moderado e objetivo equilibrado. Pelo critério de Graham, o sinal é sell: a estabilidade de lucros falha (prejuízo em 2019, 6/7 anos com lucro) e o grupo de balanço tem 0/2, sem nenhum critério aprovado. O grupo de qualidade ficou em 2/3 (dividendos e crescimento do LPA aprovados) e o grupo de preço em 2/2 (P/L sobre média de 3 anos e P/VP aprovados), mas a regra de venda vale quando não há aprovação em balanço e a estabilidade de lucros falha. O balanço é o ponto fraco: capital circulante de 1,12 contra mínimo de 1,75 e dívida de longo prazo de 63.778 contra limite de 8.957,5 pelo capital de giro. A parte favorável é real: dividend yield de 8,37%, ROE de 48,95% e dívida líquida/EBITDA de 0,39. Porém a receita caiu 22,83% e o lucro líquido 20,87% no último exercício, e a conversão de caixa foi de 0,61. Mantenho a regra, com confiança moderada por causa da forte geração de caixa e do dividend yield.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-16",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Com balanço zerado e estabilidade de lucros reprovada, a regra indica sell."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6/7 anos com lucro positivo, com prejuízo em 2019; critério exige 7/7 e reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Índice de liquidez corrente de 1,1177 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957,5 milhões pelo capital de giro; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-07-31",
+      "content": "P/L sobre média de 3 anos de 4,08 contra limite de 9,09 com Selic em 13,75% (percentil 0,87 da década); aprovado, mas o limite está apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no último exercício; ROE de 0,4895 e dividend yield de 0,0837."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001457,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1395
+   },
+   "latency_s": 7.71
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é -1.0, mas ele vem de uma única notícia relevante (relevant = 1) publicada há 2 dias, sobre a possível nomeação de Mantega para comandar a Vale, avaliada pelo mercado como desastrosa. Como há menos de 2 notícias relevantes e nenhuma notícia negativa grave da empresa hoje, a regra indica hold com confiança limitada. Hoje (net_today nulo) não há notícia relevante: as duas notícias de hoje foram classificadas como irrelevantes, e a revisão confirmou que se tratam de menções casuais ou opinião pessoal, sem fato novo sobre a empresa. A comparação de dias não sinaliza virada, pois não há sinal de hoje. Não há evidência suficiente para comprar ou vender no curto prazo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-07-29",
+      "content": "Mantega no comando da Vale seria “desastroso”, diz mercado (negative, company, 2 days ago, weight 0.3)"
+     },
+     {
+      "source": "get_headlines.headlines[id=1]",
+      "date": "2023-07-31",
+      "content": "Economista Sincero: “Já perdi muito dinheiro com Vale e Petrobras” (neutral, irrelevant) - opinião pessoal, sem fato novo"
+     },
+     {
+      "source": "get_headlines.headlines[id=2]",
+      "date": "2023-07-31",
+      "content": "Vale a pena investir sob as orientações de um prêmio Nobel? (neutral, irrelevant) - expressão genérica, não se refere à Vale"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000227,
+       "calls": 1,
+       "input_tokens": 1005,
+       "output_tokens": 253
+      },
+      "decision": {
+       "usd": 0.00153,
+       "calls": 3,
+       "input_tokens": 9518,
+       "output_tokens": 1156
+      },
+      "total": {
+       "usd": 0.001757,
+       "calls": 4,
+       "input_tokens": 10523,
+       "output_tokens": 1409
+      }
+     },
+     "news_cutoff": "2023-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Economista Sincero: “Já perdi muito dinheiro com Vale e Petrobras”",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Opinião pessoal de um economista sobre perdas passadas; não traz fato novo sobre a empresa e 'vale' aparece como parte de uma frase.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSnNpR2s3c0dTUmxjZjRPWEpzV0xHOWxLVDVKOEpjaWlFeXMwdkpmY3ZGdVZ0Z05uRkg4RVc4YWRtM0tnWG5COTlXZ0h2TkJjcldIZ1lNTHpCNldOMTdaenhNWnhmUnNuRE41Z1BuUnlnWkJtcVlHUjRnbmp0bC1hRHRycWdfbGxIR25jV1lQT0FuUDVnVlo4WDFWWUJBTDdkLTlWWFJaTVBuYklyTHFQNtIBtgFBVV95cUxQdDJmNGJER01NR2s1enZQbktzUWJDckFIc1F6LUVtSXpYMTNpNXRxQV9Gc1Y2TDFCeENnTWxHelo4M3NrUllDVV9SNjdfTExURThKNUZmMkVzeTFUaGNTSVVzNDdYZ1N3TFIwbHJ3dzJvT1ZUVE9nY2xmaUhDSWlIa0NCdWVRQTRJU0xmT2FVTW1hQ0ppRDB1Qjlwcmg4UVN5NmlVNnVvVl9yRVExT3pyaTk0LWdsUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Vale a pena investir sob as orientações de um prêmio Nobel?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à Vale; é uma pergunta genérica sobre investimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORmZzaWJZRGw1RjA4LUlSQWRHX29ITndTNzVNMkU0aTZObnRDRWVZemlwdVliMlJhb2VEUl9paHNaQlE0VkJXZDl1bXZQLXA4cnJVV0tPdDdLVkNWSl9aTmJHUHd0WDhBSEJtcGxXamgzMGNkb1NLemVfQklzLXJrRVlhUjBQU08yVkhWbDl5bmQ0NjFOaHdic2otVlQxd2hKbE1mcURSQWxMUVFKS3I2c2dzX3JfV3BBNXhoNWlMNXRRZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Mantega no comando da Vale seria “desastroso”, diz mercado",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia sobre possível nomeação de Mantega para comandar a Vale, avaliada pelo mercado como desastrosa, o que pesa negativamente sobre a governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTURjajRzUmNGU01HRHpuR1ZsUFhkTlREZlFodGVmXzNpSkx4SVREVkRjaW91V2ZickpEUERpNDEyd0dIS3BFR2x1UHotYkh6LXZFcTg3TFl0a1JneVhRTENjMHBvdXdpaUJsUUhLOG9xWEhGbGRHRERJUnVUeEJjaUNJT19CLXc5OU5XODR1WkdUR3hpdDlveEcxWm1Fci1DZzltOQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001757,
+    "calls": 4,
+    "input_tokens": 10523,
+    "output_tokens": 1409
+   },
+   "latency_s": 23.45
+  }
+ }
+}

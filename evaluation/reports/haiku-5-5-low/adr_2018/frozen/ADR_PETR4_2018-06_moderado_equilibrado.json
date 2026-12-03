@@ -1,0 +1,180 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-06-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está acima da SMA 20 (5,41%) e a semana mostra recuperação (5d de 9,93%), com histograma do MACD positivo e em expansão, o que sugere melhora de momentum de curto prazo. Porém, o preço segue abaixo das SMA 50 (-17,43%) e SMA 200 (-10,17%), a tendência de médio prazo permanece de baixa, e o RSI em 45,9 está neutro. A relação de força vs. Ibovespa é negativa em 21d (-8,33%) e 63d (-7,26%), e a volatilidade anualizada elevada (21d de 81,83%) reforça a cautela. Sinais mistos levam a manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-06-28",
+      "content": "Fechamento 16,60 está 5,41% acima da SMA 20 (15,75), mas 17,43% abaixo da SMA 50 (20,10) e 10,17% abaixo da SMA 200 (18,48): tendência de médio prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-06-28",
+      "content": "MACD -1,1327 abaixo da linha de sinal -1,5307; histograma em 0,398 ante 0,0952 cinco dias atrás, indicando melhora de momentum, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-06-28",
+      "content": "RSI(14) em 45,9, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-06-28",
+      "content": "Retorno relativo ao Ibovespa de -8,33% em 21d e -7,26% em 63d, porém +9,95% em 126d: desempenho recente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-06-28",
+      "content": "Volatilidade anualizada de 81,83% (21d) e 77,38% (63d), muito elevada, aumentando o risco de movimentos bruscos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000846,
+    "calls": 2,
+    "input_tokens": 4127,
+    "output_tokens": 866
+   },
+   "latency_s": 5.78
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-06-29",
+    "signal": "sell",
+    "confidence": 0.75,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova a PETR4 em 5 de 8 critérios avaliados: qualidade 0/3, balanço 1/2 e preço 1/2. A regra de venda é acionada porque a qualidade tem zero aprovações e o critério de estabilidade de lucros falha, com prejuízos em 2014 a 2017 e lucro médio de LPA negativo, o que inviabiliza o P/L. O P/VP de 0,93 e o capital de giro (liquidez corrente de 1,89) são pontos positivos, mas não compensam a ausência de lucros e dividendos consistentes; o dividend yield de 0,3% reforça a fraqueza para o componente de renda. O balanço de 2017 está defasado em 106 dias e a dívida de longo prazo excede o limite pelo capital de giro, com dívida líquida/EBITDA de 3,5.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.quality",
+      "date": "2018-03-15",
+      "content": "0/3 aprovados (estabilidade de lucros, histórico de dividendos e crescimento do LPA); prejuízos em 2014, 2015, 2016 e 2017, dividendos ausentes em 2015 a 2017 e LPA de 2016-2017 em -0,58 vs 2,08 em 2011-2012."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-06-29",
+      "content": "Reprovado: LPA médio dos últimos 3 anos é negativo, então o P/L não se aplica; limite pela Selic de 19,23 vezes (Selic 6,5%, percentil 3% da década)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-06-29",
+      "content": "Aprovado: P/VP de 0,93 contra limite de 2,0, com preço de decisão de 16,85 e valor patrimonial por ação de 18,14."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2017-12-31",
+      "content": "Reprovado: dívida de longo prazo de 338.239 R$ milhões contra limite de 77.042,7 pelo capital de giro; liquidez corrente de 1,89 aprovada."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2017-12-31",
+      "content": "Margem líquida de -0,16%, ROE de -0,17%, margem EBIT de 13,31%, fluxo de caixa operacional de 86.467 e FCF de 42.853 R$ milhões; conversão de caixa negativa por causa do lucro quase nulo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001302,
+    "calls": 2,
+    "input_tokens": 7651,
+    "output_tokens": 1074
+   },
+   "latency_s": 7.11
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-06-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2018-06-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-06-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 10.36
+  }
+ }
+}

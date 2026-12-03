@@ -1,0 +1,239 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O quadro técnico é fortemente negativo no curto prazo: o preço está abaixo das médias de 20, 50 e 200 sessões, o RSI(14) em 29.19 aponta para sobrevenda, e o MACD virou para baixo com cruzamento bearish recente e histograma em -0.7259. A volatilidade de 21 dias subiu para 0.5048 e a ação vem perdendo para o Ibovespa em todos os horizontes (21d -0.0191, 63d -0.0586). Por outro lado, o preço está apenas 0.0478 acima da mínima de 52 semanas e o RSI em sobrevenda pode gerar rebote técnico, o que torna o sinal de venda pouco conclusivo. Recomendo manter, com confiança baixa, aguardando estabilização do preço e do histograma do MACD antes de qualquer posição compradora.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-02-27",
+      "content": "Fechamento de 44.47 está 0.1614 abaixo da SMA 50 (53.03), indicando tendência de curto prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-02-27",
+      "content": "RSI(14) em 29.19, próximo da zona de sobrevenda, sugerindo pressão vendedora esticada e possível rebote."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-02-27",
+      "content": "MACD -1.3485 abaixo da linha de sinal -0.6225, histograma -0.7259 (era 0.0914 há 5 sessões), cruzamento bearish recente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-02-27",
+      "content": "Volatilidade anualizada de 21d de 0.5048 contra 0.3673 em 63d, com alta recente do risco."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-02-27",
+      "content": "Desempenho relativo ao Ibovespa negativo: -0.0191 em 21d, -0.0586 em 63d e -0.0269 em 126d."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-02-27",
+      "content": "Fechamento de 44.47 a 0.0478 acima da mínima de 52 semanas (42.44) e 0.2247 abaixo da máxima (57.36); volume 0.678 da média de 20 sessões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000896,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 966
+   },
+   "latency_s": 7.03
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado com objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: nenhum critério de balanço passou (0/2, com capital de giro insuficiente com current ratio de 1.231 e dívida de longo prazo de 54037.9 acima do limite de 13536.5) e a estabilidade de lucros falhou (5/7 anos com lucro, prejuízo em 2019). O grupo de preço (2/2) e a qualidade parcial (2/3, com dividendos em 5/5 anos e crescimento do LPA de 16.84) não compensam essa combinação. O P/L de 18.72 está abaixo do limite de 29.41 com a Selic em 4.25%, mas esse ponto da Selic está no percentil 1% da década, o que torna o limite de P/L excepcionalmente frouxo e reduz o peso desse passe. O snapshot mostra fluxo de caixa operacional forte (free cash flow de 32509.8) e dividend yield de 3.22%, mas o prejuízo de 2019 (lucro líquido de -6671.4, ROE de -0.0403) e a alavancagem no balanço sustentam a cautela; não há razão explícita para desviar da regra. A confiança é moderada porque o sinal depende de critérios de balanço e de histórico de lucros que refletem um ano atípico.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-12-31",
+      "content": "Dívida de longo prazo de 54037.9 contra limite de 13536.5 pelo capital de giro (falha); balanço não cumpre o critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-12-31",
+      "content": "Current ratio de 1.231 abaixo do mínimo de 1.75 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-12-31",
+      "content": "5/7 anos com lucro, com prejuízos em 2015 e 2019 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-02-28",
+      "content": "P/L sobre média de 3 anos de 18.72 contra limite de 29.41 com Selic de 4.25% (passa), mas a Selic está no percentil 1% dos últimos 10 anos, tornando o limite muito frouxo."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-20",
+      "content": "Fluxo de caixa livre de 32509.8 e dividend yield de 0.0322, indicando geração de caixa e renda, mas lucro líquido negativo de -6671.4 no exercício."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2020-02-20",
+      "content": "Dívida líquida de 30215.6, net debt/EBITDA de 1.78 e current ratio de 1.23, indicando alavancagem moderada e liquidez de curto prazo apertada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00151,
+    "calls": 2,
+    "input_tokens": 7593,
+    "output_tokens": 1501
+   },
+   "latency_s": 8.27
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "O net_weighted foi -1.0, bem abaixo do limiar de -0.25 para venda, e todas as 3 notícias relevantes são negativas e de empresa. Hoje há 1 notícia relevante, negativa: o vazamento de cerca de 300 litros de óleo de navio contratado pela Vale, com plano de impacto ambiental, o que se soma a um risco de passivo ambiental e custos de remediação. Nos dias anteriores, a perda de até R$ 1 bilhão com o navio encalhado e o risco de afundamento no Maranhão já apontavam no mesmo sentido. net_today e net_previous estão ambos em -1.0, sem virada de tendência. A confiança não é maior porque cada notícia tem apenas 1 fonte e o volume é pequeno (3 notícias).",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-02-28",
+      "content": "net_weighted = -1.0; net_today = -1.0; net_previous = -1.0; relevant_news = 3; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-02-28",
+      "content": "Navio contratado pela Vale já vazou cerca de 300 litros de óleo e empresa prepara plano de impacto ambiental (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-02-27",
+      "content": "Perda com navio encalhado da Vale pode chegar a R$ 1 bilhão (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-02-26",
+      "content": "Navio contratado pela Vale sofre dano e corre risco de afundar no litoral do Maranhão (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000214,
+       "calls": 1,
+       "input_tokens": 1031,
+       "output_tokens": 221
+      },
+      "decision": {
+       "usd": 0.001021,
+       "calls": 2,
+       "input_tokens": 5798,
+       "output_tokens": 882
+      },
+      "total": {
+       "usd": 0.001234,
+       "calls": 3,
+       "input_tokens": 6829,
+       "output_tokens": 1103
+      }
+     },
+     "news_cutoff": "2020-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": -1.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 1,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-02-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Navio contratado pela Vale já vazou cerca de 300 litros de óleo e empresa prepara plano de impacto ambiental",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Vazamento de óleo de navio contratado pela Vale gera passivo ambiental e custos de remediação para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWTc2REF6eXVsOWRFRkdERHV3VzlPWXdBcDhtN3dPRVotcEFlWkd0TS00Y2F0bnJLWFBIT2Nub3dKeklPMFFjbzJNd20ybElGc1ZwR2UyMEJ3cmMxSmVad0NieW1fRDBxV2ZpN0RacmFvVGpROWFqUmMzeGk0UjZRcGRtSjNEVnZBNUZuN001alVJNk9YeTdveXd1V2J6VThoQnZmeGQ3Vk5pcWRBcThzUl9CLVhuQVJhcGhXQWNaNkJBbG94SFhyem51NWZOY3A0YzMzNElueFRMc3g2N1Z5dkxVa9IB8gFBVV95cUxOVWhjcjhaMEdUdEoxV3NfSXRPWHliakI0LXRDRHlRNUJMakpEV1FUSjJoRGphUVlEY2hHSmlaZm1IN3lYU3dTSXBaWmFQQUF5S3ktSDlSMXJMLVRGUFFsN1FZSF9DVDdrazI0WEx5MWt4aFQ0RE1DNXVPYkZhN2ZFVkpycXRHMmNjcnc5UHFnRUdhalNvRkZtYnBEYU5BNUlqcjEzMjIxOFRRdjlhMGZTQVpwcUhJSWhIS1lHRXRGQ1RrQWdwU3NPWnNpREtfek03dG5qWHQwRERHWXVaVFF1N1R4OVBoR3d3M1U3Zl9KYWk1UQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-02-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Perda com navio encalhado da Vale pode chegar a R$ 1 bilhão",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Estimativa de perda de até R$ 1 bilhão com navio encalhado impacta diretamente o resultado da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdGhuaDhzQXhISWtkaUNMNmszdVVMUExFak9zaUtBa2Zpbi12VE44azF2NE0zWnFQa0s3U3pLWkFVNG5tdWsxdjFtRTJfcGlpdFY3VGRJbDh3VW1rWVhoVXpselBRM3VUOTBBMzN1SWoyNDB1N2p4Q05aaWliUFdKYkRhd0lHb0stWllXTi1JNWtTVVlncEFLNGxhMHNYbEJB0gGvAUFVX3lxTE1DaFhMYnhwSll5ZXFJSGxUX2dTNWpBUWRqMmx4NHZ6SHhybW11S01zeTZfMnF4M0Vhc0FBTkZ5RlgtREdUNWQ5R1UwTEhuMkJDczJDUkg1RUFvejl3REFOc1Y3dEx3QThEQVA3Q1NHRC13UWViTk4zZFdoeFQtZ29uVlMyZEJ4MkpiOUhmMFVkZGtJb05rS0p5TzJsQTc3ZjMtQXdnSEhzSXlQYVh5Y1k?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-02-26T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Navio contratado pela Vale sofre dano e corre risco de afundar no litoral do Maranhão",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Navio contratado pela Vale com risco de afundamento sinaliza risco operacional, ambiental e financeiro para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbGg2LTdzYkc3QkNIRERnVGxEZUtFUnNVZmFZOHJMd0lYWXh6LVJJWkVmTnZBQ1FRVFNtdlh4R2xOalBzM3dXTzhIcUp1ZzVMSUprY3hiNmVYR3pGQ2JCdzItczdtQ2xtc1RZU2hoc1N4VVp6QWpGVXcxdEh0Wk5aZDltZXRKVTRFZ3d2SGgxQVNkdTFIM3dWYWZNV1Z1UG9oeE5SX2xyRGlpems1WEpFNzNSOHFZUHUxMk4zeXZjYVc5dGdn0gHTAUFVX3lxTE9KNXRKNkxvUVdjR3dzSXRUejlpR3BlSTBYeDVqS1JXMzl1bWN3ZTh5TEQ5MmdjejN5ajZLWXBaNXdvSWV3TXRYdVZHWkQ2NUpBMXpJUlE4LXh1XzVDeTIwVHlPZ0otaE42R2syY3NpOGQ0VlhVUGREcFJsQjQzOF9NX09zTUlEMzFSS0hjbGR0N0NaSlQ4MW5pUGdOQmN6Sl8wSUVvN090NkdGamVoSVI5WW9MQVBaYmtNSnJGUmk3cEhmelJ3aG9HREQ1a1RmT1JjOTg?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001234,
+    "calls": 3,
+    "input_tokens": 6829,
+    "output_tokens": 1103
+   },
+   "latency_s": 17.11
+  }
+ }
+}

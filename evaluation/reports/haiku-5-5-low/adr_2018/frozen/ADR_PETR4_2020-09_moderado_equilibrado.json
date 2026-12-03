@@ -1,0 +1,255 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-09-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço de PETR4 (R$ 19,31) está abaixo das médias móveis de 20, 50 e 200 dias (-10,3%, -13,3% e -14,2%), configurando tendência de baixa de médio prazo. O MACD segue negativo e o histograma ampliou a pressão vendedora nas últimas sessões, com cruzamento de baixa ainda não revertido. O RSI em 27,0 está em sobrevenda, o que sugere possível alívio técnico de curto prazo, mas não basta para mudar o viés. O desempenho relativo contra o Ibovespa é negativo em 21 e 63 dias (-5,95% e -8,33%), reforçando a fraqueza; o único ponto positivo é o retorno de 126 dias (+44,3%). Volume abaixo da média de 20 dias sugere pouca convicção nos movimentos recentes.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-09-29",
+      "content": "Fechamento de R$ 19,31 está 13,28% abaixo da SMA 50 (R$ 22,27); tendência de médio prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-09-29",
+      "content": "Preço 14,22% abaixo da SMA 200 (R$ 22,51), indicando tendência de longo prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-09-29",
+      "content": "MACD -0,7278 abaixo da linha de sinal -0,4807; histograma -0,2472 ante -0,1565 cinco sessões atrás, pressão vendedora ampliando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-09-29",
+      "content": "RSI(14) em 27,02, região de sobrevenda; possível rebote técnico, mas sem reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-09-29",
+      "content": "Retorno relativo vs. Ibovespa de -5,95% em 21 dias e -8,33% em 63 dias, underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2020-09-29",
+      "content": "Volume de 52,9 mi no último pregão, 10,5% abaixo da média de 20 dias (59,1 mi), sem sinal de forte convicção vendedora."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000893,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 960
+   },
+   "latency_s": 5.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-09-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Preço: 2/2 (P/L sobre a média de 3 anos de 11,63 e P/VP de 0,85 dentro dos limites), mas o P/L está bem abaixo do limite de 62,5 porque a Selic está em 2%, no piso de 10 anos. Qualidade: 1/3, com aprovação só em crescimento do LPA; a estabilidade de lucros falhou (prejuízo em 2014-2017) e os dividendos não foram pagos em 3 dos últimos 5 anos. Balanço: 0/2, com índice de liquidez corrente de 0,9652 e dívida de longo prazo acima do limite do capital de giro. Como não há aprovação em balanço e a estabilidade de lucros falha, a regra de venda é acionada. A recuperação recente (LPA de 3,08 em 2019, FCO de 101.766 e dividend yield de 3,2%) é positiva, mas não muda a regra, e o balanço alavancado (dívida líquida/EBITDA de 2,19) e o demonstrativo de 2019 com 224 dias de defasagem pesam contra. A confiança fica em 0,6 porque o sinal segue a regra, mas o quadro de caixa e preço é misto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-09-30",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. Pela regra, a venda é acionada porque não há critério de balanço aprovado e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Liquidez corrente de 0,9652 contra o mínimo de 1,75 (exercício 2019-12-31): reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de 310.022 milhões contra limite de -4.248 milhões pelo capital de giro negativo: reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2014 a 2017): reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-09-30",
+      "content": "P/L sobre média de 3 anos de 11,63 contra limite de 62,5 (Selic 2%, percentil 0 na década): aprova, mas o limite é frouxo por causa dos juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-19",
+      "content": "Fluxo de caixa livre de 67.756 milhões e FCO de 101.766 milhões; dívida líquida/EBITDA de 2,19; dividend yield de 12 meses de 3,2%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001488,
+    "calls": 2,
+    "input_tokens": 7654,
+    "output_tokens": 1446
+   },
+   "latency_s": 9.43
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-09-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -0,158, acima do limiar de venda (-0,25), e abaixo do limiar de compra (0,25), o que caracteriza hold. Hoje há apenas uma notícia relevante, neutra (compartilhamento de gasodutos com sócias), com net_today em 0,0; os dias anteriores somam net_previous de -0,333, puxados pelo custo de descomissionamento de US$ 6 bi, o que gera um virada de sentimento (shift de +0,333) para neutro hoje. Não há notícia negativa de empresa hoje, então a regra de venda por evento grave não se aplica. São 4 notícias relevantes, todas de empresa, com pouca cobertura (n_sources = 1 em cada uma), o que limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-09-30",
+      "content": "net_weighted = -0.158"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-09-30",
+      "content": "net_today = 0.0; net_previous = -0.333; shift_today_vs_previous = 0.333"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-09-30",
+      "content": "Petrobras anuncia que compartilhará gasodutos da Bacia de Santos com sócias (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-09-28",
+      "content": "Petrobras (PETR4) calcula em US$ 6 bi custo de descomissionamento até 2024 (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2020-09-28",
+      "content": "Petrobras assumirá fatia da Total em blocos na Foz do Amazonas (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00026,
+       "calls": 1,
+       "input_tokens": 1083,
+       "output_tokens": 304
+      },
+      "decision": {
+       "usd": 0.000965,
+       "calls": 2,
+       "input_tokens": 5986,
+       "output_tokens": 733
+      },
+      "total": {
+       "usd": 0.001225,
+       "calls": 3,
+       "input_tokens": 7069,
+       "output_tokens": 1037
+      }
+     },
+     "news_cutoff": "2020-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.158,
+      "net_today": 0.0,
+      "net_previous": -0.333,
+      "shift_today_vs_previous": 0.333,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-09-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras anuncia que compartilhará gasodutos da Bacia de Santos com sócias",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Compartilhamento de gasodutos com sócias é uma decisão operacional da Petrobras sem impacto financeiro claro no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcXRUZXlmRmxob05pRlZvQ0hucWFmOFpBQThleWZ0Q0hQTktOb3RNemVzY0JTX2V5aUNTMmIxMHA5TjcwU3V5NWFLckxhM0VkWlAwZzdNQlNKb3Y4a2V6LU5fWlprRlU5RFE5UFhHYmt4OHRraG9RbEZhdFNpdGQ0YTVxMmVXRTh5R3prWU5FZklNcWd2aDg3T2FDbGRtcm83MnJFZEVYQlg3RkkwUEtwVDNFVQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-09-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4) calcula em US$ 6 bi custo de descomissionamento até 2024",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Custo de descomissionamento de US$ 6 bi é um encargo relevante que pressiona o caixa da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWG1YNmljMU51X3AzSW00ZURnRWlDa2pFQ2FLM3QyMGdkS0E5N1NLa3RJVTk2SWNVYkxtM3NYdlhCajV1RTljTFQ2ejJUS3ZDSnpsbUIwbFBDTDBHejJIa0ZKMjl4QlVNWDZaZHp2QjVZaEFjVVNlakxjMUFXeXpIMmN1SXItSE9VX0VCaG5nUGvSAZYBQVVfeXFMTTVQMVlyQzdLaGJMU3BtaEptRXljbDRWRko5WnNKNk5rdjJ2VlZHZUdGNW5UZzc1OV8wbkFqb1FwT0FtRlBGYTV4NDFJX0I5LUNsNFlsc2JzT2dhV2NQLV9Cc0kzU2hhMzJwX2ZsbGZfZHh1SzNCa3o4ZmZmVHYyeUxScnpxUUhSaEs1bGlvY0JIaEdJby1n?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-09-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras diz que custo de descomissionamento das plataformas será de US$ 6 bi",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Mesmo tema de custo de US$ 6 bi em descomissionamento, informado pela própria empresa, pressiona resultados futuros.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdm1rMWVCMlVoMmRBZEF0LWV4S3g3bUE2bEc5TGFBRWs4VUlNOW00UmowOTFrLU9tRzlKSnlTNmF6WC1aLUpKZGxNZDdrby03dEc5ZXU2MWYyUEtGS2pjeTNKMDdYNGJtVXBPdWJhZllxRkdjeU0taENCRnJ5LUpiUlAzYnppdWlxUHE5SGM1TWpJcFhYLUdqd1pubVVrNWpxdDQ3MDluVTc1anNKVnlJcHh0QUdRdjN6T0hQVThGUlp2V251ZGNEanZB?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-09-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras assumirá fatia da Total em blocos na Foz do Amazonas",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Assumir fatia da Total em blocos exploratórios na Foz do Amazonas amplia o potencial de reservas da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQR0Z3eUhFbTRNeTdFMGNmbkhyV2xxTDN0YWxsejZ1eFZaZTZudmlJcS1Wb1JReklqTnRqeWVZaHNkWmVaTGo4ajlNLTlfamVtQWswd2dvQ3JkbHJCc2xCblBncTRSazc2dU5SeVBWZ1d0Q25HaURzUmFaZFZ4MkhzZ3FadHVpN1JoS2ZJVktHdHJMeDREbTNybkVQNUM5Q0xMcGxBSGF2TzM3RzcxdlRxV3dPbUZmUQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001225,
+    "calls": 3,
+    "input_tokens": 7069,
+    "output_tokens": 1037
+   },
+   "latency_s": 15.13
+  }
+ }
+}

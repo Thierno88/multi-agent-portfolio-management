@@ -1,0 +1,190 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de PETR4 está abaixo das médias móveis de 20, 50 e 200 dias (-4,7%, -15,8% e -18,9%), o que mantém a tendência de curto e médio prazo negativa. O RSI de 39,3 está em zona de fraqueza, mas não de sobrevenda, e o MACD segue abaixo da linha de sinal com histograma negativo, embora em contração (de -0,36 para -0,08 em 5 dias), sugerindo perda de força da queda. O ativo teve alta de 4,2% no dia e de 8,8% em 5 dias, porém com volume 20% abaixo da média e forte underperformance vs. Ibovespa em 21 e 63 dias. Sinais mistos, com leve melhora de momentum de curto prazo; recomendo manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-11-29",
+      "content": "Fechamento de 25,38 está 15,75% abaixo da SMA 50 (30,13), indicando tendência de médio prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-11-29",
+      "content": "Preço 18,91% abaixo da SMA 200 (31,30), confirmando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-11-29",
+      "content": "RSI de 39,32, abaixo de 50 e em zona de fraqueza, mas sem sobrevenda clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-11-29",
+      "content": "MACD -1,886 abaixo da linha de sinal -1,803; histograma -0,083 contra -0,363 há 5 pregões, sinal de desaceleração da queda, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-11-29",
+      "content": "Retorno relativo de -19,7% em 21 dias e -23,3% em 63 dias versus Ibovespa, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-11-29",
+      "content": "Volume de 96,2 mi vs. média de 20 dias de 120,6 mi (-20,3%), alta de 4,19% no dia sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000878,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 931
+   },
+   "latency_s": 7.03
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-11-30",
+    "signal": "sell",
+    "confidence": 0.62,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra do checklist de Graham leva a venda. O grupo de preço passa 2/2 (P/L de 6,51 contra limite de 9,09 com Selic de 13,75%, e P/VP de 0,86), mas o grupo de qualidade tem 0/3 e o de equilíbrio tem 0/2. Como nenhum critério de balanço passa e a estabilidade de lucros falha (prejuízo em 2015, 2016 e 2017), a condição de venda se cumpre. Não há colapso recente de lucro que justifique desvio: o LPA de 2021 foi de 8,18 e o lucro líquido cresceu 14,0%. Os números do snapshot são fortes (FCF de 168.992 e margem EBIT de 0,4658), mas o balanço não atende aos critérios (liquidez corrente de 1,2471 contra 1,75 exigido; dívida LP de 277.187 contra limite de 35.001). A confiança é moderada porque o snapshot é misto e o último balanço publicado tem 280 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-11-30",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2. Sem critério de balanço aprovado e com estabilidade de lucros reprovada, a regra indica venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-11-30",
+      "content": "P/L sobre média de 3 anos do LPA de 6,5085 contra limite de 9,0909 (Selic 13,75%, percentil 0,87 da década): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "Lucro positivo em 4 de 7 exercícios, com prejuízos em 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-23",
+      "content": "Liquidez corrente de 1,2471 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "Fluxo de caixa livre de 168.992 e conversão de caixa de 1,9 sobre lucro de 106.668, com margem EBIT de 0,4658 e ROE de 0,3044. Forte geração de caixa, mas o último balanço publicado tem 280 dias."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-11-30",
+      "content": "Preço/valor patrimonial de 0,86 e dividend yield de 12 meses de 0,7194 (valor elevado, provavelmente concentrado em um exercício atípico)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001506,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1485
+   },
+   "latency_s": 8.98
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-11-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.87
+  }
+ }
+}

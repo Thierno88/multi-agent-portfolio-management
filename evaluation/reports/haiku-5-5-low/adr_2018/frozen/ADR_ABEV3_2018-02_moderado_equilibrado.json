@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2018-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-02-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (22,22) está acima das médias móveis de 20, 50 e 200 dias, sinalizando tendência de alta de médio prazo, e o RSI em 54,55 indica momentum neutro-positivo sem sobrecompra. Porém, o MACD teve cruzamento de baixa nos últimos 5 pregões e o histograma recuou de 0,0629 para -0,0107, o que enfraquece o impulso de curto prazo. A força relativa frente ao Ibovespa é negativa em todos os horizontes (21d, 63d e 126d), e o volume do último pregão ficou 40% abaixo da média de 20 dias. Os sinais estão mistos, por isso recomendo manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-02-27",
+      "content": "Close 22,22 está 0,74% acima da SMA20 (22,06), 2,25% acima da SMA50 (21,73) e 9,2% acima da SMA200 (20,35): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-02-27",
+      "content": "RSI(14) em 54,55, zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-02-27",
+      "content": "MACD 0,1556 abaixo da linha de sinal 0,1663; histograma -0,0107 com cruzamento de baixa nos últimos 5 dias e histograma caindo de 0,0629 para -0,0107."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-02-27",
+      "content": "Retorno relativo ao Ibovespa de -2,38% (21d), -9,42% (63d) e -14,1% (126d): desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-02-27",
+      "content": "Volume de 9,22 mi, 40% abaixo da média de 20 dias (15,46 mi); preço 2,63% abaixo da máxima de 52 semanas (22,82)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000841,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 855
+   },
+   "latency_s": 5.32
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-02-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado (objetivo equilibrado), o checklist de Graham reprova ABEV3 no preço e no balanço. O grupo preço fica em 0/2: P/L sobre a média de 3 anos de 28,35 está acima do limite de 18,52 com Selic a 6,75% (percentil 1% em 10 anos, o que torna o limite exigente), e P/VP de 7,50 supera 2,0 (P/L x P/VP de 212,5 contra limite de 37,0). O grupo balanço fica em 0/2: índice de liquidez corrente de 0,83 (mínimo 1,75) e dívida de longo prazo de 1.765,7 acima do limite de capital de giro de -5.131,1. Qualidade fica em 1/1 avaliado, com apenas a continuidade de dividendos aprovada, pois estabilidade de lucros e crescimento do LPA estão como insufficient_data (6 exercícios). Pela regra, a condição de venda é atendida (nenhum critério de preço passa e qualidade tem no máximo 1 aprovação). O objetivo de dividendos e crescimento não altera a decisão: o dividend yield de 2,42% é modesto e o crescimento do LPA não pôde ser avaliado. A confiança é moderada porque dois critérios estão sem dados e o balanço mais recente tem 363 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-02-28",
+      "content": "P/L sobre média de LPA de 3 anos = 28,35 contra limite de 18,52 (Selic 6,75%, percentil 1% em 10 anos). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-02-28",
+      "content": "P/VP = 7,50 (limite 2,0); P/L x P/VP = 212,5 (limite 37,0). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2017-03-02",
+      "content": "Liquidez corrente = 0,83 no exercício 2016 (mínimo 1,75). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2017-03-02",
+      "content": "Dívida de longo prazo de R$ 1.765,7 milhões contra limite de -R$ 5.131,1 milhões pelo capital de giro negativo. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2017-03-02",
+      "content": "Insufficient_data: apenas 6 exercícios disponíveis para o critério de 7 anos. Dividend_record aprovado com 5/5 anos de dividendos; eps_growth também insufficient_data."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2017-03-02",
+      "content": "Margem líquida de 0,2751, ROE de 0,2587 e conversão de caixa de 0,98 indicam boa qualidade operacional, mas a receita caiu 2,39% no ano e o rendimento de dividendos é de 2,42%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001517,
+    "calls": 2,
+    "input_tokens": 7583,
+    "output_tokens": 1518
+   },
+   "latency_s": 9.46
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é -1.0, mas vem de uma única notícia relevante (relevant = 1), publicada ontem, sobre uma condenação judicial de R$ 5 mil a indenizar um consumidor. Não há notícias relevantes hoje (net_today é nulo), e a notícia não é um problema grave da companhia. Pela regra de poucas notícias (relevant < 2 e sem notícia corporativa grave), a recomendação é manter, com confiança baixa. A virada de direção não se aplica, pois não há leitura de hoje para comparar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-02-28",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; company_negative_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-02-27",
+      "content": "Justiça manda Ambev indenizar consumidor em R$ 5 mil (VEJA) - negative, company, peso 0.5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000131,
+       "calls": 1,
+       "input_tokens": 908,
+       "output_tokens": 81
+      },
+      "decision": {
+       "usd": 0.000895,
+       "calls": 2,
+       "input_tokens": 5419,
+       "output_tokens": 706
+      },
+      "total": {
+       "usd": 0.001026,
+       "calls": 3,
+       "input_tokens": 6327,
+       "output_tokens": 787
+      }
+     },
+     "news_cutoff": "2018-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-02-27T05:00-03:00",
+       "source": "VEJA",
+       "title": "Justiça manda Ambev indenizar consumidor em R$ 5 mil",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Decisão judicial condenando a Ambev a indenizar consumidor é um passivo jurídico, embora de valor pequeno.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPeEFWUEpyb2RkaXBKemNpaGRMeUJ2S1lYVllVM3R0TEM4aVd0c2MxRURsSWx3bnBERm1rdmp3b3B1c2RKbmh2VFRsM1RDWGFmT1VPTGctZHh1MkcxMVkzdlBRUlJNalA5Y3RaTDZEdDNfRHBUT2N4TXB2NXo3TU51MmVJeWlGbTl2MDN6VVJ4THRrVzQ2Tmc?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2018-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001026,
+    "calls": 3,
+    "input_tokens": 6327,
+    "output_tokens": 787
+   },
+   "latency_s": 15.32
+  }
+ }
+}

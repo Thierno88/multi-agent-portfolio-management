@@ -1,0 +1,261 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (R$ 25,34) está abaixo das médias móveis de 20 e 200 dias e praticamente na média de 50 dias, sem tendência de alta definida. O MACD cruzou para baixo nos últimos 5 pregões e o histograma está negativo, sinalizando perda de momentum de curto prazo, enquanto o RSI em 44,97 é neutro. A força relativa frente ao Ibovespa é positiva no mês (6,34%) e no trimestre (0,5%), o que sustenta alguma resiliência. O volume do último pregão ficou 51% abaixo da média de 20 dias, reduzindo a convicção nos movimentos recentes. Sinais mistos levam a recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-02-27",
+      "content": "Preço 2,16% abaixo da SMA 200 (25,90), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-02-27",
+      "content": "MACD 0,1707 abaixo da linha de sinal 0,2280, histograma -0,0574 (era 0,1729 cinco pregões atrás) com cruzamento bearish recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-02-27",
+      "content": "RSI(14) em 44,97, zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-02-27",
+      "content": "Retorno 21d superior ao Ibovespa em 6,34% e 63d em 0,5%, força relativa positiva no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-02-27",
+      "content": "Volume de 17,7 mi no último pregão, 51,36% abaixo da média de 20 dias (36,5 mi), sem confirmação volumétrica da queda de 1,29%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00083,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 833
+   },
+   "latency_s": 6.54
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham não se aplica a bancos, então todos os critérios ficaram como not_applicable e os grupos qualidade, balanço e preço não têm pontuação. A análise se apoia no P/L sobre o lucro médio de 3 anos (9,9), no rendimento de dividendos de 3,95% e na tendência de lucro por ação de 1,93 (2020) para 2,74 (2021) e 3,03 (2022). O P/L de 9,9 está acima do limite de 9,1 imposto pela Selic de 13,75%, que está no percentil 87 da sua faixa de 10 anos, o que torna o limite exigente. Os dados favorecem a continuidade do crescimento, mas o preço não oferece margem clara de segurança frente à Selic, por isso mantenho posição neutra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-28",
+      "content": "Quality, balance e price com 0 critérios avaliados (todos not_applicable, empresa financeira); a regra de decisão não pode ser aplicada e a análise segue por valuation, dividendos e tendência de lucro."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-02-28",
+      "content": "Selic de 0,1375 no percentil 87 da faixa de 10 anos; limite de P/L de 9,1 e limite de P/L x P/VP de 18,2, portanto limite exigente por juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-02-07",
+      "content": "P/L sobre o lucro médio de 3 anos de 9,9 (rendimento de lucros de 0,101), acima do limite de 9,1 imposto pela Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-02-28",
+      "content": "Rendimento de dividendos dos últimos 12 meses de 0,0395 (3,95%), relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA de 1,93 (2020), 2,74 (2021) e 3,03 (2022): crescimento consistente do lucro nos últimos três anos."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-07",
+      "content": "Demonstrações de 31/12/2022 publicadas em 07/02/2023, há 21 dias, portanto dados recentes."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001333,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1242
+   },
+   "latency_s": 7.39
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-02-28",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted está em -0.429, abaixo do limiar de venda de -0.25, o que sustenta o sinal de venda pela regra de sentimento. Os 5 noticiários relevantes são todos de empresa, mas as 3 negativas são da mesma história (processo dos fundadores da Kabum contra o Itaú BBA por causa da venda ao Magazine Luiza) e cada uma tem apenas 1 fonte. Hoje há 2 notícias neutras sobre a criação de novas unidades (net_today = 0.0), sem impacto financeiro evidente, e nenhuma negativa de empresa hoje, então a condição de venda por notícia grave de hoje não se aplica. Há virada no dia (shift_today_vs_previous = +1.0): o tom de hoje é menos negativo que o de ontem, o que reduz a convicção, mas não altera o sinal, já que o net continua bem abaixo do limiar. A confiança é moderada porque o risco se concentra em um único caso jurídico com cobertura limitada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-02-28",
+      "content": "net_weighted = -0.429; net_today = 0.0; net_previous = -1.0; shift_today_vs_previous = 1.0; relevant_news = 5; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-02-27",
+      "content": "Fundadores da Kabum vão à Justiça contra Itaú BBA por acordo com Magazine Luiza (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2023-02-27",
+      "content": "Fundadores do Kabum processam Itaú BBA e podem pedir anulação de venda ao Magazine Luiza (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-02-28",
+      "content": "Itaú lança unidade de gestão operacional de empresas (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-02-28",
+      "content": "Itaú cria empresa de gestão de compras e patrimônio (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000287,
+       "calls": 1,
+       "input_tokens": 1130,
+       "output_tokens": 348
+      },
+      "decision": {
+       "usd": 0.001137,
+       "calls": 2,
+       "input_tokens": 6128,
+       "output_tokens": 1048
+      },
+      "total": {
+       "usd": 0.001424,
+       "calls": 3,
+       "input_tokens": 7258,
+       "output_tokens": 1396
+      }
+     },
+     "news_cutoff": "2023-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": -0.429,
+      "net_today": 0.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 5,
+      "relevant_today": 2,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 3,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 3,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Itaú lança unidade de gestão operacional de empresas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Criação de unidade de gestão operacional é movimento corporativo sem impacto financeiro claro divulgado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNS3VFdXF2dDFyckdYc1hvemtkc1JoUFl0bksyM0k3TmFZYi1EOG1TRVp5blZsNGJad1NBXzdTeldLWmtvRnkyUmFoV1hhYlA0S3h4dnBQR0pWRXVNa2JmVVpZbmdVdTVuM25TZEw5YlFEOFJjVENoc2wyZUUtc2ZUWTVtejUwQlF0WHFvTWFycW9XZ9IBlwFBVV95cUxQcVpkXzBoZDFBejFPRk83UlZOU2FvZ2dVaXl1cjczaFA5cWZaaHZRbVRlbXUtX1Atck9DY05jeml1MXdPNUtjemcxMVFjdEFNaXJsd21hYjUtOVNia3laNXRHdlNQb1hpYXRkR2lCeDJZeUNyUFppdmwxVGg5OE1ka1dnMjNsQy1qNmpVOWF5V3c2TGx6VWxj?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú cria empresa de gestão de compras e patrimônio",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Criação de nova empresa de gestão de compras e patrimônio não traz efeito financeiro evidente no título.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaFk4QlJpNVo3NlpLelpfQjJoOVJ5OVlFa3paZ0ZiMXE0LWpYQ3RSSUR3VlFybjZSM25wdE9kcWozYW9HUzVEb0dwV3V5cFlhRVM1ZGdZU2J6VnRhRHNlb0ZjeXBiN1d5cUl3RmkyV0JzNGJZandQUFVlR1ZoNzlBYTVDMlVocThyMGVIOVRwb3VHUXU3UTE4U3ZpLXItMWluZ3JSNl9XZUZ1cHJ4M3fSAbwBQVVfeXFMT2w4bXlXZ3BQWWMxdWxTVTBGb0hGQnZvOGRGejZ0eU1pbEJQSTYtNUpra3FMMGtRNmlCUlVOdFdqVFBkUmpWYjNna0w3T1lqcXBqYVFveUpQSlNVdVRkVUJlSzRhcHljUjJyb3JOc0llYTJwajQyYnFac3FhY2lXSUE2bXVrQTM1RUtXWDdGdFZVS19qa240STZUa2V4cmprOGx3a1hJNWZORFhHNmN6RzEzQlROYW02Q0NtMzM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Fundadores da Kabum vão à Justiça contra Itaú BBA por acordo com Magazine Luiza",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Processo judicial dos fundadores da Kabum contra o Itaú BBA gera risco jurídico e reputacional ao banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNHczUkJhUDJtamJvREVYbTF6OEkxX0VYMzljek5xYlVIdXB3MjlYOWVWajR4VDV2NWxPd19UelNHWWtqZEd5VWc1c293SXgwSkk4ZmkweUhMRm1aaWl1SjhDX3ZPZDZYSmxUZFVNclU0WVBxSHJ3dDZBOXg4VEQycVEyLWpZcFBaNFZGTTRaaDRrVV9lWlU3NU10c05zbk9ONmQySEh1bExoRVlseTJsM291YTBja3VqdmfSAcgBQVVfeXFMT0tPY25Yb3c0WFJyWDhlZGs4a0swdk9XYkJsN2tSLTdsdlkxb3VCTG1zaDR4bHRRaThHOHpaaEZITFZIbnpEemRoYzBkOWxvcGJhaTJUQzhKQW5PV0RMTnRkTEF6WThCLWZPNkxpd24xUXdGUHE2V2MwWW5rT29JNnh4VFlwTXhiM0I3LW1BMTk1WW9zRXNoazcyVWJxcFVIenNYV0czSXB5RE5oWnNkV1ZfQlV0dVZjOVNHVVVqYVd5LU1hRXJVb1A?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "Ex-donos do Kabum processam Itaú por assessoria em venda de Kabum ao Magalu",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ação de ex-donos da Kabum contra o Itaú por assessoria gera risco de litígio para o banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOLURBOWlFTWV6SFF3NC1xbmgtc1dubEgyVU5DZV9CUzN1Y0Z0S29oaWs4SE8xempDaU9WQ1NxQU1jdjc5TTZzczYwVUFIbTAyU21rMktzemlFVEc2cWJGNHNYam1abE1GcktqWVJTbXNtXzR4d1Q4ZDljSk1rSXVBY003WWRlNTJqd05EbEZDNGFDS2haVGlYNGhQMEF2QmVER3JFWWZWal84OTRKLV9wY2NqLXlPWTRUSnhMcVRtWkFMVU51WmEwRjBR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "Estadão",
+       "title": "Fundadores do Kabum processam Itaú BBA e podem pedir anulação de venda ao Magazine Luiza",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Processo contra o Itaú BBA que pode levar à anulação da venda aumenta risco jurídico e financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcklRT2dvc2VYeEhqMGpqZWNnTG41OHhlUHVHdkVkLW9IQ1hIYjRTV2xsN0kwcGdieXJJMG1UWXpCSW9xWWFPR2pEQlRLQjdTYU1TdmlvU1NlRWtqZFlQbTlmQVRfb0ZTSUFLWjZaUDhYeFREcDZjSVQxdnVRWVFsM3VuLVlQTUVROXk4Tkg1S3UySHBvUDBzOW9VNXBxa2fSAaQBQVVfeXFMUFlNajQxWlN2MEpYMTg0Snp4QXdqLXdlMmRMSGtLRGc0OURRNExOVEtLQ1ZfOS1NbkNISjZaQlVNZnc4OUdiYURpR3JpWGtsVUpkQmtwY2hYZ2FPWlZnZFhZZTV6SGw0RGE2NlVIcVNxcGNOQXgxWWRxTWRYM1lBcGFzZnJpZ2h5YXhSWjFCWU9oc21aWGNPSGlpU0Q5ZWtJNEJuZGw?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001424,
+    "calls": 3,
+    "input_tokens": 7258,
+    "output_tokens": 1396
+   },
+   "latency_s": 18.32
+  }
+ }
+}

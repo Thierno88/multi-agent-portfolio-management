@@ -1,0 +1,218 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 18,26) está acima da SMA 20 (17,44) e perto da SMA 50 (18,37), mas ainda abaixo da SMA 200 (18,66), o que indica tendência de recuperação de curto prazo sem confirmação de tendência de alta mais longa. O MACD (-0,107) segue abaixo da linha de sinal (-0,286), embora o histograma positivo (0,179) e em expansão sinalize melhora de momentum; o RSI em 58,02 está em zona neutra-positiva. A força relativa frente ao Ibovespa é mista (-1,56% em 21 dias, +2,39% em 63 dias), e o volume do dia ficou 35,2% abaixo da média de 20 dias. Os sinais estão mistos, por isso a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-06-27",
+      "content": "Close vs SMA 20 de +4,7%, vs SMA 50 de -0,6% e vs SMA 200 de -2,14%: preço recupera a curto prazo, mas permanece abaixo das médias de prazo mais longo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD -0,107 abaixo da linha de sinal -0,286, histograma 0,179 ante 0,0215 cinco dias antes: melhora de momentum, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI(14) de 58,02: momentum positivo moderado, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Retorno relativo de -1,56% em 21 dias e +2,39% em 63 dias frente ao Ibovespa: desempenho misto."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-06-27",
+      "content": "Volume de 7,05 milhões, 35,2% abaixo da média de 20 dias (10,87 milhões); preço 25,37% abaixo da máxima de 52 semanas (24,47)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000853,
+    "calls": 2,
+    "input_tokens": 4143,
+    "output_tokens": 878
+   },
+   "latency_s": 5.21
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-06-28",
+    "signal": "buy",
+    "confidence": 0.62,
+    "rationale": "Para o perfil moderado, o checklist de Graham aponta compra: o P/L sobre a média de 3 anos (3,38 contra limite de 11,90 com Selic de 10,50%) e o P/VP (0,78) passam, então o grupo preço fica 2/2. O balanço também passa 2/2 (liquidez corrente 2,59 e dívida de longo prazo dentro do limite pelo capital de giro). Em qualidade, o grupo fica 2/3: dividendos em 5 de 5 anos e crescimento do LPA passam, mas a estabilidade de lucros falha por prejuízo em 2017. Pelo objetivo equilibrado, o dividend yield de 6,11% pesa a favor. Ressalva: o lucro líquido caiu 34,34% e a receita 16,38% no último exercício, com LPA em queda de 7,21 (2021) para 3,58 (2023), o que sugere normalização de ciclo; isso não chega a um colapso que justifique desviar da regra, mas reduz a confiança. O balanço de 2023 tem 129 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-06-28",
+      "content": "Qualidade 2/3 (dividend_record e eps_growth passam, earnings_stability falha), balanço 2/2, preço 2/2; pe_ratio passa, requisito da regra de compra atendido."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-06-28",
+      "content": "P/L sobre média de 3 anos do LPA = 3,3817 contra limite de 11,9048 (1,25 / Selic de 10,50%); Selic no percentil 48% da faixa de 10 anos, limite em nível intermediário."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-20",
+      "content": "6 de 7 anos com lucro; falha por prejuízo em 2017."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-20",
+      "content": "Receita caiu 16,38% e lucro líquido caiu 34,34% no último exercício (2023); receita CAGR de 3 anos de 16,3%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-06-28",
+      "content": "Dividend yield 12 meses de 6,11%; P/VP 0,78; LPA 2021 7,21, 2022 5,37, 2023 3,58; ROE 15,7%."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2024-02-20",
+      "content": "Dívida líquida / EBITDA de 0,41 e dívida líquida / patrimônio de 0,11, indicando balanço sólido e capacidade de sustentar dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001453,
+    "calls": 2,
+    "input_tokens": 7610,
+    "output_tokens": 1383
+   },
+   "latency_s": 7.72
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-06-28",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,625, acima do limiar de 0,25 para compra, e não há notícia corporativa negativa. Não há notícias relevantes hoje (net_today nulo), então todo o sinal vem de dias anteriores: net_previous também é 0,625. Há apenas 2 notícias relevantes, sendo uma positiva (ranking ESG da Gerdau, 27/06) e uma neutra (divulgação institucional do CFO e diretor de RI, 26/06). Como a base é muito pequena e não há novidade hoje, a confiança fica na faixa intermediária.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = 0.625; relevant_news = 2; relevant_today = 0; company_negative_today = 0; net_today = null; net_previous = 0.625"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-06-27",
+      "content": "Gerdau é líder em reputação no Ranking Merco Responsabilidade ESG (positive, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-06-26",
+      "content": "Rafael Japur - CFO e diretor de RI da Gerdau (neutral, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000173,
+       "calls": 1,
+       "input_tokens": 958,
+       "output_tokens": 155
+      },
+      "decision": {
+       "usd": 0.000976,
+       "calls": 2,
+       "input_tokens": 5598,
+       "output_tokens": 832
+      },
+      "total": {
+       "usd": 0.001149,
+       "calls": 3,
+       "input_tokens": 6556,
+       "output_tokens": 987
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.625,
+      "net_today": null,
+      "net_previous": 0.625,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Gerdau é líder em reputação no Ranking Merco Responsabilidade ESG",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Gerdau aparece como líder em reputação em ranking ESG, o que tende a ser visto positivamente pelo investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPc2FjWjJlZ1I2R1oyNDlwMEdXOF82bVZqMWJMOFBub3R0OGN4MGRaR0hzeDNobU5rUXMweU9rV2w0ZjNWMEszV2JINmNHUkFndEZCVkFaVXJkekZOcHJvNDh0dWtoX0tja052N1NlSXNVS0FnSTkyWl9ITU9UOTc2blV1UXRxeTdiNGlyMThsUndIZmRqRUgyTzdNNkFETjA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Rafael Japur - CFO e diretor de RI da Gerdau",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia apenas institucional sobre o cargo do diretor financeiro e de RI, sem conteúdo com efeito claro no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZzg4OVlmNmN4RkYxVGg3emYzd1lYZ2dWZEdWTWNERWhadmlyZF9iWUxuckMtWk9Xd1N6RGJlOGFjQXJLT01QaWFwRGxqYm84cDgwTjRRb2p6VDk4aC0yM1NJai1xM3gtT2dMQ2x6a0lpQlNHd1JSaURrRXhPaWhkOG1ZcU7SAYoBQVVfeXFMTlI2bFIwSTRCRWtMVDJFU181a0cxb3d0ZEtSTU9EVkFkbmN3ZFBLNkhRVW9oeXpZZzd2ZUtOMzFubE56RFZyRzR1bEF3amU4ZDg1QV9zbkJwb2tWdjZodEd2M0xIcWMxUkRVaXoxR0NLVzFHbi1XcVZwWTA4TzBrSlM3emdLY3FyNzVB?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001149,
+    "calls": 3,
+    "input_tokens": 6556,
+    "output_tokens": 987
+   },
+   "latency_s": 15.62
+  }
+ }
+}

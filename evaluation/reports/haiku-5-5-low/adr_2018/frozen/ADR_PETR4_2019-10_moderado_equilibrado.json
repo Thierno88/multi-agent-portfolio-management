@@ -1,0 +1,229 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "PETR4 está em tendência de alta clara, com preço acima das SMAs 20, 50 e 200 (8,1%, 11,3% e 12,1% respectivamente) e fechando no topo de 52 semanas. O MACD positivo com histograma em expansão (0,2397 contra 0,1603 cinco pregões antes) confirma o momentum, e a força relativa frente ao Ibovespa é positiva nos últimos 21 e 63 pregões. Porém, o RSI em 72,54 indica sobrecompra, o que aumenta o risco de correção de curto prazo, e o volume do último pregão ficou abaixo da média de 20 dias (0,49x). Sinais majoritariamente positivos, mas com esticamento técnico, sugerem manter a posição sem adicionar agora.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-10-30",
+      "content": "Fechamento de 30,08, 11,3% acima da SMA 50 (27,02): tendência de médio prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-10-30",
+      "content": "RSI(14) de 72,54, em zona de sobrecompra, indicando risco de correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-10-30",
+      "content": "MACD 0,7527 acima da linha de sinal 0,513; histograma 0,2397 ante 0,1603 cinco pregões antes, momentum positivo em expansão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-10-30",
+      "content": "Força relativa vs. Ibovespa de 5,16% em 21 dias e 7,84% em 63 dias, mas -0,89% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-10-30",
+      "content": "Volume de 63,0 milhões contra média de 20 dias de 42,2 milhões (0,49x), sem confirmação de volume no último pregão; preço fechou no topo da faixa de 52 semanas (30,09)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000834,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 841
+   },
+   "latency_s": 6.64
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-10-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham reprova a PETR4 com 2 de 8 critérios avaliados. Qualidade está em 0/3 (lucro positivo em apenas 3 dos últimos 7 exercícios, dividendos em 2 dos últimos 5 anos e LPA médio em queda de -43%), balanço em 0/2 (liquidez corrente de 1,48 contra mínimo de 1,75 e dívida de longo prazo de 312.580 contra limite de 48.865) e preço em 1/2 (P/L de 110,6 contra limite de 22,7 com Selic de 5,5%, mas P/VP de 1,37 aprovado). Pela regra, não há aprovação de P/L nem de balanço e a estabilidade de lucros falha, o que caracteriza venda. O dividend yield de 3,8% e o fluxo de caixa livre positivo (51.859) são pontos favoráveis ao objetivo de renda, mas não alteram a regra. A confiança é moderada porque o último balanço publicado é de 2018 (246 dias) e o P/VP aprovado sustenta parte da tese de valor.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-10-31",
+      "content": "P/L sobre média de 3 anos do LPA = 110,59 contra limite de 22,73 (Selic 5,5%, percentil 1% da década). Reprovado; o preço está muito acima do critério defensivo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2014 a 2017). Reprovado com base no balanço de 2018."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida de longo prazo de 312.580 contra limite de 48.865 pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-10-31",
+      "content": "P/VP = 1,37 (limite 2,0), aprovado. P/L x P/VP = 151,6 contra limite de 45,5 no critério combinado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-27",
+      "content": "Dividend yield 12 meses de 3,8%; LPA dos últimos 3 anos de -1,14 (2016), -0,03 (2017) e 1,98 (2018); ROE de 9,3%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-27",
+      "content": "Fluxo de caixa livre de 51.859 e geração operacional de 95.846 em 2018, com dívida líquida/EBITDA de 2,48, o que mostra capacidade de geração de caixa apesar do balanço pressionado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001479,
+    "calls": 2,
+    "input_tokens": 7654,
+    "output_tokens": 1427
+   },
+   "latency_s": 7.98
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 2 notícias relevantes, ambas de dois dias atrás, com pesos iguais e sentimentos opostos: uma negativa sobre o vazamento ambiental e uma positiva sobre a redução de prédios e escritórios. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), então não há virada de sentimento a considerar. Não há notícia séria negativa da empresa hoje, mas a amostra é muito pequena para leitura de sentimento, o que mantém a recomendação em hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-10-31",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-10-29",
+      "content": "Vazamento é a maior agressão ambiental do país, avalia Petrobras (negative, company, peso 0.3)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-10-29",
+      "content": "Petrobras vai reduzir números de prédios e escritórios no Brasil e no exterior (positive, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000219,
+       "calls": 1,
+       "input_tokens": 1012,
+       "output_tokens": 235
+      },
+      "decision": {
+       "usd": 0.000842,
+       "calls": 2,
+       "input_tokens": 5596,
+       "output_tokens": 565
+      },
+      "total": {
+       "usd": 0.001061,
+       "calls": 3,
+       "input_tokens": 6608,
+       "output_tokens": 800
+      }
+     },
+     "news_cutoff": "2019-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-10-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Lava Jato denuncia Marco Maia por suposta propina na CPMI da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A denúncia envolve Marco Maia na CPMI da Petrobras, mas a empresa aparece só como contexto, sem impacto direto nela.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTFJpaW9JOUdzWTlaODRTYldfbFF5eHh4MEN6MmRnSXFUSGVQM3NSQUJjeTVwVzBScGFjZHQycmNMaTNxZ2NOeU1UWFNPczJxR1VjZjF5Y1NfUVlqcHpBOG0tbnJpV1A4U3pLRmlyZVIxYmVzcjA3MzQxOFB2TnJySDE2TE52ZUtEb2xYbzE5amppNHdtZXM1eThFZlU?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-10-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vazamento é a maior agressão ambiental do país, avalia Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Vazamento classificado como a maior agressão ambiental do país traz risco de multas, passivo e dano reputacional à Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbHhkNThHdFMtUXRMQlVGSmFkZTFjTDdKMXlmeU92S2lFR051UFJfXzZVUVBMZkt6cFFVME5fQ095TFdveGJ0TV9GdjloUnpsd2x1MnIycG1EUWdsTUsxZFd1czM0c2lvRmZnWWtERWVOTHZWZ0hMUGVxeHhHTngzQnRnTzVyNXBGLUhzMTdjNE5uV0c4WDVKMFlFYUtBbndzVFNUS3pIajFuVmNHaWhJWUtGcGhNT1NXYUFoVjNwa1BSVmFB?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-10-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vai reduzir números de prédios e escritórios no Brasil e no exterior",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Redução de prédios e escritórios indica corte de custos e busca de eficiência, o que tende a ser visto como positivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNblpOaVFyQWZyS2o3bXZFdUVuYTluOGFUOWVQNlQ2QkN0R0wwRF9hOWplQVVCb0VuYllwVW5UaEduVHpjM3pvb3J4M25SZWpCa01ndUIzTUdvQ0hUdGZISmtXS0c1eUk5OF9ERHFQVTFyMWNVY1J3WlU2WnR1VG5UcVJodXZieXBNbUVOaUZBanJCQkFWckQ5cEVtRUxsNzhRcExhUHczR2pTTHYweXFYekExNEN6TlF60gHHAUFVX3lxTE81bGp3M0lnRkR1VTFEZWd5Y3g3cG83MUlxb3dpa1dkNHBwZlJRU0RkcGt0QXVTQTlqWm1OUWZOLXF0MVhZaVNzZjQyakVDUW1WQkRjYVplVjdHalJyLXpYZFF2RkJTUTJyXzdiOVJnLTJsMUFKVDBIeXc3SHhpeFk2TlJ6TUFnbXV1UG42ZU54WU5hQ2FGNVFrVzd0LUdISmtnbUs3TjZka3ZMdlNxNEs4QjlzWTZCaTJjZ1ExcmVFQjB4Tjh0dEE?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001061,
+    "calls": 3,
+    "input_tokens": 6608,
+    "output_tokens": 800
+   },
+   "latency_s": 16.25
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está acima das médias de 20 e 50 dias (SMA20 em 24,96 e SMA50 em 24,56), o que sugere recuperação de curto prazo, e o RSI em 53,83 é neutro. Porém, o preço continua 12,79% abaixo da SMA200 (29,52), a tendência de médio e longo prazo permanece negativa, e o MACD está positivo mas com histograma em queda desde 0,385 para 0,1332. A força relativa frente ao Ibovespa é positiva em 21 dias (0,0341), mas negativa em 63 e 126 dias, e o volume recente está 39,86% abaixo da média de 20 dias. Sinais mistos levam a recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-01-30",
+      "content": "Fechamento 25,75 está 3,15% acima da SMA20 (24,96) e 4,83% acima da SMA50 (24,56), indicando recuperação de curto prazo, mas 12,79% abaixo da SMA200 (29,52), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-01-30",
+      "content": "RSI(14) em 53,83, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-01-30",
+      "content": "MACD 0,4684 acima da linha de sinal 0,3352 (histograma 0,1332), porém o histograma caiu de 0,385 de 5 pregões atrás, perdendo momentum; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-01-30",
+      "content": "Força relativa vs. Ibovespa: +3,41% em 21 dias, mas -18,63% em 63 dias e -33,05% em 126 dias, mostrando desempenho inferior no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-01-30",
+      "content": "Volume de 40,68 milhões está 39,86% abaixo da média de 20 dias (67,65 milhões), sugerindo baixa convicção nos movimentos recentes."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000867,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 908
+   },
+   "latency_s": 6.85
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra: o critério de preço passa (P/L 6.52 contra limite de 9.09 com Selic de 13.75%, e P/VP 0.86), mas o grupo de qualidade tem apenas 1 de 3 aprovações (histórico de lucros 4/7 anos, com prejuízos em 2015-2017, e crescimento do LPA reprovado por LPA inicial negativo; apenas o dividendo passa) e o grupo de balanço tem 0 de 2 (current ratio 1.25 contra 1.75 e dívida LP de 277.187 contra limite de 35.001 pelo capital de giro). Como nenhum critério de balanço passa e a estabilidade de lucros falha, a regra de venda é acionada. Não há desvio da regra: o lucro de 2021 se recuperou fortemente (LPA 8.18), então não há colapso recente que justifique sobrepor o checklist. O dividend yield de 59% (12 meses) e o ROE de 30% sustentam o lado de renda, mas não mudam a regra. A confiança é moderada porque o filing usado (exercício 2021, publicado em 23/02/2022, com 342 dias) é defasado para a data de análise e o Selic está no percentil 87 da sua faixa de 10 anos, o que torna o limite de P/L mais apertado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-01-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. A regra de venda é acionada: balanço sem aprovações e earnings_stability reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-01-31",
+      "content": "P/L sobre média de 3 anos de 6.52 contra limite de 9.09 (Selic 13.75%, percentil 87 em 10 anos): passa com margem."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "4/7 anos com lucro, com prejuízos em 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de 277.187 contra limite de 35.001 pelo capital de giro (R$ milhões): reprovado. Current ratio de 1.25 contra mínimo de 1.75."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-23",
+      "content": "LPA 2019 3.08, 2020 0.54, 2021 8.18; P/VP 0.86; dividend yield 12 meses 59.17%. Recuperação forte de lucros, mas dados de 2021."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-02-23",
+      "content": "Dívida líquida/EBITDA 0.95 e dívida líquida/patrimônio 0.68: alavancagem moderada, mas o critério de balanço da regra ainda reprova."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001576,
+    "calls": 2,
+    "input_tokens": 7626,
+    "output_tokens": 1627
+   },
+   "latency_s": 11.07
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-01-31",
+    "signal": "sell",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é -1.0, com uma única notícia relevante, da empresa, classificada como negativa e publicada hoje. Não há notícias de dias anteriores (net_previous é nulo), então o sinal vem todo do dia de hoje. A manchete trata de resistência a indicações para diretorias da Petrobras, o que sugere risco de governança e instabilidade na gestão. Ela não se enquadra explicitamente em nenhum dos gatilhos graves listados (fraude, prejuízo, corte de dividendos etc.), por isso a venda se baseia no net <= -0.25. A confiança é moderada porque a leitura depende de um único item.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-01-31",
+      "content": "A resistência a indicações para diretorias da Petrobras apenas começou | Radar Econômico (VEJA) - negative, company, peso 1.0, hoje"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_weighted",
+      "date": "2023-01-31",
+      "content": "-1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_news",
+      "date": "2023-01-31",
+      "content": "1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_previous",
+      "date": "2023-01-31",
+      "content": "null (sem notícias relevantes nos 3 dias anteriores)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 913,
+       "output_tokens": 84
+      },
+      "decision": {
+       "usd": 0.000996,
+       "calls": 2,
+       "input_tokens": 5423,
+       "output_tokens": 907
+      },
+      "total": {
+       "usd": 0.001129,
+       "calls": 3,
+       "input_tokens": 6336,
+       "output_tokens": 991
+      }
+     },
+     "news_cutoff": "2023-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": -1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-01-31T05:00-03:00",
+       "source": "VEJA",
+       "title": "A resistência a indicações para diretorias da Petrobras apenas começou | Radar Econômico",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia sobre resistência a indicações para diretorias da Petrobras, o que sugere risco de governança e instabilidade na gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOR1BGTldsTmZfTUpzNmNUQ0VXN1UydWpjT1I4X2RfcUg2Q3R0VFMycF9jeHUwZE1HSXJjQ3ZhQkpGT2wtdlNsVnMyTERKZTF2WGd2MF9pa2NBeE9heWE1RHZBV3B5ZlVWeEYzb2ZibGFvSW52OV9hcjgxNWljb3JzYzNkNUt4SC0xNV9tR1J3NFJ1MGh4R3Z4eklTNFlua3lPd191dkZxM1ZhWTB6QkVwd1hmSHplLUYzeTRTSw?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001129,
+    "calls": 3,
+    "input_tokens": 6336,
+    "output_tokens": 991
+   },
+   "latency_s": 17.24
+  }
+ }
+}

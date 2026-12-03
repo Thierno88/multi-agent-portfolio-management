@@ -1,0 +1,262 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 22,82) está acima das médias de 20 e 50 dias, mas abaixo da SMA de 200 dias (R$ 23,99), o que mantém a tendência de médio prazo fraca. O MACD (0,4213) segue acima da linha de sinal (0,4924)? Não: está abaixo, com histograma negativo e ampliando a queda desde 5 dias atrás, indicando perda de momentum de curto prazo. O RSI de 54,4 é neutro, sem sinal de sobrecompra ou sobrevenda. A força relativa contra o Ibovespa é negativa em 21 dias (-4,04%), 63 dias (-4,01%) e 126 dias (-10,92%), e a volatilidade anualizada de 63 dias (40,2%) é elevada. Sinais mistos levam a neutralidade com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-07-30",
+      "content": "Preço de R$ 22,82 está 4,86% abaixo da SMA de 200 dias (R$ 23,99), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50",
+      "date": "2020-07-30",
+      "content": "Preço 5,27% acima da SMA de 50 dias (R$ 21,68), sinal de tendência de curto/médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-07-30",
+      "content": "MACD 0,4213 abaixo da linha de sinal 0,4924; histograma negativo em -0,0711 (era -0,0446 cinco pregões atrás), sem cruzamento recente, indicando momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-07-30",
+      "content": "RSI(14) de 54,4, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-07-30",
+      "content": "Retorno relativo ao Ibovespa de -4,04% em 21 dias, -4,01% em 63 dias e -10,92% em 126 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-07-30",
+      "content": "Volatilidade anualizada de 29,85% (21d) e 40,22% (63d), alta para uma ação de grande porte."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000897,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 967
+   },
+   "latency_s": 5.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: o balanço (0/2) falhou por completo e a estabilidade de lucros também falhou (lucro positivo em apenas 3 de 7 exercícios, com prejuízos de 2014 a 2017). O grupo de preço é forte (2/2, com P/L de 13,67 abaixo do limite de 55,5 com Selic de 2,25%, e P/VP de 0,9985), e a qualidade ficou em 1/3, mas essas forças não bastam para compra porque o balanço não passou em nenhum critério (circulante 0,97 contra mínimo de 1,75 e dívida LP acima do limite de capital de giro). O contexto do snapshot é misto: o lucro líquido cresceu 55,7% e o fluxo de caixa livre foi de 67.756 milhões, mas a receita caiu 13,6% e a dívida líquida/EBITDA é 2,19. Não há colapso recente de lucros que justifique desviar da regra, então mantenho a venda com confiança moderada, porque o cenário de recuperação e o dividend yield de 3,59% pesam a favor do objetivo de dividendos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-07-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. Pela regra, balanço sem aprovação combinado com estabilidade de lucros reprovada aciona venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em 3 de 7 exercícios (prejuízos em 2014, 2015, 2016 e 2017), reprovado frente ao exigido 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Índice de liquidez corrente de 0,9652 contra mínimo de 1,75, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-07-31",
+      "content": "P/L sobre média de LPA de 3 anos de 13,67 contra limite de 55,56 com Selic de 2,25% (percentil 1% em 10 anos, limite muito frouxo), aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-07-31",
+      "content": "Preço 22,92; P/VP de 1,0; dividend yield 12 meses de 3,59%; LPA 2017 -0,03, 2018 1,98, 2019 3,08."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth_and_cash_flow",
+      "date": "2020-02-19",
+      "content": "Receita caiu 13,6% no ano, mas lucro líquido subiu 55,7%; fluxo de caixa livre de 67.756 milhões; dívida líquida/EBITDA de 2,19."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001513,
+    "calls": 2,
+    "input_tokens": 7658,
+    "output_tokens": 1494
+   },
+   "latency_s": 9.56
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Vou aguardar os dados do snapshot antes de concluir; a decisão final depende do net_weighted e da comparação entre notícias de hoje e dos dias anteriores.",
+    "evidence": [],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000359,
+       "calls": 1,
+       "input_tokens": 1235,
+       "output_tokens": 470
+      },
+      "decision": {
+       "usd": 0.000301,
+       "calls": 1,
+       "input_tokens": 2431,
+       "output_tokens": 116
+      },
+      "total": {
+       "usd": 0.00066,
+       "calls": 2,
+       "input_tokens": 3666,
+       "output_tokens": 586
+      }
+     },
+     "news_cutoff": "2020-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": -0.225,
+      "net_today": -0.5,
+      "net_previous": 0.05,
+      "shift_today_vs_previous": -0.55,
+      "relevant_news": 7,
+      "relevant_today": 2,
+      "relevant_previous": 5,
+      "company_negative_today": 1,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-07-31T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras: petróleo em baixa e efeitos da covid-19 explicam prejuízo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Prejuízo da Petrobras ligado à queda do petróleo e à covid-19 é notícia negativa para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQzRlOXptQUI1S2NJM2lvWXo1VGFraXBOMXhlSU9NZk93N0lFTmRzek9vOVVFY3Y4ZlVBSjEtTHdBTDRQUzZZdXR3bUgyZXFkdFFiMWhDV05PZE1FdXBDUmRVajJVcWdKbWhVaTVEbnUwMGl4NDZlOVJKenpZd3FILTFLWFhUZHdoOGE2ZzdmV2NrTFA5d3dsT0xDQTlPOG02aEZnODNMS3VsRHdXdjZwUXJUM1ZvT0YxQUJxS0FrRkVTTjA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-07-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vai homenagear militares com batismo de plataformas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Homenagem a militares com nomes de plataformas não tem impacto financeiro relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOR0l0aEJqNjRTVjlUUWtVa3JhUERETWtpVUdPQ0VOQzE0cnhhNF9GSEZtNk4xUlJiTko5Mm5XS3BMMkpYdnZVZlpheDh5RjVUWUFzVkNrNTZzbjJ1S2ZjTEd5Yzlud1pLZTRFTkt2ZTI0QU1QTmp5T21QdEljQW5fYTIwY3hnU29qNmxfaWtxaVpvS3E4dVkzMzFxOHNIb3J1WmRYa2drRdIBtgFBVV95cUxQR1hDYmxrYklOQ0tlSWJUVnpqZ1k1QURtLW55eElGcWMxSkJlcTRXZ05PYVcxTlVxanZMcS1VRGxXaHY1MHdIZ3lpZ0NPNGlsZDA3a0hiMVlCZ0JYcnlLSDR4Ti00UGcwdEpVY0hrd3RHN1JwNnpoOW5STXN5eHpnSHExVklicWhhbXVJVXFraGNfV0V0X2ZzVlQyNTRTNVBRdUhMZGhIaEJXQXBTcHRPRnBLN19BUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras tem prejuízo de R$ 2,7 bilhões no 2º trimestre de 2020",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Prejuízo de R$ 2,7 bilhões no trimestre é claramente negativo para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenVLWmxPT2xlYlRWNDZYM3ZkUUpDdlZXdFlHY1ZVZTNubWgtUERWRVNaQXJ6OTVrT21lWmFBWTh6Wk04ME44OUhNcll0TzJiUUdFaW9YRDlhUmJkS2FrVXhRZVVoWlV4bzlweGNyakdrLWZTLWRjX2NYUjQyeE1xWTRjaDQ4QUo3bktMZU45MlpjSTBkamJwWFVFdWROMnE0SXc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "TCU dá parecer favorável à continuidade de venda das refinarias da Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parecer favorável do TCU à venda das refinarias avança o plano de desinvestimento da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTjdSS0hjZV9ULXd4UHFSbkt1a0xpd2JDNjdSRHhiUWJZWEpwSGM3Wm92ZW9wNVdvQlJaVTBsWGE3WDh6a0taY0dlRl9iR2NKM0FoLTNOd3J2UGZhMm80ckJSQ3BZeWtBSFBmeTRBZ0VtbTI0Y3BnUWk0MWp3cC1aTmJXajRtWXBhOU11T256Ukl3bGdOcmhxRllZOUxfSnFfQ3FOZ1NQbTcwMjJ5cFdSUFJmaHQ3WHFKcjU0RzZFem1mVFEtN2xGWA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras reduz preço médio da gasolina em 4%, a 1ª queda desde abril",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Redução de preço da gasolina tem efeito misto sobre a margem e não é claramente positiva ou negativa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWkpZSW81WnhzMmtteHRzUEM5dklicnhWWVJQNENBY2VwZy1zNDB2dktzM2hIdUhMYy1oc0hiY29NSV9Xb3dVVVE3YlFBM2F1NWlnTHROaTBPdGU5UFdWQV9hNTFSMnA2bnFYeGFLS3Q1TWZPWTdXcVZiLWhwLU9BUkt1S29SeUxJeEc5N0RUYVpoYmNndU14VW41TUpuZzMwSXJLaWNERFNNSV90UWNURWRBQXdhNTF2ZW5QMTZuQ1k?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-07-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Para encerrar processo de arbitragem, Petrobras pagará R$ 950 milhões a fundo de pensão",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Encerrar arbitragem com pagamento fixo elimina risco de litígio, embora implique desembolso de R$ 950 milhões.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQYXlVaW1ReHBQZ1N3bjlyNTBjZmtfd0gtMkl4bkZLZEpnRjZyLXdORWpxT2FaLVlaN0ZXcmttZVZVMzFSODRndTkxejhnbXVwczh1UzRfOVpqU2NxZDV5Mkl2OEN1bHBvM1RkVzNrMXRqWjRYZURpM0xobXVPaXg3T1RHUjdkZTk2dnpLcWs3aHJjVUtoaUNMSU1wcEV0Q2R2dFBjY0dqbGpjakFHLUI5LW91OGNMd0otOFJyeWJIS0p4QdIB0AFBVV95cUxPOUZ3MUtqZlQ3OElsU1FsN29qRVk3Smt4RTdOZ3hQeU5BSkFKNnVTWEUzdUFJNU5iRTFSUGk1blhDQ29SOTM1QmxDZXZpQXIwdUw5SWxyU0dPeXVaRzUwMlRkZ3l4LWJRLUoxcEFXLTRBdHdYMER1b1FyTWc1TkdrMVlkSzlTVFRyUmQtM0RaNFMzcEFiX1JtN01LQW90M2xkTmVJZUg1QzFOU0pKc0lSLWJPOVBOV0JCaXhFd013MHk2Rlhtc3ZrbnhETnl6cUxj?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-07-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Plataforma da Petrobras no Campo de Búzios tem sete contaminados pela Covid-19",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Casos de covid-19 em plataforma da companhia sugerem risco operacional e de paralisação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUENZLU9aQVk2V0RSQ05LLUw5YlA5bzVTQnZMRzA3RGd3YlE4eGdTcFpzcVJRSTNHamtCbmRQMEdrNl9JQWVwdjBkWVdnZm1Lak9YWVc0V250UU1xZUZSclYwR2ZpOFdZOS13WjBXUUxab1FLYlNXcXBESXNubm1iUUlCQWRHeUFaNW9ldW8xc095RExqenU1dWZtN3BuOUZFc0puQXNtWDJZY1lCZ1YwNmd4dnVJb1ZKWHBlckt30gHMAUFVX3lxTFB1Mnd4c1BQeVBRUzRoOFNBTTNyUG96N0FzaVpHa2duVGsxTndNdVpXNUpaTTJwSEJ6djRaa1dqT3VBVEItSXR4dTBmU21UcHFZTzR3a0hoYXRFQ0R6VGpQc3VoM2VZcE1FNEtZMUNvbTktUUg3RkVubE5vVWNWb09fOGdLNnhiRWZQdkdxaFRKbHFyT25kQUhLNHdrZEM4MUVHQWRXdUwzZlo4dElGLUJpd2I3OWZyX0NrV0loejh6eDl1V1hYTzdGNEttMA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00066,
+    "calls": 2,
+    "input_tokens": 3666,
+    "output_tokens": 586
+   },
+   "latency_s": 13.56
+  }
+ }
+}

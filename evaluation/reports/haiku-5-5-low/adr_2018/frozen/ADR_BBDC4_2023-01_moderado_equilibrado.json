@@ -1,0 +1,197 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-01-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço (R$ 13,79) está abaixo das médias móveis de 20, 50 e 200 dias (R$ 14,53, R$ 14,73 e R$ 17,80), com a média de 200 dias ainda em queda, o que caracteriza tendência de baixa. O MACD (-0,2805) segue abaixo da linha de sinal (-0,1985) e o histograma ainda é negativo e ampliou-se nos últimos dias, sem cruzamento recente de alta. O RSI de 38,2 está abaixo de 50, indicando momentum fraco, mas ainda não em sobrevenda. A ação também tem desempenho muito inferior ao Ibovespa em 21, 63 e 126 dias, e o preço está apenas 2,6% acima da mínima de 52 semanas, o que deixa pouco colchão técnico. O volume do último pregão ficou 22% abaixo da média de 20 dias, sem sinal claro de acumulação.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-01-30",
+      "content": "Fechamento de 13,79 está 5,06% abaixo da SMA20 (14,53), 6,39% abaixo da SMA50 (14,73) e 22,54% abaixo da SMA200 (17,80): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-01-30",
+      "content": "MACD -0,2805 abaixo da linha de sinal -0,1985; histograma -0,082, mais negativo que -0,0108 de 5 dias atrás, sem cruzamento recente: momentum de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-01-30",
+      "content": "RSI(14) de 38,2: enfraquecido (abaixo de 50), mas não em zona de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-01-30",
+      "content": "Desempenho relativo ao Ibovespa de -10,66% em 21 dias, -26,35% em 63 dias e -29,34% em 126 dias: forte underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-01-30",
+      "content": "Fechamento 13,79 a apenas 2,6% da mínima de 52 semanas (13,44) e 36,28% abaixo da máxima de 52 semanas (21,64); volume 22,14% abaixo da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 967
+   },
+   "latency_s": 6.83
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não é aplicável, pois BBDC4 é instituição financeira, então as pontuações de qualidade (0/3), balanço (0/2) e preço (0/2) não podem ser avaliadas e a regra de decisão não se aplica diretamente; o sinal é hold por padrão. Na avaliação por lucro e dividendos, o P/L sobre o lucro médio de 3 anos é 7,07, abaixo do limite de P/L de 9,1 para a Selic, e o dividend yield em 12 meses é 7,22%, o que favorece o objetivo de renda. O lucro por ação caiu de 2,06 (2019) para 1,55 (2020) e se recuperou para 2,27 (2021), mas não há dados de 2022 e o balanço usado é de 31/12/2021, publicado em 08/02/2022, há 357 dias, o que enfraquece a leitura atual. Com a Selic no 87º percentil de sua faixa de 10 anos, o cenário de juros altos ainda exige cautela, então a confiança é baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company / criteria",
+      "date": "2023-01-31",
+      "content": "Empresa financeira (setor Bancos): todos os 8 critérios de Graham estão como not_applicable; quality, balance e price têm 0 critérios avaliados."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-01-31",
+      "content": "Selic de 13,75%, no percentil 87 da faixa de 10 anos (mín. 2%, máx. 14,25%); limite de P/L de 9,1 e limite de P/L x P/VP de 18,2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-01-31",
+      "content": "P/L sobre lucro médio de 3 anos de 7,07 (rendimento do lucro de 14,15%) e dividend yield de 12 meses de 7,22% sobre o preço de decisão de 13,86."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA: 2,06 (2019), 1,55 (2020) e 2,27 (2021); queda em 2020 seguida de recuperação em 2021."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-08",
+      "content": "Balanço de 31/12/2021 publicado em 08/02/2022, com 357 dias desde a publicação; dados de 2022 não disponíveis na análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00149,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1560
+   },
+   "latency_s": 8.51
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é -1.0, mas ele vem de uma única notícia relevante, publicada há 3 dias (peso 0,2). Não há notícia relevante hoje (relevant_today = 0) e a notícia de fundo não é um problema de crédito, resultado ou governança do próprio Bradesco. Ela trata de uma disputa jurídica em que advogados do Bradesco acusam a Americanas de fraude. Com menos de 2 notícias relevantes e sem evento corporativo grave hoje, a regra indica hold com confiança baixa. O net negativo não basta para sell neste caso. A virada de dia não se aplica, porque net_today é nulo e net_previous é -1.0.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-01-31",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0; company_negative_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-01-28",
+      "content": "Advogados do Bradesco acusam Americanas de fraude (Forbes Brasil) - negative, company, days_ago 3, weight 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000142,
+       "calls": 1,
+       "input_tokens": 907,
+       "output_tokens": 102
+      },
+      "decision": {
+       "usd": 0.000987,
+       "calls": 2,
+       "input_tokens": 5438,
+       "output_tokens": 886
+      },
+      "total": {
+       "usd": 0.001128,
+       "calls": 3,
+       "input_tokens": 6345,
+       "output_tokens": 988
+      }
+     },
+     "news_cutoff": "2023-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-01-28T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Advogados do Bradesco acusam Americanas de fraude",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia sobre disputa jurídica envolvendo o Bradesco, com acusação de fraude contra a Americanas, o que tende a gerar incerteza sobre exposição e litígio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUjdJX1Njc3ZaTS16NUlDZXpuSXp0UnBVZFc5VENWM3p0Ty1ma3l2Q0FNRUYyWklPdVlaUlNFd2FaTXhmWHp4cmVZc3ItQnFWb1ZnUi1WaEN4QUI5c2NyV2FEenpHRWdvdFFyQ3dwZjllSzBiRVFWc2V0S1NpS2lIbmJmVDUtUGpXRjlsWmdnXzVlQnp4WDBSbQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001128,
+    "calls": 3,
+    "input_tokens": 6345,
+    "output_tokens": 988
+   },
+   "latency_s": 21.76
+  }
+ }
+}

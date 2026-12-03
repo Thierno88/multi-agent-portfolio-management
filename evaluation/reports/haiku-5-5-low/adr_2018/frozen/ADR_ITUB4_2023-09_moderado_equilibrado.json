@@ -1,0 +1,213 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-09-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está praticamente sobre a média de 20 dias (distância de 0,07%), 1,2% abaixo da média de 50 dias e 3,3% acima da média de 200 dias, o que indica tendência de longo prazo ainda positiva, mas de curto prazo neutra. O MACD apresenta cruzamento de baixa recente com histograma negativo (-0,0342), sinalizando perda de momentum, enquanto o RSI em 49,65 está neutro. A força relativa frente ao Ibovespa é negativa nos prazos de 21 e 63 dias, e o preço está 12,9% abaixo da máxima de 52 semanas. Sinais em conflito levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-09-28",
+      "content": "Close 27.25 está 0,07% acima da SMA20 (27.23), 1,23% abaixo da SMA50 (27.59) e 3,27% acima da SMA200 (26.39): tendência de longo prazo positiva, curto prazo neutro."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-09-28",
+      "content": "MACD -0,1745 abaixo da linha de sinal -0,1403, histograma -0,0342 com cruzamento de baixa nos últimos 5 dias; histograma era +0,0104 cinco pregões atrás, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-09-28",
+      "content": "RSI(14) em 49,65, zona neutra sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-09-28",
+      "content": "Retorno relativo ao Ibovespa de -1,15% em 21 dias e -2,12% em 63 dias, indicando desempenho inferior ao índice no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-09-28",
+      "content": "Fechamento 27.25, 12,9% abaixo da máxima de 52 semanas (31.29) e 20,5% acima da mínima (22.62); volume 28,65 mi, 24,9% acima da média de 20 dias, com alta de 2,64% no dia."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00087,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 913
+   },
+   "latency_s": 6.63
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação (0 de 3, 0 de 2 e 0 de 2 avaliáveis). A análise se apoia apenas em valuation por LPA, dividendos e tendência de lucros. O lucro por ação cresceu de 1,93 (2020) para 3,03 (2022), e o dividend yield de 12 meses é de 0,0544. Por outro lado, o P/L sobre a média de 3 anos é 10,71, acima do limite de 9,8 que a Selic atual (12,75%, percentil 69 da década) impõe, e o limite já é mais rígido por causa dos juros altos. O balanço publicado há 234 dias também não permite confirmar a solidez financeira com indicadores. Juros altos e um P/L que ainda não está barato justificam manter a posição em vez de comprar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-09-29",
+      "content": "Selic de 12,75%, no percentil 69 dos últimos 10 anos (faixa 2% a 14,25%); limite de P/L de 9,8 e de P/L x P/VP de 19,6. Juros altos tornam o limite de P/L mais rígido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-09-29",
+      "content": "P/L sobre a média de LPA de 3 anos de 10,71 (preço de decisão de 27,50), acima do limite de 9,8 imposto pela Selic; earnings yield de 3 anos de 0,0933."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-09-29",
+      "content": "Dividend yield de 12 meses de 0,0544, um retorno de dividendos relevante para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-12-31",
+      "content": "LPA de 1,93 (2020), 2,74 (2021) e 3,03 (2022): tendência de crescimento consistente dos lucros."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-07",
+      "content": "Último balanço publicado em 07/02/2023 (exercício 2022), há 234 dias; os dados podem estar defasados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001379,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1335
+   },
+   "latency_s": 8.59
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 0.0 e há apenas 2 notícias relevantes, ambas de empresa, neutras e de 3 dias atrás (26/09), sobre contratações de gestão (ex-diretor do BC no multimercados e na Itaú Asset). Não há notícias relevantes hoje (net_today nulo), então não há mudança de direção entre hoje e os dias anteriores. Nenhuma notícia negativa de empresa ou sinal de evento sério foi identificado. Pela regra, net abaixo de 0.25 e ausência de gatilho de compra ou venda resultam em hold; a confiança é baixa por causa do pouco volume de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-09-29",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-09-26",
+      "content": "Bruno Serra, ex-BC, vai para o multimesas do Itaú (neutral, company, peso 0.2)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-09-26",
+      "content": "Itaú Asset contrata ex-diretor de política monetária do BC como gestor de fundos (neutral, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000179,
+       "calls": 1,
+       "input_tokens": 974,
+       "output_tokens": 163
+      },
+      "decision": {
+       "usd": 0.000858,
+       "calls": 2,
+       "input_tokens": 5613,
+       "output_tokens": 594
+      },
+      "total": {
+       "usd": 0.001037,
+       "calls": 3,
+       "input_tokens": 6587,
+       "output_tokens": 757
+      }
+     },
+     "news_cutoff": "2023-09-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-09-26T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Bruno Serra, ex-BC, vai para o multimesas do Itaú",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Contratação de ex-diretor do BC para cargo de gestão no Itaú; impacto pouco relevante para o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE80S1BUblptb0ZkODZmOWdQc3BiNmtCQ3I3YjBEMmVaY0FXWndaX2pLN0FZcWV0YlJhTUtRTEpVMXZkY0hjNldIdG55bEthN1ZDVHBwdXk5OFNvUHBudkwtV2JGYUh1T05JQnJjY1VJQjNFRUlDTlVkSm9Da1QtQQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-09-26T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú Asset contrata ex-diretor de política monetária do BC como gestor de fundos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Contratação de ex-diretor de política monetária pela Itaú Asset como gestor de fundos; notícia de gestão sem efeito claro no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNblF0V3hicjFpcERtQWhTYlBmQW1HZGNwb1E3aVBZbnpDNHBlNF9XbTFOcGNkMXU5anBjR0dEX1hpZDVxZlpLb3JpZm55d0MzcUpJc2NMQ0VWMGVVeEtXUVo4V1Y1UkpiVGl2V1Z1VjhHSXotVmF3NmRZSlRqTzQ4eTJMcFZnRk1fNl9scTM5dk91UTE3d0NBUkNNX1pDLWF3STRoSFZja2VWR1VCVHpMVWlXZllibG1Vb3NWX0RicnI5Wjcwd3FIUHR2SHpyT2ZZ0gHfAUFVX3lxTE9iWlVZRE1XOE1kMFRMSlU4anRTMGZDU0gzNDZNU1lBbTVaeExmQWhZWW41cmtDRG1SQTZNaks3U1BBVDd5RGx0VHNoTGMyMVpVMGZ4NHkwOWdZNGwxMnVYZFpTSVNmcnJKazFqajQ0UDN5NFNhX2JDNzB5VEV1S0Z5UmU0bzFhc25VbW1BcGtDM2xiUG1aR0dZLXFnY0lOY3dTSjI0SGJia21GUVlSbWRRWUZUSFV2UTBuRUdCeXNDT2hNVFpTYTJYaUhOcDRrempsalpSNmRvUl85UVZ1Tm8?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-09-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001037,
+    "calls": 3,
+    "input_tokens": 6587,
+    "output_tokens": 757
+   },
+   "latency_s": 14.19
+  }
+ }
+}

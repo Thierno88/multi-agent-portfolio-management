@@ -1,0 +1,190 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-12-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico de VALE3 é misto. O preço (77,96) está acima das médias de 20 e 50 dias (SMA20 77,28; SMA50 72,90), o que sugere recuperação de curto e médio prazo, e o RSI de 55,91 está em zona neutra-positiva. Porém, o preço segue 18,47% abaixo da SMA200 (95,62) e 35,28% abaixo da máxima de 52 semanas, mantendo tendência de longo prazo negativa. O MACD perdeu força, com cruzamento de baixa nos últimos 5 pregões e histograma caindo de 0,6073 para -0,1787. A força relativa vs. Ibovespa é positiva em 21 e 63 dias, mas negativa em 126 dias, e a volatilidade anualizada de 34% a 39% é elevada. Esse conjunto não justifica compra ou venda com convicção, então a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-12-30",
+      "content": "Preço de 77,96 está 18,47% abaixo da SMA200 (95,62), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-12-30",
+      "content": "Preço 6,95% acima da SMA50 (72,90), indicando recuperação de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-12-30",
+      "content": "MACD 1,5937 abaixo da linha de sinal 1,7725, cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,6073 para -0,1787, perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-12-30",
+      "content": "RSI(14) de 55,91, zona neutra-positiva, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-12-30",
+      "content": "Retorno vs. Ibovespa de +8,60% em 21 dias e +8,97% em 63 dias, mas -13,03% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2021-12-30",
+      "content": "Preço 35,28% abaixo da máxima de 52 semanas (120,45); volatilidade anualizada de 34,08% (21d) e 39,16% (63d)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 970
+   },
+   "latency_s": 5.45
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-12-31",
+    "signal": "sell",
+    "confidence": 0.68,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, o checklist de Graham reprova VALE3 com 2 de 8 critérios aprovados. Qualidade 1/3 (apenas histórico de dividendos passa; estabilidade de lucros falha com prejuízos em 2015 e 2019 e o crescimento do LPA falha porque o LPA inicial foi negativo), saldo 0/2 (liquidez corrente 1,67 abaixo de 1,75 e dívida de longo prazo acima do limite do capital de giro) e preço 0/2 (P/L sobre média de 3 anos de 26,37 contra limite de 13,51 com Selic a 9,25%, e P/VP de 2,21 com P/L x P/VP de 58,3 contra limite de 27). Como nenhum critério de preço passa e a qualidade tem no máximo 1 aprovação, a regra indica venda, apesar do dividend yield de 18,79% e da forte geração de caixa (FCF de R$ 52.482 milhões, conversão de 2,82). Esses pontos favoráveis não compensam o preço alto e o balanço fora dos limites, e o último balanço publicado (exercício 2020, há 309 dias) é antigo para a data da análise, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-12-30",
+      "content": "P/L sobre média de 3 anos do LPA = 26,37 contra limite de 13,51 (Selic 9,25%, percentil 59% na década); reprovado, preço caro frente aos lucros médios."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-12-30",
+      "content": "P/VP = 2,21 (limite 2,0) e P/L x P/VP = 58,3 contra limite de 27,0; reprovado nos dois testes."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de R$ 72.187,7 milhões contra limite de R$ 53.516,0 milhões pelo capital de giro; reprovado. Liquidez corrente de 1,67 também abaixo de 1,75."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em 5 de 7 exercícios (prejuízos em 2015 e 2019); critério reprovado e LPA inicial negativo impede a avaliação do crescimento do LPA."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-12-30",
+      "content": "Dividend yield 12 meses de 18,79%, LPA dos últimos 3 anos de 4,95 (2018), -1,29 (2019) e 5,21 (2020), e valor patrimonial por ação de R$ 35,28."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Receita de R$ 208.528,8 milhões com crescimento de 40,29% no ano, margem líquida de 12,81%, ROE de 15,8%, FCF de R$ 52.482,2 milhões e dívida líquida/EBITDA de 0,12; geração de caixa forte, porém o balanço usado é de 309 dias atrás."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001516,
+    "calls": 2,
+    "input_tokens": 7583,
+    "output_tokens": 1516
+   },
+   "latency_s": 10.03
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-12-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2021-12-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2021-12-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.62
+  }
+ }
+}

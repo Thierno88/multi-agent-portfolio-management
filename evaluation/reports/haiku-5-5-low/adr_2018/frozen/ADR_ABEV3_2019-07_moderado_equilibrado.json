@@ -1,0 +1,180 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-07-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é claramente positiva, com o preço acima das médias móveis de 20, 50 e 200 dias (cerca de 8,6%, 12,6% e 17,6% acima, respectivamente) e forte força relativa frente ao Ibovespa nos últimos 21 dias. Porém, o RSI de 73,17 indica sobrecompra e o preço está a apenas 2% da máxima de 52 semanas, o que sugere risco de consolidação ou realização de lucros no curto prazo. O MACD está em cruzamento altista recente com histograma positivo, mas a aceleração recente já foi forte, então o sinal de compra não é suficientemente limpo. Considerando os sinais mistos entre tendência favorável e sobrecompra, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-07-30",
+      "content": "Fechamento de 20,34 está 12,6% acima da SMA 50 (18,06), indicando tendência de médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-07-30",
+      "content": "RSI(14) em 73,17, acima de 70, indicando sobrecompra e risco de correção no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-07-30",
+      "content": "MACD 0,4555 acima da linha de sinal 0,243, histograma 0,2125 positivo (era -0,0981 há 5 sessões) com cruzamento altista recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-07-30",
+      "content": "Fechamento 20,34 a apenas 2,07% da máxima de 52 semanas (20,77), com volume 3,1% acima da média de 20 sessões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-07-30",
+      "content": "Retorno de 21 dias superou o Ibovespa em 11,75%; em 63 dias, a vantagem foi de 3,83%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000832,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 836
+   },
+   "latency_s": 5.08
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-07-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, a regra Graham resulta em manter. A qualidade está forte (3/3: 7/7 anos com lucro, 5/5 anos com dividendos e crescimento do LPA de 0.5039), mas o grupo de preço (0/2) e o de balanço (0/2) falham. O P/L sobre a média de 3 anos é 30.93, acima do limite de 19.23 com a Selic em 6.5%, e o P/VP é 5.56. O capital de giro é insuficiente (current ratio 1.02 e dívida LP de 862.1 acima do limite de 526.3). Como o P/L falha, não há compra; como a qualidade é 3/3 e a estabilidade de lucros passa, também não há venda. A fundamentação do snapshot é mista: caixa operacional e margens são sólidos, mas o dividend yield de 1.58% é baixo para o objetivo de renda. Os dados do filing de 2018 têm 153 dias e não há criterios insufficient_data.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-07-31",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2. A regra exige P/L aprovado e pelo menos 1 critério de preço, portanto não há compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-07-31",
+      "content": "P/L sobre média de 3 anos de 30.93 contra limite de 19.23 com Selic de 6.5% (percentil 14% em 10 anos). Critério falhou."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de 862.1 contra limite de 526.3 pelo capital de giro; current ratio de 1.02 contra mínimo de 1.75. Balanço falhou."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2019-02-28",
+      "content": "Dividendos pagos em 5 de 5 anos, o que sustenta a qualidade e o critério de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-28",
+      "content": "P/VP de 5.56, dividend yield de 12 meses de 0.0158, ROE de 0.2089, free cash flow de 14340.2 e cash conversion de 1.62."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001363,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1207
+   },
+   "latency_s": 8.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-07-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-07-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.17
+  }
+ }
+}

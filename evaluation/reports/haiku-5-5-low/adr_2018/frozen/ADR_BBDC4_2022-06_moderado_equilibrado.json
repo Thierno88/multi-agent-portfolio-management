@@ -1,0 +1,185 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-06-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "A BBDC4 está abaixo das médias móveis de 20, 50 e 200 dias (cerca de -7% em todas), com tendência de baixa de curto e médio prazo. O RSI(14) em 31,0 está perto da zona de sobrevenda, mas sem sinal de reversão, e o MACD segue abaixo da linha de sinal com histograma negativo e sem cruzamento recente. O retorno de 21 dias de -13,6% e a underperformance de -3,4% frente ao Ibovespa no período reforçam a fraqueza. O preço está apenas 2,2% acima da mínima de 52 semanas, o que deixa pouco espaço para suporte técnico claro; o volume abaixo da média de 20 dias sugere pouca convicção nos movimentos recentes.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-06-29",
+      "content": "Fechamento de 17,60 está 7,2% abaixo da SMA200 (18,96), 7,7% abaixo da SMA50 (19,06) e 6,9% abaixo da SMA20 (18,91), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-06-29",
+      "content": "RSI(14) em 31,0, próximo da zona de sobrevenda, mas sem sinal de reversão confirmado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-06-29",
+      "content": "MACD -0,4388 abaixo da linha de sinal -0,2882; histograma negativo (-0,1507), sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.returns",
+      "date": "2022-06-29",
+      "content": "Retorno de 21 dias de -13,6% e 5 dias de -5,2%; retorno de 252 dias de -28,9%."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-06-29",
+      "content": "Desempenho relativo de -3,4% frente ao Ibovespa em 21 dias, indicando underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-06-29",
+      "content": "Preço de 17,60 a 2,2% da mínima de 52 semanas (17,22) e 29,1% abaixo da máxima; volume 41% da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4147,
+    "output_tokens": 925
+   },
+   "latency_s": 6.6
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-06-30",
+    "signal": "buy",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os grupos qualidade, balanço e preço não têm pontuação. A decisão se apoia na avaliação por lucro, nos dividendos e na tendência de lucros. O P/L sobre o lucro médio de 3 anos é 8,84, abaixo do limite de 9,4 ligado à Selic (13,25%, percentil 84 em 10 anos), o que indica preço razoável. O dividend yield de 12 meses é 6,41%, forte para o objetivo de renda. O lucro por ação caiu em 2020 (1,55 frente a 2,06 em 2019), mas se recuperou em 2021 (2,27). Pesa contra o rendimento do lucro de 11,31%, que fica abaixo da Selic, e a confiança é limitada por se tratar de empresa financeira e pela demonstração de 2021 ter sido publicada há 142 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-06-30",
+      "content": "Selic 13,25%, no percentil 84 da faixa de 10 anos (mín 2%, máx 14,25%); limite de P/L calculado em 9,4 e de P/L x P/VP em 18,9. Juros altos tornam o limite mais rigoroso."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-06-30",
+      "content": "P/L sobre o lucro médio de 3 anos = 8,84, abaixo do limite de 9,4 ligado à Selic; rendimento do lucro (earnings yield) de 3 anos = 11,31%, ainda abaixo da Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-06-30",
+      "content": "Dividend yield de 12 meses de 6,41%, componente forte de renda para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA: 2019 = 2,06; 2020 = 1,55; 2021 = 2,27. Queda em 2020 e recuperação acima do nível de 2019 em 2021."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-08",
+      "content": "Balanço anual de 2021 (exercício encerrado em 31/12/2021) publicado há 142 dias na data da análise; preço de referência de 17,34 em 30/06/2022."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001519,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1617
+   },
+   "latency_s": 9.05
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-06-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.78
+  }
+ }
+}

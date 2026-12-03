@@ -1,0 +1,207 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-12-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico é misto: o preço (22,68) está acima da SMA 200 (21,39), mas abaixo das SMAs 20 (23,47) e 50 (25,01), o que indica tendência de médio prazo enfraquecida. O MACD segue negativo (-0,8712 contra sinal de -0,7653), mas o histograma melhorou de -0,2823 para -0,1059, sinalizando perda de força da baixa. O RSI em 43,26 está neutro, sem sinal de sobrevenda. Na relação com o Ibovespa, a ação teve queda de 11,16% em 21 dias, embora ainda esteja 13,4% acima do nível de 63 dias; a volatilidade de 21 dias (36,17%) está abaixo da de 63 dias (50,17%). Sem confirmação clara de reversão, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-12-28",
+      "content": "Fechamento 22,68, 19,94% abaixo da máxima de 52 semanas (28,33) e 60,06% acima da mínima (14,17); volume 23,35% abaixo da média de 20 dias."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-12-28",
+      "content": "Preço 3,38% abaixo da SMA 20 (23,47), 9,32% abaixo da SMA 50 (25,01) e 6,04% acima da SMA 200 (21,39): tendência de curto e médio prazo fraca, longo prazo ainda positivo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-12-28",
+      "content": "MACD -0,8712 abaixo da linha de sinal -0,7653; histograma -0,1059 ante -0,2823 cinco pregões atrás, melhora de momentum, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-12-28",
+      "content": "RSI(14) em 43,26, zona neutra-fraca, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-12-28",
+      "content": "Retorno relativo ao Ibovespa de -11,16% em 21 dias, mas +0,70% em 63 dias e +20,59% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-12-28",
+      "content": "Volatilidade anualizada de 36,17% (21d) e 50,17% (63d), indicando arrefecimento recente da volatilidade."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000915,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 1004
+   },
+   "latency_s": 6.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-12-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham reprova a PETR4: qualidade 0/3 (prejuízos em 2014-2017, dividendos ausentes em 2015-2017 e crescimento de LPA negativo), equilíbrio 1/2 (capital de giro aprovado, mas dívida de longo prazo de R$ 338.239 milhões acima do limite de R$ 77.043 milhões) e preço 1/2 (P/VP de 1,25 aprovado, mas P/L não calculável por prejuízo médio de 3 anos). Como não há critério de preço aprovado no P/L e a qualidade tem zero aprovações, a regra de venda é acionada. O dividend yield de 4,04% e o FCF positivo de R$ 42.853 milhões são pontos favoráveis para o objetivo de renda, mas não compensam a ausência de histórico de lucros; o balanço filed está defasado (publicado em 2018-03-15, exercício 2017) e a liquidez corrente de 1,89 é adequada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-12-31",
+      "content": "Qualidade 0/3, equilíbrio 1/2, preço 1/2: pelo menos um critério de preço e de qualidade falham, acionando a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-03-15",
+      "content": "Lucro positivo em apenas 3 de 7 anos (prejuízos em 2014, 2015, 2016 e 2017)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2018-03-15",
+      "content": "Dividendos pagos em apenas 2 de 5 anos; sem dividendos em 2015, 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida de longo prazo de R$ 338.239 milhões contra limite de R$ 77.043 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-12-28",
+      "content": "Preço de R$ 22,68, P/VP de 1,25, dividend yield 12 meses de 4,04%; LPA 2017 de -0,03."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-15",
+      "content": "Fluxo de caixa operacional de R$ 86.467 milhões e FCF de R$ 42.853 milhões, mas lucro líquido de -R$ 446 milhões e dívida líquida/EBITDA de 3,5."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00131,
+    "calls": 2,
+    "input_tokens": 7658,
+    "output_tokens": 1089
+   },
+   "latency_s": 6.15
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-12-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante no período, abaixo do mínimo de 2 exigido pela regra, então o sinal de notícias é fraco demais para sustentar compra. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e a única notícia relevante é positiva e de 2 dias atrás: a recomendação do comitê para aprovar Castello Branco na presidência da Petrobras, interpretada como continuidade da estratégia. Não há notícia corporativa negativa hoje, então não há gatilho de venda. Como não há virada de sinal entre hoje e os dias anteriores, a decisão é manter com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-12-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-12-29",
+      "content": "Comitê recomenda aprovar Castello Branco para presidência da Petrobras (VEJA), label: positive, company, peso 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000142,
+       "calls": 1,
+       "input_tokens": 909,
+       "output_tokens": 102
+      },
+      "decision": {
+       "usd": 0.00086,
+       "calls": 2,
+       "input_tokens": 5437,
+       "output_tokens": 633
+      },
+      "total": {
+       "usd": 0.001002,
+       "calls": 3,
+       "input_tokens": 6346,
+       "output_tokens": 735
+      }
+     },
+     "news_cutoff": "2018-12-31T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-12-29T06:00-02:00",
+       "source": "VEJA",
+       "title": "Comitê recomenda aprovar Castello Branco para presidência da Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recomendação de aprovar Castello Branco na presidência da Petrobras é notícia sobre a gestão da própria companhia, vista como sinal de continuidade da estratégia de mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY21tSW9nQnRzSXZJaENFcE85Vk51ZFljZG5veTJFZV9Mc1BxNkVROWJnbmhiTVRaRnQzMnhNYmsxaWlWOTlPczVfLVlQc3hBTU93cVM4RmRLOGxVNndrY24zaWttbnFWRTd1a1VTU0paRE1SSzAwdHAySTZoMHVQVGJjMkxtYlV6RlBVaGZraUgyZV9RazBxRDVBU040R2VRZ2NmU2NlcDNFUQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001002,
+    "calls": 3,
+    "input_tokens": 6346,
+    "output_tokens": 735
+   },
+   "latency_s": 13.83
+  }
+ }
+}

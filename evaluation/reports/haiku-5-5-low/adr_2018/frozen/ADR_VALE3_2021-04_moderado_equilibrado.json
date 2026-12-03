@@ -1,0 +1,338 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-04-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de alta é clara: o preço está acima das médias de 20, 50 e 200 dias (distâncias de 5,9%, 11,5% e 42,6%), e o MACD segue acima da linha de sinal com histograma positivo e crescente. Porém, o RSI de 71,65 indica sobrecompra, o preço está praticamente na máxima de 52 semanas e o volume do dia ficou 9,7% abaixo da média de 20 sessões, sinais de possível esgotamento de curto prazo. A força relativa frente ao Ibovespa é forte (10,2% em 21 dias), mas o conjunto favorece manter a posição em vez de comprar agressivamente, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-04-29",
+      "content": "Fechamento de 111,95 está 5,9% acima da SMA20 (105,72), 11,5% acima da SMA50 (100,42) e 42,6% acima da SMA200 (78,50): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-04-29",
+      "content": "RSI(14) em 71,65, acima de 70, indicando sobrecompra e risco de correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-04-29",
+      "content": "MACD 3,35 acima da linha de sinal 2,92, histograma 0,43 (vs. 0,36 há 5 sessões): momentum positivo e em expansão, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-04-29",
+      "content": "Fechamento de 111,95 a 0,89% da máxima de 52 semanas (112,95); volume de 19,7 mi, 9,7% abaixo da média de 20 dias (21,8 mi)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-04-29",
+      "content": "Retorno relativo vs. Ibovespa de 10,2% em 21 dias e 18,9% em 63 dias, indicando forte liderança da ação."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-04-29",
+      "content": "Volatilidade anualizada de 27,9% (21d) e 32,6% (63d): risco de oscilação elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 925
+   },
+   "latency_s": 6.65
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-04-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios aprovados. Qualidade está em 1/3 (dividendos aprovados, mas lucro positivo em apenas 5 de 7 anos e crescimento do LPA reprovado porque o LPA inicial foi negativo), balanço em 0/2 (liquidez corrente 1.67 abaixo de 1.75 e dívida de longo prazo acima do limite do capital de giro) e preço em 1/2 (P/L de 37.54 abaixo do limite de 45.45 pela Selic de 2.75%, mas P/VP de 3.15 acima de 2.0). Como não há critério de balanço aprovado e a estabilidade de lucros falha, a regra aponta venda. Não há desvio da regra: o lucro de 2020 se recuperou (LPA de 5.21), e o dividend yield de 6.01%, a dívida líquida/EBITDA de 0.12 e o FCF de R$ 52.482 milhões são pontos positivos que reduzem a convicção, mas não superam os critérios reprovados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-02-25",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2; a regra de venda vale porque nenhum critério de balanço passa e a estabilidade de lucros falha (5/7 anos com lucro, prejuízos em 2015 e 2019)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de R$ 72.187,7 milhões contra limite de R$ 53.516,0 milhões pelo capital de giro, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1.6721 contra mínimo de 1.75, reprovado por pouco."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-04-30",
+      "content": "P/L sobre média de 3 anos de 37.54 contra limite de 45.45 (Selic 2.75%, percentil 9% em 10 anos); aprovado, mas o limite folgado vem de juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "Preço de R$ 110,99 com P/VP de 3.15, dividend yield 12 meses de 6.01% e LPA de 2020 de 5.21 após prejuízo de -1.29 em 2019."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de R$ 52.482,2 milhões e dívida líquida/EBITDA de 0.12, indicando boa geração de caixa e baixa alavancagem líquida."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001482,
+    "calls": 2,
+    "input_tokens": 7577,
+    "output_tokens": 1449
+   },
+   "latency_s": 7.93
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-04-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em -0.32, abaixo do limiar de -0.25 da regra de venda, com 8 notícias relevantes, todas de dias anteriores. Não há notícias relevantes hoje (relevant_today = 0), então não há direção de hoje para virar o sinal, e net_today é nulo. Os negativos são multas regulatórias e operacionais de subsidiárias e terminal portuário de ontem (2 multas em uma semana), enquanto o único positivo, a possível separação e IPO de metais básicos, é de três dias atrás e pesa pouco. A confiança é moderada porque o net está perto do limiar, os eventos negativos são de pequeno valor financeiro e podem já estar precificados.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-04-30",
+      "content": "net_weighted = -0.32; relevant_news = 8; relevant_today = 0; company_negative_previous = 2; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-04-29",
+      "content": "Vale tem subsidiária multada em R$ 2,4 mi após inspeção da prefeitura de Itaguaí (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-04-29",
+      "content": "Terminal portuário da Vale é multado em R$ 2 mi, o segundo em uma semana (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=11]",
+      "date": "2021-04-27",
+      "content": "Vale avalia separar área de metais básicos e fazer IPO em seguida (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000537,
+       "calls": 1,
+       "input_tokens": 1532,
+       "output_tokens": 768
+      },
+      "decision": {
+       "usd": 0.001098,
+       "calls": 2,
+       "input_tokens": 6622,
+       "output_tokens": 871
+      },
+      "total": {
+       "usd": 0.001635,
+       "calls": 3,
+       "input_tokens": 8154,
+       "output_tokens": 1639
+      }
+     },
+     "news_cutoff": "2021-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 12,
+      "n_classified": 12,
+      "truncated": false,
+      "net_weighted": -0.32,
+      "net_today": null,
+      "net_previous": -0.32,
+      "shift_today_vs_previous": null,
+      "relevant_news": 8,
+      "relevant_today": 0,
+      "relevant_previous": 8,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 5,
+       "negative": 2,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-04-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Vale é única empresa da América Latina avaliada em mais de US$ 100 bi. Veja lista das mais valiosas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Ranking de empresas mais valiosas da América Latina; menção à Vale sem efeito claro no negócio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQMG9JZ0JTYy1abXZTbWlEX2ZhUFhoZXg2SVRFWFNtT19LY2RsNlg2VGxMb1R3VFZNZUNvbVZ4Vk1FbnlZX0dHZEg2OXhlVGF6ZVRDVV9KamhEd2FoWVF5bUZoNXlVYlhoMEszSFRVSlZDU25pbjFXUjJzUEFlTk9ydmVsOS0tYk1BTWdmZjFIYkZBNzlvS2ZXeHl4Z0hRVTJ2enRDN05XMVZ3ZTE4dFVtVllVTVRmT09MYWt5emx2dzNLYjNicW9PZ2hwMm4xUHNDYmFfWNIB4wFBVV95cUxOVEdJVVZLUlJ3WC1UNVJqaGp1V0dmUTAwQXlHVEw0ZzFXOG9YN3pJajVQQmFHclN5RVBnaElzaWhaYml3MFJzTFJ3azdveVFIcXJmZklwWVZjT3o1TXE3Zk1qa0dnZklCS1Uxb091UmdEVGc1ZUVHb3E5cjRYZXFEMEQyWE1sbngwcndhX1NLUUNBNjlqX0ZXYXp3VWNsdGtzQVd6RHgydU9qNmZKaWw3SndBRVB2UEJ2U2xHOHVwZ08tZjY2Q0NYNUxUMmZiU2ZhM0FMRFNQZkZZa09tbHY2OWVoOA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-04-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale tem subsidiária multada em R$ 2,4 mi após inspeção da prefeitura de Itaguaí",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Subsidiária da Vale multada em R$ 2,4 mi pela prefeitura, um passivo regulatório da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORUhaeFRSazZ6eGpsVGo3ZFpGUm9xbkNyR3lYVXAzLTlvQjJvRGlQSVBPcE1aeW81MDJnek9tZXJ6UjFPMUcyeUtQQlZqV2QzcExBdXJhNEZEcWtwRGFLNUtaSTdPLVozZjAzX0tfR3NGaWNWQXJIeHh3ZHlzVHpxVC00dDE5cW5OX3VHS1BRUno1M2RORHZnN2h1VEdXWVc5bmNvbk9WaXdZblFwVVV3a0dOeG91UkNrUHNxdnlVNnpxcGt6R1p0OHlEVGw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-04-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Pecuaristas do Vale do Araguaia criam um instituto para encarar de frente o desafio da biodiversidade",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao Vale do Araguaia, uma região, não à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWlJ2ZW5ZTTJIQnJMRjJwTWNtamNtZktFdW1pejJjcmc1cjlEVmZld2h5TUJwYTY1Z1lqTHprblJZd3h2RVJLQ2RjYnFoVnRtZ0lUbEVPakNnVTV3dy1rRzk5aEpYSFNCYzBLYl9DYzdKLS1yN01GSEdpdGlKZ09yRzFtM3RDUnJ2Y1d3Z3F0SEphTklwaEQwOE1kM1BoR1hnaktiUUhRSXA3MEswWXBCQXJOUXF0dVh4eUJObGZwb2J3bHhya1NjRWxzank4RHJ6ZUpkVlNaaUJIUDZK?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-04-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Terminal portuário da Vale é multado em R$ 2 mi, o segundo em uma semana",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Terminal portuário da Vale multado, segunda multa em uma semana, sinal de problemas operacionais ou regulatórios.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQU2l3X182VXVkTGVQQjI5eE1RU0RubURNd2xzWkE2Wm01MUhyNVcwQ2d1Y0F5VXhLYlV5YjFJUk85dkVsTHBjaWRxVnhzcGM3N1hWeHZqZTBOMTlHYXlwOWZreU0ydWRFb1JlSnYtNkpJYjZBU2N5VjJlWXF2RmFnc0ZNOEEta2RLNUI5LUVia2lfbzYtYmtiR2RTMDFRS0k?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-04-28T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Mineradora Vale é a empresa mais valiosa da América Latina e equivale a quase 2 Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Comparação de valor de mercado, sem novidade operacional ou financeira.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObHNLTVVsTEJGOG1xeFJjZGlXZk1IeVMtZkRUdjBOMjlsejBFMTY1SEE4SV9hQ0lnZW0yNnNpeUFPMUJ2YTJ0RmNVYVZYU1FMZS1zN1F5YWtmdzRSbkp3UmNBV3RsY2ZDTXB2ZENLM3o2ZDNPS29jdGZkRXNrZE1waUl5alh4SEd5NUhHeEs4cTJqZ1R6OHI0RnNpT0U5Rk5RajNkRDdyX0JlUXktX2wyWGs4NGxINjh0aUtzclY0M3NwT0pkVTlB0gHMAUFVX3lxTE5RU05pM3hqWExlTGthU1Fxa0RZWlBDRXpNQ1BYRERKcC1UTXUzd21XMHdvd2RyUWk5NVFaRHhncnhURzBPRWVSU2tUdndNeW5xUU5aUUZ6SVQ4RlR3LWNaSFg3eE45cmZzbDBwTXVyUnZZRHhXb05sWjRoVjI3eUhaQ1l1alhpTjZaSFdiZmQ0VVppSEs1QlRzTW94bER0SFFiUVEyTTVKc2RWQ3p2ZmxlNkpnUlRQNlZKdU9OakZIa2RzVldPdUE2cVlGaQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-04-28T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Jeff Bezos vale, outra vez, mais de US$ 200 bilhões",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Usa o verbo 'valer' em referência a Jeff Bezos, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRkF2R09aSVdIQmtQcjl0TTg0bG5NajhCd1ZNTTlDSXpsSFd3SmlfVVZkdk0yWnhSZ3ctQzFVWkV2UjhZa01JZDMyb2hJX0VwZ3duQi0wWTZPVHB3M3dyUGw0SG1wRjc0SjJueHRydlBoWUFUeVVoWTgxUV9RSHRLZ3U2MVBvWjFBWXFSTU1paXBvMG5RMi00?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-04-28T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Vale a pena investir em Bemobi (BMOB3)? Saiba o que está por trás desse case promissor, mas difícil de entender",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata de Bemobi (BMOB3); a expressão 'vale a pena' não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxONWhzWFd1Y3VZX0NkXzJDdEpld2ZUWG1DSGs1WnZaOVFDdU1LWnZib21MNC1EbnJqTmd1VE1Rd0s3M3RHYXhmLXQ3bm96SHQ0M1ZFN1ZibWpaNmhpYmx5MjVFVFEwVGx0MFRKc1I0d19rUWFnSjdfOFR4SkYzTFpNelBVYzF6T20wMVhoQWJFV2V0eTJhZGdBajkxcjJ0cmFUVWJ4QkoydFJPYlA0ZXowRHlmSzZ5Q1Z6d3ZJWHVvYnFZMGcwbEh2dXBmNmxUV1JDMk03Wkp4N3dUM0xXOEIySDFPSXkzLXRSaFpONDJIcHpzVHM?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-04-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale é empresa mais valiosa do Ibovespa — e da América Latina",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Destaque de valor de mercado da Vale, sem fato econômico novo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQU2x1aDRzMWJqS3VxRG5IcnVYN0ZlZV9PdWxvQzU3aUd4SGtNeEtUc0htekFhZlRaN1ZpLTV3RzFydmJFUEhyV1ZxSWJTd1Zqb0UyOFBxaDA5dVp2TEQ1aDVoZUphZi0xLUV4TmVXZndlMnR3d3lFUE5XWERDaUw4LU82eXd5dTVXd2xuRXIzVDRka0xENnFZMHQ4bmxjUzdiUEIxRjRuVEhBQzZIaUtiblZR?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2021-04-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Ação da Vale supera R$ 110 e mineradora equivale a quase 2 Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Movimento de preço com comparação de valor de mercado, sem motivo relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVHZUU19yYkJUckN6Y202Rno1cURhb0JJWExRRlhhWUVzTU1aVXk0WVJKd29uT2VZS00yRUVDOFR2NjF3S2RIZ1RjaEFHS0pZajNuZVhNWkhaekh3ZzJDX2xDSHI1NGRWQXpjbUUzZ1JGcWRIcHlsTDVZUTdWU3FPYzJscVgtZmtKRVJZaWh6dFBBS1VIOXdRTGdjN1Joc1ZCUUZSZg?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2021-04-27T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Como calcular quanto vale um imóvel? Veja 5 dicas antes de fechar negócio - InvestNews",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata de imóveis; 'vale' é verbo e não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSGtzOUlzeE9zUzRiZ1czMVBROWMwcGRuR0tUMENlQUhwcHFTSTVzemkwNnkxUXliVHBmT1V4YlA4NWlDblJETEg0a2hZRTlpa21UUHotSjlIOG5QMlljOWlzS1pYckR6QkpuRDdTVm9qQmowV25yT1FLVlJPYWFicU5WVnRFcWZwNWRmUGpHUHNFWU1PUDJtRTc2bjhyU2R2NUc0eVVDVVNCMmk50gGyAUFVX3lxTFBQbGwxMzlhRXBKRTJXNUR1dHNORllpTFRrOWR5aFFzcjdaUG1NTTlPZVJYektxVkI0cG43aVotU29wbzZYMjlqTlJWNTFkazhaVlNkcDFvaXZpWjhrSWNFT28xSktxY01SWWxpeXhRblZUYU1kMzhZbjVibFBEejIzVnR4RWVzVE5vQUx4c215bTBDZXZ0SFNkZGlFMWIxdXp1Yldsd05hU2VtMGFtZ2FaRnc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2021-04-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale avalia separar área de metais básicos e fazer IPO em seguida",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Possível separação e IPO da área de metais básicos, potencial de criação de valor para acionistas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNN3JMRzAyT0o5dDVwai03allGVXVhMGxyY0RRcmF2TkpGN1VwU2ZSLWdCQ3BVdmkzTVFOZDg4OVFXSkNnUFQ3SEd1SWQ2bWRoSW5uaEh0VThBd1JVOTh3MXdBOG13U19RcEFmZEdBcXVRV2VTLVhWaTN6SndHZ2FyR2FtQXA4TGNrN2U2elNtUWNzZExSNHMxNmhHYVJLZTJjdXlTM2FMYTJ5ZnhHS1ZkUmdHTkc1ckg4MWc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2021-04-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Investe em Vale e siderúrgicas? O que esperar do minério de ferro e do aço",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Análise setorial sobre minério de ferro e aço que afeta a Vale, sem fato específico da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPblhRTzItNENVLWowUjJRMnlKdEZUcE5wUWwwT1ViZWRoTm9Xb1A5Wlp1LWZ2aFltUnozMVd3aTBJODNjUXI3cUZTbG1Ob0t3Yzc4b3oxREl5NksyMEVXY0pOZzN0R0xCVzl2STBsbkRvZEltVV8wQ0NFQnFhd0F5M1l2ZFMzVXJKSFJvRzJpUVRCdzlnc013NURndUp0VFFRTzFwM0FUNkt0SlhU?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001635,
+    "calls": 3,
+    "input_tokens": 8154,
+    "output_tokens": 1639
+   },
+   "latency_s": 18.94
+  }
+ }
+}

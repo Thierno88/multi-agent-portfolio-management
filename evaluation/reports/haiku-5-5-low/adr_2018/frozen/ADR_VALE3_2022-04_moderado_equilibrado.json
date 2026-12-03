@@ -1,0 +1,289 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-04-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-04-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "VALE3 está abaixo das médias móveis de 20, 50 e 200 sessões (-7,0%, -8,9% e -4,7%), com a média de 20 dias voltando a cair abaixo da de 50 e o preço ainda distante 30,1% da máxima de 52 semanas. O MACD (-3,47) segue abaixo da linha de sinal (-2,21) com histograma negativo e sem cruzamento recente, e o RSI de 39,7 está em zona fraca mas não de sobrevenda. A força relativa contra o Ibovespa é negativa em 21 dias (-4,3%), embora o desempenho em 63 dias esteja neutro. O conjunto aponta viés de baixa no curto prazo, com volatilidade elevada, o que sugere cautela e confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-04-28",
+      "content": "Preço de 84,20 está 8,93% abaixo da SMA de 50 dias (92,46), indicando tendência de curto/médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-04-28",
+      "content": "MACD -3,47 abaixo da linha de sinal -2,21, histograma -1,26 e sem cruzamento nos últimos 5 pregões, indicando momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-04-28",
+      "content": "RSI de 39,74, abaixo de 50 e acima de 30, sinalizando fraqueza sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-04-28",
+      "content": "Retorno de 21 dias 4,26 pontos percentuais abaixo do Ibovespa (-4,26%), indicando underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-04-28",
+      "content": "Volatilidade anualizada de 21 dias em 37,5% e de 63 dias em 43,7%, alta para o perfil do ativo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000832,
+    "calls": 2,
+    "input_tokens": 4127,
+    "output_tokens": 838
+   },
+   "latency_s": 5.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-04-29",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham fica em 4 de 8 critérios aprovados. Preço ganha de forma clara: P/L sobre média de 3 anos de 9.2 contra limite de 10.64 (Selic 11.75%, percentil 78% da faixa de 10 anos) e P/L x P/VP de 19.5 contra limite de 21.3, então o score de preço é 2/2. Qualidade é 1/3, pois só o histórico de dividendos passa; a estabilidade de lucros falha (5/7 anos com lucro) e o crescimento do LPA falha porque o LPA inicial era negativo. Balanço é 0/2: liquidez corrente de 1.47 (mínimo 1.75) e dívida de longo prazo de 70189 acima do limite de 41985 pelo capital de giro. Pela regra, a condição de venda é atendida (sem critério de balanço aprovado e estabilidade de lucros reprovada), embora haja preço aprovado. Os fundamentos operacionais são fortes (margem EBIT 0.4815, ROE 0.6413, dívida líquida/EBITDA 0.07, dividend yield 12m de 0.1637), então a decisão é sustentada principalmente pela fraqueza do balanço e pelo histórico de prejuízos, não por deterioração recente; por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de 70189 contra limite de 41985 pelo capital de giro (R$ milhões): reprovado; balanço sem critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Liquidez corrente de 1.4715 contra mínimo de 1.75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-24",
+      "content": "5/7 anos com lucro (prejuízos em 2015 e 2019): reprovado, o que aciona a condição de venda junto com a falta de aprovação em balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-04-29",
+      "content": "P/L sobre média de 3 anos de 9.2007 contra limite de 10.6383 com Selic de 11.75%: aprovado, mas no limite do cálculo de preço."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-04-29",
+      "content": "Preço de 86.18, P/VP de 2.12, dividend yield 12m de 0.1637, LPA 2021 de 24.18 e ROE de 0.6413: valuation barato e geração de caixa forte, em contraste com o balanço fraco."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Fluxo de caixa livre de 109465 e conversão de caixa de 1.13; dívida líquida/EBITDA de 0.07: capacidade de pagamento alta, o que sustenta a leitura de que a venda é tática e não de tese."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001595,
+    "calls": 2,
+    "input_tokens": 7581,
+    "output_tokens": 1673
+   },
+   "latency_s": 10.85
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,207, acima do limiar de venda de -0,25, portanto não há sinal de venda pelo critério numérico. Não há notícias relevantes hoje (net_today nulo, relevant_today 0), e todas as 5 notícias relevantes são de dias anteriores. A notícia negativa de company mais relevante é a acusação nos EUA de enganar investidores após Brumadinho (28/04), que pesa como risco de litígio, mas já tem peso reduzido por ser de ontem. Os demais itens são neutros ou positivos (parceria com a Nippon Steel), com resultado trimestral misto, o que não justifica compra com net abaixo de 0,25. Sem virada de sentimento no dia, a leitura é de manutenção com sentimento misto.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-04-29",
+      "content": "net_weighted = -0.207; relevant_news = 5; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-04-28",
+      "content": "Tragédia de Brumadinho: Vale é acusada nos EUA de enganar investidores - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-04-27",
+      "content": "Vale tem lucro líquido de US$ 4,5 bilhões no 1º trimestre; queda foi de 19,6% - neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2022-04-26",
+      "content": "Vale e Nippon Steel fecham parceria para explorar descarbonização da siderurgia - positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000405,
+       "calls": 1,
+       "input_tokens": 1303,
+       "output_tokens": 550
+      },
+      "decision": {
+       "usd": 0.000963,
+       "calls": 2,
+       "input_tokens": 6141,
+       "output_tokens": 698
+      },
+      "total": {
+       "usd": 0.001368,
+       "calls": 3,
+       "input_tokens": 7444,
+       "output_tokens": 1248
+      }
+     },
+     "news_cutoff": "2022-04-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 8,
+      "n_classified": 8,
+      "truncated": false,
+      "net_weighted": -0.207,
+      "net_today": null,
+      "net_previous": -0.207,
+      "shift_today_vs_previous": null,
+      "relevant_news": 5,
+      "relevant_today": 0,
+      "relevant_previous": 5,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 3,
+       "negative": 1,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Tragédia de Brumadinho: Vale é acusada nos EUA de enganar investidores",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Acusação nos EUA de enganar investidores após Brumadinho traz risco de litígio e multas para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcGIxSXBuWGVQQk93MEgwSW1zczk0YkZHZ04wb2FEdEpaQ2FTLVhXYW9WSDZ5M2NaZGFSdVFHMUZXbTZkYXdGNlZBY1o1WUNSSWJ4RUR3UlNjTVdhM3g5RlJEQkFhcVlNekQtNklpdGdOZEVNZEF1VGZ6UXY2TXlnUHp6VXN4dExfNndLYVFOejluNEVjM2MxR2dONVdFMDFJeFEwZllhV0QwdjNqMUd0enNaVEJ0N2dVcndmQ25UZmNmVGRa?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa sobe com Vale, Petrobras e exterior benigno",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Matéria de fechamento do Ibovespa citando Vale e Petrobras entre outras influências do mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOE1EeHhEMGJ4ZzFlYk02NFFFdGRraV9td1E0dV9mb1JRekxGekRpSkVTNmk3Wm1KTFdRODNlXzhBZnpuT2lDRE1ITWg4b2xVby1wY3BJYkExU2M0MDNVNnBlZG5nNWZxVC1ZRHUzQ2V4NHA3ZVpyZk5xeFgyc2VhM1hBcmFjdFFNNU41anZpemtsUWVXNnRCdHYtR2LSAaIBQVVfeXFMT1ZMS0h2Z1Nkb2xxXy1tLXpwcTRaekVSYlZ3LUltb3hmc1hhYk1nRGxmbnhhQk9PZ3VXZ2FVbExFZVpoR1BsS1JFcTV2VmdwWGhUeXIwRVVRdWtGWkxENlFuS1lmR1dzZ3lKZjI1ZWVvTVlCY05FSVk3S1dNY0hGZ3lNWXlKVi13RHE4akpJMDF4cnlQWGU4Z25LWUJwakxPbHF3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-04-27T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Vale tem lucro líquido de US$ 4,5 bilhões no 1º trimestre; queda foi de 19,6%",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Lucro trimestral de US$ 4,5 bi com queda de 19,6%; resultado misto, sem direção clara para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWWotQmk0ZjgyOG9NV0lwNXRvcUt1dHNQTkY1T2lhMzZISXp0UDRUM0hrbjE3cEd3YWt6UkkxOE05bmFuZ2hrMGJOS2lLcUptUDMzSXgxeEVfcG8xQ0NzRGpsZzRKcTVtbzZsNDJqOHV2QzltVGFGc3FkX285aTN0WlNPbWVBS1ZFZno3VEVVbW9yWnNx0gGaAUFVX3lxTE9NcEItR0JFVm04cVM5Yk9zelhkRUNhRHIyRW0wNlROUjdoTndHMUVwWHZPbkljR0Y3bC1ESnFuT1Y2WmdfV1FXUE5NLVZzWEhSTXZNYTFjeDlVSDc4dy1EeG44dGtBUEJQRVY5Mm5UOGI1dnlqOURFYi1DTFd3TlR3SGY2T2ZGeXh0TldWNXZWZ25IQXVVbEw2bVE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-04-26T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale (VALE3) deve reportar ganho com preço de minério no 1º trimestre, mas não suficiente para aumentar lucro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Prévia de resultado com ganho de preço do minério mas lucro sem aumento; efeito ambíguo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNM1oyYlRkX1VYc1p6eFFVeVM3ekNfSFVDek1OVzBsN3BQWFlnNmI4dVZubUxKZ1NFaHBEeGM1dzF3a29mWEhLcGdYWFh4T0RtLWo0UGhNUlUxVFlRenBNNERHZjdnVXB5cEp2SWZueVdaQzFXTmpESEpEM2FpNDRRcVlYS1NlM2lGNzhYWk5UZ2FTWlNaYVRNRXd0VUk0NnNtVDE1RU1TX01OYXVmdFQycTJQVmlRM0diZ0w1VWl5azZucHE1R1pONTJrME9yeWozQUQyZ3pkSTkwSnlndkHSAeMBQVVfeXFMUHpBTEVaSy1Lb2daZnVmOWZDbXk3TjlqSkh0VTlGeU03SWt5endLQ1EtMndqQ0h4MTVvM25DcHI3VDVOeHB5bHBTbGo0bTF1RFVjZ2lxaVBuTndJckFqTWxETWxZVTMwTVNlM3k4a1BjY2dBMVdjMEJ1OWpoT25kOV9ZWTB6UWp0eUNCRXlZbGdpdVp4OUk5TDUyT2IwNHEzSTFxTWN3U3JVRk0xN1JMRUFIWnhKOUlwZzZ3NlpCZ0RvOU04anQ1QlBDREEwelZXZmVkMTBMZ2FrSThNa09hSWxVOEU?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-04-26T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale e Nippon Steel fecham parceria para explorar descarbonização da siderurgia",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parceria com a Nippon Steel para descarbonização da siderurgia é avanço estratégico para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQM2RiTlVRbktoZnA1blpWdzRvek4xVGxGY2IxYkE2SHFrUzkzRzNrSFlzaEVaSFhCZmhZcmpXZ3YwMnZXeUFXdFFJMktPQTNOTkNVS0tERWh1ZW5xbldhVW51Zms1QVhQbVQ0RDRNdlU4d0tPVUF5MUx1Vll3c2ZQcUJ2eExHSTRyUVliX3liNXh4T1dadnQxczdYSVQyVEw3MVhkVmo4UjRPbW85dnB2MFF2cmUxdFRMRnB2d1Z6WVAwOEdZZl9OUnVLbzc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-04-26T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "GetNinjas já vale menos do que tem em caixa; CEO compartilha sua visão sobre empresas tech",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O verbo 'vale' aqui não se refere à Vale S.A.; a empresa é GetNinjas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcTFPUGduc3JqZ1VIUXJOam41NjFTaXltdXFoLVZpYkk1WFFlR3NjekZWUzhBcUUzWUNLVS16T2laVWp4TWF3S3E0VGtsWHZpd1d5elNDdWdoUWxRUEhtdmFXVDBBVTlXd3M1dmZ1Uk00dzdPM19sZW9pRHBuYnd5Ym9GRlFfOEI5UEFTRHhQRXl5YUhUV0w3N1lMZy1Hb0dETUxwTl9Pc1pWUVBROXZJejVDVDROcUlDZmI2b1VQRG1vREZDWUlJ0gHMAUFVX3lxTE1WN2tYbkZFMi1ZanZac1pKbkFPN3ZyMTdwYVF0YWRpU1ViT0NWa08yenVUZEU0cnpNZjJfS29MZ1hmb3BIYmx6MTh3dzF5YW5NUjl4RktrUEZ0NHlJaHZiWDJfcVhlQ3NBNXBNRmxzN0xVUUZfT0tTQ1FXekxCU25oaGZ3cGI2cjFETWNJNnZiNDhCTUVoVk5IbzZVTWRFX2dBYjZocFVfS2lybXRRaU9uREF5OUs3N2FyUVEyWXZjOG4yVVJJWDR5ZjZQaQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-04-26T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Reserva no Flamengo, Diego invade entrevista para constranger jornalista: 'Vale tudo'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale tudo' em matéria esportiva, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYW1EalFOYjRyZ3lwaV90X25NMGs0N1kyRXp6cldvZ2o1dXVTdzdXVEdOSGYtWDQ4QV9fRzdQV19iaWdLd2ZTRWJKMXpjenkxZ25ub2FNUnZnQmZwMzA4SDMweVZKUTE0aTRVWTZCZ2lvUEU0N00tVl9LOGRNdmxQZV9VaVgtN214NzBNaUlkdmppWVVJNmR4bjdsSjloTXRuelYtTGRVRUEtckJrUVB6bDY3dURZZ3lkbEliQmdkUVJkUUhCTDE1aG8yQUHSAdsBQVVfeXFMT05BejhBeENQaDd4VXZIVnVfLUNmMEdmZzBUaGN1ajRmXzU1TzRoWmctVlBKczFhMVlaMjhfcDdjU0JpWTlNRE5qVmQyb3VpeDYtVkQ5Y0oyaWJmdTRadVVETERTQ2J4cFhmTGk3NHJ1aUxkNWE5VUpKNTI1WE52V2NHbzF4VDlHRUswVUNmajVIdDlCMzBpd0FBSThzVnF0Y0VMRDlMeUYxN0hiY1ZjNk1ob3RfNlBqcFVtMG0wbXlvcHljemZXdmEwYm1PWE8yUjhYTjBOcUpQaUpr?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-04-26T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Mercado Livre já vale mais que a dona da Shopee no mundo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso do verbo 'vale' sobre Mercado Livre e Shopee; a Vale não é citada.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPLWJGa0ZHcm9TOEFNTVR4RUtmNGx5ckVXTl9CYVF1QVRuQklSQTdiRlBMbVhIQ295bmJZeHFHWk9DTzBLSTh6NmxZaWJ3bTJ5US13VXk1eHAtSVl2LUtvdmtCeDZZVmhnSFZFUF9lV0dsQlRtM1l5cUhDVnlMcU1vbk5VcUdLazUtNk0tYk9FU0ExMXJXSnd5UWF0bTZ2YmVvbVNTZUxRZmNSSlBKWnRSN0NkWdIBwgFBVV95cUxQRU1McnJGRXhXWTdodzlSalZXRG04clI0RFVwcmV6dFlVenNXZlVfWEN2bGNCaTBob2hTRWFYQ19Qa0FyMm5rb2YzWU1kTkFIRW1mSE1qWXdnaW8xMm9OSm1JX1NBM1VPTFBXOEhuYkhUTkJacTlhSG4xX3Zoc05sRnVtRUxJMFh4UHB0ZTVrbUduRXpwclVzUGE1TnI0TGV5endERS1VYTNUcG9idHRYZDk3QmlNTVd0ZjYwTWFyak9RUQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-04-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001368,
+    "calls": 3,
+    "input_tokens": 7444,
+    "output_tokens": 1248
+   },
+   "latency_s": 16.49
+  }
+ }
+}

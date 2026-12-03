@@ -1,0 +1,233 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-12-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 24,50) está acima da SMA 20 (R$ 24,11), mas abaixo das SMA 50 (R$ 26,85) e SMA 200 (R$ 30,33), o que mantém a tendência de médio e longo prazo negativa. O MACD (-0,4964) segue abaixo da linha de sinal (-0,8834), porém o histograma subiu para 0,3871 frente a 0,172 cinco pregões atrás, sinal de perda de força da queda, e o RSI de 47,66 está neutro. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d: -5,92%; 63d: -17,75%), e o volume da última sessão ficou 31,16% abaixo da média de 20 dias. Esses sinais conflitantes sustentam uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-12-29",
+      "content": "Close de R$ 24,50 está 1,6% acima da SMA 20 (R$ 24,11), mas 8,77% abaixo da SMA 50 (R$ 26,85) e 19,22% abaixo da SMA 200 (R$ 30,33): tendência de médio e longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-12-29",
+      "content": "MACD -0,4964 abaixo da linha de sinal -0,8834; histograma em 0,3871 contra 0,172 cinco pregões antes, indicando melhora de momentum, mas sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-12-29",
+      "content": "RSI(14) em 47,66, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-12-29",
+      "content": "Retorno relativo ao Ibovespa de -5,92% em 21 dias e -17,75% em 63 dias, indicando desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume",
+      "date": "2022-12-29",
+      "content": "Volume de 57,9 milhões, 31,16% abaixo da média de 20 dias (84,1 milhões); pregão de baixa convicção."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-12-29",
+      "content": "Volatilidade anualizada de 44,81% em 21 dias e 57,76% em 63 dias, alta para um ativo de grande liquidez."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000915,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 1005
+   },
+   "latency_s": 5.63
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados. Score de preço 2/2 (P/L sobre LPA de 3 anos de 6,23 com limite de 9,09 pela Selic de 13,75%, e P/VP de 0,82), mas score de qualidade 0/3 (lucro positivo em só 4 de 7 anos, dividendos em 4 de 5 anos, e crescimento do LPA não avaliável por LPA inicial negativo) e score de balanço 0/2 (capital circulante de 1,25 abaixo de 1,75 e dívida de longo prazo de 277.187 acima do limite de 35.001). A regra de compra exige pelo menos 2 aprovações em qualidade, então não há compra; a regra de venda também não se aplica, pois há critério de preço aprovado. Mantenho 'manter'. O objetivo equilibrado pesa o dividend yield de 61,9%, mas esse número é inflado por distribuições extraordinárias, e o balanço permanece alavancado (dívida líquida/EBITDA de 0,95). A confiança é moderada porque o balanço informado tem 310 dias e o cenário de preço é favorável.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-12-29",
+      "content": "Score por grupo: qualidade 0/3, balanço 0/2, preço 2/2. A regra de compra exige 2 aprovações em qualidade, então o sinal fica em manter."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-12-29",
+      "content": "P/L sobre LPA de 3 anos de 6,23 contra limite de 9,09 (Selic 13,75%, percentil 0,87 da faixa de 10 anos). Valuation barato, mas o limite é apertado pela Selic alta."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de 277.187 (R$ mi) contra limite de 35.001 pelo capital de giro; reprovado. Capital circulante de 1,25 contra mínimo de 1,75 (current_ratio reprovado)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-12-29",
+      "content": "Dividend yield 12 meses de 0,619 e P/VP de 0,82. O yield elevado provavelmente reflete distribuições extraordinárias e não deve ser tratado como recorrente."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "Fluxo de caixa livre de 168.992 (R$ mi) e conversão de caixa de 1,9 sobre lucro líquido de 106.668; geração de caixa forte, com ROE de 0,3044."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "Prejuízos em 2015, 2016 e 2017 (4 de 7 anos com lucro), reprovando a estabilidade de lucros; dividendos também falharam em 2017."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001477,
+    "calls": 2,
+    "input_tokens": 7642,
+    "output_tokens": 1426
+   },
+   "latency_s": 9.36
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.42,
+    "rationale": "O net_weighted ficou em -0,2, dentro da faixa de hold (entre -0,25 e 0,25), e há apenas 2 notícias relevantes. Hoje há uma notícia neutra de empresa (anúncio de Jean Paul Prates para a presidência da Petrobras), com net_today em 0,0, sem notícia negativa de empresa hoje. Ontem a leitura foi negativa (net_previous -1,0), mas essa notícia é de mercado: a Petrobras pesou na queda de 0,46% do Ibovespa, sem motivo específico da empresa. Há uma virada de sinal (shift_today_vs_previous +1,0), que melhora o quadro, mas sem notícia positiva de empresa que justifique compra. Por isso, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-12-30",
+      "content": "Lula anuncia Jean Paul Prates para presidência da Petrobras (neutral, company, peso 1,0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-12-29",
+      "content": "Petrobras (PETR4) pesa e Ibovespa cai 0,46%; índice encerra 2022 com ganhos de 4,69% (negative, market, peso 0,25)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-12-30",
+      "content": "net_weighted = -0,2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-12-30",
+      "content": "net_today = 0,0; net_previous = -1,0; shift_today_vs_previous = 1,0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-12-30",
+      "content": "relevant_news = 2; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000192,
+       "calls": 1,
+       "input_tokens": 988,
+       "output_tokens": 186
+      },
+      "decision": {
+       "usd": 0.001002,
+       "calls": 2,
+       "input_tokens": 5662,
+       "output_tokens": 872
+      },
+      "total": {
+       "usd": 0.001194,
+       "calls": 3,
+       "input_tokens": 6650,
+       "output_tokens": 1058
+      }
+     },
+     "news_cutoff": "2022-12-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.2,
+      "net_today": 0.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-12-30T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Lula anuncia Jean Paul Prates para presidência da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de nova presidência da Petrobras é sobre a gestão da empresa, sem indicar claramente efeito positivo ou negativo para o preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdnBVQzVvWHdOVmF4UXFiSFgtbzJRZG92eHBOcnR2QXhWNnBsY3JTWmtDRUV0TndzTTQzTURoM0ZodDNrZDI4Nlc5emp6UWt3dWw5WDd5MWVXY0JiZGxYTUt0RTN0LWNmRElWbFFVV0J1SHQ4VXhqUHRybnRNWjVqNkQyOVYxX3lfQzJtWHNyX0dpSjlueE5hY2NkUkpqaUdacTJhQUVrV3R2ZmRnU3RmUzVvREEtOEE0?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-12-29T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4) pesa e Ibovespa cai 0,46%; índice encerra 2022 com ganhos de 4,69%",
+       "sentiment": "negative",
+       "relevance": "market",
+       "note": "Notícia sobre queda de 0,46% da ação com peso no Ibovespa; a Petrobras aparece como um dos papéis que pesaram no índice, sem motivo específico para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE85NnBxQUV0OEZzWVlTTmVDR3laNHhzQUV1YVFNeFVFRGxBZzgtVjhZQ0oyOURIeWtRVmpiSEJuNHZpbFNEVDVjTmRZRm1lTFVNNTlOV2VJN3Z3ckpYQXBuU09PTFBwNUM3eHfSAW9BVV95cUxQY3F3M3pXM2t3X21lUXZENjNDQ1NBcnhWVUhLU3d6ei1OUVRwS1JoT1M0LVdoS3VRSUV1NzJOYXZqSjBzTUdSbUhJdXN2VDlBYVV4WF9vS0J4RTVOQzY0ZWotTzhqdTJiTk9uMWh2TG8?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-12-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001194,
+    "calls": 3,
+    "input_tokens": 6650,
+    "output_tokens": 1058
+   },
+   "latency_s": 16.09
+  }
+ }
+}

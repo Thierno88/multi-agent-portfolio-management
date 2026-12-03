@@ -1,0 +1,278 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-06-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "VALE3 fechou em 112,51, acima das médias móveis de 20, 50 e 200 sessões, com tendência de alta de longo prazo intacta. O MACD cruzou para cima recentemente (histograma positivo em 0,0452 após -0,3851 cinco sessões atrás) e o RSI em 52,91 está neutro, sem sobrecompra. Por outro lado, o preço está a cerca de 6,6% da máxima de 52 semanas, o desempenho relativo contra o Ibovespa nos últimos 21 dias é negativo (-0,58%) e o volume de hoje ficou 24% abaixo da média de 20 dias. Sinais majoritariamente positivos, mas com momentum de curto prazo ainda fraco, sugerem manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-06-29",
+      "content": "Preço 26,08% acima da SMA 200 (89,24), indicando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-06-29",
+      "content": "MACD 0,173 acima da linha de sinal 0,1278, histograma 0,0452 (era -0,3851 cinco sessões atrás) com cruzamento altista recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-06-29",
+      "content": "RSI(14) em 52,91, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2021-06-29",
+      "content": "Preço 6,59% abaixo da máxima de 52 semanas (120,45), com espaço limitado de alta imediata."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-06-29",
+      "content": "Retorno relativo de 21d em -0,58% vs. Ibovespa, enquanto em 63d é +4,51%, mostrando perda recente de força frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2021-06-29",
+      "content": "Volume de 19,59 milhões, 24,26% abaixo da média de 20 dias, sem confirmação de volume na alta de 1,73%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 904
+   },
+   "latency_s": 6.61
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-06-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham mostra 2 de 8 critérios aprovados. Qualidade 1/3: a ação aprova apenas o histórico de dividendos (5/5 anos), mas falha na estabilidade de lucros (prejuízos em 2015 e 2019) e no crescimento do LPA (LPA inicial negativo). Balanço 0/2: índice de liquidez corrente de 1,67 (abaixo de 1,75) e dívida de longo prazo de R$ 72.188 milhões acima do limite de R$ 53.516 milhões pelo capital de giro. Preço 0/2: P/L sobre a média de 3 anos de 37,82 contra limite de 29,41 com Selic de 4,25% (percentil 14% da faixa de 10 anos, o que torna o limite mais frouxo), e P/VP de 3,17. Como nenhum critério de preço passa e a qualidade tem no máximo 1 aprovação, a regra indica venda; o alto dividend yield de 7,92% pesa para o objetivo equilibrado, mas não supera a regra. A confiança é moderada porque o balanço e o preço são sólidos em número, mas o demonstrativo de 2020 está defasado em 125 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-06-30",
+      "content": "P/L sobre média de 3 anos do LPA = 37,82 contra limite de 29,41 (Selic 4,25%, percentil 14% em 10 anos); reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-06-30",
+      "content": "P/VP = 3,17 (limite 2,0) e P/L x P/VP = 119,9 (limite 58,8); reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em apenas 5 de 7 exercícios, com prejuízos em 2015 e 2019; reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de 72.187,7 contra limite de 53.516 pelo capital de giro; liquidez corrente de 1,67 abaixo de 1,75; ambos reprovam."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-06-30",
+      "content": "Dividend yield 12 meses de 7,92%; LPA dos últimos 3 anos: 4,95 (2018), -1,29 (2019), 5,21 (2020); principal ponto favorável para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de 52.482,2 e conversão de caixa de 2,82; dívida líquida/EBITDA de 0,12, indicando geração de caixa forte e alavancagem baixa, em contraste com o balanço formal reprovado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001432,
+    "calls": 2,
+    "input_tokens": 7576,
+    "output_tokens": 1349
+   },
+   "latency_s": 7.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-06-30",
+    "signal": "buy",
+    "confidence": 0.62,
+    "rationale": "O net_weighted está em 1.0, bem acima do limiar de 0.25 para compra, e não há notícia negativa de empresa hoje. São 2 notícias relevantes, ambas da própria Vale e positivas: uma de hoje (início de operação de 10 caminhões autônomos em Carajás) e outra de ontem (investimento para estender a vida útil das operações em Manitoba). O net_today e o net_previous são iguais (1.0), então não há virada de sentido no dia. A confiança é moderada porque a base é pequena, com apenas duas notícias, cada uma de fonte única.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-06-30",
+      "content": "net_weighted = 1.0; net_today = 1.0; net_previous = 1.0; relevant_news = 2; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-06-30",
+      "content": "Vale vai iniciar operação de 10 caminhões autônomos em Carajás até o fim do ano (positive, company, n_sources=1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-06-29",
+      "content": "Vale investirá para ampliar vida útil das operações em Manitoba em 10 anos, no Canadá (positive, company, n_sources=1)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000353,
+       "calls": 1,
+       "input_tokens": 1198,
+       "output_tokens": 467
+      },
+      "decision": {
+       "usd": 0.000927,
+       "calls": 2,
+       "input_tokens": 5596,
+       "output_tokens": 735
+      },
+      "total": {
+       "usd": 0.00128,
+       "calls": 3,
+       "input_tokens": 6794,
+       "output_tokens": 1202
+      }
+     },
+     "news_cutoff": "2021-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Vale do Silício caipira: Piracicaba vira polo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale\" aqui é o termo geográfico 'Vale do Silício', sem relação com a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNR3hzTnFHdi1TOUtHVVI0QVVIOUtDS251RXlYQlprNUFSZE5TN3F2YmcycWVDNEVWcVoyRGpkeGtrSklHcGpTTUU2OUs2eFFvN2N0QTZPeHp5Y1hnWlYyX1VGNUhEVkNubGllYnJyVmw3bWE3TjVXQnRNUmQyUE9nc2w0VW04WTlIQ3dQVXZMaTJrMTJHY18wMUtpdlk4ZERnVEVGX0VPNUpkODFvRnJOOXZnbE5kQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale vai iniciar operação de 10 caminhões autônomos em Carajás até o fim do ano",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Início de operação de caminhões autônomos em Carajás é avanço operacional e de eficiência da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbFRBNTVjczRmNFRGa3Y2ZjhZSjlUbjZxN0R0ckc2UW8yOGVtTk5rWDJxM21MR21CSzdxN19RXzVuZFJCQlpSQ2xHVTRRS3FQbEtDbkZ3T1AyTEt4M0hjTWk5SmhaUTBudzNrMGJOdUdhY1oxNUZfSzViT0dvV1ViOGxESGVzQXpYaVN5Z3VEQ0xSaGd3ZDZwaXg2ZFp1MmF0UkV6bVJkaU0tNkhzVlI2VkZNYXN1SEZzdWdmNzRnM2ozWDjSAcgBQVVfeXFMTkZ1dXlzNVhWUjJPOXZMdVdld2ZkMHdOa01aRnhBUmdjallpa01CMVFRVncyeUMwRHZyaHNHUzlxc2ctbERFcGw5blN6RVNGTS1aa0lNOGF3emF6NnVOR2RzVUtkZk5QU3FibUQtQW9ldDJGeGpKR09SZ3N3VVRXbTJEdl9hZ2tLeExaT0NUSHVKbDFXWUI5RlB1Nllkc25yblNlZ3lscUFMN0gyMmg5Vk9KTnpyaVB4ZFJGVmZXRkdmVUNJS3IzZlI?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale a pena investir em dólar, mesmo com o real desvalorizado?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' em matéria sobre dólar, sem citar a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRXpQTEdjT0FGY0MyeFpYdXpQS1hYWVRadFEtT045T25Fb1N1R2dSWDFreFJRWnA0YXZoS1VpMGxwM0htUk5LME43aGFSNzZkT0RKdlNaZUV0clhDR3JJN0ZXQ0ExczkxWnVqNjlIcG9VanA0UHA1UlpBUkJzemdrTVB2WHQ0dWROdzdsYkNBMC04N3p1bExVNUpLenVrcHNwUEpjcW10UERCbmVleUFOZVJhSQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Vale investirá para ampliar vida útil das operações em Manitoba em 10 anos, no Canadá",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Investimento para estender a vida útil das operações em Manitoba é notícia operacional favorável à mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb3pFcDJibE1vQi1Sa0pWN0tVZnczNEtqSjh3d2Z3b1ZYc2JrVjZMQ2c4eFVGaERIWjZuZ0FwNTJyRmxnNk4zdGVFQVZ3b2FIM2lUU2V0Yy0xMzNlNjgzbHJKak1McEpVbm1HSzlWTzJidnc2Q0Z2ZnctVGlrR1hWWmoyTlhIei1oaVMxY0pQRG5VUVdpY1dvS25nQ3JPOUJvQ2J5U2dFQS1tVFIybVh6Uk5uWlhyQQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Vale a pena assinar HBO Max? Confira prós e contras",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' em matéria sobre serviço de streaming.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5TeFJEeFdOUU83WW9HSEZFRXZ4WEYzMk5fODg3eUtEcVgyZUpFeE8xRmJmMy1BMkpGWC1SSFU3cmkxMTFRbEpqRkVON1pwNTBsOS0tZkE4QjdSemxvMTJfdlZnSQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Com reforma, vale fazer previdência privada para pagar menos imposto?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale fazer' em matéria sobre previdência privada, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRmtqSnE4QndpN3ZuUHZtbzdRXzN0Q3llNzl1TnU5T3NFSFM2TER3UHB4UUxlem84c29nVzdSNHFocUsyc05RLUFfUVFkVXBhS3JqdkM0aXRoMTdidms4bHhOTnpEclByS3NsYVdSdnZoVVh6RkhiaUJRRWVFMXRBUjNhMVhsWlRadXVtQmJrS21QWE9VeGRpSmVTbDRRZ0FQc01RZzlaejliQWhqR1htU3I0cC0tb2xhNmN5dmpCaHpkT2NVZW9xYnJPYUFSdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-28T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Dividendos: 10 perguntas para entender tudo sobre eles (e saber se vale a pena)",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' em matéria educativa sobre dividendos, sem citar a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQSjJWb2pJTVQ0TDRPQlVvbEhINm1XX2dQbTVUalpnblhLRWtXQWRlMnAxWlBvbldkLVlhNXlLN3E5NFRDUW5zdThIbzV4WlZwUFVYRWtFOGVnRGdBNXVNWmZFV1RCTmxwUEJXcXVOTl9zckhyN1RtUjVPRzBYMlMtTmxxSUxuY20xYXpsZjdocmpLRXlnTVItc2txVUlEc2hBRndGek9UOF9XVTlpZTlCZVNobHgwSWFyY3RmdEU1cEJOQ3VHOFZpTGVqaExIWXJRUnNJcFlDNmtZRk84Tk92UUt0N0pjaGJoYm8xRtIB-wFBVV95cUxPMVg3cUxsYWxtRmpCeU5LRjRuLWdPbHJJVFBRTzBland3SDNrRFJZdUt5eG1nVDhVYWx0OTdVSzBENkpINk9maHVhZE85Y1NEb19oeHJQRC0zWkVyamRRR1hXd0lxYmN6aVpMSjJaX0Q1bXdTZlBhYWlTc3pBVGVpTklVV1B2UDc5cTRpT0VzZTJDNnF6LWZtTDd0bE5EdlVfVlM4NHFtZTVRVExNbFlBaFdKVkl2VXprODZweWtHWjZEaUJQSnl2Y0daT2RlN05KcFRpV3NiWkxJZ0hRYURYRjJFN3pSaENYTjB3Z0g5MUkybk8tWjhQam5XMA?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00128,
+    "calls": 3,
+    "input_tokens": 6794,
+    "output_tokens": 1202
+   },
+   "latency_s": 16.27
+  }
+ }
+}

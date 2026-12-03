@@ -1,0 +1,185 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-02-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 13,17) está abaixo das médias móveis de 20, 50 e 200 dias (-3,4%, -7,5% e -24,1%), configurando tendência de baixa de médio prazo. O MACD permanece abaixo da linha de sinal, embora o histograma esteja positivo, mas encolhendo (0,0154 ante 0,0393 há 5 dias), o que indica perda de força do movimento. O RSI em 40,81 está em zona neutra-fraca, sem sobrevenda, e o volume do último pregão ficou 59% abaixo da média de 20 dias. A força relativa contra o Ibovespa é negativa nos horizontes de 63 e 126 dias, o que reforça o viés vendedor, apesar de o desempenho de 21 dias ser ligeiramente positivo; por isso a leitura é de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-02-27",
+      "content": "Fechamento de R$ 13,17 está 3,4% abaixo da SMA20 (13,63), 7,5% abaixo da SMA50 (14,23) e 24,1% abaixo da SMA200 (17,35), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-02-27",
+      "content": "MACD (-0,2403) abaixo da linha de sinal (-0,2557) com histograma positivo de 0,0154, porém menor que 0,0393 de 5 dias atrás; sem cruzamento recente, sinal de perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-02-27",
+      "content": "RSI(14) em 40,81, zona neutra-fraca, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-02-27",
+      "content": "Retorno relativo ao Ibovespa de -11,2% em 63 dias e -25,6% em 126 dias, mas +0,8% em 21 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-02-27",
+      "content": "Volume de 24,9 mi no último pregão, 59% abaixo da média de 20 dias (61,4 mi); preço 39,1% abaixo da máxima de 52 semanas (21,64) e 4,5% acima da mínima (12,60)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000883,
+    "calls": 2,
+    "input_tokens": 4144,
+    "output_tokens": 938
+   },
+   "latency_s": 5.68
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-02-28",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como banco, o checklist de Graham não se aplica (todos os critérios not_applicable; grupos qualidade, balanço e preço sem avaliação), então a decisão se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre o LPA médio de 3 anos é 6,73, abaixo do limite de 9,1 para a Selic de 13,75% (percentil 87 da década, taxa alta, o que torna o limite mais exigente). O dividend yield de 12 meses é 7,59%, forte para o perfil de renda. O LPA caiu de 2,27 (2021) para 2,06 (2022), uma queda leve, mas ainda acima de 2020 (1,55). A confiança fica limitada a 0,45 por se tratar de empresa financeira, com dados de balanço e checklist indisponíveis.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company / criteria",
+      "date": "2023-02-28",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios not_applicable; a regra Graham não se aplica, decisão baseada só em LPA, dividendos e tendência."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-02-28",
+      "content": "P/L sobre LPA médio de 3 anos = 6,73 (earnings yield 14,85%), abaixo do limite de P/L de 9,1 definido pela Selic de 13,75%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-02-28",
+      "content": "Dividend yield de 12 meses = 7,59%, atrativo para a parte de renda do objetivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 2020 = 1,55; 2021 = 2,27; 2022 = 2,06. Lucro cresceu em 2021 e recuou levemente em 2022, mas segue acima de 2020."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-02-28",
+      "content": "Selic 13,75%, percentil 87 do intervalo de 10 anos (mín. 2%, máx. 14,25%); juros altos tornam o limite de P/L mais exigente e tendem a pressionar o valuation de bancos."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-09",
+      "content": "Último balanço publicado: exercício encerrado em 31/12/2022, publicado há 19 dias em relação à data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001408,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1396
+   },
+   "latency_s": 8.3
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-02-28",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2023-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.98
+  }
+ }
+}

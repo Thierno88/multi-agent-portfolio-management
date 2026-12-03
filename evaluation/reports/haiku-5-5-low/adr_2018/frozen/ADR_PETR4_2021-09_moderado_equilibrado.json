@@ -1,0 +1,283 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-09-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "O preço de fechamento de R$ 27,39 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 4,8%, 1,5% e 3,4%), o que sustenta uma tendência de alta de curto e médio prazo. O MACD cruzou para cima nos últimos 5 pregões e o histograma subiu para 0,2457, e o RSI de 56,65 indica momentum positivo sem sobrecompra. Em contrapartida, o papel está 13,8% abaixo da máxima de 52 semanas, o retorno de 21 dias é negativo (-3,22%) e o volume do último pregão ficou 23,2% abaixo da média de 20 dias, sinais que limitam a convicção. Como os sinais são majoritariamente positivos, mas com a ação ainda próxima das médias e sem confirmação de volume, a recomendação é manter, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-09-29",
+      "content": "Preço 1,47% acima da SMA 50 (26,99), indicando tendência de curto/médio prazo ainda positiva, mas com margem estreita."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-09-29",
+      "content": "MACD (-0,0458) acima da linha de sinal (-0,2915), cruzamento altista nos últimos 5 pregões; histograma subiu de -0,0514 para 0,2457."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-09-29",
+      "content": "RSI(14) de 56,65, em zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2021-09-29",
+      "content": "Preço 13,76% abaixo da máxima de 52 semanas (31,76), com retorno de 21 dias de -3,22%."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2021-09-29",
+      "content": "Volume do último pregão 23,19% abaixo da média de 20 dias, sem confirmação de volume na alta de 1,59%."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-09-29",
+      "content": "Força relativa vs. Ibovespa de +3,99% em 21 dias e +5,45% em 63 dias, indicando desempenho superior ao índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000893,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 958
+   },
+   "latency_s": 5.48
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-09-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios aprovados: qualidade 0/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (14,75) fica abaixo do limite de 20 com a Selic a 6,25%, e o P/VP (1,15) também passa, mas a regra de compra exige pelo menos 2 aprovações em qualidade, o que não ocorre. Lucro positivo em apenas 3 dos últimos 7 exercícios, ausência de dividendos em 2016 e 2017, liquidez corrente de 1,04 e dívida de longo prazo acima do capital de giro reprovam os demais critérios. O dividend yield de 8,73% e a FCF de R$ 118 bilhões são atrativos, mas o lucro de 2020 colapsou (-82%) e o ROE de 2,33% é fraco, então a tese fica em espera. Os dados mais recentes são de 2020, publicados há 217 dias, o que limita a leitura.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.quality",
+      "date": "2021-02-25",
+      "content": "0/3 aprovados (earnings_stability falhou com 3/7 anos com lucro; dividend_record falhou com 3/5 anos; eps_growth falhou porque o LPA inicial era negativo, -2,16)."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups.balance",
+      "date": "2021-02-25",
+      "content": "0/2 aprovados: current_ratio 1,0443 contra mínimo de 1,75; dívida de longo prazo de 341.184 contra limite de 6.337,8 pelo capital de giro."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-09-30",
+      "content": "P/L sobre média de 3 anos de 14,75 contra limite de 20,0 (Selic 6,25%, percentil 22% em 10 anos); aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "Dividend yield 12 meses de 8,73%, P/VP de 1,15, LPA de 2020 de 0,54 frente a 3,08 em 2019; preço de decisão de R$ 27,53."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2021-02-25",
+      "content": "Margem líquida de 2,61%, ROE de 2,33%, receita caindo 9,98% no ano e lucro líquido caindo 82,29%; dívida líquida/EBITDA de 2,91."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de 118.132 milhões de reais, contra lucro líquido de 7.108 milhões, com geração operacional forte."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001339,
+    "calls": 2,
+    "input_tokens": 7644,
+    "output_tokens": 1150
+   },
+   "latency_s": 8.1
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-09-30",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 0,5, acima do limiar de 0,25 para compra, e não há notícia corporativa negativa hoje, então a regra aponta para compra. Não há notícias relevantes hoje (relevant_today = 0), e todo o sentimento vem de dias anteriores: net_today é nulo e net_previous é 0,5, sem virada de direção. São 6 notícias relevantes, sendo 2 positivas (reajuste do diesel, com a mesma notícia repercutida em duas datas) e 4 neutras (planos de privatização de Guedes, sem prazo nem efeito imediato definido). A confiança fica moderada porque o sinal positivo depende de notícias de 1 a 2 dias atrás e o restante é neutro.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-09-29",
+      "content": "Petrobras aumenta valor do diesel na refinaria em 8,9%, após 85 dias (Valor Econômico) - positive, company, peso 0,5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-09-28",
+      "content": "Petrobras aumenta preço do diesel a partir de amanhã (Agência Brasil) - positive, company, peso 0,3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-09-28",
+      "content": "Guedes fala em privatização de Petrobras e BB e manda recado sobre Mercosul - neutral, company, peso 0,3"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-09-30",
+      "content": "net_weighted = 0.5; net_today = null; net_previous = 0.5; relevant_news = 6; relevant_today = 0; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000356,
+       "calls": 1,
+       "input_tokens": 1223,
+       "output_tokens": 467
+      },
+      "decision": {
+       "usd": 0.001049,
+       "calls": 2,
+       "input_tokens": 6279,
+       "output_tokens": 843
+      },
+      "total": {
+       "usd": 0.001405,
+       "calls": 3,
+       "input_tokens": 7502,
+       "output_tokens": 1310
+      }
+     },
+     "news_cutoff": "2021-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": null,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": null,
+      "relevant_news": 6,
+      "relevant_today": 0,
+      "relevant_previous": 6,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 4,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-09-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras aumenta valor do diesel na refinaria em 8,9%, após 85 dias",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aumento do preço do diesel na refinaria eleva a receita da Petrobras, após 85 dias sem reajuste.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZTRuSWZIX3F3V3dHZ1NMc0NqYmlEUFFzU0FjRlpPQU95cE9zTlpLN1Ytc0hqWk5HX0NJZ2tNNy1STkp5OFBDUlZyRWQyS3ctYmdRR2ZUcTZlOE4tYm80bURTdGNwSW9FZHc2MG5lVXRTSkRyNWdnS1VCam5oa2R6aE82VE5zNjQ3b2ZKdG40TW83X2stT2dZSHdkS244OXMxZm5ScGpBcUpLTW05MmhKYTRsRkk0UG5zdzk2azNNaEXSAc8BQVVfeXFMUHp3TFZuT2VKSnhnU1RuQ1VkUk5kUjBJMTNWWFdWNVpQV1MyeHNPYlRzWU5MNnRzUEoxamRjMmJ0T21vcXg5VXh5UDJQaHFPZGNRNzRuSGVkRTlDMkZqSEVVS3FiRS1fRXZWZWF1SjFkUXhGUGxaZEZpcXBqTzhNUm9BYUxMWVRMSnVYb0lJbzI5QXg4ZmkzQUxWNV82Z1owdlU5STljV1lPRURxM0NpeTc1aG9BTGw1Y0F5bC1xbUdHTzQtOGZFRFBvbzFZUktV?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-09-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras aumenta preço do diesel a partir de amanhã",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Reajuste do diesel pela Petrobras tende a melhorar a margem e a receita da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbHN6Y1NPek9IaUkzamlsbEI5bngybktvcXJhXzJBY3Q1amhWa0xCVnpoUEF1RnlMY2FIMndKV3ctd3VMczl4ZzR6Nk1mOTU0SFZlUEc4MTBuLUY4Z1U3emdFZ1R3THhfLU15aTlRMDN0bjlEWFp1Q3BQSUhsQmpkOWphUWhJTmkxSVZOX1hacWE4emtPdGliYmZ1WkQyVmUzSGZqdUJoSlM2UjR5?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-09-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Guedes fala em privatização de Petrobras e BB e manda recado sobre Mercosul: 'Quem estiver incomodado que se retire’",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração de intenção de privatização sem prazo ou decisão concreta; efeito incerto para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPWDFvQ3N4SHhKdG11THNSZENwcUlUel9ITURHdVFQQVJYQU9ELXBWOC1DOXN3ZzJBcTVPYmE5YWoxU2k0QzR3SGxhdC0yZWdnblRZQWRXVi1aTzdjZmJ1Yk9OMDd5VXB0a1dUd2QtUlY5QWpLU1RuY2VKVVV0ZTZXMjBEZG5udVBIN2lrYTZHQmdnLWZRM011Zi1uU2xXb1F1LVJ2MW1jcU56U1VVek5PMkYyRGZueF93OU0wTkFKVVhKcUtfWFJWQkZXUkVTaDJKeHFqUmtQS0h5WDFKYjhncmZDVGpuZmhOaUHSAfgBQVVfeXFMUGV2c2h2VHB5dnhxZHFsLTBmNDhRQTdxdld2b3lEdlZ0M3VJbHMwUGdCZExST3JVRDV6dnVuNzhHV21aa1Vla2ljU3BsLXBEQzBDMkVpOURWM0dIeUpzRG9IQnlQYl92dDcwREZYd0JEaXlEZFl6OTAyY18zcS1rX2c2V2ZGVXYwaEVfUTVHMWN6WUx0NnlRVDJwTjVZb0I3cUVSaWdvRXpkX0RYdU43SFlpYTJvbHJ3LTgyaW5fQmhBbVZxbnFwMGNGVzh1clk3b2t2OVBTamIxd2k5elBPbW16czlXUXRVVEhpNjZ1UVV5a21zX0FjbkQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-09-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vibra quer tornar rede de postos Petrobras referência em mobilidade",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre a Vibra e sua rede de postos; a Petrobras é citada apenas como marca da rede.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNNE5tUTkzblE4M2p6YTJJakpHVHZVbmhZLU9laVRPM0V0ZjQ2dFZ3bWpOaC1lX0FFUkRnZE85Tzc4Q0FXbFNxaUNKd3k3WXNCVWFIbjY1dGN0TTBxdS0zQzVGd25PLWt0Wm1nT0tLclc2V1o3cFFqZHpkU19NQUx2RW9hM3VsalktVDJhWEtJQUZrbmk0aS1YZGtrS3UtUERmRERUQVpid9IBrAFBVV95cUxPTHMwQjkxX1JmUTh4ai1GZ1FhVk1qdUJVa1JZbHJNWTBDZ0dzd2lMc2VqV1dmUm8wU21pSDQybzFQTkFMeDNFTWdrb0QtdUxKQnFLUEJKcmFWQ2k5YWVOT0s0amtDSDBNbzlKN1pCelFvNTdRaWUwNFNuV2dONXN5OFE4Q0hVNWdFbE5uVDdFQkxHVHVaOFAyTW1fbHBWTW9GU1dueG1IcDhfR3kt?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-09-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras é responsável por 34% do total do preço da gasolina",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Dado informativo sobre a formação do preço da gasolina, sem impacto direto claro na empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRzRvVUU1YkpnNEJmNm5QSktEWlBKbWtoWXpVQy1qWU5GNWFmYy1YN2h0NS1JaWNtVWNQcmZIbkJMNlV4ZVFjVDZ4X0t6aHllOWIzcGZOcTBMSVJhUGpMZVgyYzBndWFBSnJWd1hHVURVNHByaXpyVmRfSl9NRTJPRTR5T2kyTnl3cUg0elpsaWVQbkpzY3d4MWRZbkgwZVpza2dPaXAtSmVKVDd6dHZYSFI1TmNCM0pIQ3c?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2021-09-27T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Guedes: Prevemos privatização da Petrobras e do Banco do Brasil em dez anos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Plano de privatização de dez anos anunciado pelo ministro, sem efeito imediato definido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUzNSZmxVdlpUczFhYTVEdjc3dDlHZ0Nib0F6N1o4SEtpLUpMTlBSMmJUNVlWQ0NZU1pnZGxZa29WZUpMZ0JYQ3Z2SGlSRGxXdU92TTE2ekZmQ0EtZHdrdFNFT2piSGdDcEkxeDB0UDdvMlI2dzVWOTMweEF4SGV6ZUdraUdNdU43VU52TEVac21MVXpfNjdSTERrZXR3U3EtZFg1clpGN1k3R1R3ZVV1SVRnOC1xbVZpWGpBQmlnOUlwbWMxUWxKLQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2021-09-27T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Guedes inclui privatização de Petrobras e BB em plano de dez anos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Inclusão da privatização da Petrobras em plano de longo prazo, sem efeito imediato claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNX0t3T2VHcGRQS2RaVERsek5TNnVfdnZYcWdkS3VQNV85Z1o2aEFPVEh0RXFOcHh0dy04a0xVN3djTmUybjFfQU82S1U2T2ZuUEdzQkwwQ2oyU2RpX0pTLThqUldmZ0J2c0xXTzNzYm1TN0dKSHZfeDlSaTJpMVo2Ynd0UVZuZUdvandNdmdyakd6YTA1Zi1NMG92bTJQdjVmXzMtVnE3NG5FVFZ5Smc?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001405,
+    "calls": 3,
+    "input_tokens": 7502,
+    "output_tokens": 1310
+   },
+   "latency_s": 16.54
+  }
+ }
+}

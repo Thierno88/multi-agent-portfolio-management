@@ -1,0 +1,239 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-05-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "PETR4 está acima das médias móveis de 20, 50 e 200 sessões (distâncias de 6,6%, 11,0% e 11,8%), com alinhamento altista e força relativa positiva frente ao Ibovespa nos últimos 21 e 63 dias. O RSI de 65,2 indica momentum forte sem sobrecompra extrema, e o MACD permanece acima da linha de sinal, embora o histograma tenha perdido força desde cinco sessões atrás (0,177 para 0,071), o que sugere desaceleração. O preço está 15% abaixo da máxima de 52 semanas, com volatilidade anualizada de 34% a 38%, e o volume da última sessão ficou abaixo da média de 20 dias, o que enfraquece a convicção do rompimento. No conjunto, o quadro técnico favorece compra com confiança moderada, com risco de consolidação perto da resistência de 52 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.price.close",
+      "date": "2021-05-28",
+      "content": "Fechamento de R$ 26,99, alta de 4,17% no dia; 15,0% abaixo da máxima de 52 semanas (R$ 31,76)."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-05-28",
+      "content": "Preço 6,6% acima da SMA20 (R$ 25,31), 11,0% acima da SMA50 (R$ 24,32) e 11,8% acima da SMA200 (R$ 24,14): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-05-28",
+      "content": "RSI(14) em 65,21, momentum positivo mas ainda abaixo de zona de sobrecompra típica de 70."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-05-28",
+      "content": "MACD 0,652 acima da linha de sinal 0,581; histograma caiu de 0,177 (5 sessões atrás) para 0,071, sinal de perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-05-28",
+      "content": "Força relativa vs. Ibovespa de +9,7% em 21 dias e +7,3% em 63 dias, mas -4,6% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2021-05-28",
+      "content": "Volume da sessão em 0,68x a média de 20 dias, sem confirmação de volume na alta de 4,2%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 995
+   },
+   "latency_s": 6.1
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-05-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de manutenção, não de compra. Grupos: qualidade 0/3, balanço 0/2, preço 2/2. O preço passa com folga (P/L sobre média de 3 anos de 14,44 contra limite de 35,7 com Selic em 3,50%, percentil 11% da década) e o P/VP de 1,13 também passa, mas a regra de compra exige pelo menos 2 aprovações em qualidade, e há zero. Falham a estabilidade de lucros (prejuízos em 2014 a 2017), a continuidade de dividendos (sem pagamento em 2016 e 2017), o crescimento do LPA (LPA inicial negativo) e os dois critérios de balanço (liquidez corrente 1,04 contra 1,75 e dívida de longo prazo acima do limite de capital de giro). O snapshot confirma a fragilidade: lucro líquido caiu 82% no ano, ROE de 2,3%, dívida líquida/EBITDA de 2,91, mas fluxo de caixa livre de R$ 118.132 milhões e dividend yield de 2,94%. O LPA de 2020 (0,54) é bem inferior ao de 2019 (3,08), o que reforça a cautela. Dado o desempenho recente, mantenho hold com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-05-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2; pontuação geral 3 de 8 avaliados. Pela regra, sem qualidade suficiente para compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-05-31",
+      "content": "P/L sobre média de 3 anos de 14,44 contra limite de 35,71 (Selic 3,50%, percentil 11% da década); critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-12-31",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014, 2015, 2016 e 2017. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,04 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 82,3% no último ano e receita caiu 9,98%; LPA 2020 de 0,54 contra 3,08 em 2019."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de R$ 118.132 milhões, com dívida líquida/EBITDA de 2,91 e dividend yield 12m de 2,94%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001355,
+    "calls": 2,
+    "input_tokens": 7644,
+    "output_tokens": 1182
+   },
+   "latency_s": 8.17
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-05-31",
+    "signal": "hold",
+    "confidence": 0.42,
+    "rationale": "O net_weighted ficou em 0.176, abaixo do limiar de 0.25 para compra, e acima do limiar de -0.25 para venda; não há notícia negativa de empresa hoje, então a regra leva a manter. Houve virada no dia: net_today foi 1.0 (licença ambiental para a plataforma Mero 2, positiva) contra net_previous de -1.0 (delação sobre venda de decisões judiciais e passivo de US$ 61,1 mi na Bolívia, ambas negativas). Com 3 notícias relevantes, sendo 1 de hoje, o sinal é misto; a direção positiva de hoje impede que o caso caia para venda, mas ainda não basta para compra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-05-31",
+      "content": "net_weighted = 0.176; net_today = 1.0; net_previous = -1.0; shift_today_vs_previous = 2.0; relevant_news = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-05-31",
+      "content": "Petrobras obtém licença para instalação de plataforma Mero 2 (positive, company, weight 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-05-30",
+      "content": "Delação na Faroeste abre flancos sobre venda de decisões contra Petrobras e até de uma barraca de praia (negative, company, weight 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-05-28",
+      "content": "Subsidiária da Petrobras na Bolívia terá de pagar US$ 61,1 mi por uso de terras (negative, company, weight 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000214,
+       "calls": 1,
+       "input_tokens": 1032,
+       "output_tokens": 222
+      },
+      "decision": {
+       "usd": 0.000992,
+       "calls": 2,
+       "input_tokens": 5798,
+       "output_tokens": 824
+      },
+      "total": {
+       "usd": 0.001206,
+       "calls": 3,
+       "input_tokens": 6830,
+       "output_tokens": 1046
+      }
+     },
+     "news_cutoff": "2021-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.176,
+      "net_today": 1.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 2.0,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-05-31T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Petrobras obtém licença para instalação de plataforma Mero 2",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Licença ambiental para instalar a plataforma Mero 2 é avanço de projeto de produção da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYlhMcFRwcklVLXliemlGRmpsZW1McEdqcmJIY0gzQmN0eTRUZDlmS085SWFYWXd6VXJkcUhDd2g0Z2d0OFVHM29PUDF0UC1BaEgzclhwc3VXZFNzZkphNUs4N1BzU0NvWkNzd0lqMDdsN3o3eHBKQ1Q1RkZwT0lhbHFZOE9BQUF1eVJvYVNBWl9ZdHUyZWItS2VYTXrSAaIBQVVfeXFMTjRnM2dpX1YwZXY1ZjRyaE5oV25BTHlBNkhIdGtrWVJnbmhkcGViTjB1UTFJUV9lT0ZnaFVkWjZ1WDZ1WnRLNGlZYjFsSlVBNXJPQ2JOVENoaHRPaEl0S0lKbTJ4QUlrU0MxRVk2ZkhhWWFfbDE2WFJkelRTUTlBcVNQaDNaQ09zWi1Ia01HUFJCUzVNY0Z0a1hneXRjVHBoOGtB?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-05-30T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Delação na Faroeste abre flancos sobre venda de decisões contra Petrobras e até de uma barraca de praia",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Delação sobre venda de decisões judiciais contra a Petrobras traz risco reputacional e jurídico para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOcnI5d3NaYmEtb09RQ1h6MVdWaXRnMWFjbzFYcU5wNlMxRlJPWm9zTDV6ZkVVRDVaY0R3U2R3T013V1VmWnpzTTRuekl5bU5TbjdWLUNrQ1QxLTdpdU1wWDdWc3Rhd0FaWklOSnQ4V25tNGptYUpzellKWTV5eU1JVmswYkdSLWRRNGo3OVRNTEpURWFxTVlKcEdFaVFOWWstOTRHQnYtdWNFdXRXYklEMXNFRVJsYTZRVzZYbnNfNS1YeXNpak1NQ2p3ajIxM0wwa3ZYX2hfMDF5UmdGMWY3UjlibzZ4c2J5?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-05-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Subsidiária da Petrobras na Bolívia terá de pagar US$ 61,1 mi por uso de terras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Subsidiária boliviana da Petrobras terá que pagar US$ 61,1 mi, gerando custo e passivo para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcWhiZ1VRRjhRRUg5b0pmX2h2WlRXVWdQLXV4aWRHX3U1bDMyNWx2ZGxLdmEzOFhlMmIydDR5NWF6OE5aMTRWLWRsUnNBcGZvT0VESXFGc3JtYWI1R0NEOWZoMWV3SFpfWGloWHMxRDFPUGRDNkVXU1BJMWV2b0ZxV0llZ0t0cGNwaFcwbEs2ZjJNQXVPcUNZNWVxSUFvUGRVbjFpbFR0TVJGNmpLejk4amdNR2FOTHVLODd2T1FUeGItOFJ6ZjQ4aGZ1QQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001206,
+    "calls": 3,
+    "input_tokens": 6830,
+    "output_tokens": 1046
+   },
+   "latency_s": 16.25
+  }
+ }
+}

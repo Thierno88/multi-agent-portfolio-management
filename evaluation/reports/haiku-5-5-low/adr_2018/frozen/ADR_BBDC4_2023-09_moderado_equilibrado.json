@@ -1,0 +1,234 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-09-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-09-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (14,25) está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -2,25%, -6,78% e -3,90%), indicando tendência de curto e médio prazo enfraquecida. O MACD cruzou para baixo nos últimos 5 pregões com histograma negativo (-0,0346), e o RSI de 39,01 está em campo de fraqueza, sem sinal de sobrevenda. A ação também sofre com desempenho relativo negativo frente ao Ibovespa nos períodos de 21 e 63 dias (-5,75% e -11,38%). O único contraponto é o retorno de 126 dias positivo (9,70%) e a proximidade do fundo de 52 semanas, o que sugere cautela e não compra; o sinal técnico é de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-09-28",
+      "content": "MACD -0,32 abaixo da linha de sinal -0,2854, histograma -0,0346 (era +0,0135 há 5 dias) com cruzamento baixista recente, indicando momentum de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-09-28",
+      "content": "Fechamento 14,25 abaixo da SMA20 (14,58, -2,25%), SMA50 (15,29, -6,78%) e SMA200 (14,83, -3,90%), tendência de curto e médio prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-09-28",
+      "content": "RSI(14) em 39,01, abaixo de 50 e acima de 30, indicando momentum fraco sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-09-28",
+      "content": "Retorno relativo vs. Ibovespa de -5,75% em 21 dias e -11,38% em 63 dias, underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-09-28",
+      "content": "Fechamento 14,25 a 34,15% abaixo da máxima de 52 semanas (21,64) e 15,01% acima da mínima (12,39); volume 29,9 milhões vs. média 20d de 32,4 milhões (-7,69%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000868,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 909
+   },
+   "latency_s": 5.42
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-09-29",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios not_applicable), então a decisão se baseia apenas na avaliação por lucro, nos dividendos e na tendência de lucros, com confiança limitada a 0,5 por se tratar de empresa financeira. Preço: P/L sobre o lucro médio de 3 anos de 7,31, abaixo do limite de 9,8 que a Selic de 12,75% (percentil 69 em 10 anos, não extremo) permite; o lucro/preço de 13,69% supera a Selic. Dividendos: yield de 12 meses de 7,02%, forte para o objetivo de renda. Qualidade: o lucro por ação subiu de 1,55 (2020) para 2,27 (2021) e recuou para 2,06 (2022), uma queda moderada, não um colapso. O balanço publicado há 232 dias é relativamente antigo. Sinal de compra com convicção moderada, pela combinação de valuation e dividendos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-09-29",
+      "content": "Selic de 0,1275 (12,75%), percentil 69 na faixa de 10 anos (mín. 2%, máx. 14,25%); limite de P/L de 9,8 e de P/L x P/VP de 19,6. Taxa em nível intermediário-alto, sem limite extremo."
+     },
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2023-09-29",
+      "content": "Todos os 8 critérios com status not_applicable porque a empresa é financeira; o resumo não tem critério avaliável (quality, balance e price com 0 de 3, 0 de 2 e 0 de 2 avaliados)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-09",
+      "content": "P/L sobre o lucro médio de 3 anos de 7,31 e lucro/preço (earnings yield) de 0,1369 no preço de decisão de 14,33 (abertura de 2023-09-29), abaixo do limite de P/L de 9,8 ligado à Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-09-29",
+      "content": "Dividend yield de 12 meses de 0,0702 (7,02%), sustentando o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 1,55 (2020), 2,27 (2021) e 2,06 (2022). Crescimento de 2020 a 2021 seguido de queda de cerca de 9% em 2022; tendência de lucro sem colapso, mas sem crescimento recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-09",
+      "content": "Demonstrações do exercício encerrado em 2022-12-31, publicadas há 232 dias na data da análise; informação relativamente defasada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001575,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1730
+   },
+   "latency_s": 11.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-09-29",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted do BBDC4 é 0.435, acima do limiar de 0.25 para compra, e não há notícia corporativa negativa hoje. O net_today (0.5) é positivo, enquanto o net_previous é 0.0, portanto o sinal de hoje melhora o viés em relação aos dias anteriores. Há 3 notícias relevantes, todas da empresa, sendo 2 de hoje. A notícia decisiva é o acordo com a Americanas sobre a dívida da recuperação judicial, que reduz o risco de perda relevante para o banco; as outras duas são neutras (previdência privada e planos de wealth). A confiança é moderada porque a base é pequena, com apenas uma notícia positiva.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-09-29",
+      "content": "Em sinal de paz, Bradesco (BBDC4) e Americanas (AMER3) chegam a acordo sobre dívida da recuperação judicial - positive, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-09-29",
+      "content": "Bradesco reforça previdência privada - neutral, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-09-27",
+      "content": "Os planos do Bradesco para o ‘wealth’ - neutral, company, peso 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-09-29",
+      "content": "net_weighted = 0.435; net_today = 0.5; net_previous = 0.0; relevant_news = 3; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000204,
+       "calls": 1,
+       "input_tokens": 1019,
+       "output_tokens": 205
+      },
+      "decision": {
+       "usd": 0.000925,
+       "calls": 2,
+       "input_tokens": 5771,
+       "output_tokens": 696
+      },
+      "total": {
+       "usd": 0.00113,
+       "calls": 3,
+       "input_tokens": 6790,
+       "output_tokens": 901
+      }
+     },
+     "news_cutoff": "2023-09-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.435,
+      "net_today": 0.5,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.5,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-09-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Em sinal de paz, Bradesco (BBDC4) e Americanas (AMER3) chegam a acordo sobre dívida da recuperação judicial",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Acordo com a Americanas sobre dívida da recuperação judicial reduz risco de perda relevante para o Bradesco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPejVyeTJ3Tm1WbVd2dkFkRnFIVUJKWHB4bGY5NFhISDh0cUd5VWVmSng2YWZYb2JnalpJMmM5dkFxM2ZhT0JkVi1mb0NCQXJnZXphWHZJb09DMzQ1SW9hc3JOdUY1NGpLeEo4cUQyTUl0VWdYcmdjWFJsSk1wTVhsTU5WanVRSGM3TS040gGQAUFVX3lxTFAyRDRPcjZCNmowN25HNGZhYW8zbmhXLTdyc2hubUpVTXV4clVtQlJCZW9RQWhrc0x0VVAtZFllN1B4TzF0LUJocnR1aElCRzRkM05meGMwY1VYTnVzemFVT1J3SG1zQVl2b1JfX1czM243bjFJamdIOEJvOVp2LUFXaWQ5NDhtRmNCVWN5OGY0dg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-09-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Bradesco reforça previdência privada",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Reforço de produto de previdência privada é notícia operacional sem impacto claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZDNrZkpyWnIyMXR2blA3d2pMdHJuUlRGalU4bzc2V2V4NlV3NzRydHNMd1BSZjRhcS1VcWhwaGZ4TUtQeWFUTzB1c1U0MHp3YTZXdGJUUmdHcVppTHRCTmVadURoTEc1Y1RiR1JMZnNwMm5OdUtjUzI1OV9kWEFqQjJtTnBMeFJyUVhhMFA3WEJOS2RyOVNxWmVmbkVCd2RVUHdGVkFBdTY?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-09-27T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Os planos do Bradesco para o ‘wealth’",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Planos de wealth management são estratégia ainda sem resultado ou efeito financeiro mensurável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0xd05Dem5HM0VuUjZPZ2Z6S09URjVUdWtSUGlaYXN4S0w5M2VvLVk3RVZFUE05WXpDTG9zNl9jVnltdUhwdnFYc0otekZPc0NDcFIxSmVfOFlSMF9SbHdYbVdsR0NQc3VHMVJMSElMNW94cDJtLVVN?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-09-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00113,
+    "calls": 3,
+    "input_tokens": 6790,
+    "output_tokens": 901
+   },
+   "latency_s": 14.58
+  }
+ }
+}

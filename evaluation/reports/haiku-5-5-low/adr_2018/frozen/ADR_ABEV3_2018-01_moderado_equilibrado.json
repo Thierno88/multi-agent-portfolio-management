@@ -1,0 +1,185 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2018-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-01-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva, com o preço acima das SMAs 20, 50 e 200 (SMA 200 em 20.06, distância de 0.0901) e RSI em 58.86, sem sinais de sobrecompra. Porém o MACD está abaixo da linha de sinal com histograma negativo (-0.0324) e piorando frente a 5 sessões atrás, o que sugere perda de momentum de curto prazo. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d -0.078, 63d -0.0698, 126d -0.1381), indicando que a ação vem andando atrás do índice. O preço está a apenas 3.66% da máxima de 52 semanas, o que pode limitar a alta no curto prazo sem novo catalisador. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2018-01-30",
+      "content": "Preço de 21.87 está 9.01% acima da SMA 200 (20.06), confirmando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-01-30",
+      "content": "RSI(14) em 58.86, zona neutra-positiva, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-01-30",
+      "content": "MACD 0.175 abaixo da linha de sinal 0.2074; histograma em -0.0324, mais negativo que -0.0057 de 5 sessões atrás, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-01-30",
+      "content": "Retorno em excesso vs. Ibovespa: -0.078 (21d), -0.0698 (63d), -0.1381 (126d), desempenho relativo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2018-01-30",
+      "content": "Preço 3.66% abaixo da máxima de 52 semanas (22.7), próximo de resistência."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000839,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 852
+   },
+   "latency_s": 6.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. Pelo checklist de Graham, o grupo de preço obteve 0/2 (P/L de 27,92 contra limite de 17,86 com Selic a 7%, e P/VP de 7,38 contra limite de 2,0), e o grupo de qualidade obteve apenas 1 aprovação (dividendos em 5/5 anos), com estabilidade de lucros e crescimento de LPA como insufficient_data. Pela regra, sem critério de preço aprovado e com qualidade em no máximo 1 aprovação, o sinal é venda. O grupo de balanço obteve 0/2 (liquidez corrente de 0,83 e dívida de longo prazo acima do limite de capital de giro), mas a dívida líquida negativa e o FCF de R$ 8.211,8 milhões mostram boa geração de caixa, o que suaviza a leitura. O ROE de 25,87% e a margem EBIT de 37,5% são fortes, mas não justificam pagar esse múltiplo. O filing usado (FY2016, publicado em 2017-03-02) tem 335 dias, o que reduz a confiança na análise. O objetivo equilibrado não altera a decisão.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.price",
+      "date": "2018-01-31",
+      "content": "0 de 2 critérios de preço aprovados: P/L (pe_ratio) 27,92 vs limite 17,86 com Selic 7% (percentil 2% em 10 anos, limite apertado) e P/VP 7,38 vs limite 2,0 (P/L x P/VP 206,1 vs limite 35,7)."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups.quality",
+      "date": "2017-03-02",
+      "content": "1 aprovação em critérios avaliados: dividend_record passou (5/5 anos com dividendos); earnings_stability e eps_growth ficaram como insufficient_data por haver apenas 6 exercícios de histórico."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups.balance",
+      "date": "2017-03-02",
+      "content": "0 de 2 critérios de balanço aprovados: current_ratio 0,83 vs mínimo 1,75 e dívida de longo prazo 1.765,7 (R$ milhões) acima do limite de capital de giro de -5.131,1."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2017-03-02",
+      "content": "Fluxo de caixa livre de R$ 8.211,8 milhões, conversão de caixa de 0,98 e dívida líquida negativa (-2.763,3 milhões), indicando forte geração de caixa e caixa líquido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2018-01-31",
+      "content": "Preço de R$ 21,96 com dividend_yield_12m de 2,14% e earnings_yield_3y de 3,58%, abaixo do custo de oportunidade implícito pela Selic de 7%; o retorno para o acionista vem sobretudo de dividendos modestos."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2017-03-02",
+      "content": "ROE de 25,87%, margem EBIT de 37,5% e margem líquida de 27,51%, indicando rentabilidade muito alta, mas insuficiente para compensar o preço atual."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001588,
+    "calls": 2,
+    "input_tokens": 7581,
+    "output_tokens": 1659
+   },
+   "latency_s": 8.89
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2018-01-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2018-01-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2018-01-31T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2018-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.08
+  }
+ }
+}

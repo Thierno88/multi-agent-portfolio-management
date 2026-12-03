@@ -1,0 +1,245 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 13,38) está acima da SMA 20 (13,28) e perto da SMA 50 (13,56, distância de -0,0133), mas abaixo da SMA 200 (16,60, distância de -0,1939), o que mantém a tendência de médio/longo prazo negativa. O MACD cruzou para cima nos últimos 5 pregões e o histograma virou positivo (0,0111, contra -0,0541 cinco pregões atrás), sinal de melhora de momentum. O RSI de 51,34 está neutro, sem sobrecompra ou sobrevenda. A força relativa contra o Ibovespa é positiva em 21 dias (0,0373), mas negativa em 63 dias (-0,0582) e 126 dias (-0,275), e a volatilidade anualizada de 21 dias (0,3464) é elevada. Sinais mistos sugerem manter a posição, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-03-30",
+      "content": "Preço 13,38 está 19,39% abaixo da SMA 200 (16,60), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-03-30",
+      "content": "Preço está 1,33% abaixo da SMA 50 (13,56), próximo à média, sem rompimento claro de tendência de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-03-30",
+      "content": "MACD -0,1682 acima da linha de sinal -0,1794; histograma 0,0111 positivo, ante -0,0541 cinco pregões antes, com cruzamento de alta recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-03-30",
+      "content": "RSI(14) de 51,34, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-03-30",
+      "content": "Retorno relativo ao Ibovespa de +3,73% em 21 dias, mas -5,82% em 63 dias e -27,5% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2023-03-30",
+      "content": "Volatilidade anualizada de 34,64% em 21 dias e 39,56% em 63 dias, elevada para um banco de grande porte."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4149,
+    "output_tokens": 969
+   },
+   "latency_s": 5.36
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-03-31",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, o checklist de Graham não se aplica ao Bradesco por ser instituição financeira: todos os critérios aparecem como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada diretamente. Avaliei pelo critério de valuation por lucro, dividendos e tendência de lucros, conforme as regras para financeiras. O P/L sobre o lucro médio de 3 anos é 6,82, abaixo do limite de 9,10 imposto pela Selic, que está no 87º percentil de 10 anos, o que torna o limite mais exigente. O dividend yield de 12 meses de 7,51% é forte para o objetivo de renda. O lucro por ação ficou positivo em todo o período (1,55, 2,27 e 2,06), embora tenha caído cerca de 9% em 2022. Como o preço está barato e os dividendos são altos, sinalizo compra com confiança moderada, limitada pelo fato de ser financeira e pela queda recente do lucro.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-03-31",
+      "content": "Selic de 13,75%, no percentil 87 da faixa de 10 anos; limite de P/L de 9,1 e limite de P/L x P/VP de 18,2, portanto um limite de valuation mais estrito neste cenário de juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-03-31",
+      "content": "P/L sobre o lucro médio de 3 anos de 6,82, abaixo do limite de 9,1 da Selic, indicando preço atrativo pelo critério de lucro."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-03-31",
+      "content": "Dividend yield de 12 meses de 7,51%, alto para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA de 1,55 (2020), 2,27 (2021) e 2,06 (2022): lucros positivos e estáveis, com queda de cerca de 9% em 2022."
+     },
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2023-02-09",
+      "content": "Todos os 8 critérios com status not_applicable por ser empresa financeira; grupos sem pontuação avaliável."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001467,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1514
+   },
+   "latency_s": 8.88
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted ficou em 0.167, abaixo do limiar de 0.25 para compra, e não há ameaça de venda: net acima de -0.25 e nenhuma notícia negativa da empresa hoje. Hoje há 2 notícias relevantes, uma positiva (análise InfoMoney apontando o Bradesco como banco mais promissor) e uma neutra (campanha de renegociação com descontos de até 95%, com efeito ambíguo entre redução de inadimplência e perda de receita). Ontem o saldo era negativo (net_previous -0.5), por causa da decisão judicial que anulou plano de previdência ligado a gerente do banco; a virada de hoje para positivo (shift +1.0) melhora o quadro, mas não é suficiente para compra. Sinal de manutenção com confiança moderada por sentimento misto e pouco volume de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-03-31",
+      "content": "net_weighted = 0.167; net_today = 0.5; net_previous = -0.5; shift_today_vs_previous = 1.0; relevant_news = 4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-03-31",
+      "content": "ITUB4 ou BBDC4: Análise das ações mostra banco mais promissor (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-03-31",
+      "content": "Bradesco abre campanha de renegociação com desconto de até 95% em dívidas de clientes (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-03-30",
+      "content": "Justiça anula plano de previdência da idosa que beneficiava gerente do Bradesco (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000257,
+       "calls": 1,
+       "input_tokens": 1069,
+       "output_tokens": 301
+      },
+      "decision": {
+       "usd": 0.000968,
+       "calls": 2,
+       "input_tokens": 5973,
+       "output_tokens": 742
+      },
+      "total": {
+       "usd": 0.001226,
+       "calls": 3,
+       "input_tokens": 7042,
+       "output_tokens": 1043
+      }
+     },
+     "news_cutoff": "2023-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.167,
+      "net_today": 0.5,
+      "net_previous": -0.5,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 4,
+      "relevant_today": 2,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-03-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "ITUB4 ou BBDC4: Análise das ações mostra banco mais promissor",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Análise aponta o Bradesco como banco mais promissor, o que tende a animar investidores, embora compare com o Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRmlLOTJodVlIV0lad0MxLUtfNkN0TTlBSGVLQ0VLMjFQRXY3UUhJR3pVaE9EX0ljOWhNTUdVSE5tUnFMNWwxVnRSSjFTdGVLY25Kd2tmbXFidGdpMmtfRC1MY0hvNDNTWGJqeXQtMVFXdnJsNlZLVGR3Wld3d21Fd0RvbHAxQ21IVDZlMWwtWkF6RjR2bDdUUDIxbE1KZ1pr0gGmAUFVX3lxTE5Oa3hCTjRUZzBFUzhHbFVsbHBtRXR5N0VhVXAyeUZvdlhVVFRRbDRJeDVRSUtJdzNFSkhkdElVWmRCWXE2VFExb1lzMkptVXh3U3MwQUx6dzZsMU1yaFVOSTFNVDJkaGxnb0pHZGtQZGttT1Jzam9RVkp3SC1OMGNxSi1DNm5KbFZFMnFUVXZiU05DaEUzMG9Sdy1KenVBd0hwNVdTQ2c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-03-31T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bradesco abre campanha de renegociação com desconto de até 95% em dívidas de clientes",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Campanha de renegociação de dívidas pode reduzir inadimplência, mas também implica descontos e perda de receita, efeito ambíguo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNTjdQMXNMUmpNQnFpcms0V1ctXzlQRHNtRUpTQ3dzbDVkOEVWQS1tT1hMNE9qbGdrRkgtc0FoTE55TFR4b2xvOW41SHBPU0Zabk5oQ3B3ZnM2d2ZvUFhSQmk1QndsS3lJeTNUNkp6bkNwb3JXQld0OUkwUGpaUTdXZW93OUViaThPaThTc0VWWFh1MVZtdXh6cHNMUzFtaHFKQWF4aG1nZjFlLTN4bmYxcDNXbnQ3RmtHRHVIcjVZc2xqMHZidmp1NlJPU096cmJuc2g5YVFldk9wOFpOcDZ0LXJTNkFUNldM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-03-30T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Bradesco lança programa que prevê desconto de até 95% para pagamento de dívidas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Programa de desconto em dívidas tem efeitos mistos: alivia inadimplência mas pressiona receita; sem dado de impacto.",
+       "n_sources": 2,
+       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSW9aem12LUtBclVVeFdIaHYyUVNrNE1oV1JKdFQ4eDBVR0Q3alJ5VmdMb203RDA0ZUViejJlQXBTOFFMOVhxeml1eFdIWWtmd2tLT2hJamkyMnpZczhwZFdLZEJTWEJPNUl2MUgteVJjSkp3VmRMUUpTV1ZYaVRCVmhhSkdWMmJCUFRoMVR1VFZvMWZ1dTBsRWZVSll0WGthWmJwSWFkeGFybWw3S3JNMk5pcmdSX3RqeVdpek5wVEpuSEdSUHBRNXpQcTFFR1FqY0pYeVROaS3SAecBQVVfeXFMT18zbDhrOW9IdVRMbG52b001blZEX19pVi1WSFFFOTY0X01DbExGcUo4UldxaHdwVUp1dlJjbE5kNDkwZUlNeWE1bmR5dk9NXzhEZHlBMW13MHFxbVZ0QXhTcTVfbmtMaElUVWVqbk45TmdXYXNKSVNLOUhUbmQzZ1ktLVBsM0RkajMzSEs3b3pTZmJDQ09MaUpIay1hS1lyZW1ONVA0UkQwLXVBTGxpcUlmMjBpd3prbm90UHFiRm9nV0w0SERLRHpEUG1nYTd2aFVLWl9HOUxfaUNSajh4cm02bEtlR0hv?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-03-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Justiça anula plano de previdência da idosa que beneficiava gerente do Bradesco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Decisão judicial contra o banco por caso envolvendo gerente pode gerar risco reputacional e jurídico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSGNURHlXZ1dJeWcxNFl1ZXhDNDdLelJaVUJGUEsxenFIWkR0OF81Tmw1VW0tYTlEYVRLei1DVkVyTHU5SXRVNEJobmJvamtxallpTTlPQjdfNkVBYnZ2YWk5WU01WTNPdXdzMVdzVEllUmZBcExtMEdmNjlxZ2kxcVQwVlM5UVVkV25scFVncjJCWFVpWWxNRkJoZUg0RkJGWkZ2dnZpZzhXdGtFcXVtSzVZd0xPX2l3M3duQlRNMFYzQ3hTdE96OGJQZXUxNXh4UTJiU0xfUHhTUVY40gHrAUFVX3lxTE04ZU80aTZOeE4tSDNFYnpmZWJvQUJnTndQYjdfOVBNY00wN3pjUkwxSnVUMGNROUlGOV9qV19la2NZNWl5dE9Nb2ZodjZiVVEycEdzMmFnR3I1enpHY2FIQzNmWHFBYlBzZDlUNUlQTmRMQWdMbXdSN1F4dzIxLXhEWUMtZVlicjJxYW03V2VaV2FtTklmc3lRMFRMTndtQVQtY3dfSk83cXRkQWRNQlpjVlFVdXFNaGR6ekpzdzZpWGE3SVFydnpDLVhxNGgybHZ0WTVOcDRfUnM3V1UwNXJ4NDZ4M0kzejdYVXM?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001226,
+    "calls": 3,
+    "input_tokens": 7042,
+    "output_tokens": 1043
+   },
+   "latency_s": 17.81
+  }
+ }
+}

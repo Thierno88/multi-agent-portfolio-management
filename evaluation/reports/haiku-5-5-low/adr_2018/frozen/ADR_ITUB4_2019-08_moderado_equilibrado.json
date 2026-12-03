@@ -1,0 +1,218 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2019-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-08-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 34,09) está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -1,8%, -4,7% e -3,4%), o que indica tendência de curto e médio prazo ainda fraca. O RSI de 44,04 está em região neutra-baixa, sem sinal de sobrevenda. O MACD segue abaixo da linha de sinal, mas o histograma recuperou de -0,2401 para -0,0727 nos últimos 5 pregões, sugerindo perda de força da pressão vendedora. A força relativa contra o Ibovespa é negativa em todos os horizontes (63d: -5,97%), e o volume atual está 16,7% abaixo da média de 20 dias, sem confirmação de movimento. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-08-29",
+      "content": "Fechamento de R$ 34,09 está 1,81% abaixo da SMA20 (34,72), 4,68% abaixo da SMA50 (35,76) e 3,40% abaixo da SMA200 (35,29): tendência ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-08-29",
+      "content": "RSI(14) de 44,04: zona neutra-baixa, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-08-29",
+      "content": "MACD -0,6307 abaixo da linha de sinal -0,558; histograma -0,0727 ante -0,2401 há 5 pregões, indicando desaceleração da pressão vendedora; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-08-29",
+      "content": "Desempenho relativo ao Ibovespa de -0,83% (21d) e -5,97% (63d): ação em underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-08-29",
+      "content": "Volume de 16,9 mi versus média de 20 dias de 20,3 mi (-16,7%): sem confirmação volumétrica do movimento recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000863,
+    "calls": 2,
+    "input_tokens": 4142,
+    "output_tokens": 898
+   },
+   "latency_s": 5.65
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-08-30",
+    "signal": "buy",
+    "confidence": 0.45,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os 8 critérios como not_applicable), então a decisão se baseia apenas na valoração por lucro, no histórico de lucros e nos dividendos. O P/L sobre o lucro médio de 3 anos é 14,01, abaixo do limite de 20,8 para a Selic atual, que está no percentil 1% da década, o que torna o limite folgado e deve ser visto com cautela. O lucro por ação cresceu de 2,38 (2016) para 2,45 (2017) e 2,56 (2018), e o dividend yield de 12 meses é 8%, o que atende bem ao lado de renda do objetivo. Como a demonstração de 2018 foi publicada há 207 dias e os juros muito baixos podem não se sustentar, a confiança é limitada a 0,45, conforme a regra para empresas financeiras.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-08-30",
+      "content": "ITUB4 é empresa financeira (setor Bancos); todos os 8 critérios estão como not_applicable, então o checklist de Graham não pôde ser avaliado. Pontuação de qualidade, balanço e preço: n/a."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-08-30",
+      "content": "Selic em 6,0%, no percentil 1% da faixa de 10 anos (mín. 6,0%, máx. 14,25%). Limite de P/L 20,8 e limite de P/L x P/VP 41,7; limite de P/L frouxo por causa dos juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-02-04",
+      "content": "P/L de 14,01 sobre o lucro médio de 3 anos, com preço de decisão de 34,53 (abertura de 2019-08-30). Abaixo do limite de 20,8 da Selic, o que indica preço razoável em termos de lucro."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-02-04",
+      "content": "LPA de 2,38 (2016), 2,45 (2017) e 2,56 (2018): crescimento contínuo, ainda que modesto, sem quedas no período."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-08-30",
+      "content": "Dividend yield de 12 meses de 8%, com forte apelo de renda para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2019-02-04",
+      "content": "Último balanço anual (exercício de 2018-12-31) publicado há 207 dias; dado defasado em relação à data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001432,
+    "calls": 2,
+    "input_tokens": 7116,
+    "output_tokens": 1441
+   },
+   "latency_s": 8.75
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-08-30",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 1.0, acima do limiar de 0,25, e não há notícia corporativa negativa hoje, o que cumpre a regra de compra. Hoje e ontem as notícias são igualmente positivas (net_today 1.0, net_previous 1.0, shift 0.0), portanto não há virada de sentimento. São apenas 2 notícias relevantes, ambas de fonte única, e a mais forte é sobre valor de marca (\"Marca Itaú vale R$ 33,5 bilhões\"), que tem impacto limitado no preço no curto prazo. A parceria com a ConectCar é um sinal positivo para negócios, mas também não é decisiva. Por isso a confiança fica na faixa intermediária, apesar do net alto.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-08-30",
+      "content": "net_weighted = 1.0; net_today = 1.0; net_previous = 1.0; shift_today_vs_previous = 0.0; relevant_news = 2; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-08-30",
+      "content": "Marca Itaú vale R$ 33,5 bilhões e é a mais valiosa do Brasil (Valor Investe) - positive, company, weight 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-08-29",
+      "content": "A dobradinha da ConectCar com o Itaú pode mudar o jogo nos pedágios (NeoFeed) - positive, company, weight 0.5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000233,
+       "calls": 1,
+       "input_tokens": 981,
+       "output_tokens": 270
+      },
+      "decision": {
+       "usd": 0.000987,
+       "calls": 2,
+       "input_tokens": 5607,
+       "output_tokens": 852
+      },
+      "total": {
+       "usd": 0.00122,
+       "calls": 3,
+       "input_tokens": 6588,
+       "output_tokens": 1122
+      }
+     },
+     "news_cutoff": "2019-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-08-30T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Marca Itaú vale R$ 33,5 bilhões e é a mais valiosa do Brasil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "A marca Itaú ser a mais valiosa do Brasil é notícia favorável sobre a própria empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVWdIbTNHakpvUk03aE9RdjNucHJIY0c4UF9yY3V6aS0zNEpxQUV6ejVxa0dKWUJmSVJXWE9oc1d3ZDJQS2pNbjFXaHNjd3ItM052eV94MjZacmFudXZmeDR3NFpSZHJvRVNadGQ5REFlcGs0ZDhLQ1d4cjNnRE5BVnNwQmJDUzA5YlpidnRqSEt3cEdveTAxZXVEYTBJT1d6bDI2TGJ3LUY4QWpfQ2JQYmd6bzRjN0l1MmtqemZ2SHhOeVppNU84LTZQNEFhWnBVQlhmazdvcjZMeFFhVml4dtIB7wFBVV95cUxNSDFoSVdaTVRtaXJCU2tCRFM0NmZ5YV9reWxsWFY5Tks5dE5pd2ZQekZ3all3NkZwT1R3YVQzNE1zeXNhdzdiS1lEdEdGaXNZWmxVV3ZnRWNPRGlPVEYxWThYLTRrRVRudkRHZVBKQVZyRVAwY1c4Vk5ZbVlMRm5kS0tzYU5ORzRpZmd4ZUZPOThKLXJUc3BiZlJUb3dXeU1VWktkWkMzOFZFeGx5R05Ja18ySlFRQkJFNEZBck1WSmE4cFFiWEszRk5oTG1NeUQxVW9PMkFFOTU2UW5ENGQxRDRxWkpUMmdvcjc3Mk9ZWQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-08-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "A dobradinha da ConectCar com o Itaú pode mudar o jogo nos pedágios",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parceria do Itaú com a ConectCar pode ampliar negócios, por isso o efeito tende a ser positivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOc3YzMTBQT0xnc00xOVlTTUNvNEtyZWpIeEVTN0FGQy1TNXVJaWJTNW1rSHNtUXhRSWtmUzFmWHRpUUhKWVBFbTZCMVpzajh2cHg1clBWTTZFVkFuaWYzWHVwQ2xxNkFWUzBCUXZJeE5iWlJ4eW4zSERJMU9xOHFvdWVXUGVUZkEwQ1NxSGNWWkdPUXktV2tNb3FLdVc0cm1IcVE?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2019-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00122,
+    "calls": 3,
+    "input_tokens": 6588,
+    "output_tokens": 1122
+   },
+   "latency_s": 18.3
+  }
+ }
+}

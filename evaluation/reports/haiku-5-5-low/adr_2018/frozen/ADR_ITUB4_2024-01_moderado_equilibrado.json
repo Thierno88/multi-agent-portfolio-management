@@ -1,0 +1,218 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (32,43) está acima da SMA 200 (28,71) e praticamente na SMA 50 (32,38), o que mantém a tendência de longo prazo positiva, mas está abaixo da SMA 20 (32,96), indicando perda de curto prazo. O MACD segue abaixo da linha de sinal, com histograma negativo, embora em recuperação frente a 5 pregões atrás, e o RSI em 45,91 é neutro. A força relativa frente ao Ibovespa é positiva nos prazos de 21, 63 e 126 dias, mas a ação está 4,53% abaixo da máxima de 52 semanas. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-01-30",
+      "content": "Preço 12,95% acima da SMA 200 (28,71), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2024-01-30",
+      "content": "Preço 1,62% abaixo da SMA 20 (32,96), sinal de fraqueza de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD 0,0189 abaixo da linha de sinal 0,162; histograma -0,1431 (ante -0,2087 há 5 pregões), com perda de intensidade vendedora e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) em 45,91, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Retorno relativo ao Ibovespa de +0,52% em 21 dias, +6,03% em 63 dias e +9,15% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2024-01-30",
+      "content": "Volume de 21,03 milhões no fechamento, -1,33% vs. média de 20 pregões, sem confirmação de movimento forte."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 892
+   },
+   "latency_s": 5.42
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. ITUB4 é empresa financeira, então o checklist de Graham não se aplica (8 critérios not_applicable) e os scores de qualidade, balanço e preço não são avaliáveis; a análise se baseia apenas em valuation por lucro, dividendos e tendência de lucros. O lucro por ação cresceu de 1,93 (2020) para 2,74 (2021) e 3,03 (2022), e o dividend yield de 12 meses é 3,87%, o que sustenta o lado de dividendos e crescimento. Porém, o P/L sobre a média de 3 anos é 12,65, acima do limite de 10,6 que a Selic de 11,75% (percentil 62 da década) impõe, o que indica preço pouco atraente pela ótica de Graham. O balanço mais recente é de 2022 e tem 358 dias de defasagem, o que reduz a confiança. Sinal de manutenção, com confiança limitada por ser financeira e por dados defasados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2024-01-31",
+      "content": "Todos os 8 critérios com status not_applicable (empresa financeira); scores de qualidade, balanço e preço não avaliáveis."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-01-31",
+      "content": "Selic 11,75%, percentil 62 em 10 anos; limite de P/L 10,6 e limite P/L x P/VP 21,3 — juros altos tornam o limite de P/L mais restritivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-07",
+      "content": "P/L sobre média de 3 anos de lucro = 12,65 (earnings yield 0,079), acima do limite de 10,6 imposto pela Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA: 2020 = 1,93; 2021 = 2,74; 2022 = 3,03 — tendência de crescimento consistente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-01-31",
+      "content": "Dividend yield de 12 meses de 3,87%, com renda relevante ao acionista."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-07",
+      "content": "Último balanço publicado é do exercício 2022-12-31, defasado em 358 dias na data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001359,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1295
+   },
+   "latency_s": 8.74
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted do ITUB4 é 0.0 e há apenas 1 notícia relevante nos últimos dias, o que é pouco para ler um sentimento consistente. Não há notícias relevantes hoje (net_today nulo) e a única notícia relevante de ontem é neutra, uma campanha de marketing do Itaú sem impacto direto no resultado. Sem notícia séria negativa da empresa hoje, a regra indica hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-01-30",
+      "content": "Integração de adquirência e ‘banking’ é tema de nova campanha do Itaú (sentiment: neutral, relevance: company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000179,
+       "calls": 1,
+       "input_tokens": 980,
+       "output_tokens": 163
+      },
+      "decision": {
+       "usd": 0.000764,
+       "calls": 2,
+       "input_tokens": 5424,
+       "output_tokens": 443
+      },
+      "total": {
+       "usd": 0.000943,
+       "calls": 3,
+       "input_tokens": 6404,
+       "output_tokens": 606
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-30T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Integração de adquirência e ‘banking’ é tema de nova campanha do Itaú",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre campanha de marketing do Itaú, sem impacto direto relevante no resultado ou valor da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTlhZdTg5ZjFVU25ya0dLOTFqR2RmWlY4Tzc0NzJaYmpOblhDWHJZb0VwbDZwLUtUdTVKZlBveDFYNnZ0SWFvVEV3SkxjcFI5MlVSeW5lUFNBYkJpY2lBbkxZLW1aS0JPSHZhSGlqZVc4LS1acHZ6LTFhMkVRVmhiRzQtWGdTcWJUNkladERRUGRUOWtWOEtZZEwybjVFV2hvWE83SWFQQ0gxYnB3LW92aEdRZFZkaS1WOTFV0gHKAUFVX3lxTE9EdTVCb1A2STZuY3IxVXd0QUozT3h6S1JDb25OSURsZnNzQnJObHhrdFdRZTJLRWVMWFhzR3NRRE9EVTdIZzJvYkZ2LTJsc19vNDlBb1RBWExQS0pFLVlvandaekVpRDZ3dTNkMnhBRFdyQkhYaE41cWdGTFoxY0dybUNINmJWMzNRUDEzUU9telVlT3l5eU9jUjJvMXVEOG1QSnpDZjM4aGdmVjRqajBaWEthaEZBd3E2TE9SNzRSdDlNdU5wcks2SVE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-01-30T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú BBA aposta em ações ” bond-proxies” e destaca 4 empresas preferidas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Itaú BBA é a casa de análise que recomenda ações de outras empresas; o título não trata do Itaú Unibanco (ITUB4).",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUDlpa1RRX2U1a2JBSmJ0NUNOR090OWZrdlczdTFncnJjQWMwUjdDNElzU3dzMTZmb3JkS1N0NzA2TWpEUnRCRnRGM0drV3BCeWRHNWVmUTZ3b3hKLVlEbkZ4RzZid05VbUh6NlUwRjFkOHNtX2VxU2V4SC1OUWFhcFAtR2FVNjRMX0d5SlBlQmNVVDU5MmVLOVZmWjFBZm1NcUhISkdybDhPWG9X0gGyAUFVX3lxTFBlZzZpMVhKYWpHREJZdXNqY3dBbzhVR0JDdGJTREZtWldwWDdaZlpqd1lTc2ctSVpuN3VLS25NYkFHY2pERV9NZm4xNEpJUWh6ajl5QzN0eExuVWVVUFVlUE52UnNsTDU3eExfLS1HcF9rSko4VlY1eDZfTlk2dUFwNjJnLUQxblJTM3lOVElBOWo5V2c1dnRwZW83cTlIdEVzYUltZjdNLWRUaHRUb2JPY0E?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000943,
+    "calls": 3,
+    "input_tokens": 6404,
+    "output_tokens": 606
+   },
+   "latency_s": 14.02
+  }
+ }
+}

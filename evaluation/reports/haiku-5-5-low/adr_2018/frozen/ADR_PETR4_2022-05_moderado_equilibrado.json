@@ -1,0 +1,277 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 29,99 está abaixo das médias móveis de 20 e 50 dias (SMA 20 em R$ 32,88 e SMA 50 em R$ 32,33), e a média de 200 dias (R$ 30,00) está praticamente na mesma região, sinalizando perda de tendência de curto e médio prazo. O MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,4268), e o RSI de 38,73 está em campo fraco, mas ainda não sobrevendido. A performance relativa frente ao Ibovespa é negativa em todos os horizontes (21d -3,88%, 63d -9,68%), e a retorno de 5 dias foi de -17,15%. O volume do dia ficou próximo da média de 20 dias, o que não indica pânico vendedor, e a volatilidade anualizada de 62,51% (21d) é alta. Em conjunto, os sinais são majoritariamente negativos, mas a proximidade com a SMA 200 pode gerar suporte, o que limita a convicção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-05-30",
+      "content": "Fechamento 7,24% abaixo da SMA 50 (32,33), indicando tendência de médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-05-30",
+      "content": "MACD -0,1526 abaixo da linha de sinal 0,2742; histograma -0,4268 (vs. 0,3594 há 5 dias) com cruzamento baixista recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-05-30",
+      "content": "RSI(14) em 38,73, momentum fraco, mas ainda acima de 30 (não sobrevendido)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-05-30",
+      "content": "Retorno relativo ao Ibovespa de -3,88% em 21 dias e -9,68% em 63 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-05-30",
+      "content": "Fechamento praticamente igual à SMA 200 (30,00), com distância de -0,04%, nível de suporte relevante."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2022-05-30",
+      "content": "Volume de 5,81% acima da média de 20 dias, sem sinal de capitulação vendedora."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 994
+   },
+   "latency_s": 7.15
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios aprovados. Qualidade 0/3 (estabilidade dos lucros falhou com prejuízos em 2015-2017, dividendos faltaram em 2017 e o crescimento do LPA não pôde ser avaliado porque o LPA inicial era negativo), balanço 0/2 (capital circulante 1,25 contra mínimo de 1,75 e dívida LP acima do limite do capital de giro) e preço 2/2 (P/L 7,73 abaixo do limite de 9,80 dado a Selic de 12,75%, e P/VP 1,02). Como não há nenhum critério de balanço aprovado e a estabilidade dos lucros falhou, a regra aponta venda. O preço barato e a forte recuperação de 2021 (LPA 8,18, lucro subindo 14x) e o FCF de 168.992 são favoráveis, mas não configuram colapso dos resultados recentes, que é a única exceção que justificaria desviar da regra. O rendimento de dividendos de 37,97% é de 12 meses e tende a ser extraordinário, por isso não sustenta uma tese de renda recorrente.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-05-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2; pela regra, venda ocorre quando não há critério de balanço aprovado e a estabilidade dos lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "4/7 anos com lucro (prejuízo em 2015, 2016 e 2017), critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-23",
+      "content": "Liquidez corrente de 1,2471 contra mínimo de 1,75, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de 277.187 milhões contra limite de 35.000,7 milhões pelo capital de giro, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-05-31",
+      "content": "P/L sobre média de 3 anos de 7,7314 contra limite de 9,8039 (Selic 12,75%, percentil 82% da década), aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth and cash_flow",
+      "date": "2022-02-23",
+      "content": "Lucro líquido cresceu 14,01 (1.401%) no ano e FCF de 168.992 milhões, com conversão de caixa de 1,9; recuperação forte, mas sobre base de prejuízo recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001508,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1489
+   },
+   "latency_s": 8.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted ficou em -0.047, entre os limites de -0.25 e +0.25, então a regra indica hold. Hoje o net_today é 0.0 contra net_previous de -0.25 (shift +0.25), ou seja, o tom de hoje é menos negativo que o dos dias anteriores, o que virou o caso limítrofe para o lado positivo, mas sem sinal suficiente para compra. Foram 6 notícias relevantes, 4 de hoje, com uma notícia negativa de empresa hoje: a discussão sobre privatização por Bolsonaro, que é debate político sem medida concreta e por isso não conta como evento grave pela regra. A notícia positiva de hoje sobre o aumento de dividendos repassados ao governo compensa parte do efeito. Não há evidência de um evento grave negativo hoje que force venda.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-05-31",
+      "content": "net_weighted = -0.047"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-05-31",
+      "content": "net_today = 0.0, net_previous = -0.25, shift_today_vs_previous = 0.25; relevant_news = 6 (relevant_today = 4)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2022-05-31",
+      "content": "id=1 'Por que Bolsonaro quer privatizar a Petrobras (PETR4)? Entenda o caso' – negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2022-05-31",
+      "content": "id=3 'Repasse de dividendos da Petrobras ao governo federal cresce quase 1.000% em um ano' – positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2022-05-30",
+      "content": "id=5 'Eleições 2022: Petrobras está sendo esquartejada para ser vendida, diz Ciro' – negative, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000328,
+       "calls": 1,
+       "input_tokens": 1207,
+       "output_tokens": 415
+      },
+      "decision": {
+       "usd": 0.001149,
+       "calls": 2,
+       "input_tokens": 6333,
+       "output_tokens": 1032
+      },
+      "total": {
+       "usd": 0.001477,
+       "calls": 3,
+       "input_tokens": 7540,
+       "output_tokens": 1447
+      }
+     },
+     "news_cutoff": "2022-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": -0.047,
+      "net_today": 0.0,
+      "net_previous": -0.25,
+      "shift_today_vs_previous": 0.25,
+      "relevant_news": 6,
+      "relevant_today": 4,
+      "relevant_previous": 2,
+      "company_negative_today": 1,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-05-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Por que Bolsonaro quer privatizar a Petrobras (PETR4)? Entenda o caso",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Discussão sobre privatização da Petrobras pode gerar incerteza sobre a estatal e sua governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVkRoYmhrVVFoNXdnZUlHbjFPaWRELTRUc2lJYWliRG9LRGE5ZzF2SlRFczVoemtLeEtrUl9qS0VIVGctSENYNlozSVotVFEzdlpyRGNJMFFqYTdyV3RQRlFIYUZvcWUyVERMYWlIRjlXQXk5dGJtd3lBbmhYZmVrVEJIMG5sT1VBbUpsb01PRUR2Z2Z2QTU2eGo5SERSUHhJUm1zTnhnZzTSAa4BQVVfeXFMT0J5NDdleG9HTnpUampDYzVkeGlmWU9teTJPcDNwbzJ4N3g4aUhDOG11TzFoN2p4cmd5ajgzcXNYUnJrN0NnT2todDhNaWxNTXhfeGpfaUNEelJ5Z2RveUg5amZNUzFKak03eGdOdFE1dzlKSW1LYnlTd3ZGRllSbU9LYXV1YXNhMk5tdHFheXRwckk3SFhMRE5fWDk2VVI2b0FKNTBZTUJFbjBtWWxn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-05-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "'Privatização da Petrobras, se der tudo certo, vai levar quatro anos', diz Bolsonaro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração sobre prazo de privatização; efeito incerto e sem medida concreta anunciada.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZXVLSkRvQkZ3T1ZaQW9vY2p6cW1HMWh1ZHE3UG9rdzlVbFo2Rl9YdDZucHJTOHBVMVlxWVRSWnFzUkNMREZrMnplQ0ZnMzJzUS1JRWtnY3FPa0FPMWJMdGhqU1ZnMmk3cUQxU01YLWtaTm1qNnZnb1doM3NKdlNhLTlHTGdzbWFURThSbk5raUJkRElobm5WcDl4TlRMcFF3eEpMMDFUbEYzeURPWmtmOWpyV3NzRldpM3VaVHFvU2c0clVEUXJ5aGNzR002YThD0gHfAUFVX3lxTE1RVlJibGp1cnZvRUNCYWZVNk1vVVdYQVE2OHhuMHFlUXdPV1pZbElBNHN5Z2g2VlQyUVRfaU5SZFRkLXItT2dKV2M5Z29BMUV4SjlPSzlteGVRSGpxTWF0THdEc1pucGw3MDB5aUJWNkVPX2Z2NEtvdHJsNS0ycUZCbTQyYWV4UzJObk1nTi1DZlYtLWl4MUh5cU5WSzhwNzBuN1FzZUxtZVNYZFdmaVY3Q0dYWHJTX0pGRDRJa0xQY1ZoeGFJOTJSQWhDOVhiRzEycHZoZzZNckZKTlhzTGs?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-05-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Repasse de dividendos da Petrobras ao governo federal cresce quase 1.000% em um ano",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Dividendos maiores tendem a ser vistos como favoráveis aos acionistas, embora o repasse seja ao governo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRE9PZUJGSlZFMzNZOHlpUGdYTHlMbkVkSWRqRnpyazl5N0tWbzNqZnI1TmRhc1V6YjFEbGVQT0Y3bTVBY3JPdHdOdHk4cUVxYU5Femo0NW9vRWdsRXJCdEhHSDA2TDFuOE9xbUNoVVBGOU9tZ1d6ZHoxQWQ1RkdDMDROQ1NhWTlsMHZEWTRCWjh3dUVqNkwxZlA0eFk4andTYzJyXzdYaHRqbG1qd0xoOVgyR1F1bjFsSmV2bTRsRkpyZmpPY2M2S3dfdDZqWGs?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-05-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa sobe com ajuda de Petrobras, apesar de exterior negativo",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Alta do Ibovespa com ajuda da Petrobras é um resumo de mercado, sem fato específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZWZPTnFjWHRua3d4ZW9oYndlT2R6U0VGcUZIOWNoamV4R1dNaGc5THpiakZBeFRIWFVVOWpXSGo0UGJzZW5lLU9xSXRCanM2OWJQYVI0LXVsMjBNdXIzODVtQldwdmRnYXJ0MjRqbEdKZGtSWWZ3NGFMRndkU0F4OWZQdy1yTWlPWDhOcElteTJWWFlYUzRpSVRMZFIzT2ExbVhYMVFhck41UdIBrwFBVV95cUxPbFNwVXFMT1BfWXNwM3B2OS1VQVoyQ19nSFVpUWlQQS1ZUU42MnVHR3lBSm1lWUluMEIxNC04cU9FV3Fpa1NEMG05cVhmLWdQUy01MXhldVloNlJfUkV3MVhPVS1tTlV3Z1hhYWZMbC1DNU9MYzM3cThKQWQ4d082cHFDNlZYZ19XMGxjTHNsQ1NIc1VmaWZqNldGZzZadUd4QW5LYUlucTBQTE8yTmhJ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-05-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Eleições 2022: Petrobras está sendo ‘esquartejada’ para ser ‘vendida’, diz Ciro",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Crítica de candidato à venda fatiada da Petrobras aumenta a incerteza sobre a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSHpOSmJoNTBaaVlXUDlmZDN3QUlvOXdYdFFva2tLcVdBNU9zQ0k4aE4xSlFtUEJnUGVLakZIaERTZmVuSmVGUDZkcENsblVPRFNCSV9VLW9TWXRHZHZIY0VwUEYyNDlpZTEtVnZGQmV5VXVYUHRrc0s0TmJjbEROemtadjJtd0REQTdRSjFNRlVla1NtTkR1bkhCS2FsZ3M?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-05-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Com novo marco e venda de ativos da Petrobras, produção de gás deve dobrar em dez anos no país",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de ativos e novo marco regulatório com expectativa de dobrar a produção de gás são vistos como potencialmente positivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQS0FtYm5VSk1GdDVqakJDNndpVTRCSHkzWFBGZXNCbmtvUWVTMWNlMVNEdXRad3ZjcFlQR1dsWXFtS2NwT3hSemZINnJnaVN0MXhuVjZBUmhRRG4xM3c1dnFWM29XZmk4NmVVUklVX3BhbGhURTBiYTVQdDJTeER3TTliSGlvbFVJWjlxUEYyN0JHSEdhdUxTQzZYYTRTU2haQi1kTm1kOFQ2Y3NEc2lIOGtOWFl2Z3dGaG5uanNReENEQl96dnpiLTkwMXBpN1JBMzh5Q3NMWmpiZ2JHSVozWDZheTR4SndzbXfSAfgBQVVfeXFMTVBYRzg1VnpROUZKTGt2WlpvMlNzUGhKVW9pRTEzTnFIbVRZR3BkcUNhbGFRMi1DZDZDOFdhekg4QWZma1lwZVNNd0x6RWZyeF9zY0tCaXdJemQ0NkZHS0lLRUJiZ3pIRjR0QmpsYVJJcXpzdTNmbWdfdGt1eDl3Z091SDNqcXlYWkJESGR2Tk9tZVFqSmcweFNwTFNLaW1vemprb2UtdnRKSmRVbXI1MUtTZTdVSEpGS210QllDem54cUNiZmxCZXBwRmJzYjBmbWNvODFoUkkwbExiVHNDQjFUX2JDLW1WR3RxNlpCSUFxXzdFcVdUTmk?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001477,
+    "calls": 3,
+    "input_tokens": 7540,
+    "output_tokens": 1447
+   },
+   "latency_s": 16.24
+  }
+ }
+}

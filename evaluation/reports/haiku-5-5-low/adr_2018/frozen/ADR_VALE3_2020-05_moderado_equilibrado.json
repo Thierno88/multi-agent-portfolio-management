@@ -1,0 +1,224 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-05-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 50,09 está acima das médias móveis de 20, 50 e 200 sessões, o que sustenta uma tendência de alta de curto e médio prazo, e o RSI de 57,79 indica momentum positivo sem sobrecompra. Porém, o MACD cruzou para baixo nos últimos 5 pregões, com histograma caindo de 0,5415 para -0,0607, sinalizando perda de força do movimento. O volume de hoje ficou 19,4% abaixo da média de 20 dias e o preço ainda está 12,67% abaixo da máxima de 52 semanas, com volatilidade anualizada de 63 dias muito elevada (91,49%). A força relativa frente ao Ibovespa é positiva em todos os horizontes, mas o conjunto de sinais mistos justifica manter a posição neutra.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-05-28",
+      "content": "Fechamento de 50,09 acima da SMA 20 (48,45, +3,38%), SMA 50 (44,57, +12,39%) e SMA 200 (47,92, +4,53%), indicando tendência de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-05-28",
+      "content": "RSI(14) em 57,79, zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-05-28",
+      "content": "MACD 1,6329 abaixo da linha de sinal 1,6936; histograma caiu de 0,5415 (5 pregões atrás) para -0,0607, com cruzamento de baixa recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-05-28",
+      "content": "Fechamento 12,67% abaixo da máxima de 52 semanas (57,36); volume 19,4% abaixo da média de 20 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-05-28",
+      "content": "Volatilidade anualizada de 63 dias em 91,49% e de 21 dias em 46,05%, indicando risco elevado."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-05-28",
+      "content": "Força relativa vs. Ibovespa: +5,35% (21d), +28,21% (63d), +22,56% (126d)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 936
+   },
+   "latency_s": 5.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-05-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, a regra do checklist de Graham dá venda: o grupo de saldo tem 0/2 aprovações (liquidez corrente 1,231 abaixo de 1,75 e dívida LP acima do limite do capital de giro), e a estabilidade de lucros falha (5/7 anos com lucro, prejuízo em 2019). O grupo de qualidade tem 2/3 e o de preço 2/2, com P/L de 21,87 abaixo do limite de 41,67 (Selic de 3%, no piso de 10 anos) e P/VP de 1,69, mas o critério de preço não compensa a fragilidade do balanço e do histórico de lucros. O prejuízo de 2019 (LPA de -1,29 após 4,95 em 2018) é uma queda forte e recente, o que reforça a cautela; o pagamento de dividendos (dividend yield de 2,75%) e o fluxo de caixa livre de R$ 32.509,8 milhões são pontos positivos, mas não mudam o resultado da regra. Como o objetivo é equilibrado, esses pontos não bastam para inverter o sinal; a confiança é moderada porque o preço está barato e a geração de caixa é forte.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-05-29",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2: sem aprovação em balanço e com falha em estabilidade de lucros, o que aciona a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "5/7 anos com lucro (prejuízos em 2015 e 2019), critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-20",
+      "content": "Liquidez corrente de 1,231 contra mínimo de 1,75, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-20",
+      "content": "Dívida de longo prazo de R$ 54.037,9 milhões contra limite de R$ 13.536,5 milhões pelo capital de giro, reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-05-29",
+      "content": "P/L sobre média de 3 anos de 21,87 e P/VP de 1,69; LPA 2019 de -1,29 após 4,95 em 2018; dividend yield de 12 meses de 0,0275."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-20",
+      "content": "Fluxo de caixa livre de R$ 32.509,8 milhões e margem líquida de -0,0449, indicando geração de caixa operacional forte apesar do prejuízo contábil."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001484,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1450
+   },
+   "latency_s": 7.94
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-05-29",
+      "content": "3 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000208,
+       "calls": 1,
+       "input_tokens": 1031,
+       "output_tokens": 209
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000208,
+       "calls": 1,
+       "input_tokens": 1031,
+       "output_tokens": 209
+      }
+     },
+     "news_cutoff": "2020-05-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-05-29T04:00-03:00",
+       "source": "Globo",
+       "title": "Novidades da semana: Syrah da Miolo do Vale do São Francisco, Coco Bambu em Botafogo, lives de shows e peças on-line",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título trata de novidades gastronômicas e culturais; 'Vale' aparece apenas como parte de nome geográfico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNT1RvSzhpWWJNekRUVW9GVUR3UVlQamJUXzhvTmJRZ1pHLXdxdGM4QkxPU0t2SVJmMzdCMXRjV2Z4NFc4UnpXVnJoSG8ybTdZVWRuVWxTQTBfV3FueXdka1RxRDNGTng4Qlk0U1U1Y0N0cmxRZTdZcU1YV3Ewa1NNX2RPNkpnTkVlbGo5RThaZVprQjVRcHkzd281eWRsTzlyUGVUaWhNYnB3TDhGVVFLS2thNHhhY2tDTWE3U24zUHBmcVFHUkRCeHg5NmEzb194Ri0tSGtxZzdGbDg1LXJhaG1XLTFyU29DeEcxRS1tNWdIQdIB9wFBVV95cUxPeGFYeUpZZzZPU3FncTA5bllfQTMtaFVyX0dueW1EaVZmTGY4OS1nWVIyYkM0dmZhLTlGR2tkRjNBd0FDN0hhTXY0NXVnOVBDMlppRTQzelZPdGxvZHYwYmFURVdYZ0dSS0QtVmUwbTdtNnZFeHZkaS1CcVpFY28yRnpLN1Rva3N6bDZENGNJNTg3bHF0bzdjWkpIZzRuVGdQcTVBQ1VlYVJCV2k3WnRmZENMRDJ4M3ZwVF9uaDZVdTl0YTdodThEUnM4cGFuNVpQNDh3LTFTRnFWTGJfXzNfWUdGQl9FNGhwZVF1anhiMEs4cWd5XzMw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-05-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Com juros a 3%, ainda vale a pena investir em títulos públicos?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQU2NWcFBUQjlMX2dCZUJQdDFOY1ZEWERYbENYb25hTExoNlpydUtQQ0d0UnVBZ3E5ZWpZUERlUzdZaWtLSENicWNYWWpsOFktb2Y4MDYxcVJBQWJSMHlFdEhiZTRSYVVGSC1vMkctcUUweEx3NlBLdS1yTVhORi1uM2p3WG1BVGhZdlF4b2ZJLUlITS1HYjBlSzFONmE3cUtMd0ZQRmlEWnZ1eDZXUTVRcUdUYw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-05-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Venda online dispara, e ação da Magazine Luiza já vale mais que antes da crise",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre Magazine Luiza; 'vale' é verbo e a Vale não é mencionada.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNTdnaVBVQWtobDBadHZkWHkzdVNqOGROMmxyY1haa3FCb0RFSGhwRkJqOEhtX2NUZFV5cHdsMEZtNU5ubnZfUVE3aE5Ja19tcldhcGZnMmdWZVVKWlMwZXNGOVV3c3BiOC00b3hNRE44VnV0UVVyYUgtU2ZnekxCeVEtUVdMV2NqMUJ2X3k0bTI2Y3dZNzkwcHlxVkRBWE5vSUlYbmppbnBVTUYyLUhCV1JBczdaQUVvRWszRzdneEpvSk0?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-05-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000208,
+    "calls": 1,
+    "input_tokens": 1031,
+    "output_tokens": 209
+   },
+   "latency_s": 10.84
+  }
+ }
+}

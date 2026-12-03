@@ -1,0 +1,185 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-12-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-12-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de R$ 30,18 está acima das médias móveis de 20, 50 e 200 dias, o que mantém a tendência de alta de médio prazo intacta. Porém, o MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,0109), e o RSI de 51,62 está neutro, sem sinal de compra ou sobrevenda. O ativo também teve desempenho inferior ao Ibovespa em 21, 63 e 126 dias, e o volume do último pregão ficou 50% abaixo da média de 20 dias. Esses sinais conflitantes sustentam uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-12-30",
+      "content": "Preço 9,49% acima da SMA 200 (27,56), indicando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-12-30",
+      "content": "MACD 0,2762 abaixo da linha de sinal 0,2871, histograma -0,0109 com cruzamento baixista nos últimos 5 pregões; histograma era +0,0136 cinco dias antes, perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-12-30",
+      "content": "RSI(14) em 51,62, zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-12-30",
+      "content": "Retorno relativo ao Ibovespa de -4,77% em 126 dias, -4,77% em 21 dias e -1,15% em 63 dias: desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-12-30",
+      "content": "Fechamento 30,18, 3,36% abaixo da máxima de 52 semanas (31,23); volume 50,4% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000819,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 812
+   },
+   "latency_s": 6.36
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-12-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Perfil moderado, objetivo equilibrado: pelo checklist de Graham, a PETR4 fica em 2 de 8 critérios avaliados. Qualidade 0/3 (estabilidade de lucros falhou com 3/7 anos positivos, dividendos em 2/5 anos e crescimento do LPA de -43%), balanço 0/2 (capital de giro 1,48 abaixo de 1,75 e dívida LP muito acima do limite) e preço 1/2 (P/L sobre a média de 3 anos de 111,8 contra limite de 27,8 com Selic a 4,5%, no piso de 10 anos; só P/VP 1,39 passa). Pela regra, a combinação 'sem critério de preço aprovado' ou 'sem balanço aprovado com estabilidade reprovada' aciona venda. A Selic baixíssima afrouxa o limite de P/L, mas mesmo assim o lucro médio recente quase zero torna o múltiplo inviável. O rendimento de dividendos de 3,12% e o FCF positivo ajudam o objetivo de renda, mas não mudam a regra. Dados do balanço têm 307 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-12-30",
+      "content": "P/L sobre média de 3 anos de 111,78 vs limite 27,78 (Selic 4,5%, percentil 1% em 10 anos): reprovado, mesmo com limite afrouxado pela Selic baixa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014 a 2017. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida de longo prazo de 312.580 vs limite de 48.865 pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2019-02-27",
+      "content": "Média de LPA 2017-2018 de 0,97 vs 1,72 em 2012-2013: variação de -43,15%, reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-27",
+      "content": "Geração de caixa operacional de 95.846 e FCF de 51.859 (cash conversion 3,72), indicando capacidade de pagar dividendos apesar do lucro contábil fraco."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-12-30",
+      "content": "Dividend yield 12m de 3,12%, sinal de renda, mas sem histórico de dividendos em 3 dos últimos 5 anos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001334,
+    "calls": 2,
+    "input_tokens": 7662,
+    "output_tokens": 1136
+   },
+   "latency_s": 8.12
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-12-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-12-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-12-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-12-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.82
+  }
+ }
+}

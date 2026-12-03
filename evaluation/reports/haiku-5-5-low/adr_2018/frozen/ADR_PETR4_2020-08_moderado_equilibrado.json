@@ -1,0 +1,190 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento de R$ 22,54 está praticamente em cima da SMA 50 (distância de 0,24%), levemente abaixo da SMA 20 (-0,89%) e abaixo da SMA 200 (-3,53%), o que indica tendência de curto prazo neutra e ainda fraca no longo prazo. O RSI(14) em 49,02 é neutro, e o MACD segue abaixo da linha de sinal, com histograma negativo e ampliando a queda em relação a cinco sessões atrás, o que sugere perda de momentum. A força relativa contra o Ibovespa é positiva no curto prazo (21d +1,5%), mas negativa em 63d (-4,39%) e 126d (-9,10%). O volume da última sessão ficou 44,45% abaixo da média de 20 dias, o que enfraquece a confirmação de qualquer movimento. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-08-28",
+      "content": "Fechamento de R$ 22,54, praticamente igual à SMA 50 (0,24% acima), sem direção clara de tendência de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-08-28",
+      "content": "Preço 3,53% abaixo da SMA 200 (R$ 23,36), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-08-28",
+      "content": "RSI de 49,02, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-08-28",
+      "content": "MACD -0,0021 abaixo da linha de sinal 0,0952; histograma -0,0973 contra -0,0784 cinco sessões antes, com perda de momentum e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-08-28",
+      "content": "Retorno relativo de +1,5% em 21d, mas -4,39% em 63d e -9,10% em 126d frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2020-08-28",
+      "content": "Volume de 31,07 mi, 44,45% abaixo da média de 20 dias, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000901,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 975
+   },
+   "latency_s": 5.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-08-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados, com preço 2/2 (P/L 13,31 abaixo do limite de 62,5 dada a Selic de 2,00%, e P/VP 0,97), qualidade 1/3 (apenas crescimento do LPA) e balanço 0/2 (capital circulante 0,97 e dívida de longo prazo acima do limite). Como a regra de venda se cumpre (nenhum critério de balanço aprovado e lucro estável reprovado, com 3 de 7 anos com lucro e dividendos em apenas 2 de 5 anos), o sinal é venda. Não houve desvio da regra: a recuperação do lucro de 2019 (LPA 3,08) e o fluxo de caixa livre positivo (R$ 67.756 milhões) são pontos favoráveis, mas não anulam o histórico de prejuízos e a alavancagem (dívida líquida/EBITDA de 2,19). A confiança é moderada porque o preço está barato e o balanço de 2019 tem 194 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-08-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2: a regra de venda se cumpre porque nenhum critério de balanço passa e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "3/7 anos com lucro (prejuízos em 2014, 2015, 2016 e 2017), critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2020-02-19",
+      "content": "Dividendos em 2/5 anos (ausentes em 2015, 2016 e 2017), critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Índice de liquidez corrente de 0,9652 contra o mínimo de 1,75, critério reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-08-31",
+      "content": "P/L sobre média de 3 anos de 13,31, P/VP de 0,97 e dividend yield de 12 meses de 0,0279; LPA 2019 de 3,08 contra -0,03 em 2017."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2020-02-19",
+      "content": "Dívida líquida/EBITDA de 2,19 e dívida líquida/patrimônio de 1,06; geração de caixa livre de R$ 67.756 milhões, com receita caindo 13,6% no ano."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001456,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1381
+   },
+   "latency_s": 7.64
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-08-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2020-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.97
+  }
+ }
+}

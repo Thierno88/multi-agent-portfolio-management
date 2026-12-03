@@ -1,0 +1,272 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-07-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A tendência de curto e médio prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 dias e o MACD segue acima da linha de sinal com histograma crescente. Porém, o RSI em 70,89 indica sobrecompra, o que aumenta o risco de correção no curto prazo. A força relativa frente ao Ibovespa é forte (21d de 0,1201 e 63d de 0,1153), mas o preço ainda está 0,1107 abaixo da máxima de 52 semanas, o que limita o potencial de alta imediato. Com sinais majoritariamente positivos, mas esticados, a recomendação é manter, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-07-28",
+      "content": "RSI(14) em 70,89, próximo ou acima do limiar de sobrecompra (70), indicando momentum forte mas esticado e risco de correção no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-07-28",
+      "content": "Fechamento de 32,29 está 0,1098 acima da SMA20 (29,09), 0,0932 acima da SMA50 (29,54) e 0,0627 acima da SMA200 (30,39), confirmando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-07-28",
+      "content": "MACD de 0,5848 acima da linha de sinal de 0,1042, com histograma em 0,4806 ante 0,2261 cinco dias atrás; momentum positivo e em expansão, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-07-28",
+      "content": "Retorno em excesso vs. Ibovespa de 0,1201 em 21 dias e 0,1153 em 63 dias, indicando desempenho relativo forte."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-07-28",
+      "content": "Fechamento de 32,29 com 0,1107 abaixo da máxima de 52 semanas (36,31) e volume 1,0484 vezes a média de 20 dias, sem sinal de volume extraordinário."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000853,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 879
+   },
+   "latency_s": 6.18
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. Pontuação por grupo: qualidade 0/3 (estabilidade de lucros falha por prejuízos em 2015-2017, dividendos falham em 2017 e crescimento de LPA não avaliável porque o LPA inicial é negativo), balanço 0/2 (índice de liquidez corrente 1,25 abaixo de 1,75 e dívida de longo prazo de R$ 277.187 milhões acima do limite de R$ 35.001 milhões pelo capital de giro), preço 2/2 (P/L de 8,54 abaixo do limite de 9,43 com Selic em 13,25%, e P/VP de 1,125 abaixo de 2,0). A regra de compra exige qualidade com pelo menos 2 aprovações e balanço com pelo menos 1, o que não ocorre; a regra de venda também não se aplica porque há aprovações de preço. O cenário de lucros recentes é forte (LPA 2021 de 8,18 e rendimento de dividendos de 34,4%), mas a preço de 33,60 a ação é barata apenas com base em lucros de um ciclo elevado, e o P/L usa média de 3 anos com um ano de prejuízo quase nulo em 2020 (LPA 0,54); por isso mantenho a recomendação de manter, com confiança moderada. O Selic no percentil 84 da sua faixa de 10 anos torna o limite de P/L mais rígido, o que reforça a leitura de preço, mas não corrige os demais critérios.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-07-29",
+      "content": "P/L sobre média de 3 anos de 8,54 contra limite de 9,43 (1,25/Selic com Selic de 13,25%, percentil 84 em 10 anos): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-07-29",
+      "content": "P/VP de 1,125 contra limite de 2,0; P/L x P/VP de 9,6 contra limite de 18,9: aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de 277.187 contra limite de 35.001 pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Liquidez corrente de 1,2471 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-12-31",
+      "content": "Lucro positivo em 4 de 7 anos (prejuízos em 2015, 2016 e 2017): reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-23",
+      "content": "LPA dos últimos 3 anos: 3,08 (2019), 0,54 (2020), 8,18 (2021); ROE de 0,3044 e dívida líquida/EBITDA de 0,95; dados do exercício 2021 publicados em 2022-02-23 (156 dias antes da análise)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001393,
+    "calls": 2,
+    "input_tokens": 7635,
+    "output_tokens": 1259
+   },
+   "latency_s": 8.49
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-07-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em 0.5, acima do limiar de 0.25 para compra, com net_today em 1.0 e net_previous em 0.25, portanto o sentimento de hoje é mais forte que o dos dias anteriores (shift de 0.75). São 6 notícias relevantes, sendo 1 de hoje, ssem nenhuma notícia negativa de empresa hoje. Os destaques são os dividendos recordes de hoje e a aprovação de R$ 87,8 bilhões em dividendos, mas há notícias negativas de empresa dos dias anteriores, como a pressão do governo para ampliar dividendos e a proposta de privatização, que já entram no net. A confiança é moderada porque há apenas uma notícia de hoje e os eventos de dividendos já podem estar parcialmente precificados.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "net_weighted = 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "net_today = 1.0; net_previous = 0.25; shift_today_vs_previous = 0.75"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-07-29",
+      "content": "Petrobras (PETR4) distribui dividendos recordes: vale a pena comprar para participar da bolada? (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-07-28",
+      "content": "Petrobras aprova dividendos R$ 87,8 bilhões em dividendos (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2022-07-26",
+      "content": "Governo pede para Petrobras, Caixa, BB e BNDES ampliarem dividendos para cobrir gastos da PEC Eleitoral (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000322,
+       "calls": 1,
+       "input_tokens": 1203,
+       "output_tokens": 403
+      },
+      "decision": {
+       "usd": 0.001016,
+       "calls": 2,
+       "input_tokens": 6317,
+       "output_tokens": 769
+      },
+      "total": {
+       "usd": 0.001338,
+       "calls": 3,
+       "input_tokens": 7520,
+       "output_tokens": 1172
+      }
+     },
+     "news_cutoff": "2022-07-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": 1.0,
+      "net_previous": 0.25,
+      "shift_today_vs_previous": 0.75,
+      "relevant_news": 6,
+      "relevant_today": 1,
+      "relevant_previous": 5,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras (PETR4) distribui dividendos recordes: vale a pena comprar para participar da bolada?",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Notícia sobre dividendos recordes da Petrobras, algo atrativo para acionistas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPX1p3eUxoN2VsMU84YS1zSUdteWtmOVdhMTB1R2FGaGRwU08xamM3dG9iTkFyekhmM0otLXZFbGxuSkhOQWpTWjdodjk4ZTJpM08xSjI2RXloOFpPVnh4TWtoTXgxajNwTkF4a19TVWVGdWZycUxFdzVka21pN3lKakhIVmJKcmNGZDB5OENqMEl5WUEyRFh2SjB6Ui0xdGZ0U2VVMjEyS3dFWnlnb1J2V1RvdUswQkR3NzA2RWdLaUdKU3BsNVlGVDQ3YWNrUnE40gHWAUFVX3lxTE9XM2N4bEV3aVdPRjRlYmllTEhyTVQ2bWxsRnFXcVpxTWdJbHRXRl9UOXhQS0Uxc0ZVR2JhUG9EMVF1bmhlY1dMUkRkb3JGVWlMOEVDVVAyNFhjMVE3U1ZaOTl4VDlwUGtTX0hVRjNsMG9OaC1Gb0dtTWRYUFBtSTl1ME43c0ppUjAyRzAzQVVuZHU4Qkxmby00REZxRzdBeWJzTzVyUlNUOGs3SmVNRUxhNU5HeFllV0FKWUF2OXFNTGtsekxWamxYaFkxRW5mNnRfU055dXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras reduz preço de querosene e gasolina de aviação",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Redução de preço de querosene e gasolina de aviação é ajuste comercial de rotina, impacto incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPc3RCMl95a3FNZ2N6cFBYNHNXdDlJa2xmeFhFS3BGaXc3YjlMbjRyMGZSUGVRRG5UU0VoT2tFUDhwcHM0NjJXVmZjQjFpeFZCZ0REWjhhVVo1VF9sUlVXQWxhdzZnLTI0b3U3MDZ4X1M2M3l2cFZkdjZxeDlkTzVVUk9HOExrWlpqZkxYcEpFUWkxYmlIYnhPZ082ZHpLUXcxdk9FTWVESXZ6QmFZMXFscGpVSU4?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras aprova dividendos R$ 87,8 bilhões em dividendos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aprovação de dividendos bilionários é notícia favorável aos acionistas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYXVFakpna0R3QzdSMTBROW9iU1RtMmYwbXRMbHV1cWoyU3pjSVBTR0tvTEpVZDVQY0tPQXBDX0J1Q0xnRUVmbHpnN1hMZ04zNEZlZEZjeXM0RDJXS2JONnpPd2p0NmlkMm5QT3kwNUVJY3lnU3IyaFUwQ05wZGtRSDRYVV9ocmhxZ3FiRmlvbElBZHNRQ0dxc0h5V09BdFk0cHo2MmxXUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Petrobras pagará R$ 88 bilhões a acionistas; R$ 32 bilhões irão ao governo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Pagamento de R$ 88 bilhões a acionistas é positivo para investidores, apesar da parcela ao governo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcWQ2Q3poLWR0WlplSGp5aGJYNTFEWjljcnQwWWVveFJNanlPQXZJanBmVnhCekpVTDZQZW5JSTUtRWFtS3BYMnBnclY4dmZnNFFKYTZYWl9HVXBBaG9QV0VpLU1JYmhSR2FfRXVKSTJNcUJMS19zUlg3VWdZSnMza2JsNDJZTHU1cWNCSWo2dnZlcHRFOE1VS2hRODZRcE0wVHFjTmtJMUthTkItaDhEUFJkWjVIdkdPSUNRWkotZHdoV2xsTGpYTg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "'Vamos privatizar tudo, começando pela Petrobras', diz pré-candidato do Novo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Proposta de privatização total da Petrobras por pré-candidato gera incerteza sobre a estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPa2diNGVkSzNpTVRKcGc5dnptR0FTRDBYd1hLYkpNbTRNMXMzcHBUTTc5R25WUUtZSHJkMUNXdThWSEZzZWRZbzhUVXhVb0ZLaU9laVB0UGVVV2pnR3ZWQjRIc3hZNmNfb1E1S1FfRmR1dnh6NERGNXoyVUdKTklqVFRGelBwbWxKckcwb0xlUTZTN0pMNGtpWVl2VHFRUDNMTjRjYzJiUklZNlYxRzZKX0FrdmxBMW85ODl2dmVWSmFGX05waHF1VUFfb0RhaGlueGVON3g1UkRzd9IB6AFBVV95cUxOX2htNE9kUXRQR1hBOC1pR29hMWtZd2x3NzE1dUxnVXdWSlRncTdKUzlTMlN0TzZ5dDlWOXB5cXhaM0djQ1JScVBhOXFtcVB2eWRPSkpLNTFsbXhPOGpsX1RZMklsMUx5T1Rqa01UTHlibHV1YlhuQWZMTG5IRy1tSDVHM1I2Z3VxRS1SRlI2R3B4SzQ5VkxaN3dJN21CVm0tZmNUZ0VPZV8tQ2o2bVU4RDJjbU52TDBLY2xNT0liRlFrRFhKTXpwX2F4N3dFV1JwTVl6OUpyajdjdExQSjM5cDk4LUYxUTVU?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-07-26T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Governo pede para Petrobras, Caixa, BB e BNDES ampliarem dividendos para cobrir gastos da PEC Eleitoral",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pedido do governo para ampliar dividendos da Petrobras para financiar gastos eleitorais pressiona a companhia e gera risco de interferência.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSW00RnNuR1hVWk9Jdk9nRU1JY2dmemthaXNXUW0yTEROYXdzTV9zZzU0Tk1LYWFfV3dQZ0JKMVk1RmVkQ3NXM3JmWHE1cXdlanVneWpuTjZXMmk2ZEVyX1FlY1RUMGVhcW1fQTAwc2R0MTAyUjZMLTQtMHNjR2VjVEhkLWU4b2d5MllVWGp6MHF3ck5ZRmhlbG5uUFRiTWhnWTQ3bjZfdnVWdGVFeXBrSEF6MlkzM2fSAcYBQVVfeXFMTnFQUU00MHNJblhYN0NZb05Wd2NkMW1Ib0ZpTktlc3NzTHNDVmc2a1pCandmdU9XRWJtYUxmNWpMRHQ5Qk1Gc1NyOUZJYkx3bVFaYUtZVG5famFSbndvdWZzdVJkcFN0RWZIdzNaQl9EcmxWY0VhOFNhQnJBak9JcHJIUXZUcVdNNTFnVG83X3pWU1g4T1U1dDFxbWZyYktaVXkxUmF5SkhHTkxHZG12V3JoNHpGa3hBMzRDeUJ1dlJ6SXFlVHRR?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-07-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001338,
+    "calls": 3,
+    "input_tokens": 7520,
+    "output_tokens": 1172
+   },
+   "latency_s": 16.98
+  }
+ }
+}

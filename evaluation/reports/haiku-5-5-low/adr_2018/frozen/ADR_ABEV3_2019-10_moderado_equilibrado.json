@@ -1,0 +1,218 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-10-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço de fechamento (R$ 17,56) está abaixo das médias móveis de 20, 50 e 200 dias, com todas as distâncias negativas, o que indica tendência de baixa de curto e médio prazo. O MACD está abaixo da linha de sinal com cruzamento baixista recente e histograma ampliando-se negativamente, e o RSI de 34,73 está próximo de sobrevenda, mas sem sinal de reversão. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d -13,25%, 63d -19,88%), e o volume de ontem ficou 34,88% abaixo da média de 20 dias, sem confirmar a queda. O quadro é consistente, portanto a recomendação é venda com confiança moderada-alta.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-10-30",
+      "content": "Fechamento de R$ 17,56 está 6,47% abaixo da SMA 50 (R$ 18,78), indicando tendência de baixa de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-10-30",
+      "content": "MACD de -0,32 abaixo da linha de sinal (-0,1792), histograma em -0,1408 ante -0,0056 cinco dias atrás, com cruzamento baixista recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-10-30",
+      "content": "RSI(14) de 34,73, próximo da zona de sobrevenda, sem reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-10-30",
+      "content": "Retorno em relação ao Ibovespa de -13,25% em 21 dias e -19,88% em 63 dias, mostrando desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-10-30",
+      "content": "Volume de 15,6 milhões versus média de 20 dias de 24,0 milhões (-34,88%), sem confirmação da queda por volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000836,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 845
+   },
+   "latency_s": 4.99
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-10-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 4 de 8 critérios avaliados. O grupo qualidade está 3/3: lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 50,4%. O grupo saldo está 0/2, pois o índice de liquidez corrente (1,02) e a dívida de longo prazo acima do limite do capital de giro reprovam. O grupo preço está 0/2: o P/L sobre a média de 3 anos (26,6) supera o limite de 22,7 com Selic em 5,5%, e o P/VP de 4,78 também reprova. Como o P/L falha e não há critério de preço aprovado, a regra não permite compra; a regra de venda também não se aplica, pois a estabilidade de lucros e a qualidade passam. O snapshot é misto: caixa líquido, ROE de 20,9% e geração de caixa livre forte (conversão de 1,62) são positivos, mas o dividend yield de 1,83% é baixo para o objetivo equilibrado e o último balanço publicado tem 245 dias. Mantenho a posição em espera.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-10-31",
+      "content": "Qualidade 3/3, saldo 0/2, preço 0/2: a regra de compra exige P/L aprovado e ao menos um critério de preço, o que não ocorre."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-10-31",
+      "content": "P/L sobre média de 3 anos de 26,60 contra limite de 22,73 (Selic 5,50%, no mínimo de 10 anos): reprovado, com limite mais rígido pela Selic baixa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-10-31",
+      "content": "P/VP de 4,78 contra limite de 2,0; P/L x P/VP de 127,2 contra limite de 45,5: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de R$ 862,1 milhões contra limite de R$ 526,3 milhões pelo capital de giro; índice de liquidez corrente de 1,02 contra mínimo de 1,75."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability and cash_flow",
+      "date": "2018-12-31",
+      "content": "ROE de 0,2089, margem líquida de 0,2195, fluxo de caixa livre de R$ 14.340,2 milhões e dívida líquida negativa (net_debt_to_ebitda -0,43): forte geração de caixa e balanço sem alavancagem líquida."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation and latest_filing",
+      "date": "2019-02-28",
+      "content": "Dividend yield de 12 meses de 0,0183; último balanço publicado em 2019-02-28, há 245 dias, o que reduz a confiança nos dados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001469,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1418
+   },
+   "latency_s": 7.8
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-10-31",
+    "signal": "sell",
+    "confidence": 0.4,
+    "rationale": "O net_weighted ficou em -0.4, abaixo do limiar de -0.25 da regra de venda, e a leitura vem apenas de duas notícias relevantes de empresa, ambas de dias anteriores (net_today e net_previous são null para hoje, então não há virada de sentimento). Não há notícia relevante hoje, portanto nenhuma negativa séria de empresa no dia. A recomendação de venda do UBS, com preferência por cervejarias concorrentes, é a notícia que sustenta o sinal, mas tem fonte única e 3 dias de idade, podendo já estar precificada. A matéria da Exame sobre o portfólio frente à Heineken é neutra. Confiança moderada-baixa por haver poucas notícias e nenhuma de hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-10-31",
+      "content": "net_weighted = -0.4; relevant_news = 2; relevant_today = 0; relevant_previous = 2; net_today = null; net_previous = -0.4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-10-28",
+      "content": "Preferimos outras cervejarias à Ambev, diz UBS; recomendação é de venda (negative, company, peso 0.2, 1 fonte)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-10-29",
+      "content": "Bud, Colorado, Corona e Stella: a avalanche da Ambev contra a Heineken (neutral, company, peso 0.3, 1 fonte)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000173,
+       "calls": 1,
+       "input_tokens": 964,
+       "output_tokens": 153
+      },
+      "decision": {
+       "usd": 0.000981,
+       "calls": 2,
+       "input_tokens": 5603,
+       "output_tokens": 842
+      },
+      "total": {
+       "usd": 0.001154,
+       "calls": 3,
+       "input_tokens": 6567,
+       "output_tokens": 995
+      }
+     },
+     "news_cutoff": "2019-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.4,
+      "net_today": null,
+      "net_previous": -0.4,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-10-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Bud, Colorado, Corona e Stella: a avalanche da Ambev contra a Heineken",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre o portfólio de marcas da Ambev frente à Heineken, sem tom claro de ganho ou perda para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSTJvZlpudEtXUEh3LVR4NGFib2F0WVp0eHRHTGY4aTQ3Z0dVQks1VTRBUF8yNXJvam5iOG05clhfUnh2bHJCRzg5WkI2OExuNXZobWpOLTR6Tnl5XzY3SXZxM3UzQkYyN3lXWmQ2aEdCdDlDODNLdF9EdEtzUlhYYkZXZlloZFRzUTRUNVVtWmdpYlkyN0wwQ0lfU0wyaktfa0hZ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-10-28T04:00-03:00",
+       "source": "Money Times",
+       "title": "Preferimos outras cervejarias à Ambev, diz UBS; recomendação é de venda",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Recomendação de venda e preferência por concorrentes pelo UBS, o que tende a pesar sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQd2RtM2tnbWxfaG5BSFo0WVZ6ajdBU2pyU3lnem9SMmdNcWdqV0toOUR2ODZMbEtwUmNkejlpMHlXXzlQU09BVmZoWTlFc0VLZ0dVdWc0dlZJYWJIblo3QTUwMEYtTS1ocmlNWlpOZ0ZjOGM1U2JBZDZfSHF6VVE0SklhQTExVmZhZGtCUzRfdlVhcHh3aU1sVEU1cDFsZ2J0WkE?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001154,
+    "calls": 3,
+    "input_tokens": 6567,
+    "output_tokens": 995
+   },
+   "latency_s": 15.07
+  }
+ }
+}

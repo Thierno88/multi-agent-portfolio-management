@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 26,24 está abaixo das médias móveis de 20 e 50 dias (SMA20 R$ 27,40 e SMA50 R$ 27,02) e praticamente em cima da SMA200 (R$ 26,29), indicando perda de tendência de curto e médio prazo. O MACD está abaixo da linha de sinal com histograma negativo e ampliando-se (de -0,0787 para -0,2141 em 5 pregões), e o RSI de 36,46 mostra momentum fraco, ainda que não em sobrevenda. A força relativa contra o Ibovespa é negativa em 21, 63 e 126 dias, o que reforça o viés de venda, embora a alta de 42,6% em 252 dias e o volume dentro da média limitem a convicção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-07-30",
+      "content": "Fechamento de 26,24 está 4,25% abaixo da SMA20 (27,40) e 2,90% abaixo da SMA50 (27,02); apenas 0,19% abaixo da SMA200 (26,29), indicando perda de tendência de curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-07-30",
+      "content": "MACD -0,1936 abaixo da linha de sinal 0,0205; histograma -0,2141 ante -0,0787 cinco pregões antes, com viés de aprofundamento do momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-07-30",
+      "content": "RSI(14) em 36,46, zona de fraqueza sem atingir sobrevenda (abaixo de 30)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-07-30",
+      "content": "Desempenho relativo ao Ibovespa de -6,22% em 21 dias, -11,14% em 63 dias e -2,64% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-07-30",
+      "content": "Volume de 38,2 milhões, 4,4% acima da média de 20 dias (36,6 milhões); fechamento 11,35% abaixo da máxima de 52 semanas (R$ 29,60) e 48,67% acima da mínima."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000867,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 908
+   },
+   "latency_s": 6.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-07-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda: o grupo de qualidade tem 0/3 aprovações (estabilidade de lucros falha com 3/7 anos positivos, dividendos em 2/5 anos e crescimento do LPA de -43%), o grupo de balanço tem 0/2 (capital circulante 1,48 contra mínimo de 1,75 e dívida LP acima do limite) e o grupo de preço tem 1/2 (P/VP aprovado, mas P/L de 97,7 contra limite de 19,2 com Selic em 6,5%, no mínimo da década). Como não há critério de balanço aprovado e a estabilidade de lucros falha, a regra de venda é atendida. Pontos positivos do snapshot, como o LPA de 2018 (1,98) acima dos anos anteriores, dividend yield de 3,7% e fluxo de caixa livre de R$ 51.859 milhões, indicam recuperação, mas ainda não atendem às regras defensivas, por isso a confiança é moderada. O último balanço publicado tem 154 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-02-27",
+      "content": "P/L sobre média de 3 anos do LPA = 97,74 contra limite de 19,23 (Selic 6,5%, percentil 14% da década): reprovado, preço muito caro em relação ao lucro médio recente."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "3/7 anos com lucro positivo; prejuízos em 2014, 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2019-02-27",
+      "content": "Média do LPA 2017-2018 (0,97) frente a 2012-2013 (1,72): variação de -43,15% contra exigência de +20%: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-02-27",
+      "content": "Índice de liquidez corrente de 1,48 contra mínimo de 1,75 e dívida LP de R$ 312.580 milhões acima do limite de R$ 48.865 milhões: balanço reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-27",
+      "content": "Preço/valor patrimonial de 1,21 (aprovado) e dividend yield de 12 meses de 3,74%; LPA 2018 de 1,98 após prejuízo em 2016 (-1,14) e 2017 (-0,03)."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-27",
+      "content": "Fluxo de caixa operacional de R$ 95.846 milhões e FCF de R$ 51.859 milhões; dívida líquida/EBITDA de 2,48 e ROE de 9,32%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00145,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1368
+   },
+   "latency_s": 8.77
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-07-31",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,625, acima do limiar de 0,25, e não há notícia corporativa negativa hoje, o que cumpre a regra de compra. Hoje há uma notícia positiva da empresa (net_today 1,0): a Petrobras prepara oferta de 8 refinarias, vista como avanço do plano de desinvestimento; no dia anterior (net_previous 0,0) só havia notícias neutras. Há 3 notícias relevantes, mas apenas 1 é de hoje e o peso do net vem quase todo dessa única manchete, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-07-31",
+      "content": "Petrobras prepara oferta de 8 refinarias; conheça os empreendimentos (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-07-29",
+      "content": "Navio iraniano deixa o porto de Paranaguá após impasse com Petrobras (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-07-29",
+      "content": "De olho em Petrobras? Veja as estimativas de produção do Credit Suisse para 2019 (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-07-31",
+      "content": "net_weighted = 0.625; net_today = 1.0; net_previous = 0.0; relevant_news = 3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00021,
+       "calls": 1,
+       "input_tokens": 1013,
+       "output_tokens": 218
+      },
+      "decision": {
+       "usd": 0.00089,
+       "calls": 2,
+       "input_tokens": 5774,
+       "output_tokens": 625
+      },
+      "total": {
+       "usd": 0.0011,
+       "calls": 3,
+       "input_tokens": 6787,
+       "output_tokens": 843
+      }
+     },
+     "news_cutoff": "2019-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.625,
+      "net_today": 1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-07-31T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras prepara oferta de 8 refinarias; conheça os empreendimentos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Oferta de refinarias é uma venda de ativos da própria Petrobras, geralmente vista como avanço do plano de desinvestimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRjMzVTdVak5lRko1R202RjFMSllBOVlsX1A1WkVJczd3NmRJVUlRSHA4SlhaUUlLanljWUE5TExzSnRZbmd2U2dmZnRlZW5iT3dLWTNKZXh0Ympsd3hiUDRVTi1yWlQ2Q3UxRWVKYTNrUllDM1BBbUpxUnh6Q2JOQWYzSXpPS0pGU2d2ZUdwV0JzMHNmWFR1Uks0aThYVnRTZ3V0S0Radw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Navio iraniano deixa o porto de Paranaguá após impasse com Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre um navio iraniano e impasse no porto envolvendo a Petrobras, sem impacto claro nos resultados.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcm50ang4NmtwOHZSSnl1d2hqSzFyZmhfbS1VanJUSGFzX0NEQ0FPd2o5U093THl4eEJ0RDNQb1B1Vkk0MTBsY0gzU3c5aXRkMzRqQlRaVWN4VkNianM4QXRLSkVQZjJ0RTFTUWotN2RBZm03NmdxX3A2YWI4XzZZWXl5TUJra0NqclJkWDZzTFhxY3JhT2VpTjVBbEhxWGNpRnR3UmlfYjNTZ9IBuAFBVV95cUxPLUlnQlVTbnV2VGdvTUlSR0JVUTVwamZRVm9FOFVTYko3WjZWTTIybTVmdnZuS0dqekhvQjdUa09BcUNrQ0FPUndwTWxPNGRoLU9zZUJGcWd1cFl0cF9FS05YSHJNT242V1VqRF84cUs2N2R4Ti14alBBTnZ1RjNkS2RnSjEzNVFISEFNMnQxYTVTNDZMb3J0dUdOWWpGXzFTdkh5SURUcEtLQTlfbWZIVmVwY2c3VWlq?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-07-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "De olho em Petrobras? Veja as estimativas de produção do Credit Suisse para 2019",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Traz estimativas de produção de analista para a empresa, informação sem direção clara de preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVlc2RWZ4ajdfMFZQNHFKbkRmemVOTGpUMnY2emp3N1pseXVfRVB4WFhUa05FdVNkQ0xOMkVsUGJWMG9MTU54LVRSLWJXSlMxSGZPU3ZmZno0cWFKaTdSeERBWTdDaTI2TTRobUMyQ3RjY0V3aDhJOGVJT2l4QmlERy03RWtPY1o2LWs2amF2NFNjaXNQaEMwVWtxSUd2MEliUG9YN3RQX2hyNDB1LWZn?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0011,
+    "calls": 3,
+    "input_tokens": 6787,
+    "output_tokens": 843
+   },
+   "latency_s": 14.69
+  }
+ }
+}

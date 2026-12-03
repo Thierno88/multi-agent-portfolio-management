@@ -1,0 +1,218 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-08-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "O preço (R$ 28,30) está acima das médias móveis de 20, 50 e 200 dias (distâncias de 1,84%, 1,52% e 7,60%), e o MACD teve cruzamento altista recente com histograma positivo e crescente, o que sustenta um viés de alta. Por outro lado, o RSI em 55,24 indica momento neutro, sem sobrecompra, e o ativo está 10,89% abaixo da máxima de 52 semanas (R$ 31,76). O volume do último pregão ficou 26,79% abaixo da média de 20 dias, sem confirmação de força compradora. A força relativa frente ao Ibovespa é positiva (21d: 6,86%; 63d: 10,45%), mas a volatilidade de 21 dias (41,11%) é alta, o que mantém o sinal em manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-08-30",
+      "content": "MACD 0,0583 acima da linha de sinal -0,0081, histograma 0,0664 (era -0,1515 cinco pregões atrás) com cruzamento altista nos últimos 5 dias: momentum de alta em recuperação."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-08-30",
+      "content": "Fechamento 28,30 acima de SMA20 27,79 (+1,84%), SMA50 27,88 (+1,52%) e SMA200 26,30 (+7,60%): tendência de alta de médio e longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-08-30",
+      "content": "RSI(14) em 55,24: zona neutra, sem sobrecompra nem sobrevenda, espaço para avanço moderado."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-08-30",
+      "content": "Fechamento 28,30 a 10,89% da máxima de 52 semanas (31,76) e 59,53% acima da mínima (17,74); volume de 61,05 mi vs média 20d de 83,39 mi (-26,79%)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-08-30",
+      "content": "Retorno relativo vs Ibovespa de +6,86% em 21 dias e +10,45% em 63 dias, indicando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-08-30",
+      "content": "Volatilidade anualizada 21d de 41,11% vs 63d de 31,27%: volatilidade recente elevada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000917,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 1007
+   },
+   "latency_s": 5.41
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-08-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. Pelo checklist de Graham, os grupos somam: qualidade 0/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (15,11) está abaixo do limite de 23,8 com a Selic em 5,25% (percentil 18% da década), e o P/VP de 1,18 também passa, mas a qualidade falha: 3 de 7 anos com lucro, LPA inicial negativo impedindo o crescimento de LPA, e dividendos em apenas 3 de 5 anos. O balanço também falha, com índice de liquidez corrente de 1,04 (mínimo 1,75) e dívida de longo prazo muito acima do limite pelo capital de giro. A regra exige pelo menos 2 aprovações em qualidade para compra, então o sinal é manter. O dividend yield de 8,52% favorece o objetivo de renda, mas não altera a regra; o lucro líquido caiu 82% no último exercício e o ROE de 2,33% é fraco, reforçando a cautela. A demonstração publicada há 187 dias também é relevante.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-08-31",
+      "content": "P/L sobre média de 3 anos de 15,11 contra limite de 23,81 (Selic 5,25%, percentil 18% em 10 anos): passa, com valuation barato pelo critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em apenas 3 de 7 anos (prejuízos em 2014-2017): falha no critério de estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2021-02-25",
+      "content": "LPA inicial da janela de 2 anos é negativo (-2,16); critério de crescimento de LPA não pode ser avaliado de forma favorável: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Índice de liquidez corrente de 1,04 contra mínimo de 1,75: falha no balanço."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2021-02-25",
+      "content": "Margem líquida de 0,0261 e ROE de 0,0233, com lucro líquido caindo 0,8229 no ano; dividend yield de 0,0852 em 12 meses."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001279,
+    "calls": 2,
+    "input_tokens": 7645,
+    "output_tokens": 1028
+   },
+   "latency_s": 7.59
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-08-31",
+    "signal": "sell",
+    "confidence": 0.5,
+    "rationale": "O net_weighted ficou em -0.625, abaixo do limiar de -0,25 da regra de venda, e isso basta para o sinal de venda. Não há notícias de hoje (net_today nulo; relevant_today = 0), então não há virada de direção nem notícia negativa séria da companhia hoje; o sinal vem apenas do conjunto de notícias de dias anteriores (net_previous = -0.625). São apenas 2 notícias relevantes, ambas da própria Petrobras, sendo uma negativa de ontem sobre pressão política por preço de gasolina e uma neutra de anteontem sobre a venda de térmicas em Manaus. A confiança é moderada porque o volume de notícias é baixo e nada saiu hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-08-31",
+      "content": "net_weighted = -0.625; relevant_news = 2; relevant_today = 0; relevant_previous = 2; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-08-30",
+      "content": "Bolsonaro volta a culpar ICMS por gasolina alta, mas peso maior é Petrobras (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-08-29",
+      "content": "Petrobras vende térmicas em Manaus por R$ 304 milhões (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 966,
+       "output_tokens": 157
+      },
+      "decision": {
+       "usd": 0.000939,
+       "calls": 2,
+       "input_tokens": 5605,
+       "output_tokens": 756
+      },
+      "total": {
+       "usd": 0.001114,
+       "calls": 3,
+       "input_tokens": 6571,
+       "output_tokens": 913
+      }
+     },
+     "news_cutoff": "2021-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.625,
+      "net_today": null,
+      "net_previous": -0.625,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-08-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Bolsonaro volta a culpar ICMS por gasolina alta, mas peso maior é Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Manchete liga o preço alto da gasolina à Petrobras, sugerindo pressão política e de preços sobre a estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxObFYzUXpkWTV5cmZMSE1DRmV4WXVORGZsdnZ1MlRtd1BHYmxPUk1hbVhqUHR6MzZQWFdRLVJTaVkxWWhtTjN6LXRGcTNLT3dNSldGTU5SOF8tMVl5enR3a1UwSDJCN2JuWndXYVRodlhwaG5KenBySlIzb1hrT09LemRsVTNMRG5ncXhCLTgxVTlNWVhRTWlMcW5wQ3VWU3BmYi1NWGJkZlpIVWVNaE8yRHkzMkwtX2hJSzFReENZRmJ5My1vVllsY0dB?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-08-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vende térmicas em Manaus por R$ 304 milhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de ativos de térmicas é uma operação da Petrobras, com efeito incerto e sem sinal claro de ganho ou perda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPLUFLLXJjd2UtQVBwVWx4a2NjVHYzY2k4bHhHbFgyQURNaTF6d2RBbFkwLU9QRXRnNGJlSWFDUmF0UHBVdWlFdWFOTG5YODQ0RnF2Q0VYLURad2RPemRHdkZjTmV1SkM4WFczS0IzRGVKaDBNQ1lCZkxELUlGeXp2NDA0N1plXzF2TGJDYkRuUnA1SzN0YmdUeTdpONIBqgFBVV95cUxQYWJaVFNOakprUVVEU2s4cDZhc3NfUlRROUtudkRlOE5SaGtzYXhLZWdLY2tSd29xZ1M1b1diZXFRaDk1RXFad1JXa29SWlZxX0pxTmZTLVU4NWtoUlJVNF9RWUhGd1B5eDFyNXRhbnUzQ3VDeFFrOEU4SEFheFdUaHFULTBGNFRZRnBsVWQxc2ZTTkxGcHdiUzc2LTNhcUVJVTNaSzNhMDNLUQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001114,
+    "calls": 3,
+    "input_tokens": 6571,
+    "output_tokens": 913
+   },
+   "latency_s": 16.88
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-06-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 12,42) está abaixo das médias móveis de 20, 50 e 200 dias (R$ 12,66, R$ 13,16 e R$ 14,52), configurando tendência de baixa de médio prazo. O RSI de 37,33 está abaixo de 50, indicando momento fraco, mas ainda não em sobrevenda. O MACD permanece abaixo da linha de sinal, embora o histograma tenha encolhido de -0,0132 para -0,0019, sinal de possível desaceleração da queda. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d: -4,3%; 63d: -10,9%), e o volume do último pregão ficou 52% abaixo da média de 20 dias, o que enfraquece a convicção de qualquer movimento de recuperação; o preço está apenas 2,3% acima da mínima de 52 semanas, o que limita o risco de queda adicional imediata e torna o cenário mais de venda com cautela do que de rompimento.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-06-27",
+      "content": "Close 12,42 abaixo da SMA 20 (12,66, -1,9%), SMA 50 (13,16, -5,6%) e SMA 200 (14,52, -14,5%): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI(14) em 37,33, abaixo de 50, indicando momentum fraco sem sobrevenda extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD -0,2301 abaixo da linha de sinal -0,2282; histograma -0,0019 ante -0,0132 cinco pregões atrás, com queda perdendo força, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Desempenho relativo ao Ibovespa: -4,3% em 21 dias, -10,9% em 63 dias e -19,8% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-06-27",
+      "content": "Volume de 20,01 mi versus média de 20 dias de 42,0 mi (-52,4%); preço 29,9% abaixo da máxima de 52 semanas (17,74) e 2,3% acima da mínima (12,14)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000897,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 968
+   },
+   "latency_s": 7.03
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como o Bradesco é financeiro, o checklist de Graham retorna not_applicable em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), então a regra de decisão não pode ser aplicada e a análise se apoia apenas em valuation por lucro, dividendos e tendência de lucros. O preço é atrativo: P/L sobre a média de 3 anos de 6,49 e earnings yield de 15,41% contra Selic de 10,5%, e o dividend yield de 12 meses é de 10,54%, o que pesa a favor para o objetivo de renda. Porém, o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda de cerca de 32% no último ano, o que indica deterioração recente de lucros e levanta dúvida sobre a sustentabilidade dos dividendos. Diante de sinais mistos, mantenho posição neutra, com confiança limitada pela ausência de critérios avaliáveis e pelo balanço de 142 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-06-28",
+      "content": "Quality, balance e price com 0 critérios avaliáveis (not_applicable para empresa financeira); a regra de decisão de Graham não é aplicável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-06-28",
+      "content": "P/L sobre LPA médio de 3 anos = 6,49, indicando preço baixo frente aos lucros médios recentes."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.earnings_yield_3y",
+      "date": "2024-06-28",
+      "content": "Earnings yield de 3 anos = 0,1541, acima da Selic de 0,105, o que sugere retorno por lucros acima da taxa livre de risco."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-06-28",
+      "content": "Dividend yield de 12 meses = 0,1054, muito alto e favorável ao objetivo de renda, mas precisa ser checado contra a queda de lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-06-28",
+      "content": "LPA de 2,27 (2021), 2,06 (2022) e 1,41 (2023): tendência de queda de cerca de 32% em 2023, sinal de deterioração recente de lucros."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-02-07",
+      "content": "Último balanço publicado em 2024-02-07 (exercício 2023-12-31), há 142 dias na data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001435,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1450
+   },
+   "latency_s": 8.32
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0,0 e há apenas 1 notícia relevante no período, bem abaixo do mínimo de 2 para leitura de sentimento. Não há notícias relevantes hoje (net_today nulo), e a única notícia de empresa é uma análise neutra do Genial de 26/06, dizendo que a estratégia está correta mas a recuperação será lenta. Sem notícia negativa grave e sem sinal positivo, a regra indica hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-06-26",
+      "content": "Bradesco (BBDC4): estratégia é correta, mas recuperação será lenta, diz Genial (neutral, company, peso 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000208,
+       "calls": 1,
+       "input_tokens": 1027,
+       "output_tokens": 211
+      },
+      "decision": {
+       "usd": 0.000765,
+       "calls": 2,
+       "input_tokens": 5418,
+       "output_tokens": 447
+      },
+      "total": {
+       "usd": 0.000974,
+       "calls": 3,
+       "input_tokens": 6445,
+       "output_tokens": 658
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Bradesco Asset aposta em uma dobradinha na área quantitativa: robôs e pessoas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata da gestora Bradesco Asset e sua estratégia quantitativa, não diretamente do banco BBDC4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOd0tQVGpsZzZwN3JyQndPWG1PSHNWOUQtYVlXdkpfeHB0NU84OElldFVEVFRad0JxYWRTTDlvU0Q3MEduNUhCUG9sNnAyZzJiS0ZQSEVRNTdSR2Jmc0xGamNZWlY4ai1NSEZ0Xy1fbFRzUmg1dDdlYVJBWFBpempNOFgzcWFTSmZ5RUdTNko0b2ZqUjhRNVZPV0J5ZWVfRXViU0pZcGhYcTU4S2Z3WVBOZ20yUFVsb1o0azhzYzgybWFHdENUdFptTFJlcmJOa2lvMm9lNnJtdDlIaDIzTkE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Fundação Bradesco se destaca como maior projeto de investimento social privado do Brasil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se à Fundação Bradesco, entidade de investimento social, sem impacto direto na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNbTIzaURkY3FoakF6TnExUFBpU0k0NTd0bmRWeDFCS0FJVTBUUU5RWVNBN0Q1aG5JcHJTTUpiamg5VTVZcFo0N1Nxd05CbDRia09SRTVMWTUtZ1ktV1BqUzRRR3RMV2lNTUNjVFh6ZnprS3ZCME5OS0J1RkN6Y2VfM2FOYVFGQUdFT3AwME9yVFN5LWhnUkg4ZEJPdUhsRmptOXJQNWU1OWpkOFdYSGxjUzdGdUUyUnVlaEctcFNjMDNiX2wwZkdCU25obzJnNGJtYXZOeUZfdDdKSl9ITnNwV3JPdlNVeXlqZFZfSW1JUFV6RGt1aDFFakVGLUo5UkVuSW840gGSAkFVX3lxTE1PUGZubTJJaHdUZnh0YmFlWjMybmZ4RVZvQkJVX1hXMGdwbU5rVnJtbmRyRUxmaGduUDNzRVlCUjJmMTU2NlllZTZTQ1VMckhCMDdIR3l1aU1BSWlrMUQyNXk5UzdQWEVGd1NtNEhMbGJZT0dpYnlDdi12N1dHcDBhOGRXZEIzMkVuYWRjN0NaaThyc3V6bkZOdUFoUjZYVGpiazVQT2I4Rk4xSjdxQks0Ymc3dXRQVjIzZVBpOHRVdThHNjBSTE9mamxJWjFtSjNPQkhTdE1NdjRRMExtbl9RUHdUSTNWY1VPQks3dGRVbXdFbW5wNkpiY1ZpTThrVlpsS25FZUYzbmw2aWdUbjRQcmc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Bradesco (BBDC4): estratégia é correta, mas recuperação será lenta, diz Genial",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Recomendação de analista com visão mista: estratégia correta, porém recuperação lenta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNU2w0MzVlVVRNNDRFaUkzWVV0Y0xnN05aaEk1a1NER01GYm52cmJUX3hULXJLWTdwQ0NTOUMwWHE4QVhPVXZfZFItN25NSUZjQmJSN1dGdmdsQXVUcDVFc0Q5bS1LTjlVVUpaLVJlblZfQjFTbWo5QmlCTzdxR1FyV2FxYTFaVjFmdnRHcTVFYzU3YnU2cExyd0gxNkRhZXN0SC1TSV9UV1lRZmhIRkJYQnVR0gG3AUFVX3lxTE55alpWeFRvQ2l0NTZtT0dnZ1ZoWFZaRFNKZXB1QUFaVmRTY0RQSVdHSWpBVzJ5SG9sdTRHUFUzV2hnWWw4NUlSTFZ0SGpMdlJ2cndOMG5YeG9ieXBUbWJfWlVOTnAyZFFXYnNPSkpGWUpvdVNadjVWTXo5eTByaExtUUVVS3V0V0wxcEJpM0NIcTl6dktXZGR0Vi1kcWxPNmVsdmdfRzNKSEo1Z3RZZldPRTEtLVk3cw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000974,
+    "calls": 3,
+    "input_tokens": 6445,
+    "output_tokens": 658
+   },
+   "latency_s": 15.59
+  }
+ }
+}

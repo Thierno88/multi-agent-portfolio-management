@@ -1,0 +1,310 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 31,35 está abaixo das médias móveis de 20 e 50 dias (SMA20 em R$ 32,56 e SMA50 em R$ 32,76), o que indica tendência de curto e médio prazo enfraquecida, embora ainda esteja 0,73% acima da SMA200 (R$ 31,12). O MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo e ampliando-se em relação a 5 dias atrás, e o RSI de 34,85 se aproxima de sobrevenda, mas sem sinal de reversão ainda. A força relativa contra o Ibovespa é negativa no horizonte de 63 dias (-4,19%), embora positiva em 21 dias (+1,74%). O volume do dia ficou próximo da média de 20 dias, sem sinal de pressão institucional relevante. Conjunto de sinais predominantemente negativos para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-05-29",
+      "content": "Fechamento de R$ 31,35 está 4,3% abaixo da SMA50 (R$ 32,76), sinalizando tendência de médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,2461 abaixo da linha de sinal -0,0877, cruzamento de baixa nos últimos 5 pregões; histograma caiu de 0,0543 para -0,1584, indicando momentum negativo crescente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 34,85, em região de fraqueza próxima de sobrevenda, sem confirmação de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-05-29",
+      "content": "Preço 0,73% acima da SMA200 (R$ 31,12), suporte de longo prazo ainda preservado."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo de -4,19% em 63 dias contra o Ibovespa, underperformance no trimestre; +1,74% em 21 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-05-29",
+      "content": "Volume de 8,85% acima da média de 20 dias, sem sinal de pressão vendedora anormal."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 995
+   },
+   "latency_s": 7.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-05-31",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. Como ITUB4 é uma empresa financeira, o checklist de Graham fica não aplicável em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), então a decisão se apoia apenas na valoração por lucro, dividendos e tendência de lucros, como manda a regra para bancos, com confiança limitada a 0,4. O P/L sobre o lucro médio de 3 anos é 10,28, abaixo do limite de 11,9 que o Selic atual (10,5%, 47º percentil dos últimos 10 anos) permite, o que sugere preço razoável. O lucro por ação cresceu de 2,74 em 2021 para 3,03 em 2022 e 3,38 em 2023, e o dividend yield de 12 meses é 7,54%, atendendo ao lado de renda do objetivo. O balanço do exercício de 2023 foi publicado há 116 dias, e a fonte não traz indicadores de balanço para bancos, o que limita a precisão da análise.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-05-31",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios de Graham são not_applicable; nenhum critério avaliável pela regra padrão."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-05-31",
+      "content": "Selic 10,5%, percentil 47% em 10 anos; limite de P/L de 11,9 e limite de P/L x P/VP de 23,8."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-05",
+      "content": "P/L sobre lucro médio de 3 anos de 10,28 (rendimento do lucro 9,73%) no preço de decisão de 31,34, abaixo do limite de 11,9."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA em 2021: 2,74; 2022: 3,03; 2023: 3,38, mostrando crescimento consistente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-05-31",
+      "content": "Dividend yield de 12 meses de 7,54%, forte para o objetivo de renda."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-02-05",
+      "content": "Demonstrações do exercício de 2023 publicadas em 05/02/2024, há 116 dias da data da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001405,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1386
+   },
+   "latency_s": 10.18
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.5,
+    "rationale": "O net_weighted de -0.346 fica abaixo do limiar de venda (-0.25), e todas as notícias relevantes de empresa são neutras ou negativas, sem nenhuma positiva. O sentimento negativo vem sobretudo da disputa com o Nubank pelo posto de banco mais valioso da América Latina, publicada em 28 e 29 de maio (net_previous de -0.562). Hoje há só uma notícia relevante, neutra e sem fato novo (net_today de 0.0), e não há notícia negativa de empresa hoje, então a regra de venda depende apenas do net. Houve virada no dia (shift de +0.562), mas ela sai de um valor negativo para zero e não inverte a direção, por isso não muda o sinal. A confiança é moderada porque o net está perto do limiar e o contexto negativo é antigo e pode já estar precificado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "net_weighted = -0.346; net_today = 0.0; net_previous = -0.562; relevant_news = 8; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2024-05-28",
+      "content": "Nubank ultrapassa o Itaú e já é o banco mais valioso da América Latina (O GLOBO) - negative, company, peso 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=8]",
+      "date": "2024-05-28",
+      "content": "Nubank supera Itaú em valor de mercado pela primeira vez em dois anos (Exame) - negative, company, peso 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-05-31",
+      "content": "As ações do Itaú estão caras ou baratas? (InfoMoney) - neutral, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2024-05-28",
+      "content": "Conselho do Itaú aprova incorporação da subsidiária Hipercard (Valor Econômico) - neutral, company, peso 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000409,
+       "calls": 1,
+       "input_tokens": 1314,
+       "output_tokens": 555
+      },
+      "decision": {
+       "usd": 0.001138,
+       "calls": 2,
+       "input_tokens": 6562,
+       "output_tokens": 964
+      },
+      "total": {
+       "usd": 0.001547,
+       "calls": 3,
+       "input_tokens": 7876,
+       "output_tokens": 1519
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 9,
+      "n_classified": 9,
+      "truncated": false,
+      "net_weighted": -0.346,
+      "net_today": 0.0,
+      "net_previous": -0.562,
+      "shift_today_vs_previous": 0.562,
+      "relevant_news": 8,
+      "relevant_today": 1,
+      "relevant_previous": 7,
+      "company_negative_today": 0,
+      "company_negative_previous": 4,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 3,
+       "negative": 4,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "As ações do Itaú estão caras ou baratas?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise de valuation sem fato novo que mude a visão sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTVNxZkVRLWhSMldfSW4zQVBGQmVfS3FqcTEzUkh4a2lFWFJnbktrNXJiODJZeXR6Ukc2WkdlWl9ONHdvTXJmMTFJWjFFaGdKUllGQUxIeXV3VnhoVUF2cU5iRFpqODd6N2s1LXZwTnZJQVBqMVFsVG9TOWZ4QVBocE1PeXPSAYoBQVVfeXFMTTlXZ0dPR2cxaFEyMU1HeUNjUzRhdWNRcjhEMUVBTGlkdktmckNmNllMSDU5MmdPeGR4cUx4dmdsZlpXRThSNHNON0VUWHotREkyalZqaFZJdEl0VFl4ODNMQjZhWVRiRXRYcDRyRTc2V2RYNm95bjNaTlFsVGxnV3Nza1JfYkxNVlRB?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Nubank ultrapassa Itaú e se torna o banco mais valioso da América Latina",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Perda da posição de banco mais valioso para o Nubank pode pesar na percepção do Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeEdvclh5MzNoUDl4cDhJZ1d0UWVQYVB2N0V1ZUZkQlY4bTV3WW0xMy1XazE3QWJxMmppZ1VlQlVtRXNKcFNOOHhETzE1OWh2aGxmNlZqM09YU18yNE1xUWVZdy1xNnBNemQ2OXZ6ZlktNDRkaG5tR1FxNGcwRVlRdVJoTzZwN2ZQN2hGbDFHanRsMTB4VUpsb2ZlSnFFRlZqZ0NpWWRNalBBV2dvbzg4cmt0d1M1d0E?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Saiba quem são os herdeiros do ex-vice-presidente do Itaú que disputam herança de R$ 300 milhões",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Disputa de herança de ex-executivo, sem impacto nos negócios do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQUDdfN0plbTdfR3p0QmVPLUpkSWRBQ2ViQU5DU29idzU4TUFEZUJBTnhFM3h4Y2ZlOEY3S19EVnUtbnRXRzlnMjYtc3hzbTJjODM2VzJ3NmhIVkVaU2Z2Y3dWT3R3dU56Slh1am9TOXRfOTJ3R1RlWmxMZWN3YmQ1R3U3cWpyNVYxMmlUTmxHVFc5RWRvWUtYVEJCdWZ3V2lyMkRYOHF1Q2ctSXJNNFAwRWpQZWNROWpnLW1uQ2lpTENpV2o5dnowM0k4LWhJSEt6MmkwVGFYanNyVzlaNWJqVWU0ZGxqcjUzWWtISllUT2prcHlX0gGDAkFVX3lxTE1RVDZNYXU1dkdGQXowSGF0OTVvS0owOFFSdWtZOVBSQllRZFpXOHhuaGRxemIyZ0VaWlQ3NHllUkQ2eThmQk9faUhxU0RBLW1aZERNQW1VVkhGRUctZi1NRmZHdEtndHJ4SlM1UmZQWDJVZFZ5NGZCdzIxZzQyTG1la1dEYmU0bzItWVlVNG9sejNGaWU0US13T3h1MmhFU21ySk8wQk5vUWZjTWdfREVDeXNQXzlueG5pVzRTYnVrRWNIa243NWFjb21TQkZYV0R6NzlWTXJYN0gxaGxSNGZ5ajhpTW0zYVBsUGFiSWN1MW9BX080cHhLT3p1UlM0MXJ5WlE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Nubank x Itaú: Qual é o maior banco?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Comparação de valor de mercado com o Nubank, sem fato novo relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRDV0WV8zLUd4dlZZOTYwd29MdnhSV19oMUhicnFmMmFucVNMWjZjLWJhX2JEY3E1azV2by1aQ1JJSWM0aXF5NFhCa0dEeTd5UzVqcEFqWGc0T0Z3NGtnY0dHMmxuV1hEQ2VDRWlqWmJaRDhyNlBicFJxUmJSaWkzNGtZcXlCdWRYRlBGX1N0WXdmTkxqLVVCYm1lam9RLThYWXdTWHRjaktfTzBIWmtpZ3F6OUNtcUZsSWUyWm5aZlhWWGNi0gHTAUFVX3lxTE9odllzbFZYNUdvb1RSUktTU3NmakxPdV95cXJBbGRuWU44QlEyV1h5ckctUWRSUmNQQVdqaVg4cHRfQzF5T2k0TDVFcFRJY3hIdWRzbzUxQ3c2ZzlDbGtuc3c0enBycDR5ODA3WUF1ckpiOUFtRDhCbGlodWpCaGdCODF5ekFfYWNFUmZVdW1QcWVGZ0xRcGhIRWNMTXAyR1VON01ZQTV0N1Fzd0d1Zk1zNzRLYUl1clB0Mk1OaXcyaGpzTFlic0ctbldyeTdVNDI5V0k?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Nubank passa Itaú e é o banco mais valioso da América Latina",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Nubank superando o Itaú em valor de mercado é notícia desfavorável à posição do Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVGhjSzFYSGNpVWdha3hiNEhCMWJDN3h1MXZaQVNBNHhRZ1JTY1BYX3poNWdmbmJxQXdJaHdpS0podXlMelJQZGI4di1xRl9Fc2VZZjBLNGcweDdaWko3R3JGUlplNVBFZTBMaTQyc01OYmx5VGtQTjZ1OTdHMHVIcTZtX3p3LXNmOWVSN3RBdw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Nubank ultrapassa o Itaú e já é o banco mais valioso da América Latina",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Nubank ultrapassando o Itaú como banco mais valioso é desfavorável ao Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOb2hqZ2VQY3liSkdTLTlfZk1SWDB0Y1c0anRQN2l1RGliTzgyRXQ1VE9DMVZNWmpvampIVGJYemx1X1BmaW1ZS1FocXBPbUlYWXd3bzdVR0RXMy1OYldJS1YyckNXdm9PcHFIR3JWNGtJbGZ0T2MybzRJcFpFSDdnZURGTTZ5b05tVlh6bG9rRXVqNmVKZnFFRlJBams4T0RxVEk5TjNaSzY4MVBNOER0WDJrWVJ1WjRTTWp3QXc2Y0FsNFZ4eG5MTjJEdjk4b0Q5bnVRddIB4wFBVV95cUxPQUVJM3FwTlNMS2pOekdPMXlLRGRKT0RRTWFKYWR6ZV9LZlRCclJXTWdFOVdHaXRWZEpuS25NQTdPelVzWkE3eFFKaW5aSWhLbDE3REZ0RkVDZnExc3ZkRHBrOUVLeFVadzhqRHlaNFd1M0dqdGJvR0VFYXZoWThvd0tpMHhmYjlwU2hjQ2swREhQT1ZCeEVyaFdHQUdqZUUwMGotY2xhUXhZRDBPWERJSG5yT0VLSGMwWmtnVkdyQ3NBUnc5bmUzbjBCd1hNZVlCeVhrN1lKQ19DRko4eFZiSWp2MA?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú propõe incorporação da Hipercard, Multiplan vende ativo em SP e mais",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Incorporação da Hipercard proposta, reorganização societária sem impacto econômico claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVlF2OFJOVENJWTlIaS15VkxPUXBreFY3SEZTd29IOGswVk9zZzVNYl9IaXhIRE5LaXhsRmxZbUlrdkZGX3dHU2tET0ZLbUdYNF95QlZqTkhWeldEeGNiZ0w4OGVubE5XdEpmYmp5SjA1ejQ1U0YweHpCa2c1TmhIY0U1Q1habzFNRTRsSVd1VWYtM0R5cGcwVG9HRm56ZWtXUktXNUx4d2k0RkVZZDl0UtIBtgFBVV95cUxORFo1Z1oxN1NYYkhQbUM2bl9wdENKc3NsdGVGUTJhOHRVcEd1bUlDUHAzSWJDSndrYi1fdzUtejV1SjdlYk9kOThYSTVTeE1KcWdTOXQ3Zy0zXzZzWVVoV1E1dlBHQjJGUkVqZ2RsZkFhN1h4dC1URll0Y3dEMEFhTTJvclRabGttc09EZjZrSTRIX19WNnZMdTF1eDE0RUUtR1RTV3ktYXJpQkM5Vm1zOHpRWG50UQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Nubank supera Itaú em valor de mercado pela primeira vez em dois anos",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Perda de valor de mercado para o Nubank pela primeira vez em dois anos é desfavorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNEtSRFhDcjkycG5jVjFleEN6SDBMODJvOGEwRFNEMzJLc051YlF5UFNpWEVzc0NvMFY0ZG11SUZMX05ybHpLejdudERwWU1OaV9GR0V5OUZpLXl2MzltVV9nbHVLQkY3b1M3ZmlBXzFCQW45Z3JncUZDeldLN0Fac21rb3huQWVGTlRiUWFIOENWN1dRTWdhbWZ2TFBBSnE4T1RKRW5zVQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Conselho do Itaú aprova incorporação da subsidiária Hipercard",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Aprovação de incorporação de subsidiária, operação interna sem efeito econômico direto evidente.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYXBYM0lKR1FsZ3RZZlFSaW83M3h3OW0wb2ktSm9NY1NyY2F4aV8wekMtUFZSWWdoMm84a1BaWWs0QWlBcy1ObXpBaHNDTVpNck5rX0RpRWVzU0NIOHpqbDdPMV9GZ3RmMUhZS05uZ0txblRFM1BEQlN2MVQwcUhLUEpwRVo5TDFNX2Q1U1gyOGVqZWg4MzFpdkFydlJSc2xBVGpPNUp1LURacnlmczdaOERldXBXZ9IBxAFBVV95cUxOcUNPWm84RDZsSkZCMnFuU1p6SHMyakJXMWZWbzJqMWhxTkU0cHdOUlhOS3EwcDRfbnpGQWl1eTVYUHVkNmY1RUV0LWdpOWZ6aWVtdFJ2LTFGTzduNnQxd2VySWs2RUMyZk9QaU5XYkZaSTRwUkVBZ3g3Z2xkWmhDeVZiWGVTOGpQS0lIZmJ3SGJMRFhPSUM5c3NVOXd1bmZwd2liTHN0UUFNSGpHYjQ3M2EyWXRCVXRaX19Wd1V6bVBZSUFX?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001547,
+    "calls": 3,
+    "input_tokens": 7876,
+    "output_tokens": 1519
+   },
+   "latency_s": 19.08
+  }
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-06-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "PETR4 está em tendência de alta, com preço acima das SMAs 20, 50 e 200 (1,6%, 10,5% e 17,9% acima, respectivamente) e RSI em 63,17, ainda sem sobrecompra. Porém o MACD está abaixo da linha de sinal, com histograma negativo e ampliando-se (de -0,0572 para -0,0885), o que sugere perda de momentum de curto prazo. O volume do último pregão ficou 37,2% abaixo da média de 20 dias, reduzindo a convicção em novos avanços. A força relativa frente ao Ibovespa é positiva no curto e médio prazo (21d 6,71%, 63d 12,13%), mas negativa em 126d (-1,76%), e o preço está 8,1% abaixo da máxima de 52 semanas, cenário misto que favorece manutenção da posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-06-29",
+      "content": "Fechamento de 29,18 está 1,63% acima da SMA20 (28,71), 10,46% acima da SMA50 (26,42) e 17,88% acima da SMA200 (24,75): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-06-29",
+      "content": "RSI(14) em 63,17: momentum positivo, mas ainda abaixo da zona de sobrecompra (70)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-06-29",
+      "content": "MACD 0,7771 abaixo da linha de sinal 0,8656; histograma -0,0885, mais negativo que os -0,0572 de 5 pregões atrás, sem cruzamento recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-06-29",
+      "content": "Volume de 43,2 milhões, 37,2% abaixo da média de 20 dias (68,8 milhões); preço 8,12% abaixo da máxima de 52 semanas (31,76)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-06-29",
+      "content": "Retorno relativo ao Ibovespa de +6,71% em 21d e +12,13% em 63d, mas -1,76% em 126d."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000867,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 907
+   },
+   "latency_s": 6.85
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-06-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, o checklist de Graham mostra 3 de 8 critérios aprovados: qualidade 0/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (15,55) está bem abaixo do limite de 29,4 com Selic a 4,25% (percentil 14% da década, o que torna o limite frouxo), e o P/VP de 1,22 também passa. Porém, a regra de compra exige ao menos 2 aprovações em qualidade e 1 em balanço, e isso não ocorre: há 3 anos de prejuízo na década, 2 anos sem dividendos, EPS inicial negativo e liquidez corrente de 1,04 com dívida de longo prazo acima do limite do capital de giro. O lucro de 2020 colapsou (crescimento de -82% no lucro líquido e margem líquida de 2,6%), o que reforça a cautela. A combinação de preço barato com qualidade fraca mantém a posição em manutenção, não em compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-06-30",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2; 3 de 8 critérios avaliados aprovados. Regra de compra não atendida (qualidade exige ao menos 2 aprovações)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-06-30",
+      "content": "P/L sobre média de 3 anos de 15,55 contra limite de 29,41 (Selic 4,25%, percentil 14% em 10 anos): aprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2014 a 2017. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2021-02-25",
+      "content": "Dividendos em 3 de 5 anos (ausentes em 2016 e 2017). Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 82,3% no último ano e receita caiu 10,0%; ROE de 2,3% e margem líquida de 2,6%, indicando lucratividade fraca no exercício 2020."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,04 (limite 1,75) e dívida líquida/EBITDA de 2,91; FCF de R$ 118.132 milhões e rendimento de dividendos de 2,73% dão suporte, mas o balanço está apertado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001328,
+    "calls": 2,
+    "input_tokens": 7644,
+    "output_tokens": 1127
+   },
+   "latency_s": 8.29
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-06-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em 0.242, logo abaixo do limiar de compra (0.25), e as notícias de hoje são positivas em net_today 0.4, contra net_previous -0.082 nos dias anteriores, com shift de 0.482. Há 11 notícias relevantes, sendo 5 de hoje, todas de empresa. O sinal é venda pela regra de notícia negativa séria de hoje: a Lava Jato voltando à Petrobras mirando negócios é uma investigação sobre a companhia, mesmo que a empresa diga que a apuração foca no passado. Como o net está próximo do limiar, a virada do dia (positivo hoje após negativo ontem) é o que determina o caso, e a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-06-30",
+      "content": "net_weighted = 0.242; net_today = 0.4; net_previous = -0.082; shift_today_vs_previous = 0.482; relevant_news = 11"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2021-06-30",
+      "content": "Lava Jato volta à Petrobras mirando negócios; apuração foca passado, diz empresa (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-06-30",
+      "content": "Petrobras sai da BR Distribuidora a R$ 26 por ação e levanta R$ 11,4 bi (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-06-30",
+      "content": "Após adiamento por pandemia, Petrobras pagará dividendos de 2019 em dezembro (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=8]",
+      "date": "2021-06-29",
+      "content": "Refinarias da Petrobras tiveram forte queda na produção, diz ANP (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000518,
+       "calls": 1,
+       "input_tokens": 1470,
+       "output_tokens": 742
+      },
+      "decision": {
+       "usd": 0.001261,
+       "calls": 2,
+       "input_tokens": 7203,
+       "output_tokens": 1082
+      },
+      "total": {
+       "usd": 0.001779,
+       "calls": 3,
+       "input_tokens": 8673,
+       "output_tokens": 1824
+      }
+     },
+     "news_cutoff": "2021-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 11,
+      "n_classified": 11,
+      "truncated": false,
+      "net_weighted": 0.242,
+      "net_today": 0.4,
+      "net_previous": -0.082,
+      "shift_today_vs_previous": 0.482,
+      "relevant_news": 11,
+      "relevant_today": 5,
+      "relevant_previous": 6,
+      "company_negative_today": 1,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 3,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 2,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Petrobras sai da BR Distribuidora a R$ 26 por ação e levanta R$ 11,4 bi",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda da participação na BR Distribuidora gera R$ 11,4 bi em caixa para a Petrobras, evento relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUElYcjh3cTh1RW03RjkxN2VrYzFid0k2TU1LVlFPbjRYUXVYVU1YZEh0MVAtemM3eG1aRUhpZDhRQzJhdURNWmg3cVFJT21UdlNFdzBQOGo3YnRuNVVqUDlxUHNDQnZqVUFXZFR6dDV4eXppU0lFNkljMzVjdmVXbEl6TE81NTJNNnVYQ3JoVG1UalZieEhYaVZ2bV93SVlGM1ZhTGFxNllXRlQwd0p1eFVn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras não é mais sócia da BR Distribuidora e recebe R$ 11,4 bilhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recebimento de R$ 11,4 bilhões pela saída da BR Distribuidora traz caixa relevante à Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWG91THVWVS1Tck9EdUtMZUhwMUtPS1RjdFVzaW92NnI3U0pOa2lVUzRmMVQzWm91VkRFOXhMUElHdGd3Y2JBX0NzWjl3M2FRbGJBN0pBT1pEY1I1SU9pY0trUjFoREhOcU4yUHBIZFVzUlFGamdQVG5IejQ5cGJ0Qk5VRTB4em9odExpVmh5Tkl3MWR6YWVTTWRUVW4zZmYzM21yTnNjemNTcmc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Após adiamento por pandemia, Petrobras pagará dividendos de 2019 em dezembro",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Pagamento de dividendos aos acionistas, ainda que atrasado, é favorável ao investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeFkxNHNnUTZlUTJTQmpycDZuOGFQNUlldk1ISGtscGZHVWNra1djSEV5MXpDV19NVmxNcm5KNDJLeE1YdlFfaFA2U2IxZ2JvN0QwWnRJU3Z4aGlDWnpPSERiYUZTc29yLTJHcWlqUUhud3J3OGE0NEFSZTlYYTBadkc0SWZCNzBzeS1IdV83R2g0WmR4Nl9Hc0lMdEZpVEpST2gtZDY3dzRyT1lrSHV4VklpVmVnNUwyNmJkLWZ5Z0k?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras aumenta efetivo em obras do GasLub para 65% e faz testagem da Covid-19",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia operacional rotineira sobre obras do GasLub e testagem de Covid-19, sem impacto claro no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQck0yTlNLQnE5ZDJfdVpUejRva2xoa3pXZ04zSVhuQklSaUNHQnhfdjdmTHB0VDRseldwMXp6SGo4UHN5c2poT2FzdFRqSl93YWEzZGU0R01aUlVNNFVuV1NsWUMyQjFRd3pPSW1DX09waDR5cnVPQmVjVFFfV191MVhLTTFPVWUweXpocEstZEpKMGlOb1ZMWnd4UEVRRU1HVVpuek90ZjlEUjZrekEwUF90ZFFTTnZ5blVrOHlxck5Pc3VVYXFqRnNPOXE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Lava Jato volta à Petrobras mirando negócios; apuração foca passado, diz empresa",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Retorno da Lava Jato à Petrobras gera risco jurídico e reputacional para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOT2VuS3VOYUtxdXFnWG8teS1nazFRSjF3ZHlyOXVGT3FXWFJhV1FQQ0RadFZJN0tiaG85aUZ1dGhWZGx4SUhVV2NpMEdXSUlOTzMyZlhqcUFXVXhscThTMW55OWVtYUNNeFNXRkw5eDd3cmN5a21idGJEdlBOdGRQSldIb01kSUNYamFoRVhWUUd0aExVNmY2Mk40OV9iMGNPTGZvclZNWDY2eTBoMnV5MlRfYU56SF9lRHk0b2tlRU93TTFBajJkaXNjVQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Após convocarem greve, caminhoneiros são recebidos por CEO da Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Greve de caminhoneiros ameaça o abastecimento e a política de preços da estatal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOM2otRFpoTGRlOFp0RTRxaDdrSDBEVFhrSXNtVE1xN3NvU1RKZmpsdmwzS2ZCeXo3V1hPQm4tRW10cm9qQnBYZV9UY3FWTXBuR3BKZ1N0YW1VM05aX3R3VXRwZFpsOWJ5MFhJWFF3a1dtUDZhTDFzcEJsNE5Qa244bUszcEFScllfR2o5c2s4TVlrSERITDBTTTdOOFRTd3c?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras assina compromisso de compra da plataforma P-71 por US$ 353 milhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Compra de plataforma por US$ 353 milhões é investimento operacional sem efeito claro no valor da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPc2JIU0dqWFNfQlRIcEE2NDF2ZklON1czelVxQXk0TE1Ua1R5UlVIcVVhdUtRVFV4aDhhRXdpc09fbS1neTYyTkdxeHQydnhjMS1NV0RSOEl5OW1CcG1uQ1R5d05XVFhwSE9vX2l5bWpjZEFTLTgxM3JReGZHbllkQ1NocTlTM0tkaWFqamJDNkdOWlNOalNZX1F3TXNBZkphaERnOUVEeEpaZ2YzaEFYQ3NhVDRWaVdMRjlxSWUzbFFDUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Refinarias da Petrobras tiveram forte queda na produção, diz ANP",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Queda forte na produção das refinarias indica problemas operacionais e menor volume de vendas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQmMtenlUWHJ3anBNdmhmX3lGODZoSTY4ME1oRnZoVGxkQ3VKYmxUODNQWG9rWmFIUWlRWEpFMnlFaGZGcmd1cjA3UHZfb3pRYnAyZDhGQ2w0LTZOUUxvbVN6REFtMHkxUHRPMTZuaWI1U2dnU1V4MWdzNXFVSkU3bVVnOHRoaTFZNndSWHR2WTlTQzNQTFlld1p3eW85aTNSOWJwTlZYSEg1cnJOZlkzUVZCNzBDRFk?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Exportação da Petrobras bate recorde em abril, apesar da crise de demanda global",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recorde de exportação é resultado positivo para a empresa, apesar do cenário global difícil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcmxOV2dReWplcXd0ZzNMeG8wWHdqMHNuT0E4dU1tYnc4UXpyenRYOC02OXdSbmpISEQ0MS1zd05GWVdibFlVWnhVZDB1ZXBvRlcyVkx0Q2Jaa2pwTFZmTHU5b1BMd2lrdkVPNDZER3Y3cHFQQlZELVdsc2NLeVRaTG9GcmQ5LWxsTFhyTjZ0elFWYjh1TV9iRVFuQzV0NVVDNnRKX3VtbThibGc3VlZXb29jVnN5ZlVORUtFWGs2TXBxT3JBT0JJTVlqbDY?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Cinco maiores estatais, como Petrobras e Banco do Brasil, cortam 25% do pessoal em seis anos",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Matéria sobre cinco estatais, citando Petrobras entre outras, com efeito pouco específico no papel.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOaGpheXQ1YXhHeF9ES3VaX0hTVHU4MzF6cG4wQzJkdWNzdmpEZS1pSVpOZDZWc3R5QUtXOGdnSGhwVW9Gay10SGJ0S3B0UlF4eEJyRUNPU1YxNjJmUDVCQjlCREFNc3EtRlZJVHhPUEhMSlB4T2ZXSDVQbGNqRE1qaTRsVS12M3FrOHRlazNuODdjREFiUXN0NGROVmltY3BCYXdoeFFOc05WTWZxa0h0R0RtQWlkZUhtcEFZZGhXRXdwVGQyZE9hSnA5S2zSAdsBQVVfeXFMTmhpWmlvNTdibjhHZjRudEZhMjZPM0dJX3BzcklNOU9IRWMwNjlnV2JGcjRXRXc4X1NNYTVqWjUxcEhKWmoxcE82eG1lZlluc1lWVzZBUEhDV0FQZjBhaGdkdjZLZXpnNFR5UG5pSmNGcjFpZHBZcWNFOXhFeGZyOFljajdqR2dEWFJFMUhBaDQxOFB1eHpnS182U2JEWFNGVllZZUFpczdrTU1VS3c3MGZiU0hiUDZWTkpiQUFDbE0xMHh1Mm1GWnotbEhTVzBzZDBMTlhyekRGejkw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-06-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras estima 'retorno adicional' de R$ 18 bilhões com PDVs até 2025",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Estimativa de retorno adicional de R$ 18 bilhões com planos de desligamento sugere ganho de eficiência de custos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNX2xfcDVOaFFrb0VxenNGYWZiT2s3VzNhWFIzS0d2NG4yQTk5cnRlS2cyb3EtOUV0TnluZXV3enh3dUFxMW5HUXQ1Y0d6UTBXWkhoWVhaeEZFcm5vNTlOcExFMzQ4UFVEelpvdTNwY004Z3JpbDltaU13SGxnSGVrd3ZVTzlkQ3J4UlM5TUx1elU5OTZINk85cVNlR0tSWGduUlp0RGdWLVM?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001779,
+    "calls": 3,
+    "input_tokens": 8673,
+    "output_tokens": 1824
+   },
+   "latency_s": 20.84
+  }
+ }
+}

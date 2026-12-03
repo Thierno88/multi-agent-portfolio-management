@@ -1,0 +1,218 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O preço de fechamento de 13,38 segue muito abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -16,4%, -43,5% e -50,2%), o que mantém a tendência de baixa dominante. Por outro lado, o MACD cruzou para cima nos últimos 5 pregões com histograma positivo (0,3537 contra -0,6364 cinco dias antes) e o RSI de 35,05 indica sobrevenda sem confirmação de reversão. A volatilidade anualizada de 21 dias em 201% e a forte sub-performance frente ao Ibovespa (-18,9% em 21 dias) tornam o cenário instável. Sinais conflitantes sugerem manutenção, com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-03-30",
+      "content": "Fechamento de 13,38 está 50,2% abaixo da SMA 200 (26,88), indicando tendência de longo prazo fortemente negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-03-30",
+      "content": "MACD -3,3389 acima da linha de sinal -3,6926, com histograma em 0,3537 e cruzamento altista nos últimos 5 pregões, vindo de -0,6364 cinco dias antes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-03-30",
+      "content": "RSI(14) em 35,05, próximo da zona de sobrevenda, sugerindo pressão vendedora esgotando sem reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-03-30",
+      "content": "Retorno relativo de -18,85% em 21 dias e -20,4% em 63 dias frente ao Ibovespa, mostrando fraqueza relativa persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-03-30",
+      "content": "Volatilidade anualizada de 21 dias em 2,0108 (201%) contra 1,1941 em 63 dias, regime de volatilidade extrema."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00084,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 854
+   },
+   "latency_s": 5.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-03-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham avalia PETR4 em 4 de 8 critérios. Os grupos ficam em qualidade 1/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos é 8,11, bem abaixo do limite de 33,3 com Selic em 3,75%, e o P/VP de 0,59 também passa. Mesmo assim, a regra de venda se aplica: nenhum critério de balanço passa (capital de giro 0,97 contra mínimo de 1,75 e dívida de longo prazo acima do limite) e a estabilidade de lucros falha (3 de 7 anos com lucro). O objetivo equilibrado valoriza dividendos, mas o dividend_yield de 6,93% não compensa o histórico de dividendos interrompido (2 de 5 anos) e a alavancagem, por isso não altera o sinal. A confiança é moderada porque o preço está barato e o fluxo de caixa livre é positivo, o que contrasta com o balanço fraco.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "3/7 anos com lucro (prejuízos em 2014 a 2017), exigido 7/7 — falha e pesa na regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-19",
+      "content": "Liquidez corrente de 0,9652 contra mínimo de 1,75 — falha no grupo balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de R$ 310.022 milhões contra limite de R$ -4.248 milhões pelo capital de giro — falha; balanço 0/2."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-03-31",
+      "content": "P/L sobre média de 3 anos de 8,11 contra limite de 33,3 (Selic 3,75%, no mínimo de 10 anos) — passa, mas o limite folgado vem de juros excepcionalmente baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-19",
+      "content": "Dividend yield 12 meses de 6,93%, P/VP de 0,59, mas ROE de 13,78% e dívida líquida/EBITDA de 2,19 com receita em queda de 13,6% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-19",
+      "content": "Fluxo de caixa livre de R$ 67.756 milhões e conversão de caixa de 2,54, sustentando a leitura de que a dívida é gerenciável."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001426,
+    "calls": 2,
+    "input_tokens": 7659,
+    "output_tokens": 1321
+   },
+   "latency_s": 8.36
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-03-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 0.5, mas todas as duas notícias relevantes são de ontem (30/03), sem nenhuma notícia de hoje (relevant_today = 0, net_today nulo), o que impede ler uma direção atual. Pela regra, net >= 0.25 levaria a compra, porém a base é muito pequena: apenas 2 notícias relevantes, ambas de ontem, com peso 0.5 cada. Há uma notícia positiva (recorde de lucro de 2019, Money Times) e uma neutra (reforço no abastecimento de GLP). Não há notícia negativa de empresa hoje, então não há gatilho de venda. Recomendação: hold, com confiança limitada pela ausência de notícias de hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-03-31",
+      "content": "net_weighted = 0.5; relevant_news = 2; relevant_today = 0; net_today = null; net_previous = 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-03-30",
+      "content": "Petrobras bate recorde e é a empresa da Bolsa que mais lucrou em 2019, o ano do Pibinho (positive, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-03-30",
+      "content": "Petrobras reforça abastecimento de gás de cozinha em todo o país (neutral, company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000171,
+       "calls": 1,
+       "input_tokens": 971,
+       "output_tokens": 148
+      },
+      "decision": {
+       "usd": 0.000873,
+       "calls": 2,
+       "input_tokens": 5601,
+       "output_tokens": 626
+      },
+      "total": {
+       "usd": 0.001044,
+       "calls": 3,
+       "input_tokens": 6572,
+       "output_tokens": 774
+      }
+     },
+     "news_cutoff": "2020-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": null,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-03-30T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras reforça abastecimento de gás de cozinha em todo o país",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia operacional sobre reforço de abastecimento de GLP, sem impacto claro e relevante no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRnNRS3J1cVNucHdzNVV0WXd3eDhFS245Rmh1dWR3T2s1R0tLR2tIb0c3OGtQSWtQem5yaXJ3a2VKRHFWOHI3Rl9OT3dZZnozWF9yWkJpekJTRzBReW9zajNtcll0S3k4MlB6S25GZzlBMVFHci1vS3lXUlRsaTlnVi14NlBhb2NjX0VGa0NnbjR5QTFTdlJBRGJSVFJtTzBpRHdRSjkzeVdUbDJCMWdiSDJyNVFhalVxdTRMZDlFRQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-03-30T04:00-03:00",
+       "source": "Money Times",
+       "title": "Petrobras bate recorde e é a empresa da Bolsa que mais lucrou em 2019, o ano do Pibinho",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recorde de lucro da própria Petrobras em 2019 é resultado financeiro forte e positivo para os investidores.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcUZjNDNsUmxTU1F0U1JmZWRYcWpydFJpX2Zmb3o5TFJ1bENxVTc0SjBhZ2VmaGhKVzZKQkdFTXNiNWR6OEEwNGpEUTZJLTBZWVRQZGpocUZXb3BlN2szUFBXWnMtVmFsSmsyemJYT204ZTNEM19rUFdvTXBlRzNua0hfeGFWQWROejNSaldZZDc2cGtDVHAzSjdPbEVrZmRUWGdIWDlDYXNQVzMyUUJOOFZSQ2hPdVFw?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001044,
+    "calls": 3,
+    "input_tokens": 6572,
+    "output_tokens": 774
+   },
+   "latency_s": 16.82
+  }
+ }
+}

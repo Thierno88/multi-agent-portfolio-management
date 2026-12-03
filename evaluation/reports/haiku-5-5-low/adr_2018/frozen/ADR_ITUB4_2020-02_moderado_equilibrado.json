@@ -1,0 +1,192 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O quadro técnico é misto e predominantemente negativo: o preço (R$ 31,07) está abaixo das médias móveis de 20, 50 e 200 sessões, com tendência de baixa de médio prazo, e o MACD acaba de cruzar para baixo com histograma negativo. O RSI em 30,0 já indica condição de sobrevenda, o que sugere possível alívio técnico no curto prazo, mas não um sinal de compra confirmado. O preço está a apenas 1,6% da mínima de 52 semanas, o que torna o suporte nessa região crítico. A força relativa vs. Ibovespa é positiva no mês (+2,79%), porém negativa em 63 e 126 dias. Diante desses sinais conflitantes, a recomendação é manter, com confiança baixa-moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-02-27",
+      "content": "Fechamento de R$ 31,07 está 7,0% abaixo da SMA20 (33,41), 10,5% abaixo da SMA50 (34,71) e 11,2% abaixo da SMA200 (35,00): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-02-27",
+      "content": "MACD (-0,6251) abaixo da linha de sinal (-0,3907); histograma em -0,2344 após 0,0976 cinco sessões atrás, com cruzamento baixista recente: momentum de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-02-27",
+      "content": "RSI(14) em 30,0, no limiar de sobrevenda: potencial para repique técnico, mas sem reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-02-27",
+      "content": "Fechamento 1,6% acima da mínima de 52 semanas (30,57) e 18,8% abaixo da máxima (38,24); volume 69,9% do média de 20 sessões, sem sinal de volume de compra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-02-27",
+      "content": "Retorno relativo +2,79% em 21 dias, mas -7,79% em 63 dias e -11,72% em 126 dias: desempenho recente melhor que o índice, porém fraco no médio prazo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000879,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 931
+   },
+   "latency_s": 5.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. ITUB4 é companhia financeira, então todos os critérios do checklist de Graham ficam não aplicáveis (qualidade 0/3, balanço 0/2, preço 0/2), e a regra de decisão não pode ser avaliada. A tendência de lucro por ação até 2018 é positiva (2,38 → 2,45 → 2,56) e o dividend yield de 12 meses é 6,47%, com dividendos pagos subindo de 7.766 para 26.142 (R$ milhões) entre 2016 e 2019. Porém, o P/L sobre média de 3 anos (0,03) e o LPA de 2019 (2780,0) são claramente erros de escala nos dados, por isso não usei valuation por P/L nem o LPA de 2019 como base. Sem valuation confiável e com o lucro de 2019 não verificado, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-02-28",
+      "content": "Quality, balance e price com 0 critérios avaliáveis (todos not_applicable) por ser empresa financeira; a regra de decisão não pode ser aplicada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-02-28",
+      "content": "Selic em 4,25%, no mínimo da faixa de 10 anos (percentil 0,01); limite de P/L de 29,4 é excepcionalmente frouxo, o que exige cautela com valuation em juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-10",
+      "content": "P/L sobre média de 3 anos de 0,03 e LPA de 2019 de 2780,0 são inconsistentes com a série histórica (2,38; 2,45; 2,56), indicando erro de escala; valuation por P/L não confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-02-10",
+      "content": "Dividend yield de 12 meses de 0,0647 (6,47%) sobre preço de referência de 31,10 — renda corrente relevante para o objetivo equilibrado."
+     },
+     {
+      "source": "get_financial_history",
+      "date": "2019-12-31",
+      "content": "LPA ajustado 2016–2018 em alta (2,38 → 2,45 → 2,56), mas 2019 aparece como 2780,0, valor corrompido; dividendos pagos cresceram de 7.766 (2016) para 26.142 (2019), R$ milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002061,
+    "calls": 3,
+    "input_tokens": 12434,
+    "output_tokens": 1635
+   },
+   "latency_s": 12.35
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-02-28",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 911,
+       "output_tokens": 87
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 911,
+       "output_tokens": 87
+      }
+     },
+     "news_cutoff": "2020-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-02-27T05:00-03:00",
+       "source": "Estadão",
+       "title": "Itaú Cultural presta tributo a Rino Levi",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Itaú Cultural é uma fundação cultural, não o banco Itaú Unibanco; o nome coincide com outra entidade.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdVhxOERUenVzX1RSUzQzVVFGRFdBZWhyZjU4SEMyLVZVZXNzcVFUTXNPLWhncDViUUFNZXphTTlOSWFVMGt0MTFUT0Y0aXNmclRpRWNVN1l1SGJ5blNpWWJtMU4zQ20ySGd1a1M1N2hnQ0tfUmkwdHVWWjVLcDV2cXBUdElXUmU3LXp1RjRFQ3FsTmRKeHJZN9IBngFBVV95cUxPN1dxZWk5WkJKTHo3TmtPZmJCY3R3dldGdkwzU2E1X0pha2VPSjYtY2JXUkpmb1ZGU3lraDIxMEZ1NkozTUlXY1YyZ1VtMXlLSVIxbWZxWEVaSmxPRTBxRXNubmRDZUdjNE5qcHBuX0pYaG5YZ19UdHo2cDJwWmFQMngyX2I3UUJkS093Tmc5dWZOSzVfUVl1Z0hGbm1vZw?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000135,
+    "calls": 1,
+    "input_tokens": 911,
+    "output_tokens": 87
+   },
+   "latency_s": 11.2
+  }
+ }
+}

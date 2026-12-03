@@ -1,0 +1,311 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-02-28",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "PETR4 fecha em 27.08, acima das médias móveis de 20, 50 e 200 dias (SMA20 26.28, SMA50 25.00, SMA200 22.18), o que mantém a tendência de alta de médio e longo prazo. O RSI de 60.29 indica momentum positivo sem sobrecompra. O histograma do MACD caiu de 0.1344 para 0.0086, sinalizando perda de força recente, e o preço está a apenas 4.4% da máxima de 52 semanas, o que limita o potencial de curto prazo. A força relativa frente ao Ibovespa é positiva em 21 dias (0.05), mas negativa em 63 dias (-0.0173), e o volume ficou 9.2% abaixo da média de 20 dias, então o sinal é de compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-02-27",
+      "content": "Preço 22.1% acima da SMA200 (22.18), tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-02-27",
+      "content": "RSI(14) de 60.29, momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-02-27",
+      "content": "MACD 0.5269 acima da linha de sinal 0.5182, histograma recuou de 0.1344 (5 dias atrás) para 0.0086, perda de força recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-02-27",
+      "content": "Retorno relativo ao Ibovespa de +5% em 21 dias, mas -1.73% em 63 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-02-27",
+      "content": "Fechamento 27.08, 4.41% abaixo da máxima de 52 semanas (28.33); volume 9.2% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000811,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 796
+   },
+   "latency_s": 6.23
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-02-28",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham reprova a PETR4 em 6 de 8 critérios. Qualidade 0/3: prejuízos em 2014-2017 (3 de 7 anos com lucro), dividendos ausentes em 2015-2017 e LPA médio de 2 anos em queda de 43%. Balanço 0/2: capital circulante 1,48 (mínimo 1,75) e dívida de longo prazo de R$ 312.580 milhões acima do limite de R$ 48.865 milhões. Preço 1/2: o P/VP de 1,27 passa, mas o P/L sobre a média de 3 anos (102,7) está muito acima do limite de 19,2 com Selic em 6,50%, no piso da faixa de 10 anos. Como a regra de venda se aplica (nenhum critério de preço e qualidade com no máximo 1 aprovação), o sinal é venda; o rendimento de dividendos de 3,31% e a alavancagem de 2,48x dívida líquida/EBITDA são pontos de atenção, mas não compensam a fragilidade histórica dos lucros. A recuperação recente do LPA em 2018 (1,98) e a geração de caixa livre de R$ 51.859 milhões são positivos, porém insuficientes por ora.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-02-28",
+      "content": "P/L sobre média de 3 anos = 102,67 vs limite 19,23 (Selic 6,50%, no piso de 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "3/7 anos com lucro; prejuízos em 2014, 2015, 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo R$ 312.580 milhões vs limite de R$ 48.865 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-02-28",
+      "content": "P/VP = 1,27 (limite 2,0): aprovado; P/L x P/VP = 130,7 vs limite 38,5 no critério combinado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-02-27",
+      "content": "Dividend yield 12m 3,31%; EPS 2016 -1,14, 2017 -0,03, 2018 1,98; ROE 9,32%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-27",
+      "content": "Fluxo de caixa livre R$ 51.859 milhões; dívida líquida/EBITDA 2,48x."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001339,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1146
+   },
+   "latency_s": 6.55
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-02-28",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 0.696, bem acima do limiar de 0.25, e não há notícia negativa de empresa hoje, então a regra aponta para compra. Não há notícias relevantes hoje (relevant_today = 0); todas as 10 notícias relevantes são de ontem (7 positivas, 2 neutras) e de anteontem (1 negativa, 0.3 de peso), por isso net_today é nulo e não há virada de direção. O destaque é o lucro de R$ 25,8 bilhões em 2018, após quatro anos de prejuízo, publicado por vários veículos. A confiança fica moderada porque o sinal vem só de notícias de ontem, possivelmente já precificadas, e a única negativa (Cade, risco regulatório) é de anteontem.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-02-28",
+      "content": "net_weighted = 0.696; net_today = null; net_previous = 0.696; relevant_news = 10; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2019-02-27",
+      "content": "Petrobras lucra R$ 25,8 bilhões em 2018, primeiro resultado positivo desde 2013 (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=8]",
+      "date": "2019-02-27",
+      "content": "Petrobras prepara programa de demissão voluntária e fechará sede de SP até junho (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2019-02-26",
+      "content": "Cade ouvirá Raízen em investigação de monopólio da Petrobras no refino (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000479,
+       "calls": 1,
+       "input_tokens": 1388,
+       "output_tokens": 680
+      },
+      "decision": {
+       "usd": 0.001134,
+       "calls": 2,
+       "input_tokens": 6997,
+       "output_tokens": 869
+      },
+      "total": {
+       "usd": 0.001613,
+       "calls": 3,
+       "input_tokens": 8385,
+       "output_tokens": 1549
+      }
+     },
+     "news_cutoff": "2019-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 10,
+      "n_classified": 10,
+      "truncated": false,
+      "net_weighted": 0.696,
+      "net_today": null,
+      "net_previous": 0.696,
+      "shift_today_vs_previous": null,
+      "relevant_news": 10,
+      "relevant_today": 0,
+      "relevant_previous": 10,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 7,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Após quatro anos de prejuízo, Petrobras volta a dar lucro",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Petrobras voltou a lucrar em 2018 após quatro anos de prejuízo, notícia clara de melhora de resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSk8tZjB3M1l4YWJobkJCZnI1ME5jRjdMXzJERGJsOEFTNnFIdndwUmZKNkRyM3NsU3ZIT082c3Vsd3owUXBDSU5scE13OUV2NzZ3RkkyRGk5a1N4cTZIVkpBLVVMTl94Zk1ENG90U041blRELU45bTI2UEZfQ0txSVpGSEU1QXdpQlVjMlZFM1NlaWdfUENjTzhRMUpiM1oyOEE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Após quatro anos de prejuízos, Petrobras volta ao lucro",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Retorno ao lucro após quatro anos de prejuízos é resultado positivo para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOTh0Z0I2Q3YzZFZzZWJUZ2xTenJJSUUzbWZQTnR2VzA3b0VmOGxLMmtvUzFqcWtCVlBvSHBQVDY1cFZGNTVVU3JCcUtNbFJ6N1FlYVlJOVBBS0pTeG9kLWRYSkRxLVhQNFZaSkI3VFlBMGUxLWkzeEw2Q1hjb2UyeGFqNXR2b3NScExiTVowLVczSlp4RTVGNjZJTzBfUdIBrAFBVV95cUxNZzRkZGh4ZmEwWjF1RTdYczVQUV9XWlA1UnAwU3kxaXgxTVB1eWh5ZHctWW9TY1lRQWpsYmJieEFmeDRzRGx4OF9RZ3JYUmk5R3RtazBCWmFHSElEcXVpY0ZoTEVTVmw2eTFaRGNSWmNOM29nZWlGX3lwZHByUHJia1BZWHJPLTJReVk0Wmd2VVgzeWY5MVp2SjZHTUw0SHZVT19TZS1fRGpwd19w?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "Petrobras tem lucro de R$ 25,8 bilhões em 2018, após 4 anos de prejuízo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro de R$ 25,8 bilhões em 2018 após quatro anos de prejuízo melhora a percepção sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZE10WnlMSldQZi1ndFJqNVlnSVBDb0xWYjBLSmE5MlpHX1M4MUZDTklJaTNuci1zdF9zVlZ5S05sZG5WSFdyWjNpcDdBSDRIUExja21QVUpYaWJwUmxma2NIZFE5ZjdMZGs5eVdpanVJM3NKUWh3cFVwQ1NURnp6OE0xWlBPdU5qMnc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras lucra R$ 25,8 bilhões em 2018, primeiro resultado positivo desde 2013",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro de R$ 25,8 bilhões, primeiro resultado positivo desde 2013, é notícia forte para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPV29ENjliWndKdnp1bGQzTGk5ZUcxd1BxTzBneFdNaTUxb3o4b2U5VVk1b2Q0VFFOZFBjWVpCR1cyQnRiZWU2Q1Bqa2RGX3dKRHJyNjd5dkV4RDRyY1hHQVJxcTFOcWRrSGdpS3pmMXdFcnoxQ0FMLXptU0NGRUxUNEd2cjNXS2sxSHFmakZBdjN4ZkxsTUVSZk0yeldEZnJyaUdwSTZuVXE3WXhJamxjWC1FQUNqQdIBuwFBVV95cUxQbFBiUXpVWGg2WVFtUWlzUlNPbXVBZU9PMkNoLVQ1ejdSU0piMjl4WXNxVEdqTGV1blEybHdtVzRuVkhmS2ZwalpVdGJtSWhKbEg0blFHamwyMWcxZ3hMV2pyZktRcEJRZHNiZl9mY2VqdWhDbTZzYWxmZnQwNldSVWlTc2hLZjJIaExhZVl1bmpOYW14di1mZTcxRFk2akpMenpRMGRFZEUzOFhpVjJDeDhFRzJXcllrZVFv?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "Exame",
+       "title": "Petrobras tem lucro de R$ 25,8 bi após 4 anos de prejuízos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro após anos de prejuízo sinaliza recuperação dos resultados da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSEw2a3B4d1B3S21BMncwb1U3UFRORzRVQ2VXaDNkYkY2d0xhN19zNDZaZF91NEJvN0Z0dS10YzU0WW02SlRQeFNqU1NRLXh1cG95OWFmNkZuNk42VE1JVXNCRDJCMXFuNm5QblJ4UlFyZFQyTUtIbWlGS3lKYTRLSzZXRVlvMkU5NGkwbQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "Poder360",
+       "title": "Após 4 resultados negativos, Petrobras fecha 2018 com lucro de R$ 25,8 bi",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Fechamento de 2018 com lucro após quatro resultados negativos é positivo para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNc3BVVkY5QmljNGZ3TzB2MU5fSUJpWUdMZjBSdlFydTZMSlBRYm9OQ2ZOcDdwV2lEc1VmX2NHOXQ0aUNFajhUdVh2M2VHeWJhcTB0LXZmZTVsbHFvc29vanZYQWF3WGt1LTRSeTVaeWdvRTN1U3pveHdmNDg3SkpHbDZIT0daVk1FR0dNX09hTUUtcHNGS2h3SzZZMERDQ1lYWFQ2a21ZTmxsYTlx?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras desocupa prédio em SP para cortar custos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Desocupar prédio para cortar custos é medida de eficiência com efeito favorável nas contas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOdTJhT0JDUDZrQ2gxQ01GT29DR2Z5bElqSHQxeUlKZjNqREFocW5OV0hPV014VlF3N1NOdy1qOUxzblZ4MG9VeXdwcTVsWEZIaWRwNUxlZklrWGhram5EVFFDVkh1bEVPa21wRzNiVVkwM0NpX2RjUEY3bjVVMEFiRk42VTRidk85T2fSAY8BQVVfeXFMTk5OLWluVDdTcm5VYm9iY2ZhS3VxVE1tejUzVGMwRkhlVFRMdlNpdVNIWDI1UGpqelFjMVZueDBCSG1QT2d4LU5nYWM4RTZNMm5kaTZXemY0V2MzNEhOWGZXSE16U0dRVzJDRzNneXUwOXBlZXVVQXA2SFNNSTVjLW1DVzZxRFNpRzh6Mk05Y28?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras prepara programa de demissão voluntária e fechará sede de SP até junho",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Programa de demissão voluntária e fechamento de sede visam corte de custos, mas têm efeito ambíguo e pouco imediato.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTXAzai1XVkJBYXRleHpOZGlJWlU3LWNZU1BYcTdBeFJySGNFQzFNWGdBVy1KaVBCak9zT3ItOUJQdktDZkpWek85Rm1aek5FLTUzbGI4MjJqYlhOMnhSOHA2U1g5dGpxR054akh4VnRXczJadE1VRV9MVU5lWF9SZkFPUjd2WlNqd0JfVEpZd1FHLXhKNTdZTWc2YnVVenoxN2daaHE4Y0k0cDRza3NHc1VBWGRYYmlvR2pr0gHAAUFVX3lxTE1EQ09iOE9xM1ZtdHhBNlpMc1p2X1hPdXZHeDE0M29yampWN1lWcmN3WDZjQ3c3N2FaejloU1RxcVBSX3R5ZW5SNU44WDF3NXROTVZQTmNBZzk0TWhsbDRnZUpGQ19WTHh0OHFRYlBRNGdhOE93Q0NobHh0VHdJZnBSY0lJZmhuUmN6UWhUNjNVVHlHaWhRWDZ5bTdkRGJwZXgyOE9OdjRYUG1wbHF4MzBOOHIxS05JRmpIMkxsLVNwQQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-02-26T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Cade ouvirá Raízen em investigação de monopólio da Petrobras no refino",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Investigação do Cade sobre suposto monopólio da Petrobras no refino é risco regulatório para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1PcnJoMmEzeS1sa3RBektYMU9JUGJBeEw3MmlQalFwZmwzMHRjMHJSTVo3SlA4c01qZ01xZDhmY1VRNnY1R3YyUFdHNHFMMDF0QURyeGJ5N0t0UHozNkNLNnBxNVdUaUFnMjQ3SE5LMFk5LTN3VWN0cmw5VjXSAYIBQVVfeXFMT0p2VjNTYmRLYVVSZmxsa1B1bUJHQzZHa3lhdDZJTXlkSkYyZWtXZThfRjc0Tjhsa0I4cFFlX2pHMDVqd3hFeXBTdkc1QS1oRnlfbHp5alRTOFdtdEV3cVpPeFY1NC1xNXlVS2NyMVFVS3NtMVdvZWJwSFlnMFAzQVhGUQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2019-02-26T05:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Petrobras fechará sede em SP e estuda PDV",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fechamento de sede e estudo de PDV são medidas de reestruturação com impacto incerto para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZG1GOEJiSGRFRm42TUlUbTdVWHhxQVBiVkxtdnpDWGl4bmdGZEh5UFprdHh4Qnk4MTJPQ1Y0YXdNUXVOY1pMYzF2WThBbXJaYTdSQ1V5WGNPblphbm5lOVNFWkZKdm4xWkswRWFXaGJCQnJLR1hnbmxabEtYdTROWnpSZVp0cmllM0g5SjBwZ1ptVnBYTGRoVm5PNHltZDB6bWlLc2ZOU210Z3hwa1lkVE9sOHRybmFreUREUNIBwgFBVV95cUxOZW0xR3lhOHMzTkZOdDRtX3BTVzN1UWN0ZmN2NTZZZFFuT2xqMEsyNnlnaWppNFBQYkxGdTdPdTJtc0FEWnVKY1F1amJnREQzSkZJV1dMbTZuRU9RaTU3eEZZQ2R4a1ZTb0VFYXZEY1o2X3VQOGJQX1VickFfMm4tS2FSMkVZc2E3Y1VyQmltQ3Y2WHlTdjFpQzJaZk56SS1qWUo5ejNZbWNrWTV3TFdibVp5QUtVdmpuU0t6UzdFLUZVdw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001613,
+    "calls": 3,
+    "input_tokens": 8385,
+    "output_tokens": 1549
+   },
+   "latency_s": 19.32
+  }
+ }
+}

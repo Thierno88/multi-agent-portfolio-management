@@ -1,0 +1,218 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2019-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-08-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 32,45) está abaixo das médias móveis de 20, 50 e 200 dias, com a média de 50 dias (R$ 35,88) e a de 200 dias (R$ 35,03) em queda em relação ao preço, o que caracteriza tendência de baixa de médio prazo. O RSI de 38,49 está abaixo de 50, indicando momentum fraco, mas ainda não em sobrevenda. O MACD permanece abaixo da linha de sinal, embora o histograma esteja próximo de zero e tenha melhorado frente a cinco pregões atrás, sugerindo desaceleração da queda. A força relativa contra o Ibovespa é negativa em todos os horizontes (21, 63 e 126 dias), e o volume atual está 18,85% abaixo da média de 20 dias, o que reduz a convicção de um movimento comprador imediato. No conjunto, o quadro técnico favorece venda ou cautela, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-08-29",
+      "content": "Fechamento de R$ 32,45 está 9,57% abaixo da SMA 50 (R$ 35,88), sinal de tendência de baixa de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-08-29",
+      "content": "Preço 7,35% abaixo da SMA 200 (R$ 35,03), confirmando enfraquecimento da tendência de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-08-29",
+      "content": "RSI de 38,49, abaixo de 50, indica momentum negativo, porém não em zona de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-08-29",
+      "content": "MACD (-1,086) abaixo da linha de sinal (-1,0833); histograma em -0,0027 contra -0,0789 cinco pregões atrás, indicando perda de força da queda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-08-29",
+      "content": "Desempenho relativo de -15,66% em 63 dias e -4,68% em 21 dias frente ao Ibovespa, mostrando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-08-29",
+      "content": "Volume de 16,31 milhões, 18,85% abaixo da média de 20 dias, sem confirmação de forte pressão compradora ou vendedora."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000919,
+    "calls": 2,
+    "input_tokens": 4146,
+    "output_tokens": 1008
+   },
+   "latency_s": 9.77
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-08-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. Como o Bradesco é uma empresa financeira, o checklist de Graham não se aplica (8 critérios não avaliáveis), então o grupo qualidade, balanço e preço fica sem pontuação; a decisão se apoia apenas na valorização por lucro, nos dividendos e na tendência de lucros. O P/L sobre o lucro médio de 3 anos é 15,05, abaixo do limite de 20,8 vinculado à Selic, mas a Selic está no percentil 1% da sua faixa de 10 anos, o que torna esse limite excepcionalmente frouxo. O lucro por ação caiu de 2,33 (2016) para 2,23 (2017) e 1,97 (2018), e o dividend yield de 12 meses é 3,06%. Com lucros em queda e um sinal de preço que não se confirma pelo checklist, mantenho neutro com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-08-30",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios aparecem como not_applicable; nenhum critério pôde ser avaliado pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-08-30",
+      "content": "P/L sobre o lucro médio de 3 anos de 15,05 (earnings yield de 6,64%), com preço de decisão de 32,76."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-08-30",
+      "content": "Selic em 6%, no percentil 1% da faixa de 10 anos (mín. 6%, máx. 14,25%); limite de P/L de 20,8 e limite P/L x P/VP de 41,7, ambos afrouxados pelos juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-01-31",
+      "content": "LPA: 2,33 (2016), 2,23 (2017), 1,97 (2018), tendência de queda nos últimos dois exercícios."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-08-30",
+      "content": "Dividend yield de 12 meses de 3,06%, sinal de remuneração ao acionista moderada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001317,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1213
+   },
+   "latency_s": 13.04
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2019-08-30",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted do BBDC4 é -0,5, abaixo do limiar de -0,25 que aciona venda pela regra de sentimento. As duas notícias relevantes são de hoje, e não há notícias de dias anteriores (net_previous nulo), então não há virada de tendência a considerar. A notícia negativa de hoje trata do programa de demissão voluntária do Bradesco em meio à concorrência de bancos digitais, o que sinaliza pressão competitiva e possível custo de reestruturação. A segunda notícia, de cobertura única, é neutra e vê o PDV como corte de custos sem impacto claro. A confiança é moderada porque são apenas duas notícias, cada uma com uma única fonte.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-08-30",
+      "content": "net_weighted = -0.5; net_today = -0.5; relevant_news = 2; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-08-30",
+      "content": "Em meio à concorrência de bancos digitais, Bradesco anuncia programa de demissão voluntária (negative, company, O GLOBO)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-08-30",
+      "content": "Bradesco terá PDV para funcionários antigos ou próximos da aposentadoria (neutral, company, VEJA)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000188,
+       "calls": 1,
+       "input_tokens": 968,
+       "output_tokens": 183
+      },
+      "decision": {
+       "usd": 0.000944,
+       "calls": 2,
+       "input_tokens": 5636,
+       "output_tokens": 760
+      },
+      "total": {
+       "usd": 0.001132,
+       "calls": 3,
+       "input_tokens": 6604,
+       "output_tokens": 943
+      }
+     },
+     "news_cutoff": "2019-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.5,
+      "net_today": -0.5,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-08-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Em meio à concorrência de bancos digitais, Bradesco anuncia programa de demissão voluntária",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia sobre o próprio Bradesco anunciando demissão voluntária em meio à concorrência digital, sinal de pressão competitiva e possível custo de reestruturação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMmcxNV9CcS1KMmZxZ1NxcTNkV21GUldsZjRDR2dVZmtFQ3VqeW1qWjQzbGZHTmZyTHBiRFoxcm1mTjk2YU1ZeXMzQXlDS1ZmU3V3a3dyTHJ2dU9fWG9BLUlXNlZGdUlGTE9XckdPbENIMm1wTFlleHVyRl9NV0xFNTlsbGpLRkNEX3FTMlFRUFhuZF9JNVJEOHB4QTBUR2JwYVFkOUh4TjJhazJHQk9zUUctazFVZFFXanhUVnZPaFFjc2JEZkM4VmZjd9IB2gFBVV95cUxQSFhyRXJWVGdjUDBzZk1LM25GLW9XRjNNVFFDSk44VENtZ3M4RlliaWxHbzE0YkJEMi12ektCQy1lM3ZQNzN2X1JpbkI4Z0RDZG1XdFJKZmhZM0dlV0U4aDM3b1d0M0x3OG1zR3dua3p6R2lpOGFwMkY3U0cyZnNycnd2Y0Zmcm1tRmk4WXhIQ0h1WGhrRVgzOGI5ZTJkZkJPVkVEOV9mZUVoZnZLYjM5Y1B5NG1ZUXdYaVIyVFBzTUlKa1ZWQWZpbVdTSHVTWE91VDB4bjV0a3hNdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-08-30T04:00-03:00",
+       "source": "VEJA",
+       "title": "Bradesco terá PDV para funcionários antigos ou próximos da aposentadoria",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre o Bradesco com PDV para funcionários, medida de corte de custos que pode ser vista como positiva, mas o texto não traz impacto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQUNPd1R6TUczOWNGX2lNMVQyTVFBVjdyY2dhUGpxQjZ6aDdqX0hXSHhvZ01STmUxMlNMZTl3bzc0SF9fc1lZbUFNYVN0aEIwZEZ3TjczLTNJZ3ZCTFBfX3Nnc0llYkRmcGtJek9OT3RDTDktUXhLWTVoandBelFuc2VMREZXZURwNE1fdjZyRGo2MHNaU0kyRzZObVEtSTRsRzVpYjVmaDVrN3p2?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2019-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001132,
+    "calls": 3,
+    "input_tokens": 6604,
+    "output_tokens": 943
+   },
+   "latency_s": 17.91
+  }
+ }
+}

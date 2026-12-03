@@ -1,0 +1,218 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (25,74) está abaixo das médias de 20 e 50 dias (27,62 e 28,37), o que indica tendência de curto e médio prazo fraca, e apenas 1% acima da SMA de 200 dias (26,00), que funciona como suporte próximo. O RSI de 35,65 está em campo de fraqueza, sem sinal de sobrevenda extrema, e o MACD segue abaixo da linha de sinal com histograma negativo, embora em recuperação em relação a cinco dias atrás. A força relativa contra o Ibovespa é negativa em 21 dias (-8,93%) e 63 dias (-2,32%), e o fechamento de 29/11 foi forte em volume (cerca de 22% acima da média de 20 dias), sinal de possível compra no suporte. Conjunto majoritariamente negativo, com viés de venda ou neutralidade, e confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-11-29",
+      "content": "Fechamento 25,74 está 6,8% abaixo da SMA20 (27,62) e 9,3% abaixo da SMA50 (28,37), indicando tendência de curto e médio prazo enfraquecida; ainda 1,0% acima da SMA200 (26,00)."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-11-29",
+      "content": "RSI(14) em 35,65, zona de fraqueza sem sobrevenda extrema, indicando momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-11-29",
+      "content": "MACD -0,8236 abaixo da linha de sinal -0,6367; histograma -0,1869, menos negativo que os -0,342 de cinco dias atrás, sinal de perda de força da queda mas sem cruzamento de alta."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-11-29",
+      "content": "Retorno relativo vs. Ibovespa de -8,93% em 21 dias e -2,32% em 63 dias, indicando desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-11-29",
+      "content": "Volume de 68,08 milhões, 22% acima da média de 20 dias (55,77 milhões), com fechamento 0,86% acima da abertura do pregão; volatilidade anualizada de 21 dias em 32,11%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000891,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 956
+   },
+   "latency_s": 9.07
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado, objetivo equilibrado. ITUB4 é uma empresa financeira, então todos os critérios do checklist de Graham ficam como não aplicáveis (quality, balance e price com 0 critérios avaliados), e a regra de decisão não pode ser aplicada de forma conclusiva. Pela análise de apoio, o lucro por ação passou de 1,93 em 2020 para 2,74 em 2021, uma tendência de crescimento, e o dividend yield de 12 meses é 0,0206, o que dá algum suporte à parte de dividendos. O P/L sobre a média de 3 anos (0,03) não é confiável, pois o EPS de 2019 (2780,0) parece um erro de unidade ou de dados, e não deve ser usado. O Selic está no percentil 87 da sua faixa de 10 anos, com juros altos, o que torna o custo de oportunidade dos bancos mais atrativo e reduz a base para a avaliação. Como o balanço publicado é de 293 dias atrás (exercício de 2021) e não há critérios avaliáveis, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2022-11-30",
+      "content": "0 critérios avaliáveis: 8 de 8 marcados como not_applicable por ser empresa financeira; grupos quality, balance e price sem avaliação."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "EPS de 2019 = 2780,0; 2020 = 1,93; 2021 = 2,74. A tendência recente é de alta, mas o valor de 2019 é claramente anômalo e impede uma média de 3 anos confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-11-30",
+      "content": "P/L sobre EPS médio de 3 anos = 0,03, distorcido pelo EPS de 2019; não utilizável para a decisão."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-11-30",
+      "content": "Dividend yield de 12 meses = 0,0206 (2,06%), um retorno de dividendos modesto."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-11-30",
+      "content": "Selic = 0,1375, percentil 0,87 na faixa de 10 anos (mín 0,02, máx 0,1425); juros altos, o que endurece o limite de P/L para ações em geral."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-10",
+      "content": "Demonstrações do exercício de 2021 publicadas há 293 dias; os dados podem estar defasados em relação ao preço de 25,80."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00145,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1476
+   },
+   "latency_s": 9.15
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-11-30",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 0,5, acima do limiar de 0,25 para compra, e não há notícia negativa de empresa hoje. Não há notícias relevantes hoje (net_today nulo), então o sinal vem apenas das notícias de 28/11, com peso reduzido por já terem dois dias. As duas notícias relevantes são da própria empresa: a aprovação de R$ 4,76 bilhões em juros sobre capital próprio (positiva) e a migração de metade dos sistemas para a nuvem (neutra). Como a leitura depende só de notícias antigas e de um único dia de cobertura, a confiança fica na faixa intermediária.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-11-30",
+      "content": "net_weighted = 0.5; net_today = null; net_previous = 0.5; relevant_news = 2; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-11-28",
+      "content": "Itaú (ITUB34) aprova pagamento de R$ 4,76 bilhões em juros sobre capital próprio - positive, company, peso 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-11-28",
+      "content": "Itaú Unibanco já migrou metade dos sistemas para nuvem - neutral, company, peso 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000171,
+       "calls": 1,
+       "input_tokens": 982,
+       "output_tokens": 145
+      },
+      "decision": {
+       "usd": 0.00093,
+       "calls": 2,
+       "input_tokens": 5603,
+       "output_tokens": 739
+      },
+      "total": {
+       "usd": 0.001101,
+       "calls": 3,
+       "input_tokens": 6585,
+       "output_tokens": 884
+      }
+     },
+     "news_cutoff": "2022-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": null,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-11-28T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Itaú (ITUB34) aprova pagamento de R$ 4,76 bilhões em juros sobre capital próprio",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aprovação de pagamento de juros sobre capital próprio é notícia de dividendos para o acionista, em favor da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNUGNpdXZJZEhFWFM4a1hzX3Q0VGQ0bXRlaThwT2o5dDRaQ21Zb01RNUQ1MlN6dTEyU2w2Vm1jUkxnMTBNMlg2R1U4U19MSEVDUUdwTi1VSFpsRW9DTmNBdjhLOXBlX05HeHJmMWJWREIwcVpab3FTcHhvb1hsVzNPbS1LMEhPZjFqdi1BaWVCYW5BYV9GVE1UMVBvMERFSkdHNU50cnhCT3h1bk5PQlpUeVhrN2prSUxYQ1dzdHRXRXgtVnZ1NnBnNHdqcGVUZXpfRWw5dVhfYlFxTEdrcno2RFl5b3VSVWRKOGh2RUp30gH8AUFVX3lxTE96M0Z0elBMaENRUzV5a3l3bndpVkhhaFd5YVVCeGhYVnBURnBvaXA2VHllX0ZwQXIyRUgyelRlODAxZDVWLTI2N195enIzRk5XX0x2RHpJbDlNOTlUZmJZUXdCUjBnOWxZRjV5ckxyczRQSk4wU1ZMMkJDT0lzNVdWc25yMHhkdVVpX282bG1YYmFQWUlCcmRyM2FmT1RfOFhpRks4QTlfY0M2ajVLQlotRVF3NndVU0NCdzZldU9kU2piWlU0WTBXY2dGZ3hfU1JsOFRCS2R2RTd2Vmh6TE1tMVpwWW5kX0Y0MnNUXzVtRk0ta01CV0liMENrUQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-11-28T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú Unibanco já migrou metade dos sistemas para nuvem",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre avanço de migração tecnológica, sem impacto financeiro claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ213NmJaUHNoeXVidHhaZWZJZnV5cjFPd19JYVloM1FYVmxLTmJqcVpNX0JYeXhYQ1ViQzZzQ2EwdDVOSzYyYUhRRFpadzBFdXFQSWU0V2dRS0V4bXFGR3JNQUFfRTFTZG5QZTJ3aGRuN1lub19WZm9JWGRnV0ptTENWX3A3WHdhZXdUVEhzb21yOWFXdHF0Qjl6b3k3RkgzU3RxRkI0UzFwTjZnZlQ5U3Fn0gHAAUFVX3lxTFBPNHFKV20yR2laT1dERG1CZVZsdm5tWHpvTDRndkNOaHd0ZTlOOUdRT0RYaGEyNUFfWnpWLXpPdkFLR280NnF2aENSbmFqLUxnUlNuZ2NUUHBrVVFsNWdjbWU1UnYyZGwtSUMweHNLRDdmZjZpUkI2NzF2UDVXdVBpamJUSTlsQldOaGtCcmxKOXNiWDl0N3haYk9iM0tCQkdCRFRVRWMtdDBVUENfYmJ3S3hxcTk2bTRCN0ppQllUMg?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001101,
+    "calls": 3,
+    "input_tokens": 6585,
+    "output_tokens": 884
+   },
+   "latency_s": 15.1
+  }
+ }
+}

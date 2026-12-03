@@ -1,0 +1,245 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-07-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência de médio e longo prazo está positiva: o preço (34,36) está acima das médias móveis de 20, 50 e 200 dias, com a SMA 200 em 32,29 e a SMA 50 em 32,62. O RSI de 67,95 indica momentum forte, mas ainda não em sobrecompra extrema. O histograma do MACD caiu de 0,087 para 0,0132 em 5 dias, sinalizando perda de força no curto prazo, e o volume do dia ficou 3,7% abaixo da média de 20 pregões. A força relativa vs. Ibovespa é positiva nos períodos de 21 e 63 dias, o que sustenta a leitura de compra com confiança moderada, com a cautela de que o papel está a 4,4% da máxima de 52 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-07-30",
+      "content": "Close 34,36 está 1,86% acima da SMA 20 (33,73), 5,35% acima da SMA 50 (32,62) e 6,41% acima da SMA 200 (32,29): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI(14) em 67,95: momentum forte, perto mas abaixo de território de sobrecompra (70)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD 0,50 acima da linha de sinal 0,4868; histograma 0,0132, ante 0,087 cinco pregões antes: cruzamento positivo recente, mas com perda de força no histograma."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Força relativa vs. Ibovespa de +5,44% em 21 dias e +9,40% em 63 dias: ação superando o índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-07-30",
+      "content": "Fechamento 34,36 a 4,42% da máxima de 52 semanas (35,95); volume 3,7% abaixo da média de 20 pregões, sem confirmação de volume no dia."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000849,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 871
+   },
+   "latency_s": 6.75
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então os grupos de qualidade, balanço e preço não foram avaliados e a decisão se baseia apenas em valuation por EPS, dividendos e tendência de lucros. O lucro por ação cresceu de 2,74 (2021) para 3,03 (2022) e 3,38 (2023), e o P/L sobre a média de 3 anos (11,23) fica abaixo do limite de 11,9 ligado à Selic de 10,5% (percentil 49 da década). Esse passe é apenas marginal, com folga de cerca de 6%. O dividend yield de 6,85% é atraente, mas fica abaixo da Selic. O balanço mais antigo tem 177 dias de publicação. Sinal: manter, com confiança limitada por ser instituição financeira e pela margem estreita no P/L.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2024-07-31",
+      "content": "Todos os 8 critérios estão como not_applicable por ser empresa financeira; o checklist não pôde ser avaliado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-07-31",
+      "content": "P/L sobre o lucro médio de 3 anos = 11,23 (earnings yield 0,089), próximo do limite de 11,9 implícito pela Selic."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-07-31",
+      "content": "Selic = 0,105 (percentil 49% da faixa de 10 anos, entre 0,02 e 0,1425); pe_limit = 11,9 e pe_times_pb_limit = 23,8. Juros em nível intermediário."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA: 2021 = 2,74; 2022 = 3,03; 2023 = 3,38, com crescimento consistente nos três anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-07-31",
+      "content": "Dividend yield 12 meses = 0,0685 (6,85%), abaixo da Selic de 10,5%."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-02-05",
+      "content": "Último balanço: exercício 2023-12-31, publicado em 2024-02-05, há 177 dias; preço de decisão de 34,26 (abertura de 2024-07-31)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001512,
+    "calls": 2,
+    "input_tokens": 7116,
+    "output_tokens": 1600
+   },
+   "latency_s": 10.77
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-07-31",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é 0,429, acima do limiar de 0,25 para compra, e não há notícia negativa de empresa hoje, então a regra aponta para compra. Hoje há uma notícia relevante de empresa, positiva (expansão do Itaú para pequenas e médias empresas com Ronaldo Fenômeno), enquanto no dia anterior o saldo foi negativo (net_previous -0,333), com a notícia de processos judiciais do setor bancário pesando. Há um virada de sentido no dia: o tom de hoje inverte o saldo anterior e ajuda a sustentar a compra. A confiança é moderada porque a notícia de hoje tem fonte única, a notícia negativa de ontem é de mercado e o net fica só um pouco acima do limiar, com 3 notícias relevantes no total.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 0.429; net_today = 1.0; net_previous = -0.333; shift_today_vs_previous = 1.333; relevant_news = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-07-31",
+      "content": "Itaú mira pequenas e médias empresas com Ronaldo Fenômeno (positive, company, n_sources=1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-07-30",
+      "content": "Itaú Empresas volta ao mercado após cinco anos com ex-jogador Ronaldo como garoto-propaganda (neutral, company, n_sources=1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-07-30",
+      "content": "Itaú, BB e mais 5 bancos enfrentam 4,4 milhões de processos; dinheiro parado chega a R$ 80 bi (negative, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000271,
+       "calls": 1,
+       "input_tokens": 1113,
+       "output_tokens": 320
+      },
+      "decision": {
+       "usd": 0.001049,
+       "calls": 2,
+       "input_tokens": 5820,
+       "output_tokens": 933
+      },
+      "total": {
+       "usd": 0.00132,
+       "calls": 3,
+       "input_tokens": 6933,
+       "output_tokens": 1253
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.429,
+      "net_today": 1.0,
+      "net_previous": -0.333,
+      "shift_today_vs_previous": 1.333,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "O Itaú BBA colocou uma investida da Cyrela como sua principal incorporadora de médio e alto padrão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O Itaú BBA é a área de investment banking do banco, e a notícia trata de uma investida da Cyrela, sem impacto direto relevante sobre o ITUB4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMXUzWUE2VTFLQXVFLUFoWGZ0eUhZdjh0XzN0YkNSTnFpWG1HaDhZZ0d2RzBuR3BTVGQ5S2s5akFId0xXRzhpTnhyazV4ZUgxZ0hWT21SY2pvTHZGMk1KMEU1Nk40QmdqZ3ZEUVp0d3ZOVUg4dld4by1ocW05RlpHNHBXTXdrNFA5M19CREFKOFZtX3lEUDc0VUZIMmJrTnM0dXZHV2cyQ1V5NXFpNnl3c1liTHV4b3JmTEVxR0tSOE5PU0pMTG5iNVNLaw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú mira pequenas e médias empresas com Ronaldo Fenômeno",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Iniciativa de expansão do Itaú no segmento de pequenas e médias empresas, potencial vetor de crescimento de carteira.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQb1pIczFQZ3VJX3p4dW1GSzF1NUQxTy1LZFhHWDlOdDh0a0FSMEVVUWg2TFFXTW4yUGNEaTRQUXBlcHA3SkZvczZ0Z196VlB1ay1yaWxLdlBZWjhSYjZBRmFfcmJINGNrQ2NPRkhXdkl0WGJiZDh0V0R0UW9jM0pJTlIxOFF3ZHc3SDFyOFdTV2VNaE5DbEdyellvOXJsdGlydTNxeEpCUW9hNGx3eTBYY2pPZEVqWUlwd19MUXpfd1JDMjjSAdIBQVVfeXFMUEJSSUFqZ09QYVBjanN4NWZnMlY5YlVqMjJ4Ukk0SEhqZUdVZjVhQWh1QnZaYzBCSUJfOVVaZFdVUldZWXMtTVI0UUlyMXhaSWpMUE0xVVo1V3NJQWZCT3JXdTh4S2pseE11R1ZsYm9OejUtSElyU3V6YVlWOU9VV3pDVmthNlhnN25FMWM1VGQ3a3FWNUJhVXZPUVBFcW5DYkNPRXRUZmF1SjVNdWloNFFBQ3o5azByQlFZTXMzWXJta2VSWE1ySDRLVWl5TEhiVWFn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Itaú Empresas volta ao mercado após cinco anos com ex-jogador Ronaldo como garoto-propaganda",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Retorno de campanha de marketing da Itaú Empresas, com efeito pouco material sobre o resultado esperado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOU2NiV2h3OVo1dGUzWXAya3JWYjE2Vy1ndGt2dUFqQUxDb3ZhaEtkU3FKRmZGN3J6UjAyYTNvYlRYZWtKcnNheXB5TTlicl9aOHBXN2FCczQ2eTdjcUp2VWEwd3ZROVdQb21uMjdOazRMdy1kdzVUZENBNE53RDRDWkg1eVhqZGJENWMyczhlS1U3RTRKMGfSAZsBQVVfeXFMTkNab2owbS1JXzk2TGR3Z1Z3ejhaNmdaRWNoeERoZjNZVjdJYWRFRG9DaG9SUG5pY192eUVmSVV2aVF6LTZBQTZIMzVsOEpUSGlZOTdzVzEta203WGo1R2UxeUJ4b1F3OGVBbEtkLU9ZZ3VtQWhZNkpFQmkycWhqeEl5ZGRGLWdjQXpabHUyb0lubVBOa2s2Z2s3bHc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Itaú, BB e mais 5 bancos enfrentam 4,4 milhões de processos; dinheiro parado chega a R$ 80 bi",
+       "sentiment": "negative",
+       "relevance": "market",
+       "note": "Processos judiciais envolvendo Itaú e outros bancos com valores bilionários, sinalizando risco setorial de passivos e provisões.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQXJVOUpKc2hnM242UGtjRTBSWDBhRU5vU2NqN210R05VN3hCLWZfQXZEVHNXdHFpN3QzNDJER2NZdDlSUG1sT3FMX3NWakdqRUpHaVo0aGJiRGhWY0VPWXlubzJjczNDS3ByMUlmMjFYN1JQcUpSbU5uODE1VmE5WlE0cEI2WU4zbkotaGt3WkdRa1ZWOW0xekdEcnlibjY1UlNPamdSdHowVk1XOGc?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00132,
+    "calls": 3,
+    "input_tokens": 6933,
+    "output_tokens": 1253
+   },
+   "latency_s": 16.73
+  }
+ }
+}

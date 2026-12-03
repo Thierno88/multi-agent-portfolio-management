@@ -1,0 +1,235 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-09-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 29,31) está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -6,1%, -9,5% e -6,6%), indicando tendência de curto e médio prazo fraca. O RSI de 37,07 está abaixo de 50, sem sinal de sobrevenda extrema, e o MACD segue abaixo da linha de sinal com histograma negativo e ampliando-se em relação a 5 pregões atrás. A força relativa contra o Ibovespa é negativa em 21 e 63 dias (-7,1% e -6,1%), reforçando a fraqueza. O volume recente está próximo da média de 20 dias, sem sinal claro de reversão; o cenário técnico favorece viés de venda ou, no mínimo, cautela para as próximas semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-09-29",
+      "content": "Preço de R$ 29,31 está 9,5% abaixo da SMA 50 (R$ 32,39), indicando tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-09-29",
+      "content": "RSI(14) em 37,07, abaixo de 50 e ainda não em sobrevenda extrema, indicando momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-09-29",
+      "content": "MACD -0,8093 abaixo da linha de sinal -0,583; histograma em -0,2264 ante -0,0857 há 5 pregões, pressão vendedora ampliando-se."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-09-29",
+      "content": "Retorno relativo ao Ibovespa de -7,1% em 21 dias e -6,1% em 63 dias, desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-09-29",
+      "content": "Preço a 22,6% abaixo da máxima de 52 semanas (R$ 37,86) e 13,96% acima da mínima (R$ 25,72); volume 15,1% acima da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000847,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 868
+   },
+   "latency_s": 6.53
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-09-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham marca 3 de 8 critérios aprovados. Qualidade está em 0/3 (estabilidade de lucros falhou por prejuízos em 2015-2017, dividendos falharam em 2017 e o crescimento do LPA não pôde ser avaliado porque o LPA inicial era negativo), balanço em 0/2 (capital circulante de 1,25 abaixo de 1,75 e dívida de longo prazo de 277.187 acima do limite de 35.001) e preço em 2/2 (P/L de 7,43 abaixo do limite de 9,09 com Selic de 13,75%, e P/VP de 0,98). Como nenhum critério de balanço passou e a estabilidade de lucros falhou, a regra aponta venda. O snapshot é misto: geração de caixa forte (FCF de 168.992, conversão de 1,9x, dívida líquida/EBITDA de 0,95) e ROE de 30,4% contrastam com a volatilidade histórica do LPA e com um lucro muito concentrado em 2021 (LPA de 8,18 contra 0,54 em 2020). A Selic no percentil 87 da sua faixa de 10 anos torna o limite de P/L mais estrito, mas o preço ainda passa. A confiança é moderada porque o sinal de venda vem de critérios de balanço e de histórico, não de um colapso nos resultados mais recentes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-02-23",
+      "content": "Qualidade 0/3, balanço 0/2, preço 2/2; a regra de venda vale porque balanço tem 0 aprovações e earnings_stability falhou."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "4/7 anos com lucro; prejuízos em 2015, 2016 e 2017, portanto falha frente ao critério de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de 277.187 contra limite de 35.001 pelo capital de giro; falha com margem ampla."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-09-30",
+      "content": "P/L sobre média de 3 anos de 7,43 contra limite de 9,09 (Selic 13,75%, percentil 87 em 10 anos); passa, mas com limite apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "FCF de 168.992, conversão de caixa de 1,9x e dívida líquida/EBITDA de 0,95; geração de caixa forte, que sustenta o caso dos dividendos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-09-30",
+      "content": "LPA dos últimos 3 anos de 3,08 (2019), 0,54 (2020) e 8,18 (2021); dividend yield de 12m de 0,5704, muito concentrado em um ano de lucro alto, o que torna o histórico volátil."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001501,
+    "calls": 2,
+    "input_tokens": 7637,
+    "output_tokens": 1475
+   },
+   "latency_s": 9.66
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Preciso consultar o snapshot de sentimento antes de definir o sinal.",
+    "evidence": [],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000274,
+       "calls": 1,
+       "input_tokens": 1129,
+       "output_tokens": 322
+      },
+      "decision": {
+       "usd": 0.000285,
+       "calls": 1,
+       "input_tokens": 2431,
+       "output_tokens": 84
+      },
+      "total": {
+       "usd": 0.000559,
+       "calls": 2,
+       "input_tokens": 3560,
+       "output_tokens": 406
+      }
+     },
+     "news_cutoff": "2022-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 5,
+      "relevant_today": 0,
+      "relevant_previous": 5,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-09-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "O que esperar da Petrobras se Lula ou Bolsonaro vencer as eleições 2022",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Análise sobre cenário eleitoral que afeta a estatal, sem sinal direcional claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZGwzazJVak9UVGl4eUR6b0JjOFhCWE5FaEk0YXhrTUpUd0hmYXR5bGJxeDZfSGU5S0c0dnNRZE81a0ZVOHJuX2R0SkhRN1pxN1JtdVJsLTdiNURoTjdod0o5QU9qZkR5N0FPQnVnZ0tEWUhFZS1WaE9kVXdHSE83YUFxNTBPTnFUclcwUGJ1WTJQUFBxVWZCaGNJVUNVcDlad2ZKZ3BpVl96eW8zeUtNMGJNM2FRU0x6LVczN2pZdXd3M3RBWUlrS1930gHYAUFVX3lxTE1Wd1NEZjZubzQwQlRYZndnbTFqNVgtNWFWdWRHLW8wd2w3REFoeXotTHlZNUZnSHNtM3p3ZkFoTHFOOXFoTGhTbk9oWHIyNTlWNG5GTjhEV1JnVVpTQlpURU5UYnk1MlRqOERVTkl1Vy1yODJTbFI4TUlkR3cwWVNVNDNNNEFhQUV2OHd0NVBKRmc0MW10TnBrMW03X01JcDBXRmFRSGJabm51b19Vd1JOT2U0V1AzSFdLZzZTMzdDUXlRNkVSUC1vT3JNcW9jS0NfWFJpa1NrMA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-09-28T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Em três meses, presidente da Petrobras acomoda aliados do Planalto e acelera corte de preços",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Interferência política e corte de preços pressionam a rentabilidade e a governança da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbFRqLUw2clQ0OC1VVDVJV0VOWEVpVS1UZjItSzQ4NEM5a3RyRXo5bjdLYU1aN0tEdWFwX2RjajFMYk9vemJvSW9ibW1taE1sR3gtLWdnM01sc1pWWHFpVDVIcEtsTGVZSVBOdm5PelpvQmZMcU12N3VEV3JvODJWeURPYkdjdnBhXzNKVWtGZ0F3MmMwTFlIdjBHNjNucm9xRVM3RDV2VWVTZnk2SkVHUHlWUks2amozd0hFWUc0UDF5QkZvdlVSalowR1BCbDlJV0N6SGw4Z2RaaUnSAeABQVVfeXFMTmltM0ExMDRORGNwcWpPNkFIVE1kMTQxekFZT2ViVmliV3ItT0pzSm9QSEpVcXpGdVp2NjlockIyUG1lbGxPN1lRNmVTb0ZTM05LZGcxSV9xMG9mS2R0VUFqbnA3aHlEWjVKN3dHMGZjTkVSLVBDWnBZWEM4M3VVMUFmU3Fjd0xnVW82VTNPaUxKUTlfT3JTdG1iSUZMVXpQN2tYT0s1SmhQSGo5R2k5NXZYTnM2TmFHUUxocVFkV3UzeHhXanZzaE9DNEhiU1NfbThMdVFycTFWOEpIeFZ6TU0?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-09-28T04:00-03:00",
+       "source": "Money Times",
+       "title": "Petrobras (PETR4): Dividendos vão secar em eventual vitória de Lula? Alguns gringos acham que sim",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Especulação de que dividendos podem cair em caso de vitória de Lula, com impacto direto na remuneração ao acionista.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTEVuZGRpWUVQcVd4c2pseUx6NHdEMU5jLTJKejYtcWsyTTZNb3FXdnJRRU95bDY1Q1k4ZlRrNEhUN1RxanotV2huRUVXWEx3VXFIZ2FSU19rT3o5RXY4czk5amtNYmFXcWxTcXNoZW1fYUdhMHplMmpUZnRoNDR0SWNlUVV1blFRTlJZMDg4OUUtTFBWamRvLW04V3FzZ29WakhvdDNhLUF4aWFjZnFmRG5ZaVdMb2ZVLUJUQVVDaFdUZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-09-28T04:00-03:00",
+       "source": "Bora Investir",
+       "title": "Flash InvestNews: Petrobras anuncia construção de nova plataforma",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Anúncio de nova plataforma indica expansão de produção e investimento da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdmc2TUMwVVlQdVB6Y2lFc0RPLVpQaE5sWGxVSFhrV1JhTXFlaV92cEJXOTBvUUdKekJPYnMzVGRMVlMxaERwaFlUcEthaFRnOG5xekZXU3BKNFBhOW5YTGppQ0YyVUlqQ2pUam5PbTAxdWdad0RGRXJIYW5SUkhmVXE2Wld4S2lXV1FQbmlkb3lUSTVPbHJNMzZUSjRILU53RnlHYTI5R3ZINHVleG5oc3h0M2lmZFpTbFg4LUdpSXBOal9wNVZfZGQ2SkFfSEU?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-09-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras projeta triplicar produção de Búzios até 2030",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Projeção de triplicar a produção de Búzios sinaliza crescimento relevante de produção.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaEFKakUxVUlFMDlGYWIzdVd3TDRPeWFFc2lsbEVYR2piLTNSMVJzUUJ3WG9QWS12bVhGN3p3TnpST1J0czE3SzROMV9Ld3AyZUU1dVY5RERCSU9icjk3cWYwWi1uaU4tQTZ6aTMzMV83VVJMTkdqV2UxbnRnSFlMTnN3cTJBTERYdlFVV2ZrNlFoUmJXSUFr?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000559,
+    "calls": 2,
+    "input_tokens": 3560,
+    "output_tokens": 406
+   },
+   "latency_s": 12.89
+  }
+ }
+}

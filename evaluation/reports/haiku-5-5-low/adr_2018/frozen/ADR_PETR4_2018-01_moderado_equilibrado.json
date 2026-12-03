@@ -1,0 +1,197 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-01-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "A tendência de alta está clara: o preço (19,49) está acima das médias móveis de 20, 50 e 200 dias, e o MACD segue acima da linha de sinal com histograma crescente (0,1609 frente a 0,123 cinco sessões atrás). Porém o RSI em 74,31 indica sobrecompra, e o preço está a apenas 2,79% da máxima de 52 semanas (20,05), o que limita o potencial de alta de curto prazo. A força relativa frente ao Ibovespa é forte (10,48% em 21 dias), mas o volume da última sessão ficou abaixo da média de 20 dias e a volatilidade anualizada de 21 dias é de 29,84%. No conjunto, os sinais de tendência são favoráveis, mas a sobrecompra e a proximidade da máxima sugerem cautela, o que leva a manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-01-30",
+      "content": "RSI(14) de 74,31, nível de sobrecompra que indica momentum esticado e risco de correção no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-01-30",
+      "content": "Fechamento de 19,49 está 8,23% acima da SMA 20 (18,01), 17,53% acima da SMA 50 (16,58) e 31,40% acima da SMA 200 (14,83), confirmando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-01-30",
+      "content": "MACD 0,9091 acima da linha de sinal 0,7482, histograma em 0,1609 e crescente frente a 0,123 de cinco sessões atrás, sem cruzamento recente; momentum positivo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2018-01-30",
+      "content": "Fechamento 2,79% abaixo da máxima de 52 semanas (20,05); volume de 46,2 milhões equivale a 6,57% acima da média de 20 dias, e a sessão fechou com queda de 1,81%."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-01-30",
+      "content": "Retorno de 21 dias superior ao Ibovespa em 10,48% e de 63 dias em 6,38%, indicando liderança relativa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 926
+   },
+   "latency_s": 9.54
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-01-31",
+    "signal": "sell",
+    "confidence": 0.75,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham reprova a PETR4 em 2018-01-31: qualidade 0/3 (lucro positivo em apenas 4 de 7 exercícios, sem dividendos em 2015-2017 e LPA em queda, com média de 2015-2016 em -1,90), balanço 1/2 (liquidez corrente de 1,7976 passa, mas dívida de longo prazo de 353.929 supera o limite de 67.977 do capital de giro) e preço 1/2 (P/VP de 1,0156 passa, mas P/L não é calculável com LPA médio negativo). Pela regra de venda, não há critério de preço aprovado e a qualidade tem no máximo 1 aprovação, o que configura sell. A snapshot confirma: margem líquida de -0,0525, ROE de -0,0581, dívida líquida/EBITDA de 4,83 e dividend yield de 0%; o fluxo de caixa operacional (89.709) e o FCF positivo (40.420) são o ponto favorável, mas não bastam para atender às regras. O balanço publicado é de 2016-12-31 (316 dias), o que reforça a cautela.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.quality",
+      "date": "2017-03-21",
+      "content": "0/3 aprovados: lucro positivo em 4 de 7 exercícios (prejuízo em 2014, 2015 e 2016), 2 de 5 anos com dividendos e variação do LPA de -1,6225 contra o mínimo de 0,20."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2017-03-21",
+      "content": "Dívida de longo prazo de 353.929 contra limite de 67.977 pelo capital de giro (R$ milhões): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-01-31",
+      "content": "P/VP de 1,0156 abaixo do limite de 2,0: aprovado, único critério de preço aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-01-31",
+      "content": "P/L não avaliável porque o LPA médio de 3 anos é negativo; limite de Selic de 17,8571 com Selic em 0,07 no percentil 2 da década."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2017-03-21",
+      "content": "Margem líquida de -0,0525, ROE de -0,0581 e dívida líquida/EBITDA de 4,83; dividend yield de 0,0 e FCF de 40.420 (R$ milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001302,
+    "calls": 2,
+    "input_tokens": 7649,
+    "output_tokens": 1075
+   },
+   "latency_s": 13.72
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-01-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted está em 0.0 e há apenas 1 notícia relevante no período, sem nenhuma notícia de hoje (net_today é nulo). A única notícia é operacional e neutra: a Petrobras vai interligar 36 plataformas com fibra óptica, sem impacto financeiro claro. Não há notícia corporativa séria negativa hoje, mas também não há sinal positivo que sustente compra. Com pouca informação, a recomendação é manter, com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-01-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-01-28",
+      "content": "Petrobras vai interligar 36 plataformas de petróleo com fibra óptica - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 912,
+       "output_tokens": 89
+      },
+      "decision": {
+       "usd": 0.000762,
+       "calls": 2,
+       "input_tokens": 5427,
+       "output_tokens": 439
+      },
+      "total": {
+       "usd": 0.000898,
+       "calls": 3,
+       "input_tokens": 6339,
+       "output_tokens": 528
+      }
+     },
+     "news_cutoff": "2018-01-31T10:00-02:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-01-28T06:00-02:00",
+       "source": "O GLOBO",
+       "title": "Petrobras vai interligar 36 plataformas de petróleo com fibra óptica",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia operacional sobre a Petrobras (interligação de plataformas com fibra óptica), sem impacto financeiro claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSTRTa1NsNjFfX21zOG95Sk9rSlpQTHhPRDdrQkN2TmotLU16RElUN0pRUzE4SWhUZzNHSGJWZHAwZjRRZ2RzejJIRmY4aU1YaGJzZU9QWk50ZmtaNFZiRlpTYVdyNlQwWmROcU1JWWQxb3B5S245SkNrYU4xb0QzVjFjc3dLQXI5ZkRqOGNHMGVJNWxaekVrNHo0eElOSEVac253NXZaY1RRbXdmZGsyNNIBvwFBVV95cUxNRFlRY0l6ellnYXZYejM2OTc1TWFSWGRUUTJHUlBBWHloVzVqOEZiR1FzLXVSYXI2TXQzNVl6cEJuYzlsWnpmcmJlRFRRUzZKcTIycnRTR3Y3MHhjMGZxTEx6SkE2X3hwd01IRHNFakRSM2czMnlWTE91T2lSa3IwaXZlbGlQLTRWSmkxYXNsOFRCUnh6MVJrWk84WWVDTFRaNzV2aVJ4Zmo1Ti1pUkdheml4azI2SmVJRFEydzNOOA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 3,
+    "input_tokens": 6339,
+    "output_tokens": 528
+   },
+   "latency_s": 18.08
+  }
+ }
+}

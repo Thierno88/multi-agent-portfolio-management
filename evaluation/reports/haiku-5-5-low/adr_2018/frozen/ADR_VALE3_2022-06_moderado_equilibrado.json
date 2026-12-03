@@ -1,0 +1,190 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de VALE3 (R$ 78,79 em 29/06) está abaixo das médias móveis de 20, 50 e 200 dias (-3,6%, -3,5% e -4,8%), o que indica tendência de curto e médio prazo ainda fraca. O MACD (-2,03) segue abaixo da linha de sinal (-1,79), mas o histograma recuou de -1,29 para -0,24, sinalizando perda de força da pressão vendedora. O RSI de 45,37 está neutro, sem sobrevenda. A força relativa frente ao Ibovespa é levemente positiva nos períodos de 21 e 126 dias, mas a volatilidade anualizada de 40% em 21 dias e o volume 33% abaixo da média de 20 dias reduzem a convicção. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-06-29",
+      "content": "Preço de fechamento de R$ 78,79 está 3,5% abaixo da SMA 50 (R$ 81,65), indicando tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-06-29",
+      "content": "Preço 4,8% abaixo da SMA 200 (R$ 82,75), sinal de tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-06-29",
+      "content": "MACD -2,03 abaixo da linha de sinal -1,79; histograma em -0,24 contra -1,29 cinco sessões atrás, indicando desaceleração da queda, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-06-29",
+      "content": "RSI(14) de 45,37, zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-06-29",
+      "content": "Diferença de retorno vs. Ibovespa de +1,2% em 21 dias e +5,4% em 126 dias, força relativa levemente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-06-29",
+      "content": "Volatilidade anualizada de 40,3% (21d) e volume 32,9% abaixo da média de 20 dias, sinalizando menor convicção no movimento recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000901,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 977
+   },
+   "latency_s": 6.99
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-06-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e o objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Qualidade está em 1/3 (só o histórico de dividendos passa, porque a estabilidade de lucros falha com prejuízos em 2015 e 2019 e o crescimento do LPA não pode ser avaliado a partir de LPA inicial negativo). Balanço está em 0/2: a razão circulante é 1,47 (mínimo 1,75) e a dívida de longo prazo de 70.189 supera o limite de 41.985 pelo capital de giro. Preço está em 2/2, com P/L de 8,22 abaixo do limite de 9,43 (Selic em 13,25%, percentil 84% da faixa de 10 anos) e P/VP de 1,89. Pela regra, a ausência de aprovação em balanço combinada com a falha em estabilidade de lucros gera sinal de venda. Os dados atuais são muito fortes (lucro de 2021 muito acima de 2020, margem EBIT de 48%, dividend yield de 15,5%, alavancagem líquida baixa), mas nenhum deles corrige a regra, e a fraqueza de balanço e de histórico é o ponto decisivo; a confiança é moderada por causa desse conflito entre fundamentos e regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-24",
+      "content": "Dívida de longo prazo 70.189 vs limite de 41.985 pelo capital de giro (R$ milhões); falha, indicando balanço pouco conservador pelo critério de Graham."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-24",
+      "content": "Razão circulante 1,47 contra mínimo de 1,75; falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-24",
+      "content": "5/7 anos com lucro (prejuízos em 2015 e 2019); falha no critério de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-06-30",
+      "content": "P/L sobre média de 3 anos de 8,22 vs limite de 9,43 (Selic 13,25%, percentil 84% em 10 anos); aprovado, porém o limite está apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-24",
+      "content": "Dividend yield 12 meses de 0,1548, P/VP de 1,89, LPA 2021 de 24,18 contra 5,21 em 2020; forte recuperação de lucros, mas base histórica volátil."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-02-24",
+      "content": "Dívida líquida / EBITDA de 0,07 e índice de cobertura de caixa de 1,13, indicando baixa alavancagem líquida e boa conversão de caixa, em contraste com o critério de dívida LP."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001488,
+    "calls": 2,
+    "input_tokens": 7580,
+    "output_tokens": 1459
+   },
+   "latency_s": 10.89
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-06-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 15.13
+  }
+ }
+}

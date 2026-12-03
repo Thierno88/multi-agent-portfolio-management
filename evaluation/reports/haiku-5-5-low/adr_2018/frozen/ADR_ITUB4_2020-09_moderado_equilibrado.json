@@ -1,0 +1,197 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2020-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-09-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O preço está abaixo das médias móveis de 20, 50 e 200 dias (-5,24%, -9,71% e -18,25%), com tendência de baixa de médio e longo prazo bem definida. O RSI de 34,88 está próximo de sobrevenda, mas ainda não sinaliza reversão, e o MACD permanece abaixo da linha de sinal com histograma negativo, embora ligeiramente menos negativo que cinco dias atrás. A força relativa frente ao Ibovespa é fraca nos horizontes de 63 e 126 dias, e o volume recente está abaixo da média de 20 dias, o que sugere pouco interesse comprador. No conjunto, os sinais são consistentes com viés negativo para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-09-29",
+      "content": "Fechamento de 22,40 está 5,24% abaixo da SMA20 (23,64), 9,71% abaixo da SMA50 (24,81) e 18,25% abaixo da SMA200 (27,40): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-09-29",
+      "content": "RSI(14) em 34,88, abaixo de 50 e perto da zona de sobrevenda, indicando momentum fraco sem sinal claro de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-09-29",
+      "content": "MACD -0,577 abaixo da linha de sinal -0,5295; histograma -0,0475 negativo, porém menos negativo que o -0,0558 de cinco pregões atrás, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-09-29",
+      "content": "Retorno relativo ao Ibovespa de -11,45% em 63 dias e -32,47% em 126 dias, indicando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2020-09-29",
+      "content": "Volume de 27,1 milhões contra média de 20 pregões de 36,0 milhões (-24,8%), com queda de 2,18% no dia: pouca convicção compradora."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00086,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 894
+   },
+   "latency_s": 6.87
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-09-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então os grupos qualidade, balanço e preço ficam sem pontuação. A avaliação se apoia no lucro por ação, nos dividendos e na tendência de resultados. O P/L de 0,02 é inválido: o EPS de 2019 aparece como 2780,0, quase certamente erro de unidade (a tendência 2016–2018 sugere algo perto de 2,78). Por isso não usamos o múltiplo de preço. O histórico de lucro por ação cresce de 2,38 (2016) para 2,56 (2018), e os dividendos pagos subiram de 7.766 para 26.142 (R$ milhões) entre 2016 e 2019, com dividend yield de 12 meses de 0,0566. Esses dados sustentam a parte de renda, mas a falta de P/L e P/VP confiáveis e a balança de 233 dias desde o último balanço impedem uma recomendação de compra. Mantemos posição neutra, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company / summary",
+      "date": "2020-09-30",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios com status not_applicable; nenhum grupo (qualidade, balanço, preço) avaliável. Regra de decisão não pode ser aplicada diretamente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-09-30",
+      "content": "P/L sobre EPS médio de 3 anos = 0,02, com earnings yield de 41,11; valor inconsistente, causado pelo EPS de 2019 registrado como 2780,0 (erro provável de unidade). Múltiplo não confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-09-30",
+      "content": "Dividend yield de 12 meses de 0,0566 (5,66%) no preço de decisão de R$ 22,58; renda corrente relevante para o objetivo equilibrado."
+     },
+     {
+      "source": "get_financial_history.years (eps_adjusted)",
+      "date": "2019-12-31",
+      "content": "EPS ajustado: 2,38 (2016), 2,45 (2017), 2,56 (2018); 2019 registrado como 2780,0, inconsistente com a série. Tendência de crescimento modesta até 2018, mas 2019 não pode ser validado."
+     },
+     {
+      "source": "get_financial_history.dividends_paid",
+      "date": "2019-12-31",
+      "content": "Dividendos pagos (R$ milhões): 7.766 (2016), 10.727 (2017), 20.247 (2018), 26.142 (2019); histórico crescente de distribuição."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-10",
+      "content": "Último balanço publicado em 2020-02-10 (exercício 2019), 233 dias antes da data de análise; dados possivelmente defasados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002049,
+    "calls": 3,
+    "input_tokens": 12328,
+    "output_tokens": 1633
+   },
+   "latency_s": 11.33
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2020-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-09-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000141,
+       "calls": 1,
+       "input_tokens": 919,
+       "output_tokens": 98
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000141,
+       "calls": 1,
+       "input_tokens": 919,
+       "output_tokens": 98
+      }
+     },
+     "news_cutoff": "2020-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-09-28T04:00-03:00",
+       "source": "Money Times",
+       "title": "Recovery, empresa do grupo Itaú, abre mais de 60 vagas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A Recovery, empresa do grupo Itaú, abre vagas; é notícia de uma subsidiária sem efeito relevante no preço da ação ITUB4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPX1kxanRETENYT2w1V1J4OFYwODdfT055VGpxWDRZZnRCNGwxM1Uyenl1blFpaDZvZEk5OF9yQnBDOVBNeXBwTFhNS08yZ3ZGRlhkbkFWOUhIRHY3RHhBV1ZpVzBlTC1qOG9tM25KUFZ1U0VlTWw2eEE5N1pHT3kyM0pQWXlvbmpWVEVF?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2020-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000141,
+    "calls": 1,
+    "input_tokens": 919,
+    "output_tokens": 98
+   },
+   "latency_s": 9.42
+  }
+ }
+}

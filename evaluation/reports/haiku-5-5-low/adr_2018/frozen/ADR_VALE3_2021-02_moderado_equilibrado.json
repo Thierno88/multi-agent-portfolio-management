@@ -1,0 +1,299 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-02-26",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-02-26",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias de 20, 50 e 200 dias, e a força relativa frente ao Ibovespa é forte em 63 e 126 dias. Porém, o momentum de curto prazo perdeu força: o histograma do MACD caiu de 0,3158 para 0,1669 e a linha ainda não cruzou para cima de forma nova, o RSI em 54,66 está neutro, e o fechamento de 25/02 foi de queda de 2,27% sobre volume 19,5% abaixo da média de 20 sessões. O preço também está 7,39% abaixo da máxima de 52 semanas, sem confirmação de rompimento. Como os sinais estão mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-02-25",
+      "content": "Fechamento de 95,71 está 3,93% acima da SMA 50 (92,09), indicando tendência de curto a médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-02-25",
+      "content": "Preço 40,52% acima da SMA 200 (68,11), confirmando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-02-25",
+      "content": "MACD 1,6474 acima da linha de sinal 1,4805, mas histograma caiu de 0,3158 (5 dias atrás) para 0,1669, sinalizando perda de momentum; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-02-25",
+      "content": "RSI(14) de 54,66, em zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-02-25",
+      "content": "Retorno 63d superou o Ibovespa em 38,61 pontos percentuais e 21d em 6,92 pp, indicando liderança relativa forte."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-02-25",
+      "content": "Fechamento de queda de 2,27% com volume 19,46% abaixo da média de 20 dias; preço 7,39% abaixo da máxima de 52 semanas (103,35)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 928
+   },
+   "latency_s": 5.6
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-02-26",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 4 de 8 critérios aprovados. Score de qualidade 1/3 (histórico de lucros 5/7 anos, com prejuízos em 2015 e 2019, e crescimento de LPA reprovado porque o LPA inicial foi negativo), score de balanço 0/2 (current ratio 1.6721 abaixo de 1.75 e dívida LP de 72187.7 acima do limite de 53516.0) e score de preço 2/2 (P/L de 32.655 abaixo do limite de 62.5 com Selic de 2%, e P/VP de 2.7366 com P/L x P/VP de 89.4 dentro do limite de 125.0). Pela regra, a condição de venda é atendida: nenhum critério de balanço passa e a estabilidade de lucros falha. A compra não se sustenta porque a qualidade tem apenas 1 aprovação. O snapshot é misto: caixa operacional forte (fluxo de caixa livre de 52482.2, conversão de caixa de 2.82, dívida líquida/EBITDA de 0.12) e receita crescendo 40,3% no ano, mas com lucro volátil e dividend yield de 2.49%. A confiança é moderada porque o sinal de venda vem da regra, mas a geração de caixa atual atenua o risco.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-02-26",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. Regra de venda atendida: balanço sem aprovações e estabilidade de lucros reprovada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em 5 de 7 exercícios (prejuízos em 2015 e 2019): critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-12-31",
+      "content": "Dívida de longo prazo de 72187.7 contra limite de 53516.0 pelo capital de giro (R$ milhões): reprovado. Current ratio de 1.6721 contra mínimo de 1.75."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-02-26",
+      "content": "P/L sobre média de 3 anos de 32.655 contra limite de 62.5 (Selic 2.00%, percentil 6% em 10 anos): aprovado, mas o limite frouxo por juros baixos favorece o resultado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de 52482.2, conversão de caixa de 2.82, dívida líquida/EBITDA de 0.12: geração de caixa forte e alavancagem baixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-26",
+      "content": "Dividend yield 12 meses de 0.0249 e P/VP de 2.74: retorno em dividendos modesto e preço acima do valor patrimonial."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001462,
+    "calls": 2,
+    "input_tokens": 7574,
+    "output_tokens": 1410
+   },
+   "latency_s": 8.85
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-02-26",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "O net_weighted ficou em -0.192, ainda acima do limiar de -0.25, mas há notícia negativa séria da empresa hoje: a PF concluiu que as perfurações da Vale provocaram o desmoronamento da barragem de Brumadinho, o que é uma investigação com risco jurídico e de passivos. Isso aciona a regra de venda por si só, mesmo com um único título. Hoje há 5 notícias relevantes da empresa, com 2 negativas e 1 positiva (dividendos e geração de caixa), enquanto o dia anterior teve apenas 1 notícia relevante, neutra; o net_today (-0.2) e o net_previous (0.0) apontam na mesma direção, sem virada de tendência. A confiança é moderada porque o sinal negativo vem de um único tema, e o resto da cobertura é neutro ou positivo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2021-02-26",
+      "content": "Rompimento de barragem em Brumadinho foi causado por perfuração da Vale, diz PF (negative, company, weight 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-02-26",
+      "content": "PF indica que perfurações feitas pela Vale provocaram desmoronamento de barragem em Brumadinho (negative, company, weight 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_weighted",
+      "date": "2021-02-26",
+      "content": "-0.192"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_news",
+      "date": "2021-02-26",
+      "content": "6 relevant news (5 today, 1 previous day)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-02-26",
+      "content": "Vale: dividendos e geração de caixa chamam atenção (positive, company, weight 1.0)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000379,
+       "calls": 1,
+       "input_tokens": 1290,
+       "output_tokens": 500
+      },
+      "decision": {
+       "usd": 0.001103,
+       "calls": 2,
+       "input_tokens": 6269,
+       "output_tokens": 953
+      },
+      "total": {
+       "usd": 0.001482,
+       "calls": 3,
+       "input_tokens": 7559,
+       "output_tokens": 1453
+      }
+     },
+     "news_cutoff": "2021-02-26T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 8,
+      "n_classified": 8,
+      "truncated": false,
+      "net_weighted": -0.192,
+      "net_today": -0.2,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": -0.2,
+      "relevant_news": 6,
+      "relevant_today": 5,
+      "relevant_previous": 1,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 2,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "\"Ainda temos uma lacuna muito grande no social\", diz CEO da Vale, sobre agenda ESG",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração do CEO sobre agenda ESG, sem impacto financeiro claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOUthM3dqbXIzdjgxRWNlSHh2MUpHOEdfV1VYOFMwRVVfWTVTdHdWRlhvT1VRZEpNelYzSEx1eE9TZmFWeFVOYzk2Y003QTVleTdjQ2NyRFZJQkc4MFNZVXdlTGxrQ083T0tTZFkzQ1Y1N3B5VWNCdFFQek5ETFNaTjYzWnpWR05UU0VkMjVmeFNmUXNtdnAtZXNRR0UyU3NsSUZBczdlNGhFcVZ2bm9OcmhR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Vale: dividendos e geração de caixa chamam atenção",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Dividendos e geração de caixa são fatores favoráveis para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOeFBMRE84U3VhNS1RVnc5UV9Ub3Q0UDZpQmk1YXJwbDY2QlE2eDNtWTJVTC1DWFJUZHBOUUp4elREb0pjd0NGNmt3c1hJWG51c21HczEzWXJUMXlEbkJib3pnQ0I5TGprdDZXbm9iSWI3RGd0b214ZmM4VnRpTHM1LThDdVZCSUg1eTZWQXJR0gGTAUFVX3lxTE1SZllIaTlxVUIwNHZpTnI3blh3MlhWdDJGYnFpOThsVDBhRHlZR0ZZVF92RklxTnBiVm5LeDQtVl9lR0hBVG9RTDlKdnNFNF91S2hCcDlBYjF0dEFMTE9JdnN4MEJzajREWEJpc3JPTHdJd2w0VWkzSUJDQkpoT0kya01BeHF4OTBDcHM2MnA0V0Ftdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "PF indica que perfurações feitas pela Vale provocaram desmoronamento de barragem em Brumadinho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Laudo da PF ligando a Vale ao desastre de Brumadinho traz risco de responsabilização e passivos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMllEaFFkWFR2b2VNUnR1dWROVjFSeEg0cWVzSzNtQmphVGo0dmdmZkRicUg0VW9qSDN3aGtYb2N5YVlEQThrQzJONE1DZXpwcnN3aDdYZVBHNVZKZTR5NUNaRWktYmxkOFNENENGcFhZOUNMVUZoVDlYbDdLenRxOU5XbzI4U1VJRjZGcWR1VThlZkdldUJrdTl6eTNWTzc0SWFCZmVFRXNFLUhlZEwyQUFEZTBCQnVnRFJaLWxlSHEzdE5BZFJDXzlKZzRXWTBOWktv0gHiAUFVX3lxTE9rcVVycE5RenpWQ1J0UVo3akxvalhsTENScHZLTndhVlNGSThUWHMtUTRnTmNGeWxGMTFWSFNPTUJramhzOWgzWXI1N0Rockh1U3JHb050QXNwd1hiNWM1TWZZWWFsazBFQVNrZ3dYaDVoNFY4eUVaMWZheEtEeFVuNGRkYUp3UklHdjctdmxwdlg4T0UwT1RaX3hOazUwS2JnMlVybUs2bDAyYUl2bVM4ZE5TNURnWE5hTmVSNEpzMkZUa2tLYk1Mc180MTN4NG45YmVBWXdvWXRfRFJsX0tOU3c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Vale, Minerva, Localiza, Itaú, BRF, PagSeguro, JBS e mais: veja destaques de empresas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Lista com vários papéis, Vale aparece apenas de passagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPWERFOXU4UFZGUFhyLXJhWXBlWll2M3NwV0ZSbHlXT1BoVmRLYlFhWWVYVzVDaUkzVVVBa2EydFVTOGFwVFozeFJQWEtPYmFIaHZlLW81LVp6YkRMMV85QTBoUjg0MTd6VlNZckxWMlhoQkNXOEhGQTlzM2x5RGhxNDBVY09hQ2JjUEdxdkFNdWhJM2d4MXJNc0pBLTBmaHpEcl9ZalNMRjIybm5zMU5ublk0SS01a0pVLTJVbXFXdFQ3andWZTdpVFhsQVZqcC1XQTZKNmZvUTN5Y0pzZERHZTROR3RBVXBGOUM0OUtaYmlWRU1DNmVyZ3BTRdIBigJBVV95cUxPTmlpOGxYSm8wZWJoak9Sc1pIUjhXQXpsT3JuczQwVXU4VU1pT0ZhSHlpZkFQSHhzRXpIblRqeGZnb095WTBkRi0xVzNMLUJwNzdmWHllV3dRSTk3WVZaUEM1Y3ZwRWYxTEZISFhPejM3RkpLbkhfZlk4Z2pJZVRBeEdNV2Y0MUpYbzlmcks3UDRSTHRqaGxkY0p3Q2RrNmV6RUlUUTg5OGdyQ0dka0pLM1pTTDZBQmZZQVdkMXJ1SHVQRXVpaDUySEhmVGVEWUVGV2VCYURwV3VzMDJlcF80cXpjWk00TlZEd1oyTDVDMExXdF82Yks5UTg5UDVrejg0V0xGUTNiUWQ2Zw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale foca em projetos de cobre após compromissos para reparar tragédias",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Foco em cobre é estratégia operacional, mas vem junto com compromissos de reparação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORlM4X3Z1ZWVkZnJhNmtHdFF4bC1haTMzMEQ0cTM4b2tZa3dfcjgtd1huU2tWU09vVTRBRUROVlIxVHNNVWJzbmRYNDk1ZU5RNFA4U1JnaXVPbF9JWkZxWmNlZHJPVE03MjAyeEZQb3RjeC1KNWtod1FYNl9ySkUtLWVqX3owOHlaVGFTM2RfNllxYkg4RTVWMFd4cTJmQWRTMXMybGR0aVRJX0VNUjFfVnE5VGZGdDJHaTdBQ1RBWVhqLU80?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "Estadão",
+       "title": "Vale do Dendê e Google lançam programa de aceleração de startups para afroempreendedores do Nordeste",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vale do Dendê é uma iniciativa sem relação com a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOc3VYOTVvdVY5bmFoSWZodnRwTnZzMzhTU3VjMW80VWhQb29ZX3piZXk5OHRXYmFFaEpwd3VVd3pZdW02X3MxU3NqQTNoNWlBc3k0SkpFbGd3SFd4WHZtR3NfcndVY3hMb3ZGMWVjdEpxSHljU2NZTVhJQ3hLRWR0WlRLUTNPTnV4Tk9jS3hVdXR5UFlYcFBKRUVHbWlqaEFFS3BLVFkwMFFjbFZ5ODZVcVpnSDlOa0Q4OUlkMUpNS0FBU2hqelQ5NmpGbXlSMTh6RzdzRGFabm5CZ9IB3wFBVV95cUxQaWM1UnR1Rm1fbHRieS1YWFhCcjdkZnRINmxJRjRfVklySDh3WGYyZHMtUGVCLV9JdjZJQlhzU0UzY01vekpCTUU1OHZpRDJlSHRnRG5kbVk0QUo4MXExOENvS3BFS2lJWEZ0dXVWc0FyVzAtWkF3WDBtQTVvMmNiYTB0ZlQ4VDl1V0dMZEMyaE15bFY0RWFYMU0xb25NRmlRV0paLUlPSjlRSVhyOWZibE5jVHJuSWxrRE1CUkRTWUpEd25VZU9QcFJTNEZ4djF4RVBISkp6d2UyWGV0ZVIw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "Estadão",
+       "title": "Rompimento de barragem em Brumadinho foi causado por perfuração da Vale, diz PF",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Conclusão da PF atribuindo a ruptura da barragem à perfuração da Vale aumenta risco jurídico e financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYTNILVd1WkJ4Um5iTHlLdW5jbl9FWkVTNUFHeFp4cWJtY2MxRW1td2lnblhEajNUTkNkT3U1NEU0a2YwTjF1ano5MFl2Q3A2akg0RlpUM2owaDdyM090bXluVDVCRG1xSDhYZ19VeVd1aEhESzl5T3dCSnlSOWotNXZmQmF3Y3lNajB0aUh5c0lRRDgtSXJOLTVNTHh5eEdiWEdhRU9UakJWM0JIdFdQejZtMNIBuAFBVV95cUxOYURoYmw5MGh0YlNUOFo4T0dael9yRnFGNXplQ1VTOTktVXJQSVk4dXdOVFFQMkhFV0I1aUF2Ynp0TzJqOFNIR0lXTTQ4SkpDOVp2QzA5Z3FKMFktVTRLd0I2cEhoWGlzUXk5aHZtdC0zLWlJWThZa3lUbVI3MWE1emliSmZsSjRoc2ZwSXg4UDdpRXhqNmZnMTduYkp2WHlrQkRrYXAxcW9samlJN1pzc29DT1N4VFVt?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-23T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "BNDESPar vende ações da Vale e confirma não ter mais participação na mineradora",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação pelo BNDESPar é fato de acionistas sem efeito operacional direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObjlzX1B1RFVOd24xQXo2NGw1cVFlcF92bjVlVmZsc29VWXM1UXplQUdQckZQeEYwcFhoa2FORE9mZXRmRUNvX1Q2YmRlWGVmM1Q3enJUTTJUNFZmQjdaeFVhTmF5NzZVVnk1WGJ1WUZrTnNQUV9HM05XMmtJOTVOajhPLUpWNlA4SHl2MlB3TE5WNThLekxnaDBjclREZ0Y4TUNXTGtzbm1KZWFhS3JBdGdxaTdPR3k3cWxQVm5uOFFlTDh4TUlUTjBmbGg?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-02-26_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001482,
+    "calls": 3,
+    "input_tokens": 7559,
+    "output_tokens": 1453
+   },
+   "latency_s": 17.89
+  }
+ }
+}

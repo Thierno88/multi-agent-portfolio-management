@@ -1,0 +1,250 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "BBDC4 está em tendência de baixa clara: o preço (R$ 12,79) está abaixo das médias móveis de 20, 50 e 200 dias, com a média de 200 dias ainda caindo e a distância até ela em -13,4%. O MACD permanece abaixo da linha de sinal com histograma negativo e ampliando-se nos últimos 5 pregões, sem cruzamento de alta recente. O ativo tem desempenho inferior ao Ibovespa em 21, 63 e 126 dias, e o RSI em 27,64 indica sobrevenda, o que pode gerar repiques técnicos de curto prazo, mas ainda não sinaliza reversão. O volume de hoje ficou 17,7% abaixo da média de 20 pregões, sem sinal de acumulação. Assim, o quadro técnico favorece venda ou redução de posição nas próximas quatro semanas, com confiança moderada-alta.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Fechamento de R$ 12,79 está 4,2% abaixo da SMA20 (13,35), 7,3% abaixo da SMA50 (13,80) e 13,4% abaixo da SMA200 (14,77); estrutura de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,2669 abaixo da linha de sinal -0,2250; histograma -0,0419 contra -0,0238 há 5 pregões, pressão vendedora se ampliando sem cruzamento de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 27,64, zona de sobrevenda que sugere possível repique técnico, mas não reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Desempenho relativo ao Ibovespa de -5,4% em 21 dias, -2,7% em 63 dias e -18,6% em 126 dias, mostrando fraqueza persistente frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-05-29",
+      "content": "Preço no mínimo de 52 semanas (R$ 12,65 mínimo, 1,1% acima), 27,9% abaixo da máxima de 52 semanas; volume 17,7% abaixo da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000901,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 975
+   },
+   "latency_s": 7.03
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então a análise usa apenas valuation por LPA, dividendos e tendência de lucros, com confiança limitada a 0,5. O preço está barato: P/L sobre o LPA médio de 3 anos de 6,68, abaixo do limite de 11,9 para a Selic atual de 10,5% (percentil 47 em 10 anos), e o dividend yield em 12 meses é de 8,7%. Porém o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda recente forte que impede classificar como compra. Sem sinal claro de recuperação dos lucros nos dados disponíveis, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-05-31",
+      "content": "Empresa financeira (Bancos): is_financial=true; todos os critérios do checklist estão como not_applicable, sem avaliação quantitativa pelo rubric padrão."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-05-31",
+      "content": "P/L sobre LPA médio de 3 anos = 6,68 (earnings yield 0,1498), com preço de decisão de R$ 12,78; abaixo do limite de P/L de 11,9 associado à Selic atual."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-05-31",
+      "content": "Dividend yield em 12 meses = 0,087 (8,7%), indicando forte retorno em dividendos, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2021 = 2,27; 2022 = 2,06; 2023 = 1,41. Tendência de queda, com contração forte em 2023 (cerca de -31%)."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-05-31",
+      "content": "Selic de 10,5%, percentil 47 na faixa de 10 anos (mín 2%, máx 14,25%); pe_limit 11,9 e pe_times_pb_limit 23,8."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-02-07",
+      "content": "Último balanço publicado: exercício encerrado em 31/12/2023, publicado há 114 dias em relação à data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001367,
+    "calls": 2,
+    "input_tokens": 7102,
+    "output_tokens": 1314
+   },
+   "latency_s": 8.92
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted ficou em -0.091, acima do limiar de venda (-0.25) e abaixo do de compra (0.25), o que indica sentimento misto. Há 4 notícias relevantes, todas de empresa: 3 hoje e 1 de dois dias atrás. O net_today foi 0.0 contra net_previous de -1.0 (shift de +1.0), ou seja, o dia atual virou de negativo para neutro, o que sugere alívio, mas não basta para compra. A manchete negativa de hoje sobre falhas no app e no Pix não se enquadra em notícia grave da lista (fraude, prejuízo, corte de dividendos, rebaixamento etc.), e o próprio banco afirma que a intermitência foi momentânea e já foi regularizada. Por isso, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "net_weighted = -0.091; net_today = 0.0; net_previous = -1.0; shift_today_vs_previous = 1.0; relevant_news = 4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-05-31",
+      "content": "Aplicativo e Pix do Bradesco (BBDC4) tiveram falhas técnicas; o que diz o banco (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-05-31",
+      "content": "Bradesco diz que app e Pix tiveram intermitência momentânea que foi regularizada (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-05-31",
+      "content": "Marcelo Noronha, presidente do Bradesco: “O cenário é positivo” (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-05-29",
+      "content": "Em véspera de feriado, aplicativo do Bradesco apresenta instabilidades em transferências via PIX (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000247,
+       "calls": 1,
+       "input_tokens": 1082,
+       "output_tokens": 278
+      },
+      "decision": {
+       "usd": 0.001135,
+       "calls": 2,
+       "input_tokens": 5963,
+       "output_tokens": 1077
+      },
+      "total": {
+       "usd": 0.001382,
+       "calls": 3,
+       "input_tokens": 7045,
+       "output_tokens": 1355
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.091,
+      "net_today": 0.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 4,
+      "relevant_today": 3,
+      "relevant_previous": 1,
+      "company_negative_today": 1,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Aplicativo e Pix do Bradesco (BBDC4) tiveram falhas técnicas; o que diz o banco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Falhas técnicas no app e no Pix do Bradesco podem afetar a confiança de clientes e a imagem do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSkhNMHF4b2xQV0dJNncwY3F5STR3ZkNZdnlOM1BEa2ZoS0ZZb2k5d2FGRnlXc3cxSnJzdEZ6ZE5vb2pOdFFfcUF5YkJxb01fcmlOMDEyZFNGeXdMUGZOcnY3aGpRRF9JSjRqdGdId2dXWV9IeWtvZWdzbFpWTTd3ZzRmdnotZXBtWkFvZ0dqdGNkbTk5UkVsdVlmVEJVMGc1NGpkUjE0U19JUlQ3NTk4cNIBtgFBVV95cUxNUXlWX0tPdEtzUl9sa0FlM1lDa0ZYOW1EWWlCYTQzWHF3aXhBd3VtOHVxX2N4RlAtRUZJTWFqd3JZWVoxYi0wNURoaGtmb0tmYkVrcUtRalhpRDJVSVFrQV94S3BlbVcwZ09VVW9hZDNBWlN2OXdNRFdqcDYyWTFpNG5iLXFkQkNxMkFUVFItcnU2YXkzdUJ6Q3l3SlVSbmV3SFh3YjZiLWZZSjNuVlNzcEszeGxYQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "VEJA",
+       "title": "Marcelo Noronha, presidente do Bradesco: “O cenário é positivo”",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Declaração do presidente do Bradesco de que o cenário é positivo sugere visão otimista da gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTERhQ0pWQklrVGtRd3o4elhuYzBkNVBsRlUySnlJcUlSVnZwMFNrWnp0M0lPUFktNTZKa2xlMGU1YTlXMVN3ZXVfOXF6Q0E4Uk43LUMzQ21xUUdTUC1qQmxvakt5alJrMlhvcmdPYzk1SlFyS1d5Q1NjSTZEMVZVWHFFUE9rMXgwTFR0cHdnWldIUG9qT25JY2J3OA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Bradesco diz que app e Pix tiveram intermitência momentânea que foi regularizada",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "O banco informa que a intermitência foi momentânea e já regularizada, reduzindo o impacto da notícia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOaG0yeVZQM2FPUVhjTlp6Z3ZvcnBJb0J3bnFTeUh5cGkwU09BaDJiTlFSZzlrQXRhX3RROWxHZHR0bDJiQzFnbU1rREpnTzNuSEwxUDlrWnAxZC1CblBfaE9SeEhWQUhld0JUWm9EU2pOZGNNSWdzeXdUajdIalZuUFFlZFFaNlJtMnotWTZpTWdFWlZpVlhtMmFYaXRhdHVnQXYzd2Rwc1lXeTFPX0YtR2V1Y9IBuAFBVV95cUxPZFgtM1U2dXI3UzZ1cHRicGtNSkt3OVdmZ3NxU0F6d3RRbVEyR0szUktLbF92bVNxY3lpTXo1TldFUHZUd3hLaDgzWjZjdlFFaHY0eVFEQndXdVRyVWMzNE1uVmVFZkZqRWl6SXZuR0ROSXZpMk42bkdJank3QlpTSkdmR3JnaVU2cnVCUjQ3UzFXUmhRcmp2YnpOU0plR1BydUQwZ1dfUHpaTHBxNTBKMVRxSmNzQ1Vf?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Em véspera de feriado, aplicativo do Bradesco apresenta instabilidades em transferências via PIX",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Instabilidades no app e no Pix do Bradesco em véspera de feriado geram reclamações e risco reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWGJyVktZeW9zSkVWNmx1LWo2VDEteFlKbnlUdkgtcEdnWFZod3VKZmR5b1hIaldMMWxldzN5ZEdpUVg1b09ERXkzYTdfTWg3MlQ5bXJhZkpNQjdhMWlnZVYtNWc0U2dxb2lfaHRKY0pfSkd1NXgzMFVOdFVaUzREY0h0VTIyRWtlSDktNFd3YnZVOTA0Ml9hZUFiN0hfeHc2Y3h5RE5uSUNZc3FiOURVbldaMEhNbVdfc0ZGaXdqbEdDWVBhdG9PeWJHUGIwVGNDRkHSAeABQVVfeXFMTzl0cVlpTE94WGF3XzFnYkY5LVFzaFRSeHM4YjQyTkNjR09ieVMtdzEzWHpWV0RockVUZkNpWHBmajVMdjRpN0FacUpfVFJtSy1vYVExb3ZTOUVMd2pnUkkwLUl2Y0NQOEhyc2ZNWUJDYTQxREJUTi0weHlCSlRjang4QXBXYXZhaTZOa3Z4YTU1SkwyRXUzOWdyR0JSbVZmMlEtYVI4M0ZTTGhNVGdvLW4wRDZqRllzMUZVU0dWRUV6Z3QyV3o0QXRZbkt0d0M2Y0pEVm1kRXRKNXVUUUxpemU?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001382,
+    "calls": 3,
+    "input_tokens": 7045,
+    "output_tokens": 1355
+   },
+   "latency_s": 16.26
+  }
+ }
+}

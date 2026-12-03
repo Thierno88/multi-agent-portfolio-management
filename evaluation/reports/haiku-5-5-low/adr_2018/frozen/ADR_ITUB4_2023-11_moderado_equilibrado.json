@@ -1,0 +1,229 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo está positiva: o preço está acima das médias de 20, 50 e 200 dias e a força relativa frente ao Ibovespa é positiva em todos os horizontes. Porém o RSI em 74,97 indica sobrecompra e o histograma do MACD caiu de 0,2339 para 0,0628 em cinco sessões, sinalizando perda de momentum. O preço está a apenas 0,86% da máxima de 52 semanas, o que limita o potencial de alta de curto prazo sem uma consolidação. Sinais mistos levam a uma recomendação de manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-11-29",
+      "content": "Fechamento de 31,11 está 4,84% acima da SMA20 (29,67), 10,28% acima da SMA50 (28,21) e 14,88% acima da SMA200 (27,08), indicando tendência de alta consistente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) em 74,97, acima de 70, indicando sobrecompra e risco de correção ou consolidação no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 0,8718 acima da linha de sinal 0,809, mas o histograma caiu de 0,2339 (5 sessões atrás) para 0,0628, mostrando desaceleração do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-11-29",
+      "content": "Fechamento de 31,11 a 0,86% da máxima de 52 semanas (31,38); volume 17,4% abaixo da média de 20 dias, sem confirmação de volume no rompimento."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-11-29",
+      "content": "Retorno relativo vs. Ibovespa de +2,66% em 21 dias, +4,36% em 63 dias e +1,50% em 126 dias, mostrando liderança sustentada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000833,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 840
+   },
+   "latency_s": 5.06
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable; scores de qualidade, balanço e preço sem avaliação), então a análise se baseia na valoração por LPA, dividendos e tendência de lucros. O LPA cresceu de 1,93 (2020) para 2,74 (2021) e 3,03 (2022), o que indica tendência positiva de lucros. O P/L sobre o LPA médio de 3 anos é 12,19, acima do limite de 10,2 implícito pela Selic de 12,25% (percentil 65% da faixa de 10 anos), o que sugere preço pouco atrativo pela ótica de Graham. O dividend yield de 4,78% é sólido, mas abaixo da Selic. O balanço mais recente é de 2022 (publicado em 07/02/2023, há 296 dias). Sinal de manutenção, com confiança limitada por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-11-30",
+      "content": "is_financial = true; todos os 8 critérios com status not_applicable; scores de qualidade, balanço e preço sem avaliação. Confiança limitada a 0,5."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-11-30",
+      "content": "P/L sobre LPA médio de 3 anos = 12,19 (earnings yield 0,082), acima do limite de P/L de 10,2 indicado pela Selic."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-11-30",
+      "content": "Selic 12,25%, percentil 65% em 10 anos (faixa 2% a 14,25%); pe_limit 10,2 e pe_times_pb_limit 20,4. Juros altos tornam o limite de P/L mais restrito."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-12-31",
+      "content": "LPA: 2020 = 1,93; 2021 = 2,74; 2022 = 3,03, com crescimento consistente nos três anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-11-30",
+      "content": "Dividend yield de 12 meses = 4,78% no preço de decisão de 31,30."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-07",
+      "content": "Demonstrações do exercício de 2022 publicadas em 07/02/2023 (296 dias antes da data de análise); o balanço usado pode estar desatualizado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001389,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1354
+   },
+   "latency_s": 8.47
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0, e as duas notícias relevantes são neutras: hoje o Itaú Private lançou o programa 'Next Gen' para herdeiros, sem impacto financeiro evidente, e há 2 dias analistas compararam a cisão do Itaú BBA à Eletrobras sem tom claro de ganho ou perda. Não há mudança de direção entre hoje e os dias anteriores (shift = 0.0) e nenhuma notícia negativa da empresa, então não há gatilho de venda. Sem sinal direcional claro nas notícias, a recomendação é manter, com confiança moderada-baixa por haver poucas notícias relevantes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-11-30",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = 0.0; relevant_news = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-11-30",
+      "content": "Itaú Private lança programa ‘Next Gen’ voltado a herdeiros de famílias milionárias (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-11-28",
+      "content": "Cisão de Itaú BBA é 'versão em miniatura da Eletrobras', apontam analistas - InvestNews (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000227,
+       "calls": 1,
+       "input_tokens": 1067,
+       "output_tokens": 241
+      },
+      "decision": {
+       "usd": 0.000861,
+       "calls": 2,
+       "input_tokens": 5632,
+       "output_tokens": 596
+      },
+      "total": {
+       "usd": 0.001088,
+       "calls": 3,
+       "input_tokens": 6699,
+       "output_tokens": 837
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Itaú Private lança programa ‘Next Gen’ voltado a herdeiros de famílias milionárias",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Lançamento de produto de wealth management do Itaú Private, sem impacto financeiro relevante evidente para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQOGZTVXhCTmJ3OGQ3MXctOWZnUWIzRzRIb2ttQmc4YjJIaV9RZGE3ay1ROE00SXpNbGtUR3NDZVE5Sm5hNW9sY25nYjVPOG5wbjV3UDBQdmZSeTVxOUhmWVZoVUt4VXQwUjJmZXlTNFdZRmpqcEphZTdodFVranZVakJKWlZuc096QlBkYjNaRmhoMUduNWlIWE5vWV9CT2pkZUhNLTJiVDRJdlF2cWU3Z0ZIb01uNmpMNHI1SWFlck8yTjNFMzVFVUVLWkROVUHSAd4BQVVfeXFMTUNPa1lvd2gyTFNEMkRiYU5DNXliV0lzTW5Zc3pEdkpoaldnampXbFRrY3ctbnBjdk12UnhadkxpcEUxQTMyaTh4RUpOaGFSUW1iS3M0NFVyWEZ3V09fRUl1Ql9BSl8tVUFSRUZGSWg1em5OdDBZc0UxbDNGazdsT3VwMEhXNHIzQkJaeFlnN3pPTG9XWk1BRmpSU0pxN2pYWFI2UnJQVlNKYVY3MWRfS2l3SGxFRzVDZXBFbnZ5WURpRm9jLTZabElqWGlTekJwVWlLYXlhVmJINDRwaVpR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Cisão de Itaú BBA é 'versão em miniatura da Eletrobras', apontam analistas - InvestNews",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Analistas comentam cisão do Itaú BBA comparando a operação à Eletrobras, sem tom claro de ganho ou perda para o banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb01aWHpIeWRlTVJVbFNJVVUxTmpyeEs5b1I5b053UmhCMUROOGJQSTdUaHVybE5ES1RNQjlQQ0FqS2M1U1FkaTZGWXMweGx1Wl9ndWhMVEpuWlVieEVTRlpvUkZVVmU0c2ZpUkw5X0w0NVZYU3pjMF9HaWRSYVZlUTJXUkZ6eUg3TkU0c242cGk5Z1h4Tm02cklLX2szWlRTdlBud0pMMHNWODTSAbABQVVfeXFMTW54b0hhZGkwbXZIb0ZZdTdOTEo3QkFZOHl5dk82X0l1SjN6c05RMXVvbkdtODlMbm9IMlBHOTlySW1CTmpudFlNS25iM2ZyVEhxRkhscUo5YkZZdUJkNktNcEtpeW5DbFFWeGdWVXFvaC1xTFNtWHIyenV0Z0JFczU4akdvaU0zSlFWeXBLM0F0c3Jnenh1LVlNbTIyMGpqRGVhZktwV2VfcjBpQV85eDA?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "CMIG3 ou CMIG4? Analistas do Itaú BBA recomendam em qual ação ter “posição vendida” em meio a notícias de federalização",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Recomendação sobre CMIG3/CMIG4 da Cemig; Itaú BBA é apenas a fonte da análise, não o assunto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbzhZeXRDbHdvbVNnWjRpYVc4WHljM19Vd1lKLXdSdHBzcndSd01fTDJLaG4wOXBYb2cxaXl2NVR5dUUyLWZOaEhNMnc1WEx4djh6NFZzLTBucUtVd0VOeWpYMmVIU1lOSFFuTVFGTE1idU9Qb09RZFNUS3pJUlZOVTc0eWRjSE9XSTJOa3pSQ2dyUlptTm12dV9NdDgxYy1FbjBlQUFQX3h4OUx6b016MVhqb3l6SG1vQTBHbWR0LWxIaVNqcTFzM25XZTJsS1B1MHNrMEFNWndTemJxRlA5UURnWDRpdEJITlNj0gHwAUFVX3lxTE40QWZLSFpIVmVLaVp1MjVVdWg2ekk1RFNaWmVibkJaTkRVczI1T25pbFZZMnFBNVFHWmJ5WGVESlozam9RbnZBeU4tYlNsZ0dYaEJLamtreHhFcjRuTFNYY09OWEtHYUNFZ3lTS3NFUmdfOEp6a3pYd2ZqUFlybHU3UEhlQUlhaGtUTDBLWk1KQndEczZDMzByTmtJekdncmdFaDJtVVdHdmxmb2plczF5Q0d6ajRRcU51Y05EdXpmYjd3M3MyQ3EtY2c2bTA1YV8teHczeXdDcjdRS2wzM3BleU5hVmVqZzdWYThEOVRlUA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001088,
+    "calls": 3,
+    "input_tokens": 6699,
+    "output_tokens": 837
+   },
+   "latency_s": 14.84
+  }
+ }
+}

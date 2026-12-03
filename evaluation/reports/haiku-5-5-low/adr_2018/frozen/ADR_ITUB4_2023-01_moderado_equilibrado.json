@@ -1,0 +1,213 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 24,94) está abaixo das médias móveis de 20, 50 e 200 dias (-2,2%, -1,4% e -3,3%), configurando tendência de enfraquecimento de curto e médio prazo. O MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,0933) e linha MACD (0,0016) abaixo da linha de sinal (0,0949), indicando perda de momentum. O RSI de 43,9 está em campo neutro-fraco, sem sobrevenda que sugira reversão imediata. A força relativa contra o Ibovespa é negativa em 21d (-1,93%) e 63d (-13,26%), embora o ativo ainda esteja 15,25% acima da mínima de 52 semanas. O volume (volume_vs_avg_20d de 4,77%) não confirma movimento forte, e o sinal é moderadamente consistente para venda, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-01-30",
+      "content": "Fechamento de R$ 24,94, 3,27% abaixo da SMA 200 (R$ 25,78): tendência de longo prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-01-30",
+      "content": "MACD 0,0016 abaixo da linha de sinal 0,0949, histograma -0,0933 (era 0,0937 há 5 pregões), cruzamento de baixa recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-01-30",
+      "content": "RSI(14) de 43,9: zona neutra-fraca, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-01-30",
+      "content": "Desempenho relativo de -1,93% em 21 dias e -13,26% em 63 dias frente ao Ibovespa: underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-01-30",
+      "content": "Volume de 4,77% acima da média de 20 dias (35,2 mi vs 33,6 mi): sem confirmação de movimento forte."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 897
+   },
+   "latency_s": 5.31
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado, objetivo equilibrado. ITUB4 é empresa financeira, então todos os critérios do checklist de Graham ficam não aplicáveis (quality, balance e price sem nenhum critério avaliado), e a análise se apoia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre a média de 3 anos (0,03) é inconsistente com o LPA de 2019 (2780,00), que parece um dado corrompido ou não ajustado; por isso não uso esse múltiplo como evidência de barateamento. Os LPAs de 2020 (1,93) e 2021 (2,74) mostram recuperação, e o dividend yield de 12 meses de 4,05% é atrativo para o perfil. Porém o último balanço publicado tem 355 dias, a Selic está no percentil 87 da sua faixa de 10 anos (13,75%), o que torna o limite de P/L apertado, e não há critério aprovado que justifique compra. Sinal: manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2023-01-31",
+      "content": "Todos os 8 critérios com status not_applicable (empresa financeira); summary.groups quality, balance e price com 0 critérios avaliados, portanto não há aprovação nem reprovação formal."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-01-31",
+      "content": "Selic de 13,75% no percentil 87 da faixa de 10 anos (mín 2%, máx 14,25%); limite de P/L de 9,1 e de P/L x P/VP de 18,2, ou seja, limite apertado por juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-01-31",
+      "content": "P/L sobre média de 3 anos de LPA = 0,03, earnings yield 36,97; resultado distorcido pelo LPA de 2019 de 2780,00, que é incoerente com 2020 (1,93) e 2021 (2,74), por isso não confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-01-31",
+      "content": "Dividend yield de 12 meses de 0,0405 (4,05%), com LPA de 2021 de 2,74 e de 2020 de 1,93 indicando lucros positivos e em alta."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-10",
+      "content": "Último balanço publicado referente ao exercício de 2021-12-31, com 355 dias desde a publicação, defasagem relevante para a decisão de 2023-01-31."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001486,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1549
+   },
+   "latency_s": 9.53
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-01-31",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted foi -1.0, bem abaixo do limiar de -0.25 da regra de venda, e net_today também foi -1.0. Não há notícias de dias anteriores (net_previous nulo), então não há virada de tendência a considerar. As duas notícias relevantes são da própria empresa e tratam do mesmo evento: a instabilidade que deixou o app do Itaú fora do ar nesta terça-feira. Como se trata de um único episódio operacional com cobertura de uma fonte cada, a confiança fica moderada, e o impacto pode ser curto se o serviço for normalizado rapidamente.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-01-31",
+      "content": "net_weighted = -1.0; net_today = -1.0; relevant_news = 2; company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-01-31",
+      "content": "Instabilidade deixa app do Itaú fora do ar nesta terça-feira (31) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-01-31",
+      "content": "Itaú tem instabilidade e clientes não conseguem acessar app - negative, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000171,
+       "calls": 1,
+       "input_tokens": 965,
+       "output_tokens": 149
+      },
+      "decision": {
+       "usd": 0.000912,
+       "calls": 2,
+       "input_tokens": 5589,
+       "output_tokens": 707
+      },
+      "total": {
+       "usd": 0.001083,
+       "calls": 3,
+       "input_tokens": 6554,
+       "output_tokens": 856
+      }
+     },
+     "news_cutoff": "2023-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": -1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-01-31T05:00-03:00",
+       "source": "Estadão",
+       "title": "Instabilidade deixa app do Itaú fora do ar nesta terça-feira (31)",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Queda do app do Itaú afeta clientes e reputação operacional do banco, notícia negativa específica da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcmd5SXQtOWZIc1FZMWtYNTMxejdNdUdxMXo1M285eFZMZDg1Szc0UlJSWTdlZlBKek8zODdrOTJldXhrdzBPRGV4NTllcWpPU2RzQUJlYXRaZDIxTThiZmRGR281aWNXVTNvN1drQko4M1FuSE5iWkxvZzVJYTNGbFF6MU9kTkZMeVc5QTR4c0ExZ3FRdFBGTzRCZktjYmVJRHIxWVJuMF9XUVhf0gGyAUFVX3lxTFBRT2pDbzNBUHctd1J0NkdjWmJnUGRVSUhQUXJPUmZlaEppd1g0VWNDWjd6eFd6TTNPS2ZBRXNEMElpTEdRVXhwWXVsdTZzWkViN3picmJnRnNLT2EwLTRkaTJtMWpEZVVsNkI4ZHI1OUZYQTBKTUxwald1M29WNlNQeG5zQi1QY3BrTDRDZVYxdW4wWGlCQzBQWWlvRU1QSnZ0ZmhEVUFQTFlra2NRbzQwMXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-01-31T05:00-03:00",
+       "source": "Poder360",
+       "title": "Itaú tem instabilidade e clientes não conseguem acessar app",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Instabilidade no app do Itaú é problema operacional do próprio banco, com potencial impacto negativo na percepção do investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSVFoNngwZ09ROUh3SG5kN1J1aGxFYlB3ellDTzRGaldnb1pnRWtKUjlHTmJYMndycGdCMXRMRVFGUUNwRGZDMUhpMEcwbDRGNXpYeTRlVjBxUndael83WW1ydjZRX0tGNkh6c2ZEaVEweThkb0l6aTB4Y1d2SDlFTkdGTkdXSHFxeHprcEVZRWpFd3FHTGlyaFN4TQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001083,
+    "calls": 3,
+    "input_tokens": 6554,
+    "output_tokens": 856
+   },
+   "latency_s": 15.89
+  }
+ }
+}

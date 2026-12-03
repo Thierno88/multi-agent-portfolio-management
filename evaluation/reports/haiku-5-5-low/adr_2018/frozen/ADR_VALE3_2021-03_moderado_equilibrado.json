@@ -1,0 +1,218 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2021-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-03-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo permanece positiva, com o preço acima das médias de 20, 50 e 200 dias (SMA200 em 73,46, distância de 0,3215) e retorno de 252 dias de 1,7585. No entanto, o momentum de curto prazo enfraqueceu: o MACD continua abaixo da linha de sinal, o histograma recuou de -0,9902 para -0,1115 e o retorno de 21 dias é negativo (-0,0152), com desempenho relativo ao Ibovespa de -0,0743 no mês. O RSI em 53,06 é neutro, sem sobrecompra, e o volume do dia ficou 36,9% abaixo da média de 20 sessões, sinal de menor convicção. O conjunto de sinais é misto, por isso recomendo manter a posição com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-03-30",
+      "content": "Close 97,07 está 0,35% acima da SMA20 (96,73), 2,2% acima da SMA50 (94,98) e 32,15% acima da SMA200 (73,46): tendência de alta preservada em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-03-30",
+      "content": "MACD em -0,1008 abaixo da linha de sinal 0,0107; histograma em -0,1115 contra -0,9902 cinco sessões atrás, indicando forte desaceleração do momentum, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-03-30",
+      "content": "RSI(14) em 53,06: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-03-30",
+      "content": "Desempenho relativo de -0,0743 nos últimos 21 dias versus +0,1122 em 63 dias, indicando perda recente de força frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-03-30",
+      "content": "Volume de 18.118.600 é 36,9% abaixo da média de 20 dias (28.728.610); preço 6,66% abaixo da máxima de 52 semanas (104,00)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 904
+   },
+   "latency_s": 6.83
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-03-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo checklist de Graham no perfil moderado, a VALE3 tem 4 de 8 critérios aprovados. Os grupos ficam em qualidade 1/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (32,86) está abaixo do limite da Selic (45,5), e o P/VP de 2,75 fica acima de 2,0, mas o par P/L x P/VP (90,5) passa por pouco do limite de 90,9. Como nenhum critério de balanço passa e a estabilidade de lucros falha (prejuízos em 2015 e 2019), a regra aponta venda. O preço não é o problema; o problema é o histórico de lucros e a liquidez de curto prazo abaixo do exigido. O objetivo balanceado e o dividend yield de 6,86% e a geração de caixa forte (FCF de 52.482 milhões de reais, conversão de caixa 2,82) são pontos positivos e justificam confiança moderada, não compra. A alavancagem é baixa (dívida líquida/EBITDA de 0,12), o que mostra que o balanço real é mais sólido que o critério de capital de giro sugere.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "5/7 exercícios com lucro, com prejuízos em 2015 e 2019; critério reprovado (exigido 7/7)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,67 contra mínimo de 1,75; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de 72.187,7 milhões de reais contra limite de 53.516,0 pelo capital de giro; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-03-31",
+      "content": "P/L sobre média de 3 anos de 32,86 contra limite de 45,45 com Selic em 2,75% (percentil 8% na década); critério aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-03-31",
+      "content": "Dividend yield de 12 meses de 6,86%, P/VP de 2,75 e preço de decisão de 97,17."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2021-02-25",
+      "content": "Dívida líquida/EBITDA de 0,12 e free cash flow de 52.482,2 milhões de reais, indicando alavancagem baixa e forte geração de caixa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001448,
+    "calls": 2,
+    "input_tokens": 7577,
+    "output_tokens": 1381
+   },
+   "latency_s": 7.82
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2021-03-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante (de 2 no total; a outra foi classificada como irrelevante), o que é insuficiente para ler um sentimento consistente. Não há notícias relevantes nos dias anteriores, então não há virada de sentimento entre hoje e ontem (net_previous é nulo). A única notícia relevante de hoje é a conclusão da venda da Vale Nova Caledônia ao consórcio Prony Resources, classificada como neutra, sem valor divulgado para avaliar impacto. Como não há notícia corporativa negativa grave hoje, a regra indica manter a posição, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-03-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-03-31",
+      "content": "Vale conclui a venda da Vale Nova Caledônia para consórcio Prony Resources (InfoMoney) - neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-03-31",
+      "content": "counts_today: positive 0, neutral 1, negative 0, irrelevant 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 963,
+       "output_tokens": 158
+      },
+      "decision": {
+       "usd": 0.000893,
+       "calls": 2,
+       "input_tokens": 5437,
+       "output_tokens": 699
+      },
+      "total": {
+       "usd": 0.001068,
+       "calls": 3,
+       "input_tokens": 6400,
+       "output_tokens": 857
+      }
+     },
+     "news_cutoff": "2021-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-03-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale conclui a venda da Vale Nova Caledônia para consórcio Prony Resources",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de ativo da própria Vale (Nova Caledônia) é notícia corporativa relevante, mas o impacto no preço depende do valor, sem informação aqui.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVDE1X3RMNGFocnpHZHNYN19vQVRhRVZPYWZVMkZudjYxYTZnRGVTdGZuTDhsTUxESVp2TlpVOU1BX3hqcnluWGFWY3E4ckNpb0dTT296bXliT1ZBZERoV1h2d3YwcWExY0pHYWduYXFxOHJkQWF6RUloUV81c3BWU19GQThxU0s4MUlzbF9rV3ExM2pOb3hBZWpzNFRSTkdUQl9DUUcwaW5feUNVekNsZ3h5QdIBuAFBVV95cUxNejJob1NuYkVwSUs0d0hRcjJRY1FhNkUyOVJoSHJJT1VtN3ZLU2k1MGFWTlA4d19scE81RkZvVFBvUEtEdnJ0RTlTMm94U3l1akszN3laQnhWUHU4UEtYdHNPeTI0Ulo5ckI5N1p0Z1pTSF9HUGJseVRzYlFwSTRCTkRRVnRuT054WDY5RXZFc2JKZVZLVmZBcXV3OGFvbUFrSXJUSldQWHdZX2VSNllpUl9kOWtzajBt?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-03-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Funcionários de empresas do Vale do Silício começam a voltar para os escritórios",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao Vale do Silício, nos EUA, não à Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUmpsZ3J4ZVpDRWVhR0xiYk9WTVIxZ2lPeTJ1NkpPVV9odlVhQkloUk1Idk1zNnJ5aGw1dmJCNFEtZHVWSlJNZFh1bkN2bTNzOC1XZ1pVSHJQR0JvQUVuSDRKN01nb2cxdjU0N2xUZk1mT0xBWGFPS1JWRVAwODA3ZDFlUUN3SHFPRlVhSzZ0TFpQZV9FdWdrVWxfR3ROUWJxVzhiOTBqVDhoV2ROVmthaVRCTk85emcwS1I5ZDl3?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2021-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001068,
+    "calls": 3,
+    "input_tokens": 6400,
+    "output_tokens": 857
+   },
+   "latency_s": 15.81
+  }
+ }
+}

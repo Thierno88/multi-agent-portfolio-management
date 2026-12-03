@@ -1,0 +1,228 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O quadro técnico é misto: o preço (46,73) está acima das médias de 20 e 50 dias (43,56 e 43,58), e o MACD mantém histograma positivo e ampliado, sinais de recuperação de curto prazo. Porém, o preço ainda está 2,88% abaixo da SMA de 200 dias (48,12), e a volatilidade de 63 dias (92,67% anualizada) é muito elevada, o que aumenta o risco de reversão. O RSI em 59,87 indica momentum positivo sem sobrecompra. A força relativa frente ao Ibovespa é forte nos horizontes de 63 e 126 dias, mas mais modesta no de 21 dias. Considerando o conjunto, a recomendação é manter, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-04-29",
+      "content": "Preço de 46,73 está 2,88% abaixo da SMA de 200 dias (48,12), indicando tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-04-29",
+      "content": "Preço 7,22% acima da SMA de 50 dias (43,58), sinal de recuperação de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-04-29",
+      "content": "MACD 0,5424 acima da linha de sinal 0,1425; histograma ampliou de 0,2454 para 0,3999, momentum altista de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-04-29",
+      "content": "RSI(14) em 59,87, zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-04-29",
+      "content": "Volatilidade anualizada de 63 dias em 92,67% contra 44,85% em 21 dias, indicando alta instabilidade recente e risco elevado de reversões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-04-29",
+      "content": "Força relativa vs. Ibovespa de +19,87% em 63 dias e +3,27% em 21 dias, desempenho superior ao índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 898
+   },
+   "latency_s": 5.02
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-04-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Com perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra de balanço: nenhum dos dois critérios de balanço passou (circulante 1.23 contra mínimo de 1.75; dívida LP de R$ 54.037,9 milhões contra limite de R$ 13.536,5 milhões) e a estabilidade de lucros falhou (prejuízo em 2015 e 2019). Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 2/2. O preço é atraente (P/L sobre média de 3 anos de 19.45, abaixo do limite de 33.3 com Selic de 3.75%; P/VP de 1.50), e o dividendo de 3.09% com histórico de 5/5 anos ajuda o objetivo de renda, mas nada disso compensa o balanço fraco e o prejuízo de 2019, que derrubou o LPA para -1.29 e o ROE para -0.0403. O fluxo de caixa operacional (47.283,8) e o FCF (32.509,8) são fortes, o que impede um sell mais definitivo e justifica confiança moderada. Não há razão forte o bastante nos dados para desviar da regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-20",
+      "content": "Índice de liquidez corrente 1.231 contra mínimo de 1.75 (exercício 2019-12-31): falha, indicando liquidez de curto prazo apertada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-20",
+      "content": "Dívida de longo prazo de R$ 54.037,9 milhões contra limite de R$ 13.536,5 milhões pelo capital de giro: falha, alavancagem acima do critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "5/7 anos com lucro, com prejuízos em 2015 e 2019: falha, sem a estabilidade exigida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-04-30",
+      "content": "P/L sobre média de LPA de 3 anos de 19.45 contra limite de 33.3 (Selic 3.75%, percentil 1% da década): passa, mas o limite folgado reflete juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2020-02-20",
+      "content": "Margem líquida -0.0449, ROE -0.0403 e margem EBIT 0.0151: rentabilidade negativa no último exercício, apesar de margem bruta de 0.436."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-20",
+      "content": "Fluxo de caixa operacional de 47.283,8 e FCF de 32.509,8 milhões, com dividend yield de 0.0309: geração de caixa forte que sustenta os dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001507,
+    "calls": 2,
+    "input_tokens": 7593,
+    "output_tokens": 1496
+   },
+   "latency_s": 8.13
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-04-30",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "O net_weighted ficou em -0.5, abaixo do limiar de -0.25 para venda, e os dois noticias relevantes são de hoje, sem nenhuma notícia em dias anteriores (net_previous nulo, portanto não há virada de tendência a considerar). A notícia decisiva é a de que a Vale iniciou protocolo de emergência na barragem de Taquaras, um evento operacional grave com risco de passivo, que por si só justifica venda pela condição de notícia corporativa negativa grave hoje. A segunda notícia, sobre a aprovação de dobrar a remuneração da diretoria, é neutra e tem impacto ambíguo. Há duas notícias relevantes, ambas de empresa, sem divergência de fontes, o que dá confiança alta na leitura.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-04-30",
+      "content": "Vale inicia protocolo de emergência na barragem de Taquaras (negativo, company, peso 1.0): protocolo de emergência sinaliza risco operacional e de passivo"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-04-30",
+      "content": "Acionistas da Vale aprovam dobrar remuneração da diretoria executiva em 2020 (neutro, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-04-30",
+      "content": "net_weighted = -0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-04-30",
+      "content": "relevant_news = 2; company_negative_today = 1; net_previous = null"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000168,
+       "calls": 1,
+       "input_tokens": 961,
+       "output_tokens": 144
+      },
+      "decision": {
+       "usd": 0.00095,
+       "calls": 2,
+       "input_tokens": 5589,
+       "output_tokens": 783
+      },
+      "total": {
+       "usd": 0.001118,
+       "calls": 3,
+       "input_tokens": 6550,
+       "output_tokens": 927
+      }
+     },
+     "news_cutoff": "2020-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.5,
+      "net_today": -0.5,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-04-30T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale inicia protocolo de emergência na barragem de Taquaras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Protocolo de emergência em barragem da Vale sinaliza risco operacional e de passivo para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQXphZmhYN0pSVGlXMnZwUmR2VWlSZG1LbzhkSGpEZ1lqcjBwOExzLWw0eGNuUWtUb0J3VlpKY2Q5OFRGemFiVWlQQ2I1bFhnNlpUUjZlbGxaa3BXSUMxTGhqUjVOY3pWVTRPQ19ybVZPVHlILWZSa2M3cERuRXhiU2dVVlB1cVRYZmZ6TTFlbXBXOHNES2JhX0tuR2M2UDBTWEU5MGJuS29WZVVxYzh3LTJ6ckQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-04-30T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Acionistas da Vale aprovam dobrar remuneração da diretoria executiva em 2020",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Aprovação de aumento na remuneração da diretoria é decisão de governança com impacto ambíguo para o investidor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSXMwVHpsRzNaTVE0aEpRaGpoSU82NE1CUGZQeVhmdnJJLUhMMWcwU1dGU2t0Nks5c1oxOTFtNEZrU3JQa0d3cURPby03aVJlOEtfRDBQX2l2aUx2SGZGTGtkLS1na3huR1JZcVNxOHdHY29GV214TEVvYUtBZE5ySFJ3S3RZRFpaUlhpR28wSjdMMTNOWVpuUGVSU2RtdXI4Y191TzJGMTRZbFFvVExnazZiM2Z3VVU?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001118,
+    "calls": 3,
+    "input_tokens": 6550,
+    "output_tokens": 927
+   },
+   "latency_s": 14.63
+  }
+ }
+}

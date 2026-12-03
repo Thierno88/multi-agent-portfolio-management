@@ -1,0 +1,255 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço está abaixo das médias móveis de 20, 50 e 200 dias (-12,4%, -14,5% e -9,3%), e o MACD teve cruzamento de baixa recente com histograma de -0,338, indicando tendência de curto prazo negativa. Por outro lado, o RSI de 27,74 está em zona de sobrevenda, o que sugere possível alívio técnico, e o preço ainda está 6,8% acima da mínima de 52 semanas. A volatilidade de 21 dias (46,6%) subiu bastante em relação à de 63 dias (32,3%), refletindo estresse recente. Os sinais são predominantemente negativos, mas a sobrevenda extrema e a proximidade do suporte anual tornam uma venda agressiva pouco clara; a recomendação é manter com confiança baixa, aguardando confirmação de reversão.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-02-27",
+      "content": "Fechamento de 25,30 está 14,48% abaixo da SMA 50 (29,58), indicando tendência de curto/médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-02-27",
+      "content": "MACD -0,4933 abaixo da linha de sinal -0,1551; histograma -0,3382 (era +0,1292 há 5 pregões) com cruzamento de baixa recente, sinal de momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-02-27",
+      "content": "RSI(14) de 27,74, em zona de sobrevenda, indicando pressão vendedora extrema e possível alívio técnico."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-02-27",
+      "content": "Retorno relativo ao Ibovespa de -10,36% em 63 dias e +0,3% em 21 dias; desempenho recente em linha com o índice após fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-02-27",
+      "content": "Volatilidade anualizada de 21 dias de 46,59% contra 32,27% em 63 dias, indicando aumento forte do risco de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-02-27",
+      "content": "Fechamento 9,28% abaixo da SMA 200 (27,89), com preço ainda acima da mínima de 52 semanas (23,68, +6,84%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00091,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 993
+   },
+   "latency_s": 7.07
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Os grupos são: qualidade 1/3, balanço 0/2 e preço 2/2. A regra de venda é acionada porque nenhum critério de balanço passa e a estabilidade de lucros falha (lucro positivo em apenas 3 dos últimos 7 exercícios, com prejuízos em 2014 a 2017). O preço é atraente, com P/L sobre a média de 3 anos de 15.01 frente a um limite de 29.41 dado a Selic de 4.25%, e P/VP de 1.10, mas o balanço é fraco: índice de liquidez corrente de 0.97 frente a 1.75 exigido e dívida de longo prazo de R$ 310.022 milhões acima do limite de capital de giro. O lado positivo do snapshot é a recuperação do lucro (+55.7% no ano) e o fluxo de caixa livre de R$ 67.756 milhões, com dividend yield de 3.75%, mas ele não compensa as falhas de qualidade e balanço segundo a regra. A Selic no percentil 1% da sua faixa de 10 anos torna o limite de P/L mais frouxo, o que reforça o preço barato sem corrigir a fragilidade do balanço. Não houve desvio da regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-02-28",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2; 4 de 8 critérios aprovados. Pela regra, a venda é acionada porque nenhum critério de balanço passa e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "Lucro positivo em 3 de 7 exercícios (prejuízos em 2014, 2015, 2016 e 2017), status fail."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-12-31",
+      "content": "Índice de liquidez corrente de 0.9652 contra mínimo de 1.75, status fail."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-12-31",
+      "content": "Dívida de longo prazo de R$ 310.022 milhões contra limite de R$ -4.248 milhões pelo capital de giro negativo, status fail."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-02-28",
+      "content": "P/L sobre média de 3 anos de 15.006 contra limite de 29.41 com Selic de 4.25% (percentil 1% em 10 anos), status pass."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-19",
+      "content": "Fluxo de caixa livre de R$ 67.756 milhões, conversão de caixa de 2.54 e dividend yield 12 meses de 0.0375, mostrando geração de caixa forte apesar do balanço fraco."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001463,
+    "calls": 2,
+    "input_tokens": 7658,
+    "output_tokens": 1395
+   },
+   "latency_s": 9.63
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O net_weighted é -0,5, abaixo do limiar de venda de -0,25, com 4 notícias relevantes, todas de empresa. Hoje há duas notícias negativas de empresa (net_today -1,0), contra net_previous +0,5 no dia anterior, então a virada do dia reforça o sinal de venda. A redução de 4% na gasolina e de 5% no diesel nas refinarias (id 1) pressiona receita e margens, e a reportagem sobre o prejuízo milionário deixado pela gestão anterior (id 2) afeta a imagem e a governança. As notícias positivas de ontem, o teste de longa duração em águas profundas (id 4) e a venda da Gaspetro (id 3), foram neutra e positiva e não compensam o peso do dia de hoje. A amostra é pequena, por isso a confiança fica em 0,7 e não mais alta.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-02-28",
+      "content": "net_weighted = -0.5; net_today = -1.0; net_previous = 0.5; shift_today_vs_previous = -1.5; relevant_news = 4; company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-02-28",
+      "content": "Petrobras reduz em 4% os preços da gasolina e 5% o diesel em suas refinarias a partir de sábado (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-02-28",
+      "content": "Depois do petrolão, Gabrielli e Graça deram tombo milionário à Petrobras (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2020-02-27",
+      "content": "Petrobras inicia teste de longa duração em águas profundas na Bacia SE-AL (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-02-27",
+      "content": "Petrobras inicia processo de venda de sua participação na Gaspetro (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00027,
+       "calls": 1,
+       "input_tokens": 1075,
+       "output_tokens": 325
+      },
+      "decision": {
+       "usd": 0.001091,
+       "calls": 2,
+       "input_tokens": 6000,
+       "output_tokens": 983
+      },
+      "total": {
+       "usd": 0.001361,
+       "calls": 3,
+       "input_tokens": 7075,
+       "output_tokens": 1308
+      }
+     },
+     "news_cutoff": "2020-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.5,
+      "net_today": -1.0,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": -1.5,
+      "relevant_news": 4,
+      "relevant_today": 2,
+      "relevant_previous": 2,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-02-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras reduz em 4% os preços da gasolina e 5% o diesel em suas refinarias a partir de sábado",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Redução de preços da gasolina e do diesel nas refinarias afeta a receita e as margens da Petrobras, sendo uma notícia negativa para o resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNM0F0OFdhcnU4al9rcEg4R1dxdUx3a1lQM19xT0F1NzRXZllFRkE1YlN0UHJpVmwyU25HLTBWY2MzMVA0c2VwbFhhTXVOTFk3SGlZdmw1ZEE3WUJmaFJlUkM1a0FjRWFtR3k0WkJSRm1jNXNmbmszUEItenBTSlM1TkQxOU5McHBONVM0STlyeGNWdGhiWDFRMEhkcVppaW01eWFsb2NCbXRxWEI4R1NWWGdaYXlvbzNHc0x1YUx2Q1RGYzNaRUZfaUMyV1nSAdsBQVVfeXFMTmNtVTV2UjFuX05fQmFIQm9NeU5ZdzJ1TDl3RW1DUHRCLTg0LWFvdW1xcnRPbGhha3NFcXpWdjhySC1XNFdURTgxZkFtenU2NmV6VXRTUnFsODhZS21FaGZNRmxkN0VfMXlNUGtocmlnR09FN3RMYWVZN0NYQUs4X1cyZE8zRUsyYUg1UjJyLTktOF8wWFh6U3FsYy1aUm5HQm8tdC1kLXF5WHh4MnVNSWNEYW5DdXVhaGZQX2tJYzBBd1ZfR2NpV2tOQ2lnVDRYTTd1OS1QYWpObnZR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-02-28T05:00-03:00",
+       "source": "VEJA",
+       "title": "Depois do petrolão, Gabrielli e Graça deram tombo milionário à Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Reportagem sobre prejuízo milionário causado por ex-gestores da Petrobras, o que pesa sobre a imagem e a governança da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUnI3SWw0VHFqVllwektoOXp0enBGcjN0LUlROG51MnpFTDBKRkh3RnBBTVFLVzEwc1c5bDRLTDA1QUhYc1psMmlHcFd4VHN6ZS1BMjNseVFMZHJXOUVHMWZzaW9FYjRYcDdOYUVzYU1NQzIxV19YTkRRTmJtM0JtVWlHRHdINmNtVVZydW1aZEJ2S2U0TVBkRTJENklBNDFmR0MzaXBYOWExTmVSSERKaQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-02-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras inicia processo de venda de sua participação na Gaspetro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação minoritária na Gaspetro é uma operação de desinvestimento de impacto pequeno e sem efeito claro no valor da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQm5CVUtodUxtNlM2TFU2enowbjdTMExfZnh6am1lM0xDRHh3OWE1X1BFWWNVcV9Ib0F2MDFWblhCcFJvYVlSb1EyeEtxb19ueU1sYVo5M1h5VFk4R0xraE94X2VEdW9tQWtheTkzaDlfMWVzZmhIM3BYRVZyMnAyTU1OTWxjOTRsU1Nwbk82em05TDI5b0dHWUNKY1hic193a2Z4TTJUcUpHaG1SWXpOS9IBvwFBVV95cUxOaUM2ekRNM2dINzAxQS1vRXpuMGVmTWxIZVluRTNVV0ZTSGJDOEdtYjkyc0VkRXUyRXZ2S0tTVFE1OExuZlg1a1FPMzdrSDNqLTVXT0RmWXpMYmZGcmQ5M3RFSHBnNnpqdlNVRUlNOWJOR2dKZjFrc04zeGYxMkhScnM5enJyV1BtaTk1X0ZLYjhnY0xLbmNPWjE0MGtxYnRFNmFJc01XTEYwOEVPa2pJcGdpdy1ycEt1LVJ0NVlEZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-02-27T05:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Petrobras inicia teste de longa duração em águas profundas na Bacia SE-AL",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Teste de longa duração em águas profundas indica avanço operacional e técnico em exploração, o que tende a ser visto positivamente.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZ2h6X0h4dEhqNVhaNW5rVHBWblpFbjZTcE9HVVhYeTc5QjBtbkdaQ2ZZa1FzY2VfeGhkY3VGTWF2R0d4MVJIbk5MWHNnd3RsbjN6NzFGbTJNak1wSG1Ubkw3WFdwTlRBTGNqcnI1NGF2OVdOUndWNDJTU1VsR0hkLTZSM0tXeVFoaUxOODRmQmZ3b0M5ZldVZDZBVTVvZEllNG52Y3RBc3E2WmE5QzhlbS1lWF85WEE?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001361,
+    "calls": 3,
+    "input_tokens": 7075,
+    "output_tokens": 1308
+   },
+   "latency_s": 17.37
+  }
+ }
+}

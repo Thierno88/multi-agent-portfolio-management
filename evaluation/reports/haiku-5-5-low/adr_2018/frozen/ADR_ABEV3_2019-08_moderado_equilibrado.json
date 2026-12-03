@@ -1,0 +1,185 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-08-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico da ABEV3 é misto: o preço está acima da SMA 200 (17,58) e a média de longo prazo sobe, mas abaixo das SMA 20 (19,21) e SMA 50 (18,89), o que indica enfraquecimento de curto prazo. O MACD segue abaixo da linha de sinal, com histograma negativo porém em recuperação (de -0,2079 para -0,1502), e o RSI de 44,35 está neutro. A força relativa frente ao Ibovespa é negativa em 21 dias (-6,58%) e positiva em 63 dias (+3,28%). Sem confirmação de tendência, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-08-29",
+      "content": "Fechamento de 18,55 está 3,43% abaixo da SMA 20 (19,21), 1,78% abaixo da SMA 50 (18,89) e 5,53% acima da SMA 200 (17,58): tendência de longo prazo positiva, mas de curto prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-08-29",
+      "content": "MACD -0,239 abaixo da linha de sinal -0,0888; histograma -0,1502, melhor que -0,2079 de 5 pregões atrás, sem cruzamento recente: sinal de momentum negativo, mas com melhora."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-08-29",
+      "content": "RSI(14) de 44,35: zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-08-29",
+      "content": "Retorno relativo ao Ibovespa de -6,58% em 21 dias e +3,28% em 63 dias: desempenho recente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume",
+      "date": "2019-08-29",
+      "content": "Volume de 16,89 milhões no último pregão, 23,76% abaixo da média de 20 dias (22,16 milhões); alta de 2,2% sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000851,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 875
+   },
+   "latency_s": 5.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-08-30",
+    "signal": "hold",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 4 de 8 critérios aprovados, com grupos qualidade 3/3, balanço 0/2 e preço 0/2. A qualidade é sólida: lucro positivo em 7 de 7 anos, dividendos em 5 de 5 anos e crescimento do LPA aprovado. Porém o preço não atende à regra: P/L de 28.36 contra limite de 20.83 com Selic a 6%, e P/VP de 5.10 contra limite de 2.0. O balanço também reprova, com índice de liquidez corrente de 1.02 (mínimo 1.75) e dívida de longo prazo de 862.1 acima do limite de 526.3. Como nenhum critério de preço passa, a regra de compra não é atendida. A regra de venda também não se aplica, pois a estabilidade de lucros passa, então a recomendação é manter. O snapshot é misto: ROE de 0.2089, geração de caixa forte (FCF de 14340.2) e caixa líquido, mas o valuation está esticado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-08-30",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; 4 de 8 critérios aprovados, nenhum insufficient_data."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-08-30",
+      "content": "P/L sobre média de 3 anos de LPA = 28.36 contra limite de 20.83 (Selic 6%, percentil 0.01 da faixa de 10 anos); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-08-30",
+      "content": "P/VP = 5.10 contra limite de 2.0; P/L x P/VP = 144.5 contra limite de 41.7; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-12-31",
+      "content": "Liquidez corrente = 1.02 contra mínimo de 1.75; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de 14340.2 (R$ milhões) sobre lucro líquido de 11024.7; conversão de caixa de 1.62 e caixa líquido de 9054.1 (dívida líquida negativa)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-08-30",
+      "content": "Dividend yield 12 meses de 0.0172 e ROE de 0.2089; crescimento de lucro líquido de 0.5036 no último ano, mas crescimento de receita de apenas 0.0487."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001418,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1317
+   },
+   "latency_s": 9.32
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-08-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-08-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.89
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2020-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "A tendência está claramente baixista: o preço (14,50) está abaixo das médias móveis de 20, 50 e 200 sessões (-13,5%, -19,7% e -20,8%, respectivamente), e o MACD permanece negativo com histograma ainda ampliado. O RSI(14) em 17,79 indica sobrevenda extrema, o que pode gerar um repique técnico de curto prazo, mas não reverte a tendência. A queda de 8,34% no último pregão, em volume 2,18 vezes acima da média de 20 dias, e a forte underperformance frente ao Ibovespa (-11,8% em 21 dias) reforçam a pressão vendedora. Como o preço está a apenas 1,5% da mínima de 52 semanas, uma quebra desse suporte pode acelerar as perdas; recomendo venda ou ao menos evitar novas compras até haver estabilização.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-02-27",
+      "content": "Preço 14,50 está 20,8% abaixo da SMA 200 (18,30), indicando tendência de longo prazo baixista."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-02-27",
+      "content": "MACD -0,7461 abaixo da linha de sinal -0,6116; histograma -0,1345 (ante -0,113 cinco sessões atrás), momentum negativo e ampliando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-02-27",
+      "content": "RSI(14) em 17,79, nível de sobrevenda extrema que sugere possível repique técnico de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2020-02-27",
+      "content": "Volume de 91,1 milhões no pregão, 2,18 vezes a média de 20 dias, com queda de 8,34% no dia: venda intensa."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-02-27",
+      "content": "Retorno relativo de -11,8% em 21 dias e -15,0% em 63 dias frente ao Ibovespa: forte underperformance."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00085,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 874
+   },
+   "latency_s": 6.76
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-02-28",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, a regra de compra é atendida: o P/L sobre a média de 3 anos (22,67) está abaixo do limite de 29,4 dado a Selic de 4,25%, o que passa no critério de preço. Qualidade tem 2 de 3 aprovações (lucro positivo em 7/7 anos e dividendos em 5/5 anos; o LPA caiu de 0,76 para 0,72, reprovando o crescimento). Balanço tem 1 de 2 (dívida de longo prazo 2.409,7 dentro do limite de 2.740,6, mas capital de giro com current ratio 1,10 abaixo de 1,75). Pontuação de preço é 1 de 2, pois o P/VP de 3,65 excede 2,0 e o produto P/L x P/VP de 82,6 supera 58,8. O balanço de caixa é forte (caixa líquido, FCF de 13.311,9 e conversão de 1,56), e o dividend yield de 3,38% favorece o objetivo equilibrado. A confiança é moderada porque o P/VP e o crescimento negativo do LPA são fracos, e a Selic em mínimo histórico torna o limite de P/L mais frouxo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-02-28",
+      "content": "P/L sobre média de 3 anos de 22,67 contra limite de 29,41 com Selic de 4,25% (percentil 1% em 10 anos): critério aprovado, com margem moderada."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-02-28",
+      "content": "Qualidade 2/3 (estabilidade de lucros e dividendos aprovados; crescimento do LPA reprovado), balanço 1/2 (dívida aprovada; current ratio 1,10 reprovado), preço 1/2 (P/L aprovado; P/VP 3,65 reprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-02-27",
+      "content": "Média do LPA 2018-2019 de 0,72 contra 0,76 em 2013-2014, variação de -4,04%, bem abaixo do mínimo de 20%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-27",
+      "content": "Dividend yield de 12 meses de 3,38%, P/VP de 3,65 e valor patrimonial por ação de 3,98 BRL, com preço de decisão de 14,50 BRL."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-27",
+      "content": "Fluxo de caixa livre de 13.311,9 milhões BRL e conversão de caixa de 1,56 sobre lucro líquido de 11.780,0 milhões; dívida líquida negativa de 8.852,4 milhões BRL."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2020-02-27",
+      "content": "Crescimento da receita de 4,71% no ano e 4,87% em CAGR de 3 anos; lucro líquido cresceu 6,85% no ano, com ROE de 19,62%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001507,
+    "calls": 2,
+    "input_tokens": 7598,
+    "output_tokens": 1495
+   },
+   "latency_s": 9.5
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.5,
+    "rationale": "O net_weighted está em -1.0, bem abaixo do limite de -0.25 para venda, e a leitura vem de uma única notícia relevante, publicada hoje, que é negativa para a empresa. A manchete \"Ambev perde R$ 20,8 bi de valor em um dia\" descreve uma queda expressiva do valor de mercado da própria companhia, o que pode ser lido como evento grave. Não há notícias relevantes dos dias anteriores (net_previous é nulo), então não há contexto para comparar com o dia de hoje e o sinal não tem virada de direção. Como há apenas um item, a confiança é moderada e limitada pela pouca cobertura.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-02-28",
+      "content": "net_weighted = -1.0; net_today = -1.0; net_previous = null; relevant_news = 1; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-02-28",
+      "content": "Ambev perde R$ 20,8 bi de valor em um dia (Valor Econômico) - sentiment negative, relevance company, n_sources 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000129,
+       "calls": 1,
+       "input_tokens": 907,
+       "output_tokens": 77
+      },
+      "decision": {
+       "usd": 0.001001,
+       "calls": 2,
+       "input_tokens": 5414,
+       "output_tokens": 919
+      },
+      "total": {
+       "usd": 0.00113,
+       "calls": 3,
+       "input_tokens": 6321,
+       "output_tokens": 996
+      }
+     },
+     "news_cutoff": "2020-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": -1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-02-28T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Ambev perde R$ 20,8 bi de valor em um dia",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Manchete trata de perda de valor de mercado da própria Ambev, o que pesa negativamente sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWXROcFBlcGhZdE1ja1ViU3JFb2lhc1ZDSjNBUnZSc2swVWVoeXc2MFZQWThYeDlqa3F3b0p1ZDBoZENpWFVjNWg4cV9iQkpkY2FHUE5kRnAxc0VhMHR4elNlcWdiZnBBdWVCUjZyLTRUM0RJS1lGSUlTRnl1akZXcDJXYjAyZGVYcGljM2FKTzNNRWZwdlFyZ3VaODByZ9IBrAFBVV95cUxQWjZ3RXZ3ZVRzWlpONmlHWnR6Y2RBWWxtRndrbG1wNllma0pxbDNHZVRzeUhiand0NXRFVFR4VTctN3FkTTJlc2dLYms0NlYycmcxeGdlM3RwV0tmTHBuNkJ4b2VqMDlNQjFzVUs5TF9VNDRuZnVEY2poSVR3X2llWjBJYUNRYlNtdGhPbEphZURVVG92TWhhRkdwSXkwRy1Sb0ZwSlloT2UxWW55?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2020-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00113,
+    "calls": 3,
+    "input_tokens": 6321,
+    "output_tokens": 996
+   },
+   "latency_s": 16.13
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2019-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-06-28",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência de curto e médio prazo é positiva: o preço (36,25) está acima das médias móveis de 20, 50 e 200 sessões, e o RSI de 63,78 indica momentum forte sem sobrecompra extrema. O MACD (0,6301) está acima da linha de sinal (0,4832) e o histograma (0,1469) acelerou em relação a cinco sessões atrás (0,0071), sinalizando força crescente. A força relativa frente ao Ibovespa é positiva em 21 e 63 dias, embora negativa em 126 dias, e o volume está em linha com a média. A ação ainda está cerca de 9% abaixo da máxima de 52 semanas, o que limita a convicção para um viés de compra no horizonte de quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-06-27",
+      "content": "Close 36,25 está 3,4% acima da SMA20 (35,06), 7,2% acima da SMA50 (33,82) e 6,2% acima da SMA200 (34,14): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-06-27",
+      "content": "RSI(14) em 63,78: momentum positivo, ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-06-27",
+      "content": "MACD 0,6301 acima da linha de sinal 0,4832; histograma 0,1469 ante 0,0071 cinco sessões atrás: momentum de alta se ampliando."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-06-27",
+      "content": "Força relativa vs. Ibovespa de +1,87% em 21 dias e +0,92% em 63 dias, mas -12,95% em 126 dias: liderança recente com histórico de underperformance semestral."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-06-27",
+      "content": "Fechamento 36,25 com volume de 20,6 milhões, -0,94% vs. média de 20 dias; preço 8,9% abaixo da máxima de 52 semanas (39,79)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000851,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 873
+   },
+   "latency_s": 8.17
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então as regras de decisão não podem ser cumpridas e os scores de qualidade, balanço e preço ficam sem avaliação. Com base apenas no LPA e nos dividendos, o quadro é favorável: P/L sobre o LPA médio de 3 anos de 14,79, abaixo do limite de 19,2 implícito na Selic de 6,5% (percentil 13% na década, portanto juros baixos que tornam o limite mais frouxo), LPA crescente de 2,38 para 2,45 e depois 2,56, e dividend yield de 6,76%, acima da Selic. Como o rubric exige critérios avaliáveis e o balanço não pode ser verificado, mantenho hold com confiança limitada, sinalizando compra apenas se o PM aceitar a leitura de valuation e dividendos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2019-06-28",
+      "content": "Todos os 8 critérios são not_applicable (empresa financeira); quality, balance e price com 0 critérios avaliáveis, portanto a regra de decisão não pode ser aplicada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-02-04",
+      "content": "P/L sobre LPA médio de 3 anos = 14,79 no preço de decisão de 36,45 (publicação do balanço de 2018-12-31)."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-06-28",
+      "content": "Selic 6,5%, percentil 13% da década (mínimo de 10 anos), pe_limit = 19,2; juros baixos tornam o limite de P/L mais frouxo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-02-04",
+      "content": "LPA 2016 = 2,38; 2017 = 2,45; 2018 = 2,56, com crescimento contínuo mas modesto."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-02-04",
+      "content": "Dividend yield 12 meses = 6,76%, acima da Selic de 6,5%, sustentando o componente de renda do objetivo equilibrado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00141,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1396
+   },
+   "latency_s": 9.87
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2019-06-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted ficou em 0.0, em zona neutra, com 3 notícias relevantes (1 de hoje e 2 de ontem). Houve virada de sinal: net_today foi -1.0 e net_previous foi +1.0, com shift de -2.0. A notícia negativa de hoje é a única de hoje e trata de busca por cartão no Google, em que o Nubank ultrapassou o Itaú; isso sugere perda de relevância de marca, mas não é um evento grave da lista do rubric (fraude, prejuízo, corte de guidance, etc.), então não aciona venda. As duas positivas de ontem, sobre o cartão sem anuidade com cashback em parceria com o Mercado Livre, têm peso menor por serem de um dia atrás. Sinal de hold, com confiança baixa por news mistas e borderline.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-06-28",
+      "content": "net_weighted = 0.0; net_today = -1.0; net_previous = 1.0; shift_today_vs_previous = -2.0; relevant_news = 3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-06-28",
+      "content": "Nubank passa Itaú em buscas por cartão no Google — label: negative, relevance: company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-06-27",
+      "content": "Itaú e Mercado Livre lançam cartão de crédito sem anuidade e com cashback — label: positive, relevance: company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-06-27",
+      "content": "Mercado Livre e Itaú lançam cartão com 10% de 'cashback' — label: positive, relevance: company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000223,
+       "calls": 1,
+       "input_tokens": 1016,
+       "output_tokens": 242
+      },
+      "decision": {
+       "usd": 0.001029,
+       "calls": 2,
+       "input_tokens": 5796,
+       "output_tokens": 899
+      },
+      "total": {
+       "usd": 0.001252,
+       "calls": 3,
+       "input_tokens": 6812,
+       "output_tokens": 1141
+      }
+     },
+     "news_cutoff": "2019-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": -1.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -2.0,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-06-28T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Nubank passa Itaú em buscas por cartão no Google",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Nubank ultrapassando o Itaú em buscas por cartão sugere perda de relevância da marca frente a concorrente digital.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSi1KWkJkT09XNXg5NEZCcFoxamlHRVA5YnFtX2pUMldNVDFmSENic2MyeDROVmxwMy12VVFwYUk2d21uajN0ZDNZVDg1QVBTdVdsWEh3c2VCMVBvV29zMTMtbnBkWklJX19LVFc1V2JpN211VWl2WnBQOWlJM2NWUklmQnctZ1dYMERCSGNaMW96OE96bFl0a2V3a0NnaGlYb0t3LW9qUkZaVWozYVduV0Z4eUt4SmY3OXpFNXJXeGtPUUdsbVZweXFNQ3VMOEXSAd4BQVVfeXFMT09JYW5JMHpZUHdwRzY5X2JKR3JLTTZ3ZlRiYjJoWEZXbGRpU3NVZC0wMVZsX3hCNjVRQXJqYk9NM2NaNHI3UGlPQy11aHM3ZVd3VXMwYmtONm1ISGV6UkRWMUthbXNSeW5QVDlwelMxeFRvaHpQNGtfT1I3VG9nLWp0WjJaRGxKcm54ckJPOG9PWG9rWkdMQXd1R2hnejloY1NJWjhuSTZnYkF4MFRPZEo1YXdncG1OSUdqd3VXVmxlMHRYU0EwRG1VSkptY2kyenV4a3FrWXpTTE15ZEVn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-06-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú e Mercado Livre lançam cartão de crédito sem anuidade e com cashback",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lançamento de cartão sem anuidade com cashback em parceria com Mercado Livre é movimento comercial que pode ampliar a base de clientes do Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdG53dmQ0RFppNXUzT3RYQVJ5cUVxUzBYaDNNakhjOHZ4MnllcEdRRnNJV1RMeURIVktWMlp1NzZmT3Nwaldqal9oRnpmODRPRnV3bGlvbUl3aEtEZnJ0MFBWWmpqN0hRbFBTYXpVOENmQ2JzeFpZdThhbHRocXplNkZlbk80WmZ6bURtWWNKaUF2RnNtQU52S291cUlKenowQ3hPOW95b0R6REtJemVLbE9wcWR0aVJWZXZn0gHAAUFVX3lxTE9mVGhvWWE5dWhReVdvZzkzVzlQZGJMRElsQjVnbjRkNWdERWtGVlZWYUU5MEdyb3B0U2ptcDYzdEJTczJ0YlBHZHpPRExLTjNRZ0wyZ0lialZHU1poZVVqal8yR0I2WmFiU2tvWDZJN21iV1ZvRW9maWJtSFhjSWJXM2VjY3RQMHJqYWlWeldpNF9PM2FCZTBRUnJMejRYa0E0SW1yMDhNd3VHM0IzeFJPMUNEYmVlUXRmNnlVUWV3ZQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-06-27T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Mercado Livre e Itaú lançam cartão com 10% de 'cashback'",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parceria com Mercado Livre para lançar cartão com cashback de 10% é nova iniciativa de captação de clientes para o Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOaVd3ZkNaRGJndXJsOTlUSzF0bkE0bkJfVzJTT3NTNFYyZTZlYndXd2IyT0ZMUlZCZ0JiRnFzcEdsOHMzVjVkWEFZTmJUbmFEbEQ3YzRNUTdvLXlkVXpQTWNtWjJMMS0ybWRMd0Q5ZVFCX0s2eGo2U2UwM1c2ejFjUU5nYXg0NlVGVGpRcE9Mc3ROYUVOd0FjbmZXOUdjd0RmTE40dHJkUTBIcFZwSWEwSG1QUDF0STd4NjA4Qml3VDdWSmJydzBqd2l5UWR1WkFfeUI1VXpB0gHkAUFVX3lxTFBZU2JKRVJnbFRVcS1XUEdyRy1vWWJtWmtJekpNSmYzOXd0cUFBRldHVzBJMk5IcVdUSm9QN29xelJ0d1FUQ1ZCYzVzNkJPTVJIMjh4MlJYOG14ZFJiUUdsM0plQS1qZF8yMk81VjZJd3dnQy05RE85OFhnMEJaMWx5ZEpKT0VrY0lfVk5peWFCZXZGMmF5UUsxQ3BnRGR3QzI3dFNLaFNOcVBhcWNuSnplYWRDaVpQMnpLUGxPb2FjQTZRX29scmpsZ3I4QWpXaC1zWlZMSW1HY2hEWUdZdWlRRVhOLQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2019-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001252,
+    "calls": 3,
+    "input_tokens": 6812,
+    "output_tokens": 1141
+   },
+   "latency_s": 19.58
+  }
+ }
+}

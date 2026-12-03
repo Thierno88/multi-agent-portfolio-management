@@ -1,0 +1,224 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-04-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-04-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (24,30) está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -7,5%, -6,7% e -6,2%), indicando tendência de curto e médio prazo enfraquecida. O MACD (-0,404) segue abaixo da linha de sinal (-0,104) com histograma negativo e ampliando-se (-0,300 frente a -0,172 cinco dias antes), sem cruzamento recente de alta. O RSI de 27,38 está em região de sobrevenda, o que sugere possível alívio técnico de curto prazo, mas não reverte a tendência de baixa. A força relativa frente ao Ibovespa é negativa no período de 21 dias (-4,05%), embora positiva no de 63 dias (+0,72%). Pelo conjunto, o quadro técnico favorece cautela, com viés de venda no horizonte de cerca de 4 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2022-04-28",
+      "content": "Fechamento de 24,30 está 7,52% abaixo da SMA 20 (26,28), indicando perda de momentum de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma_200",
+      "date": "2022-04-28",
+      "content": "Preço 6,2% abaixo da SMA 200 (25,91), sinal de tendência de longo prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-04-28",
+      "content": "MACD -0,404 abaixo da linha de sinal -0,104; histograma em -0,300, ampliando a pressão vendedora frente a -0,172 de cinco sessões atrás."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-04-28",
+      "content": "RSI(14) de 27,38, em zona de sobrevenda, indicando possível alívio técnico no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-04-28",
+      "content": "Retorno relativo de -4,05% em 21 dias frente ao Ibovespa, underperformance recente; em 63 dias, +0,72%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000845,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 864
+   },
+   "latency_s": 5.27
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. ITUB4 é banco, então todos os critérios do checklist de Graham ficaram como não aplicáveis (quality 0/3, balance 0/2, price 0/2), e a regra de decisão não pôde ser aplicada. Pela avaliação baseada em LPA, o P/L sobre o LPA médio de 3 anos (0,03) não é confiável, pois o LPA de 2019 (2780,00) parece ser um erro de unidade ou de ajuste; por isso não uso esse múltiplo. O LPA recente cresceu de 1,93 (2020) para 2,74 (2021) e o dividend yield de 12 meses é 0,0256, o que sustenta o interesse por renda, mas não há base quantitativa suficiente para compra. Com a Selic em 0,1175 (percentil 0,78 da faixa de 10 anos), juros altos tornam a comparação de valuation mais exigente. Recomendo manter posição neutra, com confiança baixa por se tratar de empresa financeira com dados de valuation inconsistentes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-04-29",
+      "content": "quality 0 de 3 avaliados, balance 0 de 2, price 0 de 2; todos os critérios marcados como not_applicable porque a empresa é financeira, então a regra de decisão não pôde ser aplicada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-04-29",
+      "content": "Selic de 0,1175 com percentil de 0,78 na faixa de 10 anos (mín 0,02, máx 0,1425); juros em nível elevado, o que torna o limite de P/L mais restritivo (pe_limit 10,6), embora não aplicável aqui."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "LPA de 2020 de 1,93 e de 2021 de 2,74; o valor de 2019 (2780,00) é inconsistente com os demais e torna o P/L sobre LPA médio de 3 anos (0,03) não confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-04-29",
+      "content": "Dividend yield de 12 meses de 0,0256 (2,56%), que indica retorno em dividendos moderado."
+     },
+     {
+      "source": "get_fundamental_snapshot.note",
+      "date": "2022-04-29",
+      "content": "Empresa financeira: indicadores de balanço, margem e fluxo de caixa não se aplicam; somente valuation baseado em LPA e dividendos foi exibido."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001432,
+    "calls": 2,
+    "input_tokens": 7119,
+    "output_tokens": 1440
+   },
+   "latency_s": 10.17
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em 0.0, bem abaixo do limiar de compra (0.25) e de venda (-0.25), portanto a regra indica hold. Há 2 notícias relevantes, ambas de hoje e ambas da mesma operação (compra de 11,4% na XP por cerca de R$ 8 bilhões), classificadas como neutras; não há notícias de dias anteriores (net_previous nulo), então não há virada de tendência. Nenhuma notícia negativa de empresa foi identificada, e o efeito da operação para o acionista é descrito como incerto.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-04-29",
+      "content": "net_weighted = 0.0; net_today = 0.0; relevant_news = 2; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-04-29",
+      "content": "Itaú compra fatia de 11,4% na XP por cerca de R$ 8 bilhões; neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-04-29",
+      "content": "Depois de 'divórcio', Itaú volta a ser acionista da XP em operação de R$ 8 bilhões; neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000225,
+       "calls": 1,
+       "input_tokens": 1051,
+       "output_tokens": 240
+      },
+      "decision": {
+       "usd": 0.00084,
+       "calls": 2,
+       "input_tokens": 5631,
+       "output_tokens": 553
+      },
+      "total": {
+       "usd": 0.001065,
+       "calls": 3,
+       "input_tokens": 6682,
+       "output_tokens": 793
+      }
+     },
+     "news_cutoff": "2022-04-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-04-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Itaú compra fatia de 11,4% na XP por cerca de R$ 8 bilhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Itaú compra participação de 11,4% na XP por cerca de R$ 8 bilhões; efeito incerto para o acionista, notícia é específica da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSVcxNWF2eE9OOGxXajhRZHNiN0hJMl9FMzVUU1AwT0xkQWpMT2RxZ0UzXzh0OTh4Z1kyUk1rM3hZbk93RjRZTWg4Y1pSN3BINGxxQWJwRWNlWWpsaXdncTRUSDJqNTZYZjdlc0xfQUo0RU02Q2t4SGxtLThIa3o4enFweHlsMWFacjVOd3hsYk1Td2hRRkx0RjlyYUJvbHFjNnp3R0FScl_SAbcBQVVfeXFMTk9mem05R1NDS0FYQVlGQklNN3FhWWZZZ09VWEZtRmZxeTREdEFtcEhxMWwzbkpyNkkzNExncjdOakZKaTQ2cFhlRmtzYmczYWRaaDhBb2RrSGV1S05EUkRQMTZnSVBETFl6cE1DMFhCOUJzaHZxSHNRU1B6U0JSZnRBVS1zLUl3aDNxSFF4RkJoUEMwcGdJZl9nWXA3cGI1LUVsNFZ2ZjQyWkhOS3dYd0NmY1lRTlow?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-04-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Depois de 'divórcio', Itaú volta a ser acionista da XP em operação de R$ 8 bilhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mesma operação de compra da fatia na XP; a manchete descreve o retorno como acionista sem indicar ganho ou perda claros.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQeG5MQ1VuUlNVVnRubWtSZUQ3TC0yUFB4YS1NazVwdjBfX1dtTW1VQ3hBUjRkTFR6MlNDbS1jOWc5Z0pZWmtWS05JbTRRb09WUjZ1dEhmRXZvNS1sZlQ2SXZ6eXZpV2V2U1pueWVNLTVvcU1BaE9mMjJHYzdRak9wMy1LcEcwOFAwZGlBWFBqTmZUVFF5N21mdE1ydWNBVjdFaFBnSjlHUk1PUmo2MTRfQ1FrLW1oekRXcEVrTDhpam10dUJGY21JTXlKSWtMSVZVRWJoNnYzeDV5QlE0UEZxTA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Nubank, Itaú, Bradesco, BTG: Veja quanto ganham, em média, os diretores dos principais bancos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Lista vários bancos e trata de remuneração de diretores, sem fato específico que afete o preço do Itaú.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObzJ6ZEpxQm9NVVQ5MHZvSXhUTlRtSDMxM1F2bHRxV1N1Ymg3Y2xuRExTQXZXc014Y0p0ckY3VmxfcjdnWEpBTGM0UzJrMmM5R29OY2RxZUZpRk5iN0pGcHBxV2Q2N0lHemhXLWxOTF83VHpQaERrUElzb3doRWRVeHJRX2UyRlcxWkROZUhjaUE1bXU2dUJKZ3cwWjlnbDI5WHJCOVZZWS05bFBXd3J6MVhIUjllbVJXNWZsMdIBywFBVV95cUxQZ1h6ajBzM0l2R21BMUllcWh4bTN0OFZOWDBvV0FmOE1vclByaS1idnd6NXJwcHY4eXVVdVhjTWFyd3FhQkZ2cFItelkwZWVVaTVQR25ucUxNQ1ZVOWhYbVZzVFIxVkhrYl9UeXRkREx5dXdTYnNjSy1ld24tckhFMnc2b0tQNFRzMEotcnZlVEsyb0xyMzFNRXR3Q2hVWFUzODBReEwtZ0xyNWdqNTI1dHYwS1lZU1Z6TnJ2Zk5ncjV6MWNNR2x6UnhqQQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-04-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001065,
+    "calls": 3,
+    "input_tokens": 6682,
+    "output_tokens": 793
+   },
+   "latency_s": 14.2
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 14,26) está 1,6% acima da SMA 20 (R$ 14,03), mas 0,95% abaixo da SMA 50 (R$ 14,40) e 7,1% abaixo da SMA 200 (R$ 15,36), o que mantém a tendência de médio e longo prazo fraca. O MACD ainda está abaixo da linha de sinal, porém o histograma é positivo e vem caindo em relação a 5 pregões atrás, sinal de perda de força do momentum de alta. O RSI em 52,13 é neutro, sem sobrecompra ou sobrevenda. Na força relativa, a ação superou o Ibovespa em 21 dias (3,72%), mas ficou atrás em 63 dias (-11,46%), e o volume de ontem ficou 9,5% abaixo da média de 20 dias, então os sinais estão mistos e não justificam compra ou venda com convicção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-03-28",
+      "content": "Fechamento de R$ 14,26 está 0,95% abaixo da SMA 50 (R$ 14,40), indicando tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.sma_200",
+      "date": "2024-03-28",
+      "content": "Preço 7,14% abaixo da SMA 200 (R$ 15,36), sinal de tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-03-28",
+      "content": "MACD -0,0282 abaixo da linha de sinal -0,0906; histograma 0,0624 positivo, mas abaixo dos 0,093 de 5 pregões atrás, indicando perda de força do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-03-28",
+      "content": "RSI(14) de 52,13, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-03-28",
+      "content": "Retorno relativo de +3,72% em 21 dias, mas -11,46% em 63 dias, mostrando desempenho recente melhor que o índice após fraqueza prolongada."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-03-28",
+      "content": "Volume de 25,9 milhões, 9,5% abaixo da média de 20 dias (28,7 milhões), sem confirmação de volume para o movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000906,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 986
+   },
+   "latency_s": 7.13
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (8 critérios not_applicable), então a decisão se baseia apenas na valuation por LPA, nos dividendos e na tendência de lucros. O preço de referência é R$ 14,26 e o P/L sobre o LPA médio de 3 anos é 7,45, abaixo do limite de 11,6 com a Selic em 10,75% (percentil 48 em 10 anos). O dividend yield de 12 meses de 7,8% sustenta o lado de renda. Porém, o LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda recente forte que impede classificar como compra, pois o P/L barato sobre a média pode refletir lucros em declínio. Sem sinal de venda, pois os dividendos e a valuation ainda são favoráveis; a recomendação é manter, aguardando sinais de estabilização dos lucros.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-03-28",
+      "content": "Empresa financeira (Bancos): critérios de size, current_ratio, debt, earnings_stability, dividend_record, eps_growth, pe_ratio e pb_ratio são not_applicable; avaliação limitada a LPA, dividendos e tendência."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-03-29",
+      "content": "Selic de 10,75%, percentil 48 em 10 anos; limite de P/L de 11,6 e limite de P/L x P/VP de 23,3, valuation em regime neutro de juros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-07",
+      "content": "P/L sobre LPA médio de 3 anos de 7,45 (earnings yield 0,1342) com preço de 14,26; abaixo do limite de P/L de 11,6."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2,27 em 2021, 2,06 em 2022 e 1,41 em 2023; queda de cerca de 32% no último ano, indicando deterioração recente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-07",
+      "content": "Dividend yield de 12 meses de 0,078 (7,8%), suporte relevante ao objetivo de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001342,
+    "calls": 2,
+    "input_tokens": 7109,
+    "output_tokens": 1263
+   },
+   "latency_s": 9.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de ontem, classificada como neutra (planos da Bradesco Asset no mercado de ETFs, sem impacto claro na ação). Não há notícias relevantes hoje até o corte das 10:00, e não há notícia de empresa negativa grave. Com pouquíssimas notícias para ler sentimento, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-03-29",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-03-28",
+      "content": "Bradesco Asset mira oportunidades no mercado de ETFs - neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000137,
+       "calls": 1,
+       "input_tokens": 908,
+       "output_tokens": 92
+      },
+      "decision": {
+       "usd": 0.000748,
+       "calls": 2,
+       "input_tokens": 5429,
+       "output_tokens": 411
+      },
+      "total": {
+       "usd": 0.000885,
+       "calls": 3,
+       "input_tokens": 6337,
+       "output_tokens": 503
+      }
+     },
+     "news_cutoff": "2024-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-03-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Bradesco Asset mira oportunidades no mercado de ETFs",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "A notícia trata de planos da gestora do Bradesco (Bradesco Asset) no mercado de ETFs, sem impacto claro e imediato na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQYnFfREZlYXU5blZ6SnJjN1FxR0ppMzRpemhfNGdLRTM5YWcyLUlNQ1BqU3hqQVR2VWZ4S3RabTYtSHRiYkZoSWprM2VnelBVamZhall1OUx6MUxMMFBLbEViVTNPNmJSX2Z6WmRVWFNPZ2NyVEFoQTZNVXpTQWZOSDhnZ1owWUdEUUZqS2VSb09JNkxsYWcxMGd6aUExMEhsSVRqTnNXeFJDclhhbS1qRVB6YzVZYjB5a2wzaFNn?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000885,
+    "calls": 3,
+    "input_tokens": 6337,
+    "output_tokens": 503
+   },
+   "latency_s": 14.72
+  }
+ }
+}

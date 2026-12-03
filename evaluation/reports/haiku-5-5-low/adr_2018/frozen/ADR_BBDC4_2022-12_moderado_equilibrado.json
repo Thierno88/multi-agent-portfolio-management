@@ -1,0 +1,229 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-12-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 15,15) está acima da SMA 20 (14,61), mas abaixo das SMA 50 (16,25) e SMA 200 (18,35), o que mantém a tendência de médio e longo prazo negativa. O RSI em 50,32 é neutro e o MACD está abaixo da linha de sinal, embora o histograma tenha se ampliado para 0,2191 (de 0,1875 cinco pregões antes), sugerindo perda de força da queda. A relação com o Ibovespa é negativa nos 63 dias (-0,2428), e a volatilidade de 63 dias (0,496) é elevada. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-12-29",
+      "content": "Fechamento 15,15 está 3,68% acima da SMA 20 (14,61), mas 6,77% abaixo da SMA 50 (16,25) e 17,43% abaixo da SMA 200 (18,35): tendência de médio e longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-12-29",
+      "content": "RSI(14) em 50,32, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-12-29",
+      "content": "MACD -0,2835 abaixo da linha de sinal -0,5026; histograma 0,2191 ante 0,1875 cinco pregões antes, com alta recente, mas sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-12-29",
+      "content": "Desempenho relativo ao Ibovespa de -24,28% em 63 dias e -23,58% em 126 dias, indicando underperformance."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-12-29",
+      "content": "Volatilidade anualizada de 63 dias em 49,6% e de 21 dias em 33,38%, em nível elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000841,
+    "calls": 2,
+    "input_tokens": 4146,
+    "output_tokens": 852
+   },
+   "latency_s": 4.83
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: os 8 critérios vieram como not_applicable, então os escores de qualidade (0/3), balanço (0/2) e preço (0/2) não são avaliáveis e a regra de decisão não pode ser aplicada diretamente. Na análise por LPA, o P/L sobre a média de 3 anos é 7,73, abaixo do limite de 9,1 para a Selic de 13,75% (percentil 87 em 10 anos, cenário de juros altos, que torna o limite mais exigente), o que sugere preço razoável. O rendimento de dividendos de 2,75% é modesto e o lucro se recuperou em 2021 (2,27 contra 1,55 em 2020), mas ainda não supera o patamar de 2019 (2,06 em 2019 é inferior a 2,27, então a tendência recente é positiva). O balanço mais recente é de FY2021, publicado há 325 dias, sem dados de 2022, o que reduz a confiança. Sem critérios aprovados e com dados defasados, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-12-30",
+      "content": "Bradesco (BCO BRADESCO S.A.) é empresa financeira (setor Bancos); todos os 8 critérios de Graham estão como not_applicable, sem escore avaliável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-12-29",
+      "content": "P/L sobre o LPA médio de 3 anos = 7,73 (rendimento de lucros 12,94%), abaixo do limite de P/L de 9,1 definido pela Selic atual de 13,75%."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-12-30",
+      "content": "Selic de 13,75% está no percentil 87 da faixa de 10 anos (mín. 2%, máx. 14,25%), o que deixa o limite de P/L mais exigente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-12-29",
+      "content": "Dividend yield de 12 meses = 2,75%, retorno modesto em dividendos para o objetivo de equilíbrio."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA 2019: 2,06; 2020: 1,55; 2021: 2,27. Houve queda em 2020 e recuperação em 2021, sem sinal de colapso."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-08",
+      "content": "Balanço mais recente é do exercício de 2021, publicado há 325 dias; dados de 2022 ainda não estão disponíveis na análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001439,
+    "calls": 2,
+    "input_tokens": 7110,
+    "output_tokens": 1457
+   },
+   "latency_s": 8.55
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0,167, abaixo do limiar de 0,25 para compra, e não há notícia corporativa negativa hoje, então o sinal é manter. Há apenas 2 notícias relevantes, sendo 1 de hoje e 1 de três dias atrás, o que é pouco para uma leitura consistente. Hoje a notícia é neutra (net_today 0,0), enquanto o net_previous é 1,0 por causa do pagamento de R$ 5,9 bilhões em JCP, que é positivo; a virada de direção pesa contra uma compra. A notícia de hoje, sobre o presidente do Bradesco na posse de Lula, não tem impacto direto no resultado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-12-30",
+      "content": "net_weighted = 0.167; relevant_news = 2; net_today = 0.0; net_previous = 1.0; shift_today_vs_previous = -1.0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-12-30",
+      "content": "Trabuco, do Bradesco, vai à posse de Lula (neutral, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2022-12-27",
+      "content": "Bradesco (BBDC4) vai pagar R$ 5,9 bilhões em JCP (positive, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000222,
+       "calls": 1,
+       "input_tokens": 1021,
+       "output_tokens": 239
+      },
+      "decision": {
+       "usd": 0.000953,
+       "calls": 2,
+       "input_tokens": 5603,
+       "output_tokens": 785
+      },
+      "total": {
+       "usd": 0.001174,
+       "calls": 3,
+       "input_tokens": 6624,
+       "output_tokens": 1024
+      }
+     },
+     "news_cutoff": "2022-12-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.167,
+      "net_today": 0.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-12-30T05:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Trabuco, do Bradesco, vai à posse de Lula",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre presença do presidente do Bradesco em evento de posse, sem impacto direto no resultado ou na operação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPR0FZRzRQOGNURUpmczlCOUpjTnRoQnBrd19aM1pLU2t1NWJHLWVLVEwzRnhDZU5FUGRBUjEzMXVqcm1aTHkxeURCbFlhRDgtcS1oZ0hHZnVJUFNjQVVHUHM4UGlZVGc2VjdSdVcwVHZ0anFuMnQzZERLaWstZzdhelF6SXlQX2JqSWFMcDVBMDVGTFpEM2xoZUl6QUJDa3RYNFHSAacBQVVfeXFMTmxxdFQ5X19NSGNCMFYzRFZhc2tzeDl2SmMyNXJ1dV9NN0VacGljcW92ajZXZ0R4S1llcUs5NnY5UHFaalU5QU9VVGdsaV8zSWZqY0FkTmN3MDdnMGxHYmVSUDJabkZORDZQbVlXQTBDRWtGemlOLU5kVmt6QjBWdk40SUtsbTFTTER6RWVicU13NDhkUS13cXVEZE9TSmdvOHdYZG04MzQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-12-28T05:00-03:00",
+       "source": "Money Times",
+       "title": "Bradesco BBI reitera ‘overweight’ em ações do Brasil, reduz exposição a risco fiscal",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao Bradesco BBI, a área de investimentos do banco, sobre recomendação de ações do Brasil; não trata diretamente do desempenho do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYzRWejdvLTdFQXZkRTJsVzJ1R1VPT0E5RWd6cG1KbFdMd004dkRiOVZtOWh4bHFnM1pIX2tWRlVuclpVVW5Jd2VQcnpBY3RTUDYxeF9HbFVhMVFOTVdrMXJyZC1LcDdaN205ZGpJTWZzbl9hcl9kMWk5aFk5d3Y3ZGJKcmdiTUlFOWhWMGF1aWFETDQwcjgyZkx6ZVBPZmRUZ2xyVV9WYVM4N3FxandhamNn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-12-27T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Bradesco (BBDC4) vai pagar R$ 5,9 bilhões em JCP",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Pagamento de R$ 5,9 bilhões em juros sobre capital próprio é um proveito direto ao acionista.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOa0Q4M3A4bWRpcXhuWXNHNGo5aWwySlduanhUbFc1X01jZG1BakVaazFhQVd2UUhPMUptWUY2Y3dTS3BFWU50NEdDSjdjM2tlbUNNaTBHY2tiajJYbFBIN0hsUnV2U0ZTVl9Zd0prTWc0YW80UzVOVEpYRk9ZSWdzTExyczBYRzjSAYwBQVVfeXFMUGE2REtGbzJBaVhJMlY3eEtTaTUwaUtrTUJXREc3SUxXQlBkSDVOUDN1QlRUQXVGSFlZMkV4djA4MmliTnJ0WVBSLWU0QWppZjgyMXB0MlAtbDR0Z0YzM1VxRkVQZndieWlrWi1saExLeGJEVDFEVFRmTmc5RDB5Z0xETzJxS1NDQjZmUXI?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-12-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001174,
+    "calls": 3,
+    "input_tokens": 6624,
+    "output_tokens": 1024
+   },
+   "latency_s": 16.28
+  }
+ }
+}

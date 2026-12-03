@@ -1,0 +1,223 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2020-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento (R$ 23,41) está acima das médias móveis de 20 e 50 dias (SMA20 em R$ 22,64 e SMA50 em R$ 21,68), o que sinaliza tendência de curto e médio prazo positiva, e o MACD com cruzamento altista recente e histograma em expansão reforça o momentum. Porém, o preço continua abaixo da SMA200 (R$ 25,71), a ação está 32% abaixo da máxima de 52 semanas e o retorno de 126 dias é negativo, indicando tendência de longo prazo ainda fraca. A volatilidade anualizada elevada (41% em 21 dias) e a força relativa contra o Ibovespa positiva apenas no último mês (21 dias), mas negativa em 63 e 126 dias, completam um quadro misto. Diante dos sinais conflitantes, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-07-30",
+      "content": "Fechamento de 23,41 está 3,41% acima da SMA20 (22,64) e 7,98% acima da SMA50 (21,68), mas 8,96% abaixo da SMA200 (25,71): tendência de curto/médio prazo positiva, longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-07-30",
+      "content": "MACD 0,5863 acima da linha de sinal 0,5027, histograma 0,0836 (ante 0,0164 há 5 dias) com cruzamento altista nos últimos 5 pregões: momentum em melhora."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-07-30",
+      "content": "RSI(14) em 57,25: zona neutra-positiva, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.returns",
+      "date": "2020-07-30",
+      "content": "Retorno de 21d +10,63%, 63d +22,25%, 126d -23,36%, 252d -28,92%; preço 32,23% abaixo da máxima de 52 semanas."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-07-30",
+      "content": "Força relativa vs. Ibovespa: +1,48% em 21d, mas -8,19% em 63d e -13,51% em 126d."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-07-30",
+      "content": "Volatilidade anualizada de 41,12% (21d) e 49,67% (63d), elevada para o horizonte de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000921,
+    "calls": 2,
+    "input_tokens": 4150,
+    "output_tokens": 1013
+   },
+   "latency_s": 8.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica, pois o Bradesco é uma empresa financeira, e todos os critérios e grupos (qualidade, balanço e preço) ficaram como não aplicáveis; a análise se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O preço/lucro sobre a média de 3 anos é 11,23 e o dividend yield de 12 meses é 7,29%, o que sustenta a parte de renda. Porém, o LPA oscilou (2,02, 1,79 e 2,49 em 2017-2019) e o último balanço publicado tem 177 dias, então a recuperação de 2019 ainda não foi confirmada por dados mais recentes. Com a Selic em 2,25%, no mínimo da década (percentil 1%), o limite de P/L de 55,6 é muito frouxo e não serve como filtro de preço, o que reduz a força da conclusão; por isso mantenho hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2020-07-31",
+      "content": "Todos os 8 critérios são not_applicable (empresa financeira); grupos qualidade, balanço e preço sem critérios avaliáveis, então a regra de decisão do checklist não pode ser aplicada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-07-31",
+      "content": "P/L sobre o LPA médio de 3 anos = 11,23 (earnings yield 0,089), indicando preço moderado frente ao lucro recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-07-31",
+      "content": "Dividend yield de 12 meses = 0,0729 (7,29%), forte componente de renda para o objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-02-05",
+      "content": "LPA: 2017 = 2,02; 2018 = 1,79; 2019 = 2,49. Queda em 2018 e recuperação em 2019; tendência de lucro não é totalmente estável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-07-31",
+      "content": "Selic de 0,0225, no mínimo de 10 anos (percentil 1%); limite de P/L de 55,6 é excepcionalmente frouxo, reduzindo a utilidade do teste de preço."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2020-02-05",
+      "content": "Demonstrações do exercício de 2019 publicadas há 177 dias; dados defasados em relação à data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001463,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1505
+   },
+   "latency_s": 10.42
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2020-07-31",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,5, acima do limiar de 0,25 para compra, e não há notícia corporativa negativa hoje. Não há notícias relevantes hoje (relevant_today = 0); as duas notícias relevantes são de ontem (30/07), com peso 0,5 cada. A notícia positiva diz que, segundo o próprio Bradesco, o pior momento da Covid-19 na economia já passou. A notícia neutra trata do plano de fechar mais de 400 agências, que tem leitura de corte de custos, mas sem impacto financeiro claro. Como a base é pequena, de apenas duas notícias de um único dia sem atualização hoje, a confiança fica no meio da faixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-07-31",
+      "content": "net_weighted = 0.5; relevant_news = 2; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-07-30",
+      "content": "Para Bradesco, pior momento de impacto da Covid-19 na economia já passou (positive, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-07-30",
+      "content": "Bradesco (BBDC4) planeja fechar mais de 400 agências neste ano (neutral, company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000178,
+       "calls": 1,
+       "input_tokens": 972,
+       "output_tokens": 161
+      },
+      "decision": {
+       "usd": 0.000953,
+       "calls": 2,
+       "input_tokens": 5618,
+       "output_tokens": 782
+      },
+      "total": {
+       "usd": 0.00113,
+       "calls": 3,
+       "input_tokens": 6590,
+       "output_tokens": 943
+      }
+     },
+     "news_cutoff": "2020-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": null,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Para Bradesco, pior momento de impacto da Covid-19 na economia já passou",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Declaração do próprio Bradesco de que o pior momento da Covid-19 passou, sinal favorável para o banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTHZzaDIzaWxyVXVmX1d2MVdBSlZ3bFdkVEItRld5NTdRRE56UWdFdk1lSUhRMXFjVksydHpnZFEwdVB5XzdlV0s2T0hjdHYyTGptTnJkdzNhbGtoazZCZmJjRGhqM0FpbkR4Y0k5X0hHYXptVFhjOEJwNFRyUkFBT1FRSlowQVdLSXA1Sm92aFBvRl9FYVhzeHNVdElYN3ZSaVVWUk00U3NndTRjcXZuc2dPMljSAcMBQVVfeXFMUDVBSzNjSXV0bWw5VVJpcVlSaU9ScF9Ya092RElrc3czRlNLV3FBWEVzdDY2LWFhTFBlMGpLU3hTb08wNUFCd1F5TE1vU3ZxTFVheFMwTkotbFFXOEpDendOM1BYRVJsX0VLcjctTGROUFVpeGpTbFU1TlBjOVZVaUd2RXVodEJ4RkFHVmx1Unc0eWJIMGNocWFLc3FMVmMzdFMyS2VWT1BkSjJOSkVRS0ZnUEtCVk5raEo4MEpOZ3R1YTlR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Bradesco (BBDC4) planeja fechar mais de 400 agências neste ano",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Fechamento de agências é uma medida de corte de custos que pode ser vista como positiva, mas o título não traz impacto financeiro claro, então fica neutro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQXRic3pyakZsbS1JZzdPZGV4empKQ1dhcTVsNmhtSmRuY3BVcUo3Z3RmZjNfSzlEOHJsTEtvU19abEZ5OWZyTzhQLUpPVTcxbndXN0hkNnZqRkc1bW9POUljbW4wd09SVEVqbXlFdktHSHRraDloR242Tmw3NDluQnBoNEdKLTJOdnpOM1JLMXRXdFpyVjQ0SjB30gGfAUFVX3lxTE1SeF9PQUtzSkUxMEl1WTJwZDBWbkQwVUVQbExCNTByYVBsX1Z2dDlyQWRmb0xmQW9oYmN4YzZXcURuTy1RR0JjSjRPRGpQUnBUOXRFcmZLMk1FYWc4blFwdEtMVmh0OE90b0RqWncyQkdzSGdkblNialdPYkFkSUR3elI4bnRlVDZVUmpmWlZkSE5BdV84bUFzZ3hTZi1Rbw?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2020-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00113,
+    "calls": 3,
+    "input_tokens": 6590,
+    "output_tokens": 943
+   },
+   "latency_s": 16.88
+  }
+ }
+}

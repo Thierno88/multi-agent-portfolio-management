@@ -1,0 +1,246 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-12-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "VALE3 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 2,37%, 10,22% e 13,33%), o que sustenta uma tendência de alta de médio prazo, e a força relativa frente ao Ibovespa é positiva em 21, 63 e 126 dias. Porém o RSI de 64,5 está se aproximando de zona de sobrecompra, e o histograma do MACD segue negativo (-0,1178) embora tenha melhorado frente a 5 pregões atrás (-0,5373), indicando perda de força do momentum e ausência de cruzamento recente. O preço está 17,02% abaixo da máxima de 52 semanas (107,11), o que limita o potencial de alta no curto prazo. Com sinais majoritariamente positivos mas momentum já desacelerando, a leitura é de manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-12-29",
+      "content": "Fechamento de 88,88 com distância de +2,37% sobre SMA20, +10,22% sobre SMA50 e +13,33% sobre SMA200, indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-12-29",
+      "content": "RSI(14) em 64,5, em patamar elevado mas ainda abaixo de 70, sem sinal claro de sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-12-29",
+      "content": "MACD 1,9352 abaixo da linha de sinal 2,053; histograma em -0,1178, ante -0,5373 cinco pregões antes, com melhora mas sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-12-29",
+      "content": "Força relativa vs. Ibovespa de +5,88% em 21 dias, +28,6% em 63 dias e +4,43% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-12-29",
+      "content": "Preço 17,02% abaixo da máxima de 52 semanas de 107,11; volume do dia 36,88% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000855,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 885
+   },
+   "latency_s": 5.37
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-12-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova VALE3 em 6 de 8 critérios avaliados (2 aprovados, nenhum dado insuficiente). Qualidade ficou em 1/3 (só o histórico de dividendos passa; estabilidade de lucros e crescimento do LPA falham por prejuízos em 2015 e 2019 e LPA inicial negativo), balanço em 0/2 (capital de giro 1,47 abaixo de 1,75 e dívida de longo prazo acima do limite) e preço em 0/2 (P/L sobre a média de 3 anos de 9,49 contra limite de 9,09 com Selic a 13,75%, e P/VP de 2,18 contra limite de 2,0). Como não há critério de preço aprovado e a qualidade tem no máximo 1 aprovação, a regra indica venda; a condição de balanço sem aprovação combinada com falha em estabilidade de lucros também a aciona. O objetivo equilibrado valoriza o dividendo (yield de 12 meses de 8,53%), mas isso não altera a regra, e o forte crescimento recente do lucro e a geração de caixa (FCF de R$ 109.465 milhões) não compensam a reprovação em preço e balanço segundo a regra. A Selic no percentil 87% da faixa de 10 anos torna o limite de P/L mais rígido, o que pesa contra a ação.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-12-29",
+      "content": "P/L sobre média de LPA de 3 anos = 9,489 contra limite 9,0909 (Selic 13,75%, percentil 87% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-12-29",
+      "content": "P/VP = 2,1828 contra limite 2,0; P/L x P/VP = 20,7 contra limite 18,2: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-24",
+      "content": "Lucro positivo em 5 de 7 exercícios (prejuízos em 2015 e 2019): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-24",
+      "content": "Dívida de longo prazo de R$ 70.189 milhões contra limite de R$ 41.985 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-24",
+      "content": "Dividend yield de 12 meses de 0,0853 e ROE de 0,6413; LPA 2021 de 24,18 após prejuízo de 2019 (-1,29)."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Geração de caixa operacional de R$ 136.766 milhões e FCF de R$ 109.465 milhões; dívida líquida/EBITDA de 0,07, o que indica balanço financeiramente sólido apesar das reprovações formais."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001474,
+    "calls": 2,
+    "input_tokens": 7586,
+    "output_tokens": 1431
+   },
+   "latency_s": 7.65
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante nos últimos dias, insuficiente para leitura de sentimento. Hoje não há notícia relevante (1 notícia irrelevante), e a única notícia relevante é de 28/12, neutra, sobre alta do papel sem motivo informado. Não há notícia negativa de empresa hoje, então não há gatilho de venda. Sinal de manutenção com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-12-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2022-12-28",
+      "content": "Vale (VALE3): ações da mineradora operam em alta — neutral, company, sem motivo relevante informado"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000281,
+       "calls": 1,
+       "input_tokens": 1158,
+       "output_tokens": 330
+      },
+      "decision": {
+       "usd": 0.000754,
+       "calls": 2,
+       "input_tokens": 5392,
+       "output_tokens": 429
+      },
+      "total": {
+       "usd": 0.001034,
+       "calls": 3,
+       "input_tokens": 6550,
+       "output_tokens": 759
+      }
+     },
+     "news_cutoff": "2022-12-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-12-30T05:00-03:00",
+       "source": "Exame",
+       "title": "Cosan: da passagem pela Nyse à Vale, Ometto mostra que sempre soube alavancar os negócios",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria sobre a trajetória do empresário Ometto e a Cosan; a Vale é citada apenas de passagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdk5IcTdpOXdSOXpGV2RMS050ckxod0lzWHpIS3dIVXNPZDlRX3dXY1ZWcDhMc0Iya1ZjSXB2REIzc0M4RjFHV2lMRkR0SXh4UTFhbUNvMVp4S3Qxcjhnc3RoMzFfa2tiWldDYVk5ZUZnMUxVdHFIckROVjk1ZDF1U0dIa2FuY3hwOVNPb2g3M0pJckVudEhUNlVxbjluaHh4V2dZaTdLZGNyWURlRUdXby15N3RvMDBEd2J2SVN5Zw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-12-29T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Cosan (CSAN3) avança em compra de ações da Vale (VALE3), MRV (MREV3) conclui venda de empreendimento nos EUA e mais",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Resumo multi-ticker onde a Vale aparece como uma entre várias ações, sem impacto específico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPUDJyWmdhbTh1Tjd3d2pXbjVPaTNONjU0V25Qd1pqbi1rWnI0cWZydEV1SE9TME05amxRNE0yWGRGU1AzZVhiaE5VTWluZFNtTlg2emFNWUZTY0Y3U01EWWRQWndPRkkwTU5Ic1dfcFdqY2FFZ1drNFpuaUY3Qk41SklVRWI2ZVFldC1rVTVIc1cxTHh1WmNjeTRrTS00OFhUZHdCYkZ2bDZpSm1PejRhb01MamV5MlFtd3NUazNab0xMTWd6RF9LWFc3V25aU2Nac2l1VG55cUFfY1g3NnEwY9IB5gFBVV95cUxNcU95T2wybUlvZm8wN0tuS1h2VmZxNEhOVlVZVDFadThYbGZkRTZSTWg2Nk83NGljb2tOWTdPRF80QWsxQW1jcUZlZDZMVmUwYmxsSlJ4RklpcjJuOHA0QzdZRmxuMUk1dV81V3Z5eU5jNVRLLUt0bFV3dVhGVmFHcUFMNGxJNnkzeC1PWW9IbWg1SVlvTHRVS19hMmlyTlFjRXVvakZTVGgwOFZDSHQ1RUZhTm0tcGRDOGtrVVdvdENaUWFxMlFkYU8yVjI4U3l1UEhuTm1PWFRHMEw5MG9mWE1KNDRTdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-12-29T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Conheça o Vale do Catimbau, em Pernambuco, um dos cenários da novela 'Mar do Sertão'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O termo 'Vale' se refere a um vale geográfico em Pernambuco, não à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcDZOSjN2bG1Felp6eWZXWGlOQjlacVRjSW9kdzQyYlRndS1GS0ZGR1JfSUJ3clNTcmxhemhEUVZpU2JmYUhtUUdNdmU3eUNzX2pUZ2JhSHB3a1FyMEs3TDVRcTNKWWI1ZnBXYzRObTFCX1NNOUtZVHJlSnprWjdIY1RmMHB3NGxZdEd4aG9hQldpWk9vY21tNVl0Z0wxckhhdmtJUVNodlZPUVYzVWFtZ0tveS1sVGM0N2xVMDI3d1dRZnVNS1hsVWwtNEtzNlhfN1ZkcNIB4wFBVV95cUxQMmRkbGJ3cmliRnZoM1ljMlNrTmpIdjJhUmlTaGxKTlByT0NXZmtfdEpicmp6bDJyRkhpRVdaMjM3WkRJU0k5bkJ5dVh0VC1EN1ZWSWI2TkNhdF84ZEdLRHRTbmQ3VlB3RnVMZXVidlVoWlBheWE3cERtdXpteFNuM01DSlNXRlgzYnVTYmRWa1dlX1IzZm8yX3NfZG93QUNqanBtX2RVQ2c1aU53TXBMYzdBa1UwVGZhRzE5MDJZQkt0Uk1zSjlVRTNzT0hpM0o2Vkk3Qm50Q1VuT0ptSm1zUUlHOA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-12-28T05:00-03:00",
+       "source": "Bora Investir",
+       "title": "Tudo sobre seguro-viagem: saiba como funciona e se vale a pena contratar",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à mineradora Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMERGTmU0WkZVdk9vaWZ3WVNoN0I4MDNjUDMybVN2OWd0NTZibnNsSHpOLTAwR1dQNF9hSTdSY1VjTTdva2NHZTVzSjkxR0xlQ3gyMF8zbTIzdGMwQ0R4blJzWUdWQXFMdmVyMnNfZjQ1M2o5aVR6SnI0aDdZSXoyd3k3bVZPXzV6c044Y2ZBT1M1V3R2RUF0SHB0cXEwbGdEVjFQY3Z1RXNabU5iblU3dldWajNkTXYzdjF4RklkZVpxRVE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-12-28T05:00-03:00",
+       "source": "Estadão",
+       "title": "Vale (VALE3): ações da mineradora operam em alta",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Relato de movimento de preço sem motivo relevante informado para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPY2YydTlKSlJSOV9DYm1VQVlMa2JGZ1NpRlFuQVVZOTdPWEMzc2libG9PcHZ3V3dPUC1Ka2gzMmpNMkVCRzB2LW14V0F3Q2FONTMzRktZSmJONFd0bVZETk50ZFhDMk13dXZORFk0VWhDSVVmNGJ1NmRFb0g1WHVlMlVZTy14SVB5dVk4RlhyRdIBlAFBVV95cUxOejBRSmVVYVAzb1lkNDJfWVU5RFFSRk4zTGRDUzlsUkdReGZabkZzakk5eFhJdHpWalNzVXpXeXJLdzF4YVgxY3RlWUlBVDB2b0x3aDVRbWZUaXhUTHFpckhsRk9iV09aQjE0TWJJbDVyRUpLV1Q2VXpRQndMQ0NFYmFTdDQ5UnA5MmZWZ3ROSy1HeFg3?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-12-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001034,
+    "calls": 3,
+    "input_tokens": 6550,
+    "output_tokens": 759
+   },
+   "latency_s": 15.96
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2018-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-10-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "A tendência de alta é clara: o preço de 28,00 está acima das médias de 20, 50 e 200 dias (25,83, 21,90 e 20,49), e a força relativa frente ao Ibovespa é forte nos prazos de 21 e 63 dias. Porém, o RSI de 67,26 já se aproxima de sobrecompra e o MACD virou para baixo com cruzamento bearish recente, com histograma negativo (-0,0391), sinalizando perda de momentum de curto prazo. A volatilidade de 21 dias (61%) está bem acima da de 63 dias (49%), e o preço subiu cerca de 33% em um mês, o que aumenta o risco de realização de lucros e de correção. Com sinais mistos entre tendência de alta e enfraquecimento do momentum, a leitura técnica é de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2018-10-30",
+      "content": "Preço de 28,00 está 36,65% acima da SMA 200 (20,49), indicando tendência primária de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-10-30",
+      "content": "RSI(14) de 67,26, em zona elevada, próximo de sobrecompra, sugerindo espaço limitado para novas altas no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-10-30",
+      "content": "MACD 1,4953 abaixo da linha de sinal 1,5344, histograma -0,0391 e cruzamento bearish nos últimos 5 pregões: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-10-30",
+      "content": "Força relativa vs. Ibovespa de 23,26% em 21 dias e 32,31% em 63 dias, mostrando desempenho muito superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-10-30",
+      "content": "Volatilidade anualizada de 61,07% em 21 dias contra 48,55% em 63 dias, indicando aumento recente da volatilidade."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000849,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 872
+   },
+   "latency_s": 6.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-10-31",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, o checklist de Graham reprova a PETR4 em quase todos os critérios: qualidade 0/3 (prejuízos em 2014-2017, sem dividendos em 2015-2017 e queda do LPA de médio prazo), balanço 1/2 (liquidez corrente de 1.89 aprovada, mas dívida de longo prazo de R$ 338.239 mi acima do limite de R$ 77.043 mi) e preço 1/2 (P/VP de 1.56 aprovado, mas P/L não calculável por LPA médio negativo). Pela regra, a combinação de nenhum critério de preço aprovado com qualidade de no máximo 1 aprovação gera venda; o fato de o P/VP estar abaixo de 2 não compensa a ausência de lucro recorrente. O snapshot reforça o quadro: margem líquida de -0.16%, ROE de -0.17%, dívida líquida/EBITDA de 3.5 e dividend yield de apenas 0.35%, embora o fluxo de caixa operacional (R$ 86.467 mi) e a geração de FCF (R$ 42.853 mi) sejam relevantes. Como o balanço publicado tem 230 dias (exercício de 2017), a avaliação depende de dados defasados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.quality",
+      "date": "2018-03-15",
+      "content": "0/3 aprovados: earnings_stability falhou (3/7 anos com lucro), dividend_record falhou (2/5 anos com dividendos) e eps_growth falhou (-1.28, com LPA médio de 2011-2012 de 2.08 contra 2016-2017 de -0.58)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-03-15",
+      "content": "Dívida de longo prazo de R$ 338.239 mi contra limite de R$ 77.043 mi pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-10-31",
+      "content": "P/L não calculável: LPA médio dos últimos 3 anos é negativo (limite Selic de 19.23, Selic em 6.5%, percentil 6% da faixa de 10 anos)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2018-10-31",
+      "content": "P/VP de 1.5583 abaixo de 2.0: aprovado, única evidência positiva de preço."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2018-03-15",
+      "content": "Margem líquida de -0.0016 e ROE de -0.0017; margem EBIT de 0.1331 indica operação rentável antes de juros e impostos."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-15",
+      "content": "Fluxo de caixa operacional de R$ 86.467 mi e FCF de R$ 42.853 mi, mas dividend_yield_12m de apenas 0.0035."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001372,
+    "calls": 2,
+    "input_tokens": 7652,
+    "output_tokens": 1214
+   },
+   "latency_s": 7.63
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2018-10-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante no período, insuficiente para leitura de sentimento. Não há notícias relevantes hoje (net_today nulo), apenas uma notícia neutra de ontem sobre a campanha de marketing anticorrupção da Petrobras, sem impacto financeiro claro. Não há notícia negativa de empresa hoje, então não há gatilho de venda; a recomendação é manter, com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-10-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2018-10-30",
+      "content": "Petrobras faz campanha de marketing para mostrar ações anticorrupção (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000134,
+       "calls": 1,
+       "input_tokens": 910,
+       "output_tokens": 86
+      },
+      "decision": {
+       "usd": 0.000758,
+       "calls": 2,
+       "input_tokens": 5422,
+       "output_tokens": 432
+      },
+      "total": {
+       "usd": 0.000892,
+       "calls": 3,
+       "input_tokens": 6332,
+       "output_tokens": 518
+      }
+     },
+     "news_cutoff": "2018-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras faz campanha de marketing para mostrar ações anticorrupção",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre campanha de marketing da Petrobras para divulgar ações anticorrupção, sem impacto financeiro direto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRzZ1aWM5Nmc5LTNmTEE0RHJPZ2xVSVluYWdGLXp5c1hTZF9QVFI3b0xVMGE2LXJoX0RPVG1EU0NwRWZpdUM4TkdHeGhUTW5PNDJvR0xrUlpKYVItbE1MakpjX2VjelRrcFhyUlE0UVBNWWxrWHVNYWZ0cUNQRVE4WjVmcGZFcnFEbGxqRlNYaDVwaHAxZ2thMldoTE4tMG9CVV94bzVNaFJ2SFRhTDl2WNIBvwFBVV95cUxONnFseXV2T1U3eE5sZTRjQm9sX3NIVmd1MVN3bTZ2MWZhSHdwVlVlOVNUSGp2dXB6RXpJVGc2U0t3RTFjLVZwSFNLdkpHVnJvYXktZVFJbGxaSHI2c3gzREdKVjFDdGpZM1RYdnp0ZFJ6R085SXNzT2VOa1ZhQVgxcE1vMGdUMFAtT0tMTXVVRVVVbWtsbHQydjlCdGpWend0QjJoWl80RGFXblJQanp4WHhBSDBKTHRnTElfRkVGaw?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2018-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000892,
+    "calls": 3,
+    "input_tokens": 6332,
+    "output_tokens": 518
+   },
+   "latency_s": 15.32
+  }
+ }
+}

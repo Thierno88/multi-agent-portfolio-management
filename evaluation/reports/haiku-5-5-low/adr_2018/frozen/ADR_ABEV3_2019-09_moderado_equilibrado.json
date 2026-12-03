@@ -1,0 +1,207 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-09-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias de 20, 50 e 200 dias, e a média de 200 dias está em alta. O MACD permanece acima da linha de sinal com histograma positivo, embora um pouco menor que cinco pregões atrás, e o RSI em 57 indica momentum moderado sem sobrecompra. A força relativa frente ao Ibovespa é positiva nos horizontes de 63 e 126 dias, mas o preço está 6,4% abaixo da máxima de 52 semanas e o volume do último pregão ficou 34% abaixo da média de 20 dias. Os sinais são majoritariamente construtivos, mas a confiança é moderada por causa da queda recente e da fraca confirmação de volume.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-09-27",
+      "content": "Fechamento de 19,45, 8,88% acima da SMA de 200 dias (17,86), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20 / sma_50",
+      "date": "2019-09-27",
+      "content": "Preço 1,81% acima da SMA de 20 (19,11) e 1,34% acima da SMA de 50 (19,19); alinhamento de curto e médio prazo construtivo, mas com margem pequena."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-09-27",
+      "content": "RSI de 57,26, momentum moderado-positivo, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-09-27",
+      "content": "MACD 0,1653 acima da linha de sinal 0,1144; histograma 0,051 positivo, mas abaixo de 0,0852 cinco pregões antes, sugerindo perda de ímpeto; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-09-27",
+      "content": "Força relativa de 5,52% em 63 dias e 5,44% em 126 dias frente ao Ibovespa; 21 dias apenas 0,32%."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-09-27",
+      "content": "Volume do último pregão 34,22% abaixo da média de 20 dias; preço 6,36% abaixo da máxima de 52 semanas (20,77)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000893,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 960
+   },
+   "latency_s": 5.49
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, o checklist de Graham dá HOLD: qualidade forte (3/3 aprovados: 7/7 anos com lucro, 5/5 anos com dividendos e crescimento de LPA de 50,4%), mas balanço (0/2) e preço (0/2) reprovados. O P/L sobre média de 3 anos de 29,74 excede o limite de 22,73 dado a Selic de 5,50% (no piso de 10 anos, o que torna o limite mais exigente em termos relativos), e o P/VP de 5,34 está muito acima de 2,0. O capital de giro (índice de liquidez corrente de 1,02) e a dívida de longo prazo (862,1 contra limite de 526,3 R$ milhões) também falham, embora a empresa tenha caixa líquido negativo e geração de caixa livre de R$ 14.340 milhões. O balanço patrimonial e a geração de caixa são sólidos, mas o preço não oferece margem de segurança, então não há compra; a regra também não permite venda, pois a qualidade é alta. Ressalva: o balanço usado é de 2018 (publicado há 214 dias) e o dividend yield de 1,64% é modesto para o objetivo de renda.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-09-30",
+      "content": "P/L sobre média de 3 anos do LPA = 29,74 contra limite de 22,73 (Selic 5,50%, percentil 0 em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-09-30",
+      "content": "P/VP = 5,345 contra limite de 2,0; P/L x P/VP = 159,0 contra limite de 45,5: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de 862,1 R$ milhões contra limite de 526,3 R$ milhões pelo capital de giro; índice de liquidez corrente de 1,02 contra mínimo de 1,75: ambos reprovados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2019-02-28",
+      "content": "Dividendos pagos em 5/5 anos e 7/7 anos com lucro positivo: qualidade de histórico aprovada."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-28",
+      "content": "Fluxo de caixa livre de R$ 14.340,2 milhões sobre lucro líquido de R$ 11.024,7 milhões (conversão de caixa 1,62); dívida líquida negativa de R$ 9.054,1 milhões (dívida líquida/EBITDA -0,43)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-09-30",
+      "content": "Dividend yield de 12 meses de 1,64% e ROE de 20,89%: rendimento de dividendos baixo para o objetivo de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001493,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1467
+   },
+   "latency_s": 7.92
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de hoje, classificada como neutra. Não há notícias dos dias anteriores para comparar (net_previous nulo), então não há virada de sentimento. A única notícia é a nomeação da cantora Anitta como líder de inovação da Ambev, sem efeito financeiro claro sobre a ação. Com tão pouca informação, a leitura de sentimento é fraca e a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-09-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-09-30",
+      "content": "Com previsão de produtos autorais, Anitta será líder de inovação da Ambev (UOL Economia) - neutral, company, weight 1.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 912,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.000765,
+       "calls": 2,
+       "input_tokens": 5430,
+       "output_tokens": 444
+      },
+      "total": {
+       "usd": 0.0009,
+       "calls": 3,
+       "input_tokens": 6342,
+       "output_tokens": 532
+      }
+     },
+     "news_cutoff": "2019-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-09-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Com previsão de produtos autorais, Anitta será líder de inovação da Ambev",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre a Ambev nomeando a cantora Anitta como líder de inovação, sem efeito financeiro claro sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYjhYbVJCcVJCWE9JckJpTXlER3N6d2NlY1ltTzhlbmZWMWpTSWMzZGxCOUsxTlp4RzE1azhRLXpOamZLZDczY2FyTGtJWXZUN0xQVERLWnZENUFhaFM2WkZveDc3QW5hcUFxSXg4R3VoTkREaTd6eXplOFpSVjJDZTZDZ0VsTTlLTmgxRi0yYjFtaU9zNVNDMHdadnl6NXVwXzZKZ0Z5MldHN3J4ZWxteFdNVWZjVzBXaTh6LW9qd21EeUgzTWIzOU9qN3k?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0009,
+    "calls": 3,
+    "input_tokens": 6342,
+    "output_tokens": 532
+   },
+   "latency_s": 15.23
+  }
+ }
+}

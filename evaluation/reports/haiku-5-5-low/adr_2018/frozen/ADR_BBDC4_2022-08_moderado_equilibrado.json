@@ -1,0 +1,185 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio prazo continua positiva, com o preço acima das médias de 20, 50 e 200 dias (SMA 20 a 1,2% de distância, SMA 50 a 7,6%, SMA 200 a 3,3%) e RSI em 62,23, ainda sem sinal de sobrecompra. Porém o MACD virou para baixo com cruzamento bearish nos últimos 5 pregões e o histograma caiu de 0,0657 para -0,0399, indicando perda de momentum de curto prazo. O volume do último pregão ficou 36,9% abaixo da média de 20 dias, sem confirmação compradora. A força relativa vs. Ibovespa é positiva em 21 dias (3,8%) mas negativa em 63 dias (-2,5%), o que mostra sinais mistos e justifica manter posição neutra.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-08-30",
+      "content": "Fechamento de 19,45 está 7,59% acima da SMA 50 (18,08), confirmando tendência de médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-08-30",
+      "content": "RSI(14) em 62,23, momentum positivo mas ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-08-30",
+      "content": "MACD 0,415 abaixo da linha de sinal 0,4549, cruzamento bearish nos últimos 5 pregões; histograma caiu de 0,0657 para -0,0399."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2022-08-30",
+      "content": "Volume de 18,6 milhões ficou 36,87% abaixo da média de 20 dias (29,5 milhões), sem confirmação de alta."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-08-30",
+      "content": "Força relativa de 3,82% em 21 dias, mas -2,54% em 63 dias em relação ao Ibovespa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000838,
+    "calls": 2,
+    "input_tokens": 4149,
+    "output_tokens": 847
+   },
+   "latency_s": 5.09
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. BBDC4 é um banco, então os critérios do checklist de Graham são not_applicable (quality, balance e price com 0 critérios avaliáveis), e a análise se apoia em valuation por lucro, dividendos e tendência de lucros. O P/L sobre o lucro médio de 3 anos é 9,96, acima do limite de 9,1 imposto pela Selic de 13,75% (percentil 87 da década, juros altos e portanto limite mais rígido); o rendimento do lucro de 10,04% também fica abaixo da Selic. O dividend yield de 12 meses de 3,2% e o lucro por ação de 2021 (2,27, acima de 2019 e 2020) sustentam um lado positivo, mas o preço não passa no critério de P/L. Isso não configura a regra de venda, porque a recuperação recente dos lucros e o dividendo impedem a leitura de deterioração, e também não permite compra. Mantenho hold, com confiança baixa por ser empresa financeira e pelos dados do balanço não se aplicarem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2022-08-31",
+      "content": "Todos os 8 critérios com status not_applicable por se tratar de empresa financeira; nenhum critério de preço, qualidade ou balanço avaliável pelo checklist."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-08-31",
+      "content": "Selic em 13,75%, percentil 87 da faixa de 10 anos (mín. 2%, máx. 14,25%); limite de P/L = 9,1 e limite P/L x P/VP = 18,2, ou seja, critério de preço mais rígido com juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-02-08",
+      "content": "P/L sobre lucro médio de 3 anos = 9,96 no preço de decisão de 19,53 (data 2022-08-31), acima do limite de 9,1 imposto pela Selic; rendimento do lucro (earnings yield) de 3 anos = 0,1004, abaixo da Selic de 0,1375."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA: 2019 = 2,06; 2020 = 1,55; 2021 = 2,27 — queda em 2020 e recuperação em 2021, com lucro de 2021 acima de 2019."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-08-31",
+      "content": "Dividend yield de 12 meses = 0,032 (3,2%), renda relevante mas inferior ao rendimento da Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-08",
+      "content": "Último balanço publicado: exercício de 2021-12-31, publicado em 2022-02-08 (204 dias antes da data de análise)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001495,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1570
+   },
+   "latency_s": 10.99
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre BBDC4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-08-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.1
+  }
+ }
+}

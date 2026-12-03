@@ -1,0 +1,223 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-02-28",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 34,00 está acima das médias móveis de 20, 50 e 200 dias (SMA20 R$ 32,91; SMA50 R$ 31,17; SMA200 R$ 28,52), configurando tendência de alta em todos os horizontes. O RSI(14) em 60,69 indica momentum positivo sem sobrecompra, e o MACD cruzou para cima nos últimos 5 pregões, com histograma voltando a positivo (0,0078). A força relativa frente ao Ibovespa é forte no médio prazo (63d +8,74%; 126d +28,96%), embora no curto prazo (21d -0,38%) esteja neutra. O preço está a apenas 3,66% da máxima de 52 semanas, o que limita o espaço de alta imediato sem rompimento, e o volume do último pregão ficou abaixo da média de 20 dias, sinal de cautela; o conjunto favorece compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-02-25",
+      "content": "Preço 19,2% acima da SMA200 (R$ 28,52), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50",
+      "date": "2022-02-25",
+      "content": "Preço 9,08% acima da SMA50 (R$ 31,17), confirmando tendência de médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-02-25",
+      "content": "RSI(14) de 60,69: momentum positivo, ainda abaixo da zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-02-25",
+      "content": "MACD 0,6871 acima da linha de sinal 0,6793, cruzamento altista nos últimos 5 pregões; histograma 0,0078 ante -0,0914 há 5 dias."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-02-25",
+      "content": "Força relativa de +8,74% em 63 dias e +28,96% em 126 dias, mas -0,38% em 21 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-02-25",
+      "content": "Fechamento R$ 34,00, 3,66% abaixo da máxima de 52 semanas (R$ 35,29); volume 32% acima? não: volume em 0,3249 da média de 20 dias, abaixo da média."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0009,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 973
+   },
+   "latency_s": 5.98
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-02-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios aprovados. Preço 2/2 (P/L de 8,64 contra limite de 11,63 com Selic de 10,75%; P/VP de 1,14), qualidade 0/3 (lucro negativo em 2015-2017, dividendos ausentes em 2017 e crescimento de LPA não avaliável porque o LPA inicial é negativo) e balanço 0/2 (circulante de 1,25 contra mínimo de 1,75; dívida de longo prazo de 277.187 contra limite de 35.001 pelo capital de giro). Pela regra, a compra exige ao menos 2 aprovações em qualidade, e a venda não se aplica porque o preço é aprovado; logo, manter. O balanço de 2021 mostra forte recuperação (LPA de 8,18 contra 0,54 em 2020, dividend yield de 16,63%, ROE de 30,44%, dívida líquida/EBITDA de 0,95), mas o histórico de prejuízos e a alavancagem em capital de giro impedem a compra pelas regras defensivas. Não há desvio da regra: o rebote de 2021 é o principal argumento a favor, ainda sem histórico de sete anos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-02-25",
+      "content": "P/L sobre média de LPA de 3 anos de 8,64 contra limite de 11,63 (Selic 10,75%, percentil 68% em 10 anos): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "Lucro positivo em 4 de 7 exercícios, com prejuízos em 2015, 2016 e 2017: reprovado (quality group 0/3)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de 277.187 contra limite de 35.001 pelo capital de giro (R$ milhões); current ratio de 1,25 contra mínimo de 1,75: balanço 0/2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-25",
+      "content": "Dividend yield de 12 meses de 0,1663, P/VP de 1,14 e LPA de 2021 de 8,18 (contra 0,54 em 2020): rebote forte, mas concentrado em um ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-12-31",
+      "content": "Fluxo de caixa livre de 168.992 e conversão de caixa de 1,9 sobre lucro líquido de 106.668; dívida líquida/EBITDA de 0,95: geração de caixa sólida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2022-02-23",
+      "content": "Crescimento do LPA não avaliável pela regra porque o LPA inicial da janela é negativo (-1,90): reprovado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001455,
+    "calls": 2,
+    "input_tokens": 7643,
+    "output_tokens": 1381
+   },
+   "latency_s": 9.87
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-02-28",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0, com apenas 2 notícias relevantes (1 hoje e 1 de ontem), ambas neutras e sem notícia negativa de empresa. Hoje e ontem têm o mesmo resultado (net_today e net_previous iguais a 0.0), portanto não há virada de sentimento. A manchete de hoje analisa a 'equação difícil' com petróleo acima de US$ 100, sem direção clara, e a de ontem trata de automação de plataformas, um plano de longo prazo sem impacto imediato. Com pouca notícia e sem tom definido, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-02-28",
+      "content": "Petrobras (PETR4) com petróleo acima de US$ 100 é bom ou ruim para ações? Analistas veem “equação difícil” para estatal (neutral, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-02-27",
+      "content": "No futuro, Petrobras quer substituir trabalho humano por robôs e drones nas plataformas (neutral, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-02-28",
+      "content": "net_weighted = 0.0; relevant_news = 2; net_today = 0.0; net_previous = 0.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000178,
+       "calls": 1,
+       "input_tokens": 989,
+       "output_tokens": 159
+      },
+      "decision": {
+       "usd": 0.000863,
+       "calls": 2,
+       "input_tokens": 5636,
+       "output_tokens": 599
+      },
+      "total": {
+       "usd": 0.001042,
+       "calls": 3,
+       "input_tokens": 6625,
+       "output_tokens": 758
+      }
+     },
+     "news_cutoff": "2022-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-02-28T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras (PETR4) com petróleo acima de US$ 100 é bom ou ruim para ações? Analistas veem “equação difícil” para estatal",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Analistas veem uma \"equação difícil\" para a Petrobras com petróleo acima de US$ 100, sem indicar clara melhora ou piora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOZ2NvbENvTjdTUzBLVFFIMDFDYVFjVHdKOHpRbTA0Y2pmVVhKeXlNMGNzM3pLLWd4QzI3a09QQnhHNEZsUGRvSWhPY2F4ZGVRNTdzX04wc3FjWjRUZTk1UU1oSjc5ODJ0MnhZdktnNmhtMk9Dem9UbFYxNGZPRkdIcWtXUjA4SExEMi1QYnMwaWRCSHM1NVNONFczZFVQNXFrNjczbzJBeFVLZDYwZTFnZnBBNzQ0WGtWbzVNMlBDY0xPa0tNYmxObllDeDhWWFppd3ItLXRFaksxNGJaeHBPendyNE1fQ3PSAewBQVVfeXFMUGljaVlUbFBLVWtNcDUzZDVidUplVkFubUh6Wnp4OWNtRHhqcE56U1E0NG5rQnNaMmQ4ZGVfYlVvLVJoLXU4bl8wZlI0WmdEWnQzRF9jUlBHUzFDN2pMdjQ2bWRNZFJfT2I1cTBCVkhlVmFmNjh4ejRLczVGUWZ0dUhERHZCNjhJa013UExGNzJkMllUbklaMFE1RVUxSlNFQkFBSi1VUFJhOG01dnJuU1hSNGxReXpoSjYxcThzRENabWVGaHN3eVlCVFMtQ2FhVUd1TmQ1WVNaTXpUM21teFJUN3JiMWN0TGdEVHc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-02-27T05:00-03:00",
+       "source": "Estadão",
+       "title": "No futuro, Petrobras quer substituir trabalho humano por robôs e drones nas plataformas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Plano de automação de plataformas é uma intenção de longo prazo, sem impacto imediato claro nos resultados.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9qRzN1X3BTVWo4Q05WWldCR3BUUmdfYzVDNDBUOGRDaU90TVNpS0NMa0JJWVdnOXczc2tqeWhjVFZkY0R3Y1Z6S2s3S3lwRVVoSnhUaXBrQjVGX2JOSXRieWhYV2ZwdmlXUklQbmFIeDktdWpuc3pOR2E3RQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001042,
+    "calls": 3,
+    "input_tokens": 6625,
+    "output_tokens": 758
+   },
+   "latency_s": 21.78
+  }
+ }
+}

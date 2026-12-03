@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2019-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-09-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "PETR4 fecha em 27,66, acima das médias móveis de 20, 50 e 200 sessões (SMA20 26,98; SMA50 26,15; SMA200 26,34), o que indica tendência de alta de curto e longo prazo. O RSI de 60,52 está em zona de força sem sobrecompra, e o MACD permanece acima da linha de sinal, embora o histograma tenha caído de 0,1092 para 0,0377, sinalizando perda de momentum. A força relativa frente ao Ibovespa é positiva nos últimos 21 dias (0,0394), mas negativa em 63 e 126 dias. O volume do último pregão ficou 33% abaixo da média de 20 sessões, o que sugere menor convicção. No conjunto, o quadro técnico favorece compra com confiança moderada, mas a desaceleração do MACD pede cautela.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2019-09-27",
+      "content": "Preço de 27,66 está 5,77% acima da SMA50 (26,15), indicando tendência de alta de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-09-27",
+      "content": "RSI(14) em 60,52, em zona de força sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-09-27",
+      "content": "MACD 0,4653 acima da linha de sinal 0,4275, mas histograma caiu de 0,1092 (5 sessões atrás) para 0,0377, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-09-27",
+      "content": "Retorno relativo ao Ibovespa de +3,94% em 21 dias, mas -2,22% em 63 dias e -11,55% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2019-09-27",
+      "content": "Volume 33% abaixo da média de 20 sessões, sinalizando menor convicção no movimento recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000832,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 837
+   },
+   "latency_s": 6.55
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-09-30",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham reprova PETR4 em 6 de 8 critérios avaliados. Qualidade: 0/3 (estabilidade de lucros 3/7 anos com lucro, dividendos 2/5 anos e crescimento do LPA de -43%); balanço: 0/2 (liquidez corrente 1.48 abaixo de 1.75 e dívida LP de R$ 312.580 milhões acima do limite de R$ 48.865 milhões pelo capital de giro); preço: 1/2 (P/VP de 1.27 passa, mas P/L sobre média de 3 anos de 102.07 contra limite de 22.73 com Selic a 5.5%, no piso de 10 anos). A regra de venda é acionada: nenhum critério de preço e no máximo 1 aprovação de qualidade, embora o dividend yield de 4.12% e a geração de caixa (FCF de R$ 51.859 milhões) sejam pontos positivos ao objetivo de renda. O filing usado (exercício 2018) tem 215 dias, e a leitura de lucro de 2018 (EPS 1.98) contrasta com prejuízos recentes, o que limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-02-27",
+      "content": "P/L sobre média de 3 anos = 102.07 vs limite 22.73 (Selic 5.5%, percentil 0 em 10 anos): reprovado; preço vulnerável ao lucro médio depreciado por prejuízos em 2016 e 2017."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2019-02-27",
+      "content": "3 de 7 anos com lucro (prejuízos em 2014, 2015, 2016, 2017): reprovado na estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2019-02-27",
+      "content": "Dividendos em apenas 2 de 5 anos (sem dividendos em 2015, 2016, 2017): reprovado, mas dividend yield 12m de 4.12% favorece o objetivo de renda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-02-27",
+      "content": "Dívida LP de 312.580 vs limite de 48.865 (R$ milhões) pelo capital de giro; current ratio 1.48 vs mínimo 1.75: balanço reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-02-27",
+      "content": "Fluxo de caixa operacional de 95.846 e FCF de 51.859 (R$ milhões), com net debt/EBITDA de 2.48 e ROE de 9.32%: geração de caixa forte, mas alavancagem ainda elevada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-09-30",
+      "content": "Preço de decisão 27.56 com P/VP de 1.27 e valor patrimonial por ação de 21.78: P/VP passa, mas não compensa a reprovação dos demais critérios."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001394,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1256
+   },
+   "latency_s": 7.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.42,
+    "rationale": "O net_weighted é -0,2, acima do limiar de venda (-0,25) e abaixo do de compra (0,25), então a regra indica manter. Há 3 notícias relevantes: 2 de hoje, ambas neutras, e 1 negativa de ontem sobre o incêndio na refinaria. Hoje o net_today é 0,0 contra -1,0 no dia anterior, uma virada de sentido positivo que aproxima o sinal de neutro, mas não basta para compra. Não há notícia negativa de empresa hoje: o incêndio aparece como controlado e a venda de campos é de valor modesto. O risco operacional da refinaria continua em aberto, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-09-30",
+      "content": "net_weighted = -0.2; net_today = 0.0; net_previous = -1.0; shift_today_vs_previous = 1.0; relevant_news = 3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-09-30",
+      "content": "Incêndio em refinaria da Petrobras no interior de SP é controlado (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-09-30",
+      "content": "Petrobras vende campos na Bacia Potiguar por US$ 7,2 milhões (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2019-09-29",
+      "content": "Incêndio atinge refinaria da Petrobras no interior de São Paulo - 29/09/2019 (negative, company, peso 0,5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000216,
+       "calls": 1,
+       "input_tokens": 1015,
+       "output_tokens": 229
+      },
+      "decision": {
+       "usd": 0.001033,
+       "calls": 2,
+       "input_tokens": 5788,
+       "output_tokens": 909
+      },
+      "total": {
+       "usd": 0.001249,
+       "calls": 3,
+       "input_tokens": 6803,
+       "output_tokens": 1138
+      }
+     },
+     "news_cutoff": "2019-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.2,
+      "net_today": 0.0,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-09-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras vende campos na Bacia Potiguar por US$ 7,2 milhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de campos pequenos por valor modesto; efeito pouco relevante para o preço, sem sinal claro de ganho ou perda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVV95MTJLTTg0Vm12TUtlbjRBdFN2Nl9KNlVaN3Rkd1p6OWJPTlg3X3hrM2Y1OWpMbGRTTTRIZUg1NExzR1FsZlY2WUhJWlRwUEdES1dCaFJQNl8wZklrRDhIeFdwZUlTRlYwSlp1RVJHTHZWZnNyV1BxdW5neURzVjA2aXRsdnJhZnpueUZLZG9za0g1RVN3cHhKdjdTd9IBowFBVV95cUxPYVdQb05sb3dsVVJUaVMzekJMYVRJaEt2QkE1eDYxaVJLZkF4Z1J4R3dtdG5tUVFaUWcxc05zMTM0eTZvd3E4ZlNudnlLd0xob0R6cjB4NVdKTXFCODZCS2Q5U3pOU0NqaE9PSXQ1RE9rZEdRSFFNelBUOUhWRmJrSW5TcE9XZ0tSSndvaXZQWWE5OXlxYUJiWGVFRW5kVXpXRlVZ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-09-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Incêndio em refinaria da Petrobras no interior de SP é controlado",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Incêndio controlado sugere dano limitado, mas a notícia ainda envolve risco operacional da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUmdrS2dNdTZPMkxzSXBCamd1MkQ5R3hKYVcyNEtrX0dOaXRWR0F2X0JrVElXUjhHMmJjcFRTMEZMLTVMcjRYQTJNaVBkOHFKSmJOTGFfMUgydWgxUThQS0c2MmxBdXBGbk5SMEJlQzU4YzB4Q3dhZlNjNElIQi1yTmVaODZDY0N6OVNaUkFqbkUtOEdJNE9ZOE5QeTZhR3JUVC1GcW1kSGZBQdIBuAFBVV95cUxOR2Q1YTRGMmUzaUtmd3F2YWctaEx5aG1sNi1mdWhpaEY2RDBSWWZxR01PWFYxUVZlWFl2MkhZZ2k4NVY3UEVtMVdiMzVSRUM1YmpvbFRpa0NLbnlVb1VpOHVTd1kyMTBoTjlrSmpVYkdjVVBHdzBGS3JCOWd5STBSLVBIVnFkYmN0UnBDVG5QYlR1NFNndnZaQ004Ny0tRzBwOXNCM3Z6U1hzYVl6QzFIZ1hNUHpkWmI4?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-09-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Incêndio atinge refinaria da Petrobras no interior de São Paulo - 29/09/2019",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Incêndio em refinaria da Petrobras traz risco operacional, possíveis paradas e custos, sem sinal de contenção ainda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPT0VRVC1SbjNvcFNzTFJ3cnZQUkpRN0JtVFcxQU5WZVBoakNCQWRuYjRtRmFCNVZpSDNKWDRLazM0WkVFLXp1NUZjcFo2SWs5eGJEMnBrMDVTQUgtcGxlcDFHakJfZ1VoZWV2X1BQTGJXWnBVTlIzejlMcHlfcXplcWQyaDF4ZFNHLWt6M2lJX253TERXaVN4czJzeE1ZdnJHTzBUbHlmV0NXQ1NwZXFieE5CLU1INzRnN09iYXViQVgtQ1lRMHdTRjdxWkU?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2019-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001249,
+    "calls": 3,
+    "input_tokens": 6803,
+    "output_tokens": 1138
+   },
+   "latency_s": 16.44
+  }
+ }
+}

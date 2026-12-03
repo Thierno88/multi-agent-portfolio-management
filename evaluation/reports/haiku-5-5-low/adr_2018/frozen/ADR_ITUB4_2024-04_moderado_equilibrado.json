@@ -1,0 +1,277 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 31,96) está abaixo das médias de 20 e 50 dias (SMA20 R$ 32,35; SMA50 R$ 33,58) e acima da SMA200 (R$ 30,69), o que indica tendência de longo prazo ainda positiva, mas de curto prazo enfraquecida. O MACD teve cruzamento altista nos últimos 5 pregões e o histograma voltou a ficar positivo, porém o RSI em 41,02 é neutro-fraco e o desempenho relativo ao Ibovespa é negativo em 21 e 63 dias. O volume de 15,5% abaixo da média de 20 dias sugere pouca convicção nos movimentos recentes. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-04-29",
+      "content": "Fechamento R$ 31,96 com -1,19% vs SMA20 (32,35) e -4,82% vs SMA50 (33,58); +4,13% vs SMA200 (30,69): tendência de longo prazo positiva, curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD -0,5146 vs sinal -0,547, histograma 0,0324 (era -0,1512 há 5 pregões); cruzamento altista recente, mas MACD ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI(14) em 41,02: momentum fraco, abaixo de 50, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Retorno relativo ao Ibovespa de -7,15% em 21 dias e -1,34% em 63 dias; +6,47% em 126 dias: underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-04-29",
+      "content": "Volume de 22,08 mi vs média 20d de 26,14 mi (-15,52%): participação abaixo da média nas últimas sessões."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2024-04-29",
+      "content": "Preço 11,1% abaixo da máxima de 52 semanas (35,95), 30,34% acima da mínima (24,52)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000902,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 977
+   },
+   "latency_s": 6.98
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não é aplicável a bancos, então todos os critérios ficaram como not_applicable e os scores de qualidade (0/0), balanço (0/0) e preço (0/0) não podem ser avaliados. Pelas métricas baseadas em LPA, o papel parece atraente: P/L sobre LPA médio de 3 anos de 10,46, abaixo do limite de 11,6 com Selic no percentil 0,49 da década, LPA em alta (2,74 → 3,03 → 3,38) e dividend yield de 7,4%. Como o rubric exige critérios avaliáveis e não há como validar a parte de balanço e qualidade pelo checklist, mantenho hold com confiança baixa, por ser uma empresa financeira com dados insuficientes para o rubric formal. A tese seria comprar se o analista de fundamentos puder validar a qualidade do crédito e a sustentabilidade dos dividendos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-04-30",
+      "content": "Quality 0/0, balance 0/0, price 0/0: todos os critérios são not_applicable para empresa financeira, então o rubric formal não pode ser aplicado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-04-30",
+      "content": "P/L sobre LPA médio de 3 anos = 10,46 (earnings yield 0,0956) ao preço de decisão de 31,91, abaixo do limite de P/L de 11,6 da Selic."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-04-30",
+      "content": "Selic de 10,75% no percentil 0,49 da faixa de 10 anos (mín 2%, máx 14,25%), ou seja, o limite de P/L está em nível neutro, nem excessivamente frouxo nem rígido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-04-30",
+      "content": "LPA de 2,74 (2021), 3,03 (2022) e 3,38 (2023): tendência de crescimento consistente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-04-30",
+      "content": "Dividend yield dos últimos 12 meses de 0,074 (7,4%), com forte peso no objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2024-02-05",
+      "content": "Demonstrações do exercício encerrado em 2023-12-31, publicadas há 85 dias; dados atualizados para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001537,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1651
+   },
+   "latency_s": 10.91
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-04-30",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted ficou em 0,75, acima do limiar de compra de 0,25, sem notícia corporativa negativa hoje. Hoje há 2 notícias relevantes (net_today 0,667) contra 1 no dia anterior (net_previous 1,0), então o sentimento de hoje é levemente menos forte que o de ontem, com shift de -0,333, mas ainda positivo. A principal notícia de hoje é o lançamento de recurso antigolpe pelo Itaú (positiva, empresa); a outra relevante é uma fala neutra do CEO do C6 sobre concorrentes, de peso de mercado. A confiança é moderada porque o volume de notícias relevantes é baixo (3) e uma das duas de hoje é de mercado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-04-30",
+      "content": "Protect Call: Itaú lança recurso para combater golpe da falsa central telefônica (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-04-30",
+      "content": "CEO do C6 Bank: Itaú, Bradesco e Santander são nossos principais concorrentes (neutral, market)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2024-04-29",
+      "content": "Com foco no cliente tech, Itaú BBA chega a 1.500 startups e prevê onda de M&As (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_weighted = 0.75"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_today = 0.667; net_previous = 1.0; shift_today_vs_previous = -0.333"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000338,
+       "calls": 1,
+       "input_tokens": 1216,
+       "output_tokens": 433
+      },
+      "decision": {
+       "usd": 0.000949,
+       "calls": 2,
+       "input_tokens": 5802,
+       "output_tokens": 737
+      },
+      "total": {
+       "usd": 0.001287,
+       "calls": 3,
+       "input_tokens": 7018,
+       "output_tokens": 1170
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.75,
+      "net_today": 0.667,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -0.333,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 3
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-04-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Rede Cinesystem assume cinemas do Espaço Itaú a partir desta quarta-feira",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre cinemas do Espaço Itaú, um espaço cultural, sem relação com o banco ITUB4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRlhOM3BIUWpTUV96ZlhhS1lRRk1fTnNWVC1QbnhpSmxuVk1XbUhIbldwYXpIazVrNzQwYlJ5Y0ZTLUNZS0djbWJBODhxYnVHYXRvUi1YUW1pWkV6M0g3T09BVGRYRHB0d25lYlIzdnY4dGNTU2pUMURsZ1UyNmNpRkl4bEV5RGRaekNLWUJ5c05tazdVc3hBQnh6ZFU3R2RjaG9BUTRnZG5WcVRqeEFUUVRzUjJONWF5eXVjMDVoMkdwOGFBSTRsb3F5ONIB2gFBVV95cUxQZTZsTHRvcnhOcVQ2bDk2V3g1MkstM1dMWGlVNnhSTG9uMmk0ZTQwa1pxMXJUOWNvT2gtTDZVRG42ekkxeUFCNTUwV01ZTVdqXzM4RnQ2QTZXaWFqSjItbUQ1dW8yMWR0UkxlSmdSeFJBcEJLc0RUYWdsX0dreDNXSGQtU3dIY2RRTzdFWXhnbTF0NVNuWDFYZ3FuN19tYkpFM2NrQjM2Nkh5QXgwZG1zX1NCMW1rbk1JWE93dmM0NEh1R0VXdlNjQUJEX2tFSDRKWEhFd1N0eHAxZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-04-30T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "CEO do C6 Bank: Itaú, Bradesco e Santander são nossos principais concorrentes",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Fala do CEO do C6 sobre concorrentes, citando Itaú entre os principais rivais do setor bancário.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWpfTVExSXRtY3JDNjNEUThxT0pOV2FIUW9JOFRKenpHd3FDUGJINDFQcG1reTN3R29GSk1UbzdqVzhpajZLcVV4aGM5N0FtbTQ5anhzeGdUSjBHblgzZ1FTMERkRV9KbHpWbnFMc0EzZE1TbUJXcm1ySmhmWFBuektYUVdQa001WVlLM0NoZEZoMlFlaU1BWkFlRloyXzVJeW40cEMwTUgwLXZVQ3ZBSjEwcS1ETGVPWHBV0gHPAUFVX3lxTE1nQkZPb1lTZ2NRTkRyeU9sVGp0ZE00QkpqQjF5RmcydzI2NmN4OUNnUGNrZUdQTHZqMDJWQ1JaLUJyYXBCWWpHZWZIVV9oSkpnLUNmYkV5bDNVaGF2VGc2cnRHeHdpblFSdjlUbjhKMDVhbml1VGl6cUk0aGxzNGQ2U0VSdk1UNFJCSnRvVEQ4NFlobFp3eGxudnNwd0ZUZWx6OExGZlhTZlRpcm94NUhTc0R4eTE1U2hDU1ZReFpqanVjZ0FsRmJXbWJWUzhrbw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-04-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Protect Call: Itaú lança recurso para combater golpe da falsa central telefônica",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Itaú lança recurso de combate a golpes, iniciativa de segurança para clientes que reforça a marca.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNb3o5U1pEZ1l6ampOQXgyT2gwYUgzTGg5ODhoQnhVQ0o1UUdGQmpBZjBTWjczZlViQUJwNW14bDhpbFk5NDA0U3pCV1ZacWFTRlB4TkxCa1ZXNW9KYjUxRDhaMzBkdjlKUkZMMVNjcUhRMmlaMFdpWFdXanZ3ZEtUSkxlVUl5Znh0YzBTb1Y3cnFiMGhvMy1GM3JmLVd4OFlHOWZScU5VbjJMNG9rb0lnd1ZobFBLUk9iNlVXSUdFYXk1SlB5UVhhbjZ30gHPAUFVX3lxTE9vTjhvQ0g3ZnRtb3FXX1MxdzBIT0xId3d0WXg0a2ZaeExyV3Q0Tm5EaWhGN2VMSFlaVzFKTFVGSW5jMElTMnhQcG0yOXNGTkFSTllNUlBZdnRydUJ2MWIyZm9kREtXeE9JTnhWM3ZQRE1Ubkh6M0JOMExvVHZ2MGR0bHYyOFc0LUxmWDdyTFE5SjVPblZRYVhmZG9wTlNpNXVTVHRmSm9tcFQwWDhjWEdUUUNlYk42akVvd2dhamk5NWxUUHNLd0NLbXhva1FTcw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-04-30T04:00-03:00",
+       "source": "VEJA",
+       "title": "Diretor do Itaú revela como surgiu negociação para Madonna vir ao Rio",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao Itaú em contexto de evento cultural (show da Madonna), sem impacto financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSFVnWDFjc3N3dS1LNDdRM2pkNkZ2aHdqV3NYbkZjVGRrWVdOUlJPZ3Z2NE5JT0l1YkJQUUNBZlV5Tmd5dEllYUx0WTczZDJvOGROeHdaam51V1hGYlN6dC1GVVN4QU5qQ2VYdzZiRU1peF9aWjlkM002dkJMWlJkUGJvdXgwWWFwR0x0MGJHNHJuUnE0WjFSOVZ6NXhKUjluUmc4aGxsdHNwbGVlYzBWck54T3I?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-04-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Sesc e Itaú Cultural inauguram ‘minipraça’ na Avenida Paulista; veja como ficou e programação",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Iniciativa cultural do Itaú Cultural com o Sesc, sem efeito relevante no negócio financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOS3hlMThpeUFsVW4tMmFpMXBuYTVmRF9lUjhKSmo2WjdCdy1aR0pvUGlhS1k2T29pMXZhdEFKSElrRmpGdzZ1ekowcXdMYUJtcndsLUl0cWRmaVphdjk3VGxMRUh2ZjNnYTc2dEJEUWE3NEw0ZzZWUnVXNmI1dVlaN3FwNEhndXdrbm0yRUZlRS1jQWZxOVp2QTlhVFd5dFRtaHdr0gGoAUFVX3lxTFBfcHJrUXNNbjFISVB0TGFyX1JoVF9UdktQU3ZBWld2VlZPcjJzZU16MGpHcVhBWDlkYk9rSEliVnpyTVdIdmtkT1h3S1ZudDFBYWFuRkJ4V1ZxcmNZWmhGNWFVLUtteWE5YU1SQ0hTai05ZmVVbzV6cDZKVDRhei1jbFd4WUVrTFo4dHAtcjJ3R2xvSmtrNm5DeThHVjBwZzQzRFhQM0REdg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-04-29T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Com foco no cliente tech, Itaú BBA chega a 1.500 startups e prevê onda de M&As",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Itaú BBA amplia base de startups e prevê onda de M&As, sinal favorável para a divisão de investimento do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTEczcVFzS3dobm1pTmlCTElfM2k4Z0p0UXBHVC1mWjRrYVZTaU1aNmlpT2VaOVliZlphNWtuYWxLRi10eU1TelRtaUI1TEVGUm5hZXZWTjVjMWE0cnlnU29OMVd1eWc0c25kTFZlMUNvOFVyVGF3S2xKeXhDbFVNOGhTSXhweEZnS0dKdnpQZU95dHQtNzZHZTNrRjRiOU9XdXlTTU1Ec0dFWjVTWWdwNGNPdEE5TkhoQ1BR0gHPAUFVX3lxTE80ZEdnM2x3WFd0N0lqZ0FGUDVQOURqV2tUQWZ1N3c2bTRJOXhSNzJveTh1NE9VZ2o2S2c5SHluSkFPTjFmcGozUDJIWER5RW9CREswbnpWa2RUNTUyaE9aWTZOUHAwbnlNRTE4RGRkWWhZLThPOUdfYUp4ZHJKUjZFZlp6N0o4emZvZnJ4bE9qOU5BRnFBd3ZEQ0VmWWJKX05pWFVvX1NXak01bVY1T1NyLUY4Zjdic096RENlNEZIN3hfdy1QaGNJNHdwVHhiNA?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001287,
+    "calls": 3,
+    "input_tokens": 7018,
+    "output_tokens": 1170
+   },
+   "latency_s": 16.27
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias de 50 e 200 dias e a força relativa frente ao Ibovespa é positiva nos períodos de 21, 63 e 126 dias. Porém, o MACD segue abaixo da linha de sinal com histograma negativo, embora em recuperação em relação a 5 dias atrás, o que indica perda de momentum de curto prazo. O preço está praticamente sobre a SMA de 20 dias e a apenas 2,7% da máxima de 52 semanas, com RSI em 55, sem sinal de sobrecompra. O volume do último pregão ficou abaixo da média de 20 dias, o que reduz a convicção em rompimentos. Assim, o quadro é misto, com viés construtivo, o que sustenta manutenção em vez de compra com alta convicção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-09-27",
+      "content": "Preço 8,91% acima da SMA de 200 dias (SMA200 em 33,75), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD 0,0669 abaixo da linha de sinal 0,1913; histograma em -0,1244, ainda negativo, mas menos negativo que -0,2172 de 5 dias atrás, sinal de perda de força em desaceleração."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI(14) em 55,03, zona neutra-positiva sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Retorno acima do Ibovespa de 1,89% em 21 dias, 6,19% em 63 dias e 5,73% em 126 dias, indicando força relativa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-09-27",
+      "content": "Fechamento em 36,76, a 2,73% da máxima de 52 semanas (37,79); volume 45,6% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000844,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 862
+   },
+   "latency_s": 6.84
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: os 8 critérios voltaram como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação (0 de 3, 0 de 2 e 0 de 2 avaliáveis). A decisão se apoia na avaliação por lucro, nos dividendos e na tendência de lucros. O lucro por ação cresceu de 2,74 (2021) para 3,03 (2022) e 3,38 (2023), e o P/L sobre a média de 3 anos é 12,0, acima do limite de P/L de 11,6 dado pela Selic de 10,75% (percentil 53% em 10 anos). O dividend yield de 12 meses é 6,42%, atrativo para o componente de renda. Como o preço está levemente acima do limite e não há critério avaliável, mantenho neutro. A confiança é baixa por se tratar de empresa financeira, e o balanço de 2023 foi publicado há 238 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-09-30",
+      "content": "is_financial = true, setor Bancos; todos os critérios Graham aparecem como not_applicable, sem pontuação de qualidade, balanço ou preço."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-09-30",
+      "content": "P/L sobre o lucro médio de 3 anos = 12.0 (earnings yield 0.0833) ao preço de decisão de 36,6, levemente acima do limite de P/L de 11,6 vinculado à Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA 2021 = 2.74, 2022 = 3.03, 2023 = 3.38: tendência de crescimento consistente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-09-30",
+      "content": "Dividend yield de 12 meses = 0.0642 (6,42%), com renda relevante para o objetivo equilibrado."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-09-30",
+      "content": "Selic 10,75%, percentil 53% em 10 anos (min 2%, máx 14,25%); pe_limit 11.6 e pe_times_pb_limit 23.3. Taxa em nível médio, sem extremo que altere o limite."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2024-02-05",
+      "content": "Demonstrações do exercício encerrado em 2023-12-31, publicadas há 238 dias; dados possivelmente desatualizados para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001465,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1507
+   },
+   "latency_s": 8.99
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante (de 1 no total), todas de hoje, e nenhuma notícia negativa de empresa. Pela regra de cobertura mínima (menos de 2 notícias relevantes), o sinal fica em hold, com confiança limitada. A única manchete, da InfoMoney, é positiva: as ações do Itaú seguem em tendência de alta e buscam topo histórico. Não há notícias de dias anteriores (net_previous nulo), então não há virada de sentimento a considerar. Um único título de fonte única não sustenta um sinal de compra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-09-30",
+      "content": "net_weighted = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-09-30",
+      "content": "relevant_news = 1, relevant_today = 1, relevant_previous = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2024-09-30",
+      "content": "[id=1] Ações do Itaú (ITUB4) seguem em tendência de alta e buscam topo histórico - InfoMoney - positive, company, n_sources=1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00013,
+       "calls": 1,
+       "input_tokens": 927,
+       "output_tokens": 74
+      },
+      "decision": {
+       "usd": 0.000881,
+       "calls": 2,
+       "input_tokens": 5421,
+       "output_tokens": 677
+      },
+      "total": {
+       "usd": 0.00101,
+       "calls": 3,
+       "input_tokens": 6348,
+       "output_tokens": 751
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Ações do Itaú (ITUB4) seguem em tendência de alta e buscam topo histórico",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "A manchete trata diretamente das ações do Itaú em tendência de alta, sinal favorável ao papel.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMXltbVRldWtjZzlGYklDS09tTElNTm0xUTVpTUJUeFRtcWtsMHQ2bmNJUTE4R3hOYlI2R1FNeGI3bFNiWUYyZ1UwdWRlZWwyS3pGYjRzTXZKRlVZUWVzbUJEYVN6Z2RXUzJHU3ZPMDJfaGJvc3NrbUNjSEVKX3NkYy1lMWxiem1OUmxsLXFxQXdkTjNuSHQ0RWJ3bmVOUEtsdlRPdG80cklrWHJoX2Fn0gG0AUFVX3lxTFAzRXlOX0tSanp0NmdBa19xVUJReWxHRWI5dWthMDViSXpaM1NLS0Q1bHRQUDkwbVlESkV3cGpUbjBBWktERlNWRHJuS0o0cV9peGFudU4wZkNvLTA5Zm5GTWlxdUs4WUVMTWI2dEk5a0hfLXJJT0k2TWVjN3cwZlBqS3o4Q3oyZFQ3eExwOEFfX2UwcVZSN0Qxa2tlZjI3WEhhOHR6cVphYldWT3lWQWE1ajRxVQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00101,
+    "calls": 3,
+    "input_tokens": 6348,
+    "output_tokens": 751
+   },
+   "latency_s": 15.18
+  }
+ }
+}

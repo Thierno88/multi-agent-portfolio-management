@@ -1,0 +1,261 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2022-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-01-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência técnica da PETR4 é de alta em todos os horizontes: o preço está acima das SMAs 20, 50 e 200 (cerca de 6%, 10% e 18% respectivamente) e a SMA 200 está em ascensão em relação ao patamar anterior. O RSI de 64,16 indica momentum positivo sem sobrecompra extrema, e o MACD permanece acima da linha de sinal, embora o histograma tenha perdido força nos últimos dias (0,2573 frente a 0,2969 há 5 pregões). A força relativa frente ao Ibovespa é positiva em 21, 63 e 126 dias, com volume do último pregão abaixo da média de 20 dias, o que sugere cautela. A queda de 3,96% no último pregão e a proximidade da máxima de 52 semanas (-6,06%) limitam a confiança, por isso a recomendação é compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-01-28",
+      "content": "Preço de 32,54 está 10,41% acima da SMA 50 (29,47), confirmando tendência de alta de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-01-28",
+      "content": "RSI(14) em 64,16, momentum positivo sem entrar em zona de sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-01-28",
+      "content": "MACD 1,1817 acima da linha de sinal 0,9244; histograma em 0,2573, abaixo de 0,2969 de 5 pregões atrás, indicando perda gradual de força."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-01-28",
+      "content": "Retorno relativo ao Ibovespa de +6,94% em 21d, +8,61% em 63d e +29,16% em 126d, mostrando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-01-28",
+      "content": "Fechamento de 32,54 com queda de 3,96% no dia, volume 58,7% da média de 20 dias e 6,06% abaixo da máxima de 52 semanas (34,64)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 891
+   },
+   "latency_s": 8.05
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-01-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 2 de 8 critérios aprovados: qualidade 0/3, balanço 0/2 e preço 1/2. O P/L sobre a média de 3 anos (17,41) está acima do limite de 13,5 com a Selic em 9,25% (percentil 60% da década), e o P/VP de 1,36 passa; a regra de compra exige P/L aprovado, o que não ocorre, e a regra de venda não se aplica porque há um critério de preço aprovado e a qualidade tem 0 aprovações mas a estabilidade de lucros ainda não é o único critério de balanço reprovado de forma isolada. Os lucros foram negativos em 4 dos últimos 7 exercícios e o EPS inicial da janela é negativo, o que impede a avaliação de crescimento; a alavancagem (dívida líquida/EBITDA 2,91) e o capital de giro também reprovam. O dividend yield de 17,39% é atraente para o objetivo de renda, mas a leitura se baseia em lucro de 2020 muito fraco (margem líquida 2,61%, ROE 2,33%, lucro caindo 82%), e o histórico de dividendos teve falha em 2017; por isso mantenho posição neutra, com confiança moderada. A análise usa o relatório de 2020, publicado há 340 dias, o que é um dado defasado para a data de decisão.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-01-31",
+      "content": "Qualidade 0/3, balanço 0/2, preço 1/2; 2 de 8 critérios aprovados, o que não atende à regra de compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-01-31",
+      "content": "P/L sobre média de 3 anos de 17,41 contra limite de 13,51 com Selic de 9,25%; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2014 a 2017); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Ativo/passivo circulante de 1,04 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "Dividend yield 12 meses de 17,39% e P/VP de 1,36; lucro líquido caiu 82,29% no ano, com margem líquida de 2,61% e ROE de 2,33%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001311,
+    "calls": 2,
+    "input_tokens": 7641,
+    "output_tokens": 1093
+   },
+   "latency_s": 6.73
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2022-01-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "O net_weighted é -0.294, abaixo do limiar de -0.25, o que já justifica venda. Há também notícia corporativa negativa hoje ligada a intervenção governamental: a manchete 'O método de Lula para intervir na Petrobras e no preço da gasolina' (VEJA) foi classificada como negativa, o que sustenta a venda independentemente do net. Das 5 notícias relevantes, 3 são de hoje (net_today -0.333), com 2 neutras (testes operacionais de gás natural, sem efeito financeiro claro) e 1 negativa. Ontem não houve notícias relevantes; a notícia de 3 dias atrás sobre o impasse com a Eneva em Urucu é negativa e a de recorde de produção/venda de diesel S-10 é positiva, e ambas pesam pouco. Não há virada de sinal entre hoje e os dias anteriores, pois net_previous é 0. Confiança moderada, porque a maior parte do sinal vem de uma única manchete negativa de hoje e o restante é neutro ou de peso baixo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-01-31",
+      "content": "O método de Lula para intervir na Petrobras e no preço da gasolina - negative, company, peso 1.0 (intervenção governamental sobre a companhia, notícia corporativa negativa hoje)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_weighted",
+      "date": "2022-01-31",
+      "content": "-0.294"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_today",
+      "date": "2022-01-31",
+      "content": "-0.333"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2022-01-28",
+      "content": "BREAKING: Petrobras e Eneva não chegam a acordo sobre Urucu - negative, company, peso 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2022-01-28",
+      "content": "Petrobras registra recorde de produção e venda de diesel S-10 em 2021 - positive, company, peso 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_news",
+      "date": "2022-01-31",
+      "content": "5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000283,
+       "calls": 1,
+       "input_tokens": 1114,
+       "output_tokens": 343
+      },
+      "decision": {
+       "usd": 0.001147,
+       "calls": 2,
+       "input_tokens": 6113,
+       "output_tokens": 1071
+      },
+      "total": {
+       "usd": 0.00143,
+       "calls": 3,
+       "input_tokens": 7227,
+       "output_tokens": 1414
+      }
+     },
+     "news_cutoff": "2022-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": -0.294,
+      "net_today": -0.333,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": -0.333,
+      "relevant_news": 5,
+      "relevant_today": 3,
+      "relevant_previous": 2,
+      "company_negative_today": 1,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-01-31T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "RJ: Petrobras inicia testes com gás natural em polo em Itaboraí",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Teste operacional com gás natural em polo da Petrobras, sem impacto financeiro claro no curto prazo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObWYtRmowVk1xUGIzYjVLOW56aml5Tl9SOXM5SmhfcnhzZElvWmR2VlFvY0c1MkN0X2JtWjdqRnBHRVJPRXh2UzlvQ1VYRFJJcWRtRnNLY3F3Ry1Fc2tIeDhhbEF2V1pKX0JxRmRnaEZ2YWN3YkRHVjcwYW1sVlNua1VQZzVJTDQzZXB5anBYdVRseXd6UlM2N2NSSTZnbTBTMS1XZEs2LUNPazY5eWQtTkhtVGNvMGlheGJ5Tw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-01-31T05:00-03:00",
+       "source": "VEJA",
+       "title": "O método de Lula para intervir na Petrobras e no preço da gasolina",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Intervenção política de Lula na Petrobras e no preço da gasolina tende a pesar sobre a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQW9od3ZGYkRkQjgzWlBkcFlldVpqdHl5SXI4ZnhydG1PeHZQUGM4bVptaUdSLWVZdkhNNm5iZ2NJbkI0UTBYb2p2THRLRFo3ajZFUkttU3lGU2YwUnMxQTlpV3hZM3FGS1MzUmtrQ1RvdDhRV0g5WWJ5WngwejVXM24zd1FTaGhrbkp5dmZkYkpKRVJ0VjJPRFoxcWtmMXFrbWVvYw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-01-31T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras inicia testes no Polo Gaslub, antigo Comperj, com gás natural não processado",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Teste técnico com gás natural não processado no Gaslub, notícia operacional sem efeito direto relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdU1PTlZtZUMzZ3Y0T25UR2J6bjZfVmtMdERaZ2E4SFR1TGtURXo2cHAyX1VaS3g3QWFrc2VrSE1FeDNXRkRiUzVVb1dvYWdtUjNZRWo0Ny1IWkhQVGx3d0YxWFVtY3JMTG4yM3NRY3laWXdnYW1PVUZoTDhXTUVzX1FRRjNlV1NvZUFVR1AwS0ljcHduam5KMkp5TXVoRU9KWXoxaUpnbEVYcnpwbUVaZzdLM09fS0RYaGZxV0cyNmlnYU1vX1dBVGh5SFB0LXB2VFlqX1NTZ2FjQdIB6AFBVV95cUxPWGxUMjdFQW5nZHFVMXVKQ1NHVE5DZFlUOF82a1pnczJ0YnRzZ2lraWlmX21JblR1ZERBU2dsQzZnbEx0NG92S1piaFlNYlo3V2N0NTJUQV9MMlRKaFR0OXZZSUNONlhXY2RBN0N2R0RsSGxETlV5THkzVFIzeklhUW9vaW80eTJlV1FWRDUyYWoxQTMwZGQ5NzZ4MmJ2TUhhZ3B2YTRXRE9aUlVZbmR6WkNQcTBmT2h0UVpCZGVBckpsbUs1dlpaaVFmd3V3Sk9ER3VtMEJkWktJb2ZwOU5VWU51dll6TVla?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-01-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras registra recorde de produção e venda de diesel S-10 em 2021",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recorde de produção e venda de diesel S-10 em 2021 indica bom desempenho operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMzZxM3ZFZWVLRnBYUTB5aUdsSFJqckM5NXE0X3EwSExXdzV6UWJCQW5NZkRBOS0xalFBUWRXb3JqU1NRQnVzbTNrRlQzZU5XTzc4RUd5WXhYUGE3bWhZV0cxYVIwVTFzMHRQMmVpbnd0Yno3M3NfaDNTdmV2UC1IaEFkLVRJRF90dVAwTVRTdzFFOXhSWG5PcXVEUzJ1dXk0M0dOWG1CdGJyYllUUXI2OWhGb1VGMWcxeGZVWnhBYXdrakhRRXc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-01-28T05:00-03:00",
+       "source": "Brazil Journal",
+       "title": "BREAKING: Petrobras e Eneva não chegam a acordo sobre Urucu",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Impasse com a Eneva sobre Urucu pode gerar incerteza e atrasos em ativo relevante da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOV9wUHhxMHA3akhCZUg1d211M1VQLUR6QVZVZktKOGlHeldvZllBQ0trdUJZcEVmdko0cWRNWkVJdGV1SzVMWUlDSVA5cG1wRXllMHNYdzNLQjVlVmQ2VXFua3NmTVRIZHlHVjRuZXROQU9tTFJDQ29JSGlLVVZQeQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2022-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00143,
+    "calls": 3,
+    "input_tokens": 7227,
+    "output_tokens": 1414
+   },
+   "latency_s": 18.46
+  }
+ }
+}

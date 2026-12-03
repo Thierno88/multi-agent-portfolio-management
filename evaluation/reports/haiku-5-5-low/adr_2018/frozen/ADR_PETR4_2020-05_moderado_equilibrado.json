@@ -1,0 +1,239 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2020-05-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de R$ 19,77 está acima das médias de 20 dias (R$ 18,41) e de 50 dias (R$ 16,43), o que indica recuperação de curto e médio prazo, e o RSI de 61,82 ainda não está em sobrecompra. Porém, o preço continua 20,6% abaixo da média de 200 dias (R$ 24,91) e 36,7% abaixo da máxima de 52 semanas, e a tendência de longo prazo segue negativa. O MACD está acima da linha de sinal, mas o histograma (0,1661) caiu em relação a cinco pregões atrás (0,1792), sinalizando perda de força do impulso. A volatilidade de 21 dias de 51,5% e a força relativa positiva de 7,68% em 21 dias contrastam com o retorno negativo de 63 dias e a relativa de -6,82% nesse prazo, por isso o quadro é misto e a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-05-28",
+      "content": "Fechamento de 19,77 está 7,38% acima da SMA20 (18,41) e 20,3% acima da SMA50 (16,43), mas 20,62% abaixo da SMA200 (24,91): recuperação de curto prazo dentro de tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-05-28",
+      "content": "RSI(14) em 61,82: momentum positivo, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-05-28",
+      "content": "MACD 0,6848 acima da linha de sinal 0,5187, histograma 0,1661 versus 0,1792 há cinco pregões: viés de alta, porém com perda de força; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-05-28",
+      "content": "Fechamento 19,77 com 36,7% de distância da máxima de 52 semanas (31,24) e 82,2% acima da mínima (10,85); volume 18,5% abaixo da média de 20 dias."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-05-28",
+      "content": "Força relativa de 7,68% em 21 dias, mas -6,82% em 63 dias e -14,65% em 126 dias: desempenho recente melhor que o índice, porém histórico de médio prazo mais fraco."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-05-28",
+      "content": "Volatilidade anualizada de 21 dias em 51,5% e de 63 dias em 125,9%: risco elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00094,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 1053
+   },
+   "latency_s": 7.51
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-05-29",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. Preço (grupo price 2/2) é atraente: P/L de 11,66 sobre a média de 3 anos contra limite de 41,7 com Selic a 3% e P/VP de 0,85. Qualidade fica em 1/3 (estabilidade de lucros falha com 3/7 anos lucrativos e histórico de dividendos falha com 2/5 anos) e o grupo balanço fica em 0/2 (liquidez corrente de 0,9652 e dívida LP de 310.022 acima do limite pelo capital de giro). Como nenhum critério de balanço passa e a estabilidade de lucros falha, a regra aponta venda. Não há desvio justificado: o lucro de 2019 se recuperou (+55,7%) e o dividend yield de 4,2% é relevante para o objetivo, mas a regra não permite compra sem histórico consistente de lucros e dividendos e sem balanço aprovado. A confiança é moderada porque o preço continua barato e a recuperação recente é real.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2020-05-29",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. Pelo rubric, balanço zerado combinado com falha em estabilidade de lucros dispara venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-19",
+      "content": "3/7 anos com lucro (prejuízo em 2014 a 2017), exigido 7/7. Falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-12-31",
+      "content": "Dívida de longo prazo de 310.022 R$ milhões contra limite de -4.248,3 pelo capital de giro. Falha; current_ratio de 0,9652 contra mínimo de 1,75."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-05-29",
+      "content": "P/L de 11,66 sobre média de LPA de 3 anos contra limite de 41,67 com Selic de 3,00% (percentil 1% em 10 anos, limite muito frouxo). Passa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-19",
+      "content": "Dividend yield 12 meses de 0,0421; P/VP de 0,85; LPA 2017 -0,03, 2018 1,98, 2019 3,08. Preço de 19,55."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth and balance_sheet",
+      "date": "2020-02-19",
+      "content": "Lucro líquido +0,557 no ano, receita -0,136, dívida líquida / EBITDA de 2,19, dívida líquida / PL de 1,06 e FCF de 67.756 R$ milhões. Recuperação de lucro com balanço ainda pressionado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001505,
+    "calls": 2,
+    "input_tokens": 7656,
+    "output_tokens": 1479
+   },
+   "latency_s": 8.24
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2020-05-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 1.0, com três notícias relevantes, todas de hoje e todas positivas, sem notícias negativas de empresa hoje. Não há notícias de dias anteriores, então não há virada de tendência (net_previous é nulo). Os dois sinais de empresa são a conclusão da venda de sete campos terrestres por R$ 676,8 milhões, que reforça o caixa, e a declaração do presidente descartando privatizar o núcleo da Petrobras, que é notícia de mercado. Como o net está bem acima do limiar de 0,25, a regra indica compra, mas a confiança é moderada porque o volume de notícias é pequeno e uma parte relevante vem de mercado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-05-29",
+      "content": "net_weighted = 1.0; net_today = 1.0; relevant_news = 3; relevant_today = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-05-29",
+      "content": "Petrobras conclui venda de sete campos terrestres por R$ 676,8 milhões (Valor Investe), positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-05-29",
+      "content": "Petrobras conclui venda de sete campos de produção no RN (Agência Brasil), positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-05-29",
+      "content": "Bolsonaro fala em privatizações, mas descarta Caixa, BB e núcleo da Petrobras (Forbes Brasil), positive, market"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000228,
+       "calls": 1,
+       "input_tokens": 1016,
+       "output_tokens": 252
+      },
+      "decision": {
+       "usd": 0.000926,
+       "calls": 2,
+       "input_tokens": 5806,
+       "output_tokens": 690
+      },
+      "total": {
+       "usd": 0.001153,
+       "calls": 3,
+       "input_tokens": 6822,
+       "output_tokens": 942
+      }
+     },
+     "news_cutoff": "2020-05-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 3,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-05-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras conclui venda de sete campos de produção no RN",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de campos de produção é um desinvestimento concluído pela Petrobras, geralmente visto como passo positivo na reestruturação e no foco do caixa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOY2hrYUVzNEw2Ul9KbkNTVFZvNDVoN1VGRVNmbDNmUUdSQzVDZ2RNbnlTQ1c0dDgzV0s3WFVHTlRqR0lTaEJ0anpmcU1uUER6VEE3MFM4dlZBU0VzRF9UOGtfUlRUY1VCaEIwUmNoQzhkYzdXc0VIVHFyOFhoa3Z2aXotdkpmUHJNTHIzcENKemJDVUVmOWp1bkJkMlFzSENzMEtiZ0JQN28xUm1fRHB0eUh4ZzE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-05-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Bolsonaro fala em privatizações, mas descarta Caixa, BB e núcleo da Petrobras",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Declaração do presidente descartando privatizar o núcleo da Petrobras reduz o risco de mudança de controle, tema de mercado que afeta a ação.",
+       "n_sources": 2,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMmllYjZhWGhKX3JiVUZ6dkZPbTltSDVkaDJwREF4QlJvLUhqc0dRNjR4d0E0Nl9JRGtvOExENEQtNkdOUUR0ZV9td2hzdTd6REVrQkVHXzRXRkZsckxMaGFtWUUzUnBOa3VzbVFuV2VGWFJHbVh5TUNUVTQwc0Zrc1VvcGo0cWFTSjZyTnJUdzF6U1IwU01LLTdIOEVtWFhVVFVicjk1Q1NCZjZ1eVhncTZEc2NYQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2020-05-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Petrobras conclui venda de sete campos terrestres por R$ 676,8 milhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Conclusão da venda de sete campos terrestres por R$ 676,8 milhões é um desinvestimento concreto que pode reforçar o caixa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQWU55UnhPMnhJcDgxUUgzR0RyZHdFdmpmWUQ2YjBER0F3RHRGQXAzRGV5WjBEX0lGcXZYRUJlQTA5ellEMl83MnNJc1loaUpwYlhOU0FFaFZxNEIwLWtFbjRVb2VVYTNDbnAwN1lsbzJuaFJFeGVCQzBKZFlaTU1MUjJaQnBsSW9tV1Z1VktCWF9PMnFKejVsNU5JbTRhemlvQU5oaFRldG8yUVZRTFoxdHBmUm80WlYyZFlyUEJnZ3BRMVM5WDdBekp6c0hxN0FTZjdEUE9DWFlGM1VaU21NWUdnQ2M4c1doMWFFY9IB-wFBVV95cUxQbjRDX1Uwek1ZTDFyLVVqYm1mc29iYjE4am9sa0hmbWNRYUVtbzFqNzR1bG03M2tRay1KeXJ5cnpxYk1INnRNekpPamJEVHpOZV9nanl4WDN6V3RtMVlYNkdoNWdkeHhSQ0p3OGVhZGVYTHh1VDVnRnJwaVg1UFpmd0E4TEJla1NKb2VtZXdaRU55Q3dCSHhwWUx0YnFTUkJtRnVRNDhDR2w0dGZhWEx5dlFEVXprZzZxa2pxLXowV09jdFRzZUdMc0M4T0wwenplSEdEckxpNFQzcncxYnBpM0RHMXNwVFNldGl3MDJYUnhEeGszWExfRjY2NA?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2020-05-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001153,
+    "calls": 3,
+    "input_tokens": 6822,
+    "output_tokens": 942
+   },
+   "latency_s": 16.71
+  }
+ }
+}

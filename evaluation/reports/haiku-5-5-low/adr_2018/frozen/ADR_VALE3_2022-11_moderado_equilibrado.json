@@ -1,0 +1,229 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de curto e médio prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 dias, e a força relativa frente ao Ibovespa é forte nos últimos 21 e 63 dias. Porém, o RSI em 67,5 já se aproxima de sobrecompra, e o histograma do MACD caiu de 0,694 para 0,299 em cinco sessões, sinalizando perda de momentum. A volatilidade anualizada elevada (53% em 21 dias) e a distância de 21% da máxima de 52 semanas pedem cautela. O conjunto de sinais favorece manter a posição em vez de comprar agora, com viés de alta moderado.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-11-29",
+      "content": "Fechamento de 84,44 está 8,9% acima da SMA20 (77,52), 14,3% acima da SMA50 (73,87) e 6,8% acima da SMA200 (79,10), indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-11-29",
+      "content": "RSI(14) em 67,53, próximo da zona de sobrecompra (70), com momentum comprador ainda presente mas com risco de correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-11-29",
+      "content": "MACD 2,82 acima da linha de sinal 2,52, mas o histograma recuou de 0,694 (5 sessões atrás) para 0,299, indicando desaceleração do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-11-29",
+      "content": "Retorno relativo ao Ibovespa de +22,3% em 21 dias e +25,0% em 63 dias, mas -2,4% em 126 dias, mostrando força recente após fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-11-29",
+      "content": "Volatilidade anualizada de 53,0% (21d) frente a 43,9% (63d), com alta recente da volatilidade que aumenta o risco de reversões."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-11-29",
+      "content": "Preço de 84,44 a 21,2% abaixo da máxima de 52 semanas (107,11) e 36,4% acima da mínima (61,90); volume 15% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 970
+   },
+   "latency_s": 5.8
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados: qualidade 1/3, balanço 0/2 e preço 1/2. O P/L sobre a média de 3 anos (9,07) passa no limite de 9,09 com a Selic em 13,75%, mas o P/VP (2,09) e o P/L x P/VP (18,9 contra 18,2) reprovam. No balanço, o índice de liquidez corrente (1,47) e a dívida de longo prazo (70.189 contra limite de 41.985) reprovam. Na qualidade, só o histórico de dividendos passa, pois houve prejuízo em 2015 e 2019 e o crescimento do LPA não é avaliável com base negativa. Pela regra, nenhum critério de balanço passa e a estabilidade de lucros falha, o que aciona a venda. O dividend yield de 8,58% e o crescimento forte de 2021 pesam a favor do objetivo equilibrado, mas não superam a regra. A confiança é moderada porque o balanço publicado é de 2021, com 279 dias de defasagem, e não reflete a expansão posterior do lucro.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-12-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2; a regra de venda é acionada porque o balanço não tem nenhum critério aprovado e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-11-30",
+      "content": "P/L sobre média de 3 anos de 9,07 contra limite de 9,09 com Selic em 13,75% (percentil 0,87 da década); aprovado por margem mínima."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-12-31",
+      "content": "P/VP de 2,09 contra limite de 2,0; P/L x P/VP de 18,9 contra limite de 18,2, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de R$ 70.189 milhões contra limite de R$ 41.985 milhões pelo capital de giro, reprovado; liquidez corrente de 1,47 contra mínimo de 1,75."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-12-31",
+      "content": "Lucro positivo em 5 de 7 anos, com prejuízos em 2015 e 2019; critério reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-24",
+      "content": "Dividend yield de 12 meses de 0,0858, ROE de 0,6413, margem líquida de 0,413, geração de caixa com conversão de 1,13 e dívida líquida/EBITDA de 0,07; o LPA de 2021 (24,18) é muito superior ao de 2020 (5,21), mas o balanço é de 279 dias atrás."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001537,
+    "calls": 2,
+    "input_tokens": 7581,
+    "output_tokens": 1558
+   },
+   "latency_s": 8.62
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante (de 3 no total, com 2 marcadas como irrelevantes), abaixo do mínimo de 2 para leitura de sentimento. A única notícia relevante de hoje é uma análise prospectiva neutra sobre o preço da ação para 2023, sem fato novo que indique direção. Não há notícias relevantes nos dias anteriores, portanto não há virada de sentimento entre hoje e os dias anteriores (net_previous é nulo). Não há notícia negativa de empresa hoje, então a regra não aciona venda; a recomendação é manter, com baixa confiança por falta de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-11-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-11-30",
+      "content": "Vale (VALE3): o que esperar para o preço da ação em 2023? - neutral, company (análise prospectiva, sem fato novo definido)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000208,
+       "calls": 1,
+       "input_tokens": 1023,
+       "output_tokens": 212
+      },
+      "decision": {
+       "usd": 0.000843,
+       "calls": 2,
+       "input_tokens": 5425,
+       "output_tokens": 601
+      },
+      "total": {
+       "usd": 0.001051,
+       "calls": 3,
+       "input_tokens": 6448,
+       "output_tokens": 813
+      }
+     },
+     "news_cutoff": "2022-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-11-30T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Vale (VALE3): o que esperar para o preço da ação em 2023?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise prospectiva sobre o preço da ação da Vale para 2023, sem fato novo definido que aponte direção clara.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE01S1NWY2Z0dlIyaFBsUHMtY0xMTldLVFVjdkwwV21JOXBoUmtYb3lmUEdjMVRRT25iSnRBa0kxMk43REFtR3lwekpIb09lUDBpS1hiN1JMUVZZWEZOaUJwY2lsYXlzR3ZyemxMaFVYNNIBdEFVX3lxTE5xUU56NlVaSHJwWHpXVTJFWUcwOWlHbWJ1ZFpNZVJ5eFBpdDdJY0N0RC0yNjNxTUI1Q3NSSF9pVmxhel9PRjNDdDQyVUg2THlueV9EajF2Y1BLNktQeld3ZTdVX08zNW9aQUN5c1lvT3M2WmVM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-11-30T05:00-03:00",
+       "source": "Estadão",
+       "title": "Mapa do Vinho: Conheça as pequenas vinícolas do Vale do São Francisco que despontam no mercado",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao Vale do São Francisco, região vinícola, sem relação com a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNLWRvZVpCOEFCU2xxVUxXeERPZ2hMX0Z0UTYyS1dKZHpweERPRUZmQTIxZDg2YmRhT0N4aWgzUWxmd25mX2IxUzBQYXBIX1JmZm5KUXZrQlQ3d1A2M0JsQUEwam80UFNKRzRGZXdBdEFITVFBdU9OSk1SNm02YkwzQ1RmeUxSUdIBiwFBVV95cUxPLThGSlFDaURHX2ZrVlJ4NkczWTB1TkpBZW52WUlLeUYtcEpCdW9WUmZVc1MxLW5LX1pwOU12RHFOWjhub3VuS0pWbG5LcXFhaktvWjJNSzVldWJ5RzZ2aHBYeHB4S1BIVUFzeHI2ZTBRMEl4cWlKWkxlVm1JRkxxU2hsSHIxZUUtZXBF?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-11-30T05:00-03:00",
+       "source": "Suno Notícias",
+       "title": "Moeda de 50 centavos que vale R$ 700; veja se você tem",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'que vale' em matéria sobre moedas, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB2OHFBb1BjR1V0TC1GN3ZTbjFVMzRqUnI1aEpodkc2SGNMa21zUXloUEczVm1fUkhnS3U5NktXSExnQXQ5dzBvMFZoN3lIT2pwbUJYOXpwblNOZFRyRGR6SGYtUHIyeWpWbWNzeV9qYlVnakJGUXVFRXprQUdiNmfSAX9BVV95cUxQdjhxQW9QY0dVdEwtRjd2U24xVTM0alJyNWhKaHZHNkhjTGttc1F5aFBHM1ZtX1JIZ0t1OTZLV0hMZ0F0OXcwbzBWaDd5SE9qcG1CWDl6cG5TTmRUckRkekhmLVByMnlqVm1jc3lfamJVZ2pCRlF1RUV6a0FHYjZn?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001051,
+    "calls": 3,
+    "input_tokens": 6448,
+    "output_tokens": 813
+   },
+   "latency_s": 15.61
+  }
+ }
+}

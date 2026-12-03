@@ -1,0 +1,283 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (R$ 15,70) está acima das médias de 20 e 50 dias, o que sustenta a tendência de curto e médio prazo, mas fica abaixo da SMA de 200 dias (R$ 15,97), o que limita a leitura de alta de longo prazo. O MACD cruzou para baixo nos últimos 5 pregões e o histograma está negativo, sinalizando perda de força momentânea. O RSI em 58,92 está em zona neutra-positiva, sem sobrecompra. A força relativa de 21 e 63 dias frente ao Ibovespa é positiva, mas o sinal de curto prazo enfraqueceu, então a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-05-30",
+      "content": "Fechamento de 15,70 está 1,7% abaixo da SMA de 200 dias (15,97): tendência de longo prazo ainda não recuperada."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20 / sma_50",
+      "date": "2023-05-30",
+      "content": "Preço 1,4% acima da SMA de 20 dias (15,48) e 10,6% acima da SMA de 50 dias (14,19): tendência de curto e médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "MACD 0,5322 abaixo da linha de sinal 0,5628, histograma negativo (-0,0307) após 0,0786 de 5 dias atrás; cruzamento de baixa recente, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI(14) de 58,92: zona neutra-positiva, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Força relativa vs. Ibovespa de +9,0% em 21 dias e +16,1% em 63 dias, indicando desempenho superior ao índice no período recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000839,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 850
+   },
+   "latency_s": 6.38
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios not_applicable), então a decisão se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre a média de 3 anos é 7,96, abaixo do limite de 9,1 para a Selic atual (13,75%, percentil 87 da faixa de 10 anos), o que sugere preço razoável; o dividend yield de 12 meses de 6,44% reforça o componente de renda. Porém o LPA caiu de 2,27 em 2021 para 2,06 em 2022, sinal de lucro menos crescente, e não há histórico de crescimento consistente de lucros para justificar a componente de crescimento. Com grupos de qualidade, balanço e preço sem avaliação, recomendo manter a posição sem compra incremental até haver confirmação de estabilidade do lucro.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-05-31",
+      "content": "Todos os 8 critérios são not_applicable por ser empresa financeira; nenhum grupo (qualidade, balanço, preço) é avaliável, portanto a regra formal não pode ser aplicada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-05-31",
+      "content": "Selic em 0,1375 com percentil 0,87 na faixa de 10 anos; pe_limit de 9,1 e pe_times_pb_limit de 18,2. Juros altos tornam o limite de P/L mais restritivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-05-31",
+      "content": "P/L sobre LPA médio de 3 anos = 7,96 (earnings yield 0,1257), abaixo do limite de 9,1 para a Selic atual."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-02-09",
+      "content": "Dividend yield de 12 meses de 0,0644 no preço de decisão de 15,61, indicando forte componente de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-09",
+      "content": "LPA: 2020 = 1,55; 2021 = 2,27; 2022 = 2,06. Lucro cresceu em 2021 e recuou levemente em 2022."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-09",
+      "content": "Último balanço publicado em 2023-02-09 (exercício 2022-12-31), há 111 dias da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001409,
+    "calls": 2,
+    "input_tokens": 7104,
+    "output_tokens": 1397
+   },
+   "latency_s": 8.25
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2023-05-31",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em -0.818, bem abaixo do limite de -0.25, o que pela regra leva a venda. Não há notícias relevantes de hoje (relevant_today = 0), então a leitura vem inteiramente dos dias anteriores: seis notícias negativas de empresa sobre instabilidade e queda do aplicativo e site do Bradesco em 30/05, contra uma recomendação positiva de compra de 29/05 com peso baixo. Como não houve notícia negativa grave de empresa hoje, a venda se apoia só no net. Essas falhas são operacionais e de fonte única, então podem já estar precificadas, o que justifica confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-05-31",
+      "content": "net_weighted = -0.818; relevant_news = 7; relevant_today = 0; relevant_previous = 7; company_negative_today = 0; company_negative_previous = 6"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-05-30",
+      "content": "App e site do Bradesco sofre instabilidade e ficam fora do ar na manhã desta terça-feira (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-05-30",
+      "content": "Bradesco (BBDC4): Usuários reclamam de problemas no aplicativo; entenda (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-05-30",
+      "content": "Aplicativo do Bradesco fica fora do ar; Veja como acessar a sua conta (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2023-05-29",
+      "content": "Bradesco (BBDC4) e Santander (SANB11): É hora de encher carrinho com ações enquanto é tempo (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000352,
+       "calls": 1,
+       "input_tokens": 1226,
+       "output_tokens": 459
+      },
+      "decision": {
+       "usd": 0.001128,
+       "calls": 2,
+       "input_tokens": 6449,
+       "output_tokens": 967
+      },
+      "total": {
+       "usd": 0.001481,
+       "calls": 3,
+       "input_tokens": 7675,
+       "output_tokens": 1426
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": -0.818,
+      "net_today": null,
+      "net_previous": -0.818,
+      "shift_today_vs_previous": null,
+      "relevant_news": 7,
+      "relevant_today": 0,
+      "relevant_previous": 7,
+      "company_negative_today": 0,
+      "company_negative_previous": 6,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 6,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "App e site do Bradesco sofre instabilidade e ficam fora do ar na manhã desta terça-feira",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Instabilidade no app e site do Bradesco deixa clientes sem acesso, um problema operacional da própria empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaDhKenZmNGlMRFVGaF9MalRkTmpSbGI4b0tScGNEQUtib09kTC1ETVo1SWVyWmpQYjhHVW1DM3dDaUZUNllibi15c3BwcEtsV0ZoalBDLWc3dXZaaWtwNWc0T1J5ckc4Rm1TWmlRWHFST0JTd04xOVVkcDJPZkRsR09MbU1nRTNkNzE1YzE4enJYc3ZIMElfY1J2VmlMSjlpaUF3ZjJWeXNsZ002ZVNaMGloeDN4Ylp3V0M5SFJOOFJKc2PSAcgBQVVfeXFMTkZhbWtfVV8yc3BNS2RxYTQwT0RVYUNmSTRUVmU1Sk9WSEJXTEM3VVhRUVBteVNseUtmQkJMdkZsZ1ViZ3AwUWRFMVo5NDlGeXotVmlRZnpyaEpKUnpGcEppR2N0SXdSalVxUXlmYjJRNEJaeUlYT1NDWUJQTmIzd09wUVczS1R0N0x6Z1ZTLTBIUFM1S0VMRFh5WE9EWU5vQW52YmR3Vy0tSnBNS2V0Vm82Y3VxMTRmb2hucFJuZDNHaDFxWEFoSnU?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Aplicativo e site do Bradesco apresentam instabilidades",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Falhas no aplicativo e site do Bradesco são problema operacional direto da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQTI5cnRsN052T3BQaVpvLWZqMlVyR2pDM2ZjQkluSXFhNDliOC0yMDQ1T2RVUHVKeVRsbU0zbWI1eURUUzRrNW9DU05PNkh1Vkt1amlXbVNqbkM5eHlFUFNDOENqV3R5YmlnVGRkbXllNFFsdFN6YmRYMjFPdHpXNXFoYkpGQUxEZFHSAY8BQVVfeXFMTzNUbkxLeDJMZ1U4MXZXWTNKbV9tMXgtakVWa1ZNTVltNHdRVGRodUFnRUwtVUE2dWY2NXhFbnh5T3RrUDVRN0VxOXlDemlVcEVRMEttOGVIR25YUXRJSjRqTGtDX0lCSk94MURGZlE3Rzh0dy0zWTBNNTZaUFlETUV5OWxSODJXaEd4ak4zLWs?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Bradesco tem instabilidade e clientes não conseguem acessar app",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Clientes sem acesso ao app do Bradesco indica falha operacional da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYUV1b2t1aTAyemE0SjFBQnEtaHdyaGFDM3Nta1k3NXJiSEZXSVc0cTlTY0hKNFY0RUd6LXpkYjVCWE9OV0VQQ0JVQmphZzZFazdkbWRQQndjbXYwcnlmWWpvWHZ0eHIzUThDOW4xSGRrOHhIdmg2b2prNzRybTI0SWNuLUd1di1xU1AxVC1oaEg2Z3E2ZHBlZFRuVjFUTnlsN2JpQldB?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Money Times",
+       "title": "Bradesco (BBDC4): Usuários reclamam de problemas no aplicativo; entenda",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Reclamações de usuários sobre problemas no app do Bradesco são falha operacional da própria empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcGgybzNKRDhhTzRUajQtbTRNS0VJVDVMbkFNZzlxVGtPQTB1cHdROW1XTW1OcElmQVJGUXBsc0hzVUhBZmROVndSdjQxSjVMUGllUE5ISVNnanh6Z05vVDVkR2Rmc1Rfd05RVnlxNDlIdHV1VDFBWG9HTGszR2o5NnpZdElMR1dYYXRMMWl5d19VQ1JMU3QzdnM1TVlLNDg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Aplicativo do Bradesco apresenta instabilidade e usuários reclamam nas redes sociais",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Instabilidade no aplicativo do Bradesco com reclamações de usuários é problema operacional da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRmU3VUNYdEVpZ25zN1hWTlc2YUdWclZKb0s1bGFsREpLQzFfMnF3UXphSXFGLS02WUl1UWhBQ3RWQVlfZS1QaWZ2ZXBZOF91eEM5N1lsbzdPbXlzLWd0SE9RaS1LeWdDZWIySlY4LVl1M2pfb3YteFJVRlJkUzB5bzFRZGNXbmlUcUxBVXZEaTdsMkZDLS1Hd00wcnRnVU8wZlRGZTh1M1hWcHl6cGtRUVFwdEZSbkxYQ3BrU2xIc0JFdkpUVkF2eFJuNUZVbzDSAd4BQVVfeXFMTkM5djRSYXI3OHhQTFgyOXprcHRxY0NmN2wtQkJ3b3QxMHRZNEtrU3dYY0pRWjJyTHRJVGI1Zkl1QzBpNlozcG0yd05EMEZYZDBFX2F3a1poNHI0cXdYb19kSWlFUGNKOFFiVGpiZXozNWh6WmQ3Tl9xLThhc2NpNVFacFQ1a3JpOWVnTks4TFllVzFXUERYUW1aYlpqelo5S1VJVkhrazlPLUJIWjlkcU5NN3llWUpodUtxalRXdVdTZmVxNkhmMU5HNzhCS2dDdWFLb0prNFdDZkxaZzNn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Aplicativo do Bradesco fica fora do ar; Veja como acessar a sua conta",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Aplicativo do Bradesco fora do ar é falha operacional da própria companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQTA5cjNSNThwemREMmdxNlI5X2RPOW9SWXNwMS1QWDl6UlRLaF9fXzN0MFJUdkd4LVdHcVBhQ1NScmduQnQ5dDNHSFZfMUFCNG5CUkU4NWJsVXFwZWlLMnZZQUNhdllxaFBzc0tXbzlHUkpDWkc1eXBLRFdIRVExaFNEdHBzdFdUVFHSAY8BQVVfeXFMTXpOQzU5UEZQWHh0R1I2SFp4eXU0V1dwNURfLTdOeUpMNFd4anN5NndURzdQclFnQjY0RFFmTUo0SHM1TUQ1YWt3TktIRnBlcldRRElBaXlxODNxU05OYmtfSTBuUjBDV19BUUE3WG1zZ0pxbG5zejIwMUNLeHN5WDhqYm9fZjgzY29UdmNRc3M?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-05-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Bradesco (BBDC4) e Santander (SANB11): É hora de encher carrinho com ações enquanto é tempo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recomendação de compra das ações do Bradesco (BBDC4) por casa de análise, com Santander também citado, é tratada como sugestão positiva direta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUWh4SlpHWDNIR1BTTWFVU29lNWFwY1FmMFJZM09OVTgyNjJ0aFJXYW05TXQzUHB1N1lCWkJwUUdyZWVJc1pjRUpNNVB1NG5fVkxabDhZbWxFOVU0MTgzWFVYeUFSR0hXSlpGc0RQMzkzaU44NzV5QUdsUi12QXd1LU13ZDcwZTZlc2tGOWpNUXJqbS1LbzlIYVg1MnBZSTFhMjBHSnd3VTc4R0NoWFVEQmdTQWJGS3FU?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001481,
+    "calls": 3,
+    "input_tokens": 7675,
+    "output_tokens": 1426
+   },
+   "latency_s": 17.1
+  }
+ }
+}

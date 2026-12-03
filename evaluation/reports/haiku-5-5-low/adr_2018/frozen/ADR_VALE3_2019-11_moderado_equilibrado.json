@@ -1,0 +1,208 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2019-11-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-11-29",
+    "signal": "buy",
+    "confidence": 0.62,
+    "rationale": "VALE3 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 2,76%, 4,98% e 3,20%), com tendência de alta de curto e médio prazo. O MACD cruzou para cima nos últimos 5 pregões e o histograma passou de -0,133 para 0,2214, indicando ganho de momentum. O RSI de 59,62 está em zona positiva, mas ainda longe de sobrecompra. A força relativa frente ao Ibovespa é positiva em 21 e 63 dias (3,33% e 3,96%), embora negativa em 126 dias (-10,4%). O volume do último dia ficou 45,75% abaixo da média de 20 pregões, o que sugere pouca convicção no movimento recente; a queda de 0,42% no dia também pede cautela. No conjunto, o quadro técnico favorece compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-11-28",
+      "content": "Fechamento de 50,37 está 2,76% acima da SMA20 (49,02), 4,98% acima da SMA50 (47,98) e 3,20% acima da SMA200 (48,81): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-11-28",
+      "content": "MACD 0,6887 acima da linha de sinal 0,4673, histograma 0,2214 (era -0,133 há 5 pregões) com cruzamento altista recente: momentum melhorando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-11-28",
+      "content": "RSI(14) de 59,62: momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-11-28",
+      "content": "Retorno acima do Ibovespa em 21d (+3,33%) e 63d (+3,96%), mas abaixo em 126d (-10,4%)."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-11-28",
+      "content": "Volume de 10.145.300 é 45,75% abaixo da média de 20 pregões; preço a 10,37% da máxima de 52 semanas (56,20), com fechamento em queda de 0,42%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 897
+   },
+   "latency_s": 5.49
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-11-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, a regra Graham de venda foi acionada: o balanço não passa em nenhum critério (liquidez corrente 1,67 contra mínimo de 1,75 e dívida de longo prazo de 56.039 contra limite de 24.926 pelo capital de giro, ambos falhas) e a estabilidade de lucros falha (6 de 7 anos com lucro, prejuízo em 2015). Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 2/2. O preço é atraente, com P/L de 13,84 sobre a média de 3 anos contra limite de 25 com Selic de 5%, e P/VP de 1,50, mas esses critérios não compensam a ausência de aprovação no balanço. O objetivo equilibrado valoriza dividendos e crescimento: o crescimento do LPA (3,32) e o histórico de dividendos 5/5 são positivos, porém o dividend yield dos últimos 12 meses é zero e o balanço da última demonstração (exercício 2018, publicada há 247 dias) é fraco. Não há razão explícita para desviar da regra; a confiança é moderada porque o preço e a geração de caixa são favoráveis e a venda depende de critérios de balanço e de um prejuízo isolado de 2015.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-11-29",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Com balanço sem aprovação e estabilidade de lucros reprovada, a regra de venda é acionada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2019-03-27",
+      "content": "Dívida de longo prazo de 56.039,4 contra limite de 24.926,4 pelo capital de giro (R$ milhões): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-03-27",
+      "content": "Liquidez corrente de 1,6684 contra mínimo de 1,75: reprovado por pequena margem."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-11-29",
+      "content": "P/L sobre média de 3 anos de 13,84 contra limite de 25,0 (Selic 5,00%, percentil 1% da faixa de 10 anos, o que torna o limite bastante frouxo): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2019-11-29",
+      "content": "Dividend yield de 12 meses igual a 0,0 e LPA dos últimos 3 anos subindo de 2,58 (2016) para 4,95 (2018); P/VP 1,5."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2019-03-27",
+      "content": "Fluxo de caixa livre de 33.952,2 e conversão de caixa de 1,87; dívida líquida/EBITDA de 0,68, o que sugere capacidade de pagamento apesar do balanço reprovado no checklist."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001539,
+    "calls": 2,
+    "input_tokens": 7586,
+    "output_tokens": 1560
+   },
+   "latency_s": 10.03
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-11-29",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00017,
+       "calls": 1,
+       "input_tokens": 948,
+       "output_tokens": 150
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.00017,
+       "calls": 1,
+       "input_tokens": 948,
+       "output_tokens": 150
+      }
+     },
+     "news_cutoff": "2019-11-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-11-28T05:00-03:00",
+       "source": "Estadão",
+       "title": "Black Friday 2019: Vale a pena madrugar para pegar as melhores ofertas?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"vale a pena\" é apenas uma locução sobre Black Friday, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONlVJcFNnMVBBLWZzcGMwaGNIWi1EWUprbXJuZ2VEU3BYMWNtR092NnRwYmpHZEhoMzFPcnIxel9nSXppN2xxUHh2Mm50czdBSVN3aFhUNllld255TjJIZkJtZ2psZ29nbi0xSlpxSjBETGZaY19UOHRvWDVsQVh0SXVBMGo0aHh6YXFqa28tMjlfNmJkZ0hSYXlFSzd2RzM3WklHU1VnSHNjZ9IBrwFBVV95cUxNQkQwdGNqUzYzcUd6c1huOVBRaWFFN0xiSklNOEFaUmhRVHBPd2t3Ykw2MWVoMmxiZVYydzA0ZFFBRW9yX3poelZRU1JGUTlBbXJFYmkwb3o3S3NMVDUwa1lHcUlyd210NDdicm5YUHhOMWVaNlhuMDBPeWtodi1jTV9kelJCWE95QVBOYTU3V3hWd3EwSkNKRlVSQ24wWHpsdW12WFg3QkVwWDE2bnA0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2019-11-27T12:33-03:00",
+       "source": "Estadão Mobilidade",
+       "title": "Quanto vale a mobilidade?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"quanto vale\" não se refere à empresa Vale nem ao seu papel na B3.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNOUF3YVQ4bW9XWnk2eS1VRnRka2gtcjB6SGNMU0hXNnRwUERMMnpZRW5JaE53ZEhQMThISGNXTmVLNVM3a0x6dVI5cXR0bEx1NVBTcGZTcEVYN1FXRDhRNDVWeWp0MldVRk95bkxFY2dzUXlrRkhYWEliZ3VMeGpPdjhqcE1rd9IBiwFBVV95cUxPUGdJb2NjaWFkaWxOcktMTVVVRHBub2U0V2N6VENsZlpJNjE3RjVyZ2FvaFJibkYxQ3hwS0tlR3pNQVh6aGo0RTRpbHRNMUVQVFZjb2puMWNQd21BY2dQS1NNNy0tZ3lnVDZEWkRrM1lxT1loOWs5ZlFEdmVHOXhTeVg1ZkdrYjBuQ1I4?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2019-11-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00017,
+    "calls": 1,
+    "input_tokens": 948,
+    "output_tokens": 150
+   },
+   "latency_s": 10.44
+  }
+ }
+}

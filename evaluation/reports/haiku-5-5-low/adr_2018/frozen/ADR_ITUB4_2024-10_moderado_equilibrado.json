@@ -1,0 +1,190 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 35,25) está praticamente em cima da SMA 20 (R$ 35,15) e 2,2% abaixo da SMA 50 (R$ 36,06), mas 3,7% acima da SMA 200 (R$ 33,99), indicando tendência de longo prazo ainda positiva e curto prazo neutro. O MACD (-0,1185) segue abaixo da linha de sinal (-0,1917), porém o histograma positivo e crescente (0,0732 vs 0,0539 há 5 pregões) sugere perda gradual de momentum vendedor, sem cruzamento recente. O RSI de 47,01 é neutro, sem sobrecompra nem sobrevenda. O volume do último pregão ficou 44,9% abaixo da média de 20 dias, o que reduz a convicção de rompimentos. A força relativa frente ao Ibovespa é positiva em todos os horizontes (21d: 0,007; 63d: 0,0318; 126d: 0,071), mas o preço está 6,7% abaixo da máxima de 52 semanas, sem gatilho técnico claro para compra ou venda nas próximas 4 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-10-30",
+      "content": "Preço de fechamento R$ 35,25 está 0,29% acima da SMA 20 (R$ 35,15), 2,23% abaixo da SMA 50 (R$ 36,06) e 3,72% acima da SMA 200 (R$ 33,99): curto prazo neutro, médio prazo levemente fraco, longo prazo positivo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD -0,1185 abaixo da linha de sinal -0,1917; histograma 0,0732 acima de 0,0539 de 5 pregões atrás, sem cruzamento nos últimos 5 dias: perda gradual de pressão vendedora."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI(14) de 47,01: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-10-30",
+      "content": "Volume de 10,66 milhões no último pregão, 44,9% abaixo da média de 20 dias (19,36 milhões): falta de convicção no movimento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Retorno relativo ao Ibovespa positivo: +0,7% em 21 dias, +3,18% em 63 dias e +7,1% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2024-10-30",
+      "content": "Preço 6,72% abaixo da máxima de 52 semanas (R$ 37,79) e 32,22% acima da mínima (R$ 26,66)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000991,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 1156
+   },
+   "latency_s": 7.53
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os scores de qualidade, balanço e preço são todos n/a e a regra de decisão não pode ser aplicada diretamente. Pela análise baseada em lucros e dividendos, o lucro por ação cresceu de 2,74 (2021) para 3,03 (2022) e 3,38 (2023), e o dividend_yield_12m é de 0,0667, o que favorece o lado de renda. Porém, o P/L sobre a média de 3 anos é de 11,56, praticamente igual ao limite de 11,6 imposto pela Selic de 10,75% (percentil 54% na faixa de 10 anos), ou seja, o preço já está próximo do justo, sem margem de segurança clara. O balanço fiscal usado é o de FY2023, publicado em 05/02/2024, há 269 dias, o que deixa o dado defasado. Por isso a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-10-31",
+      "content": "ITAU UNIBANCO HOLDING S.A., setor Bancos, is_financial=true; todos os critérios estão como not_applicable, sem scores avaliáveis pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-10-31",
+      "content": "P/L sobre o lucro médio de 3 anos de 11,56, com earnings yield de 0,0865; praticamente no limite de 11,6 da Selic atual, indicando preço próximo do justo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-10-31",
+      "content": "Dividend yield de 12 meses de 0,0667, atrativo para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA em alta: 2,74 (2021), 3,03 (2022) e 3,38 (2023), indicando tendência consistente de crescimento de lucros."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-10-31",
+      "content": "Selic em 0,1075, percentil 0,54 na faixa de 10 anos (mín. 0,02; máx. 0,1425), pe_limit de 11,6 e pe_times_pb_limit de 23,3; juros em nível intermediário."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-02-05",
+      "content": "Demonstrações do exercício de 2023 publicadas em 05/02/2024, há 269 dias; o dado usado pode estar defasado em relação ao momento da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001443,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1462
+   },
+   "latency_s": 10.68
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ITUB4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-10-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.03
+  }
+ }
+}

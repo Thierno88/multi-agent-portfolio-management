@@ -1,0 +1,207 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "A tendência de médio e longo prazo segue negativa: o preço está abaixo das médias móveis de 20, 50 e 200 dias, e a distância para a SMA 200 é de -12,68%, além de o ativo ter perdido 31,05% em 252 dias. Em contrapartida, o MACD gerou cruzamento de alta nos últimos 5 pregões e o histograma passou de negativo para positivo, sinalizando possível desaceleração da queda. O RSI em 41,58 está em zona neutra-fraca, sem sobrevenda clara. O desempenho relativo contra o Ibovespa é fortemente negativo em todos os horizontes, o que limita a convicção para compra. Diante de sinais conflitantes, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-01-30",
+      "content": "Preço de 21,27 está 12,68% abaixo da SMA 200 (24,36), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD -0,3578 acima da linha de sinal -0,4095 com cruzamento de alta nos últimos 5 pregões; histograma foi de -0,1215 para 0,0517, indicando melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) de 41,58, abaixo de 50 mas sem sobrevenda, indicando momentum fraco porém não extremo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Desempenho relativo de -5,42% em 21 dias, -13,48% em 63 dias e -31,49% em 126 dias frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-01-30",
+      "content": "Preço de 21,27 próximo da mínima de 52 semanas (20,52, a 3,65% de distância) e 32,95% abaixo da máxima de 52 semanas (31,72); volume de 11.169.300 é 14,46% acima da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000859,
+    "calls": 2,
+    "input_tokens": 4151,
+    "output_tokens": 888
+   },
+   "latency_s": 5.35
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a GGBR4 fica em HOLD: o critério de P/L (3,86 contra limite de 10,6 com Selic em 11,75%) passa e os dois critérios de preço passam (2/2), e o balanço também passa (2/2, com capital de giro e dívida LP dentro do limite). O grupo de qualidade tem apenas 1/3, pois a estabilidade de lucros falha (prejuízos em 2016 e 2017) e o crescimento do LPA falha porque o LPA inicial era negativo, então a regra de compra (pelo menos 2 aprovações em qualidade) não é atendida. A venda também não se aplica, pois há critérios de preço e de balanço aprovados. Pesa a favor o dividend yield de 7,57% e a média de crescimento de receita de 27,6% ao ano em 3 anos; pesa contra a queda de 26,3% no lucro líquido em 2022 e o fato de o balanço auditado mais recente ter 336 dias. Os dados não são suficientes para uma recomendação de compra com confiança alta.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-01-31",
+      "content": "Qualidade 1/3, balanço 2/2, preço 2/2; placar geral 6 de 8 avaliados. A qualidade é o grupo que impede a compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-01",
+      "content": "Lucro positivo em 5 de 7 exercícios, com prejuízos em 2016 e 2017: critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2023-03-01",
+      "content": "Crescimento do LPA não avaliável por LPA inicial negativo (-0,91): critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-01-31",
+      "content": "P/L sobre média de 3 anos de 3,86 contra limite de 10,64 com Selic de 11,75% (percentil 62% em 10 anos): passa com margem."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-03-01",
+      "content": "Dividend yield de 12 meses de 7,57%, P/VP de 0,80 e ROE de 25,64%; lucro líquido caiu 26,26% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-03-01",
+      "content": "Índice de liquidez corrente de 2,32, dívida líquida / EBITDA de 0,35 e FCO de 11.150 milhões (conversão de caixa de 0,98): balanço sólido, mas o balanço mais recente tem 336 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001378,
+    "calls": 2,
+    "input_tokens": 7603,
+    "output_tokens": 1236
+   },
+   "latency_s": 9.18
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante (de hoje), por isso não há leitura de sentimento suficiente. A única notícia é neutra: a joint-venture da Gerdau com a Randoncorp para locação de frotas no agro, sem impacto financeiro claro divulgado. Não há notícias de dias anteriores, portanto não há virada de sentimento entre hoje e os dias anteriores. Não há notícia corporativa negativa hoje, então a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-01-31",
+      "content": "Addiante: joint-venture entre Randoncorp e Gerdau quer dobrar frotas de locação no agro (neutral, company, weight 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "relevant_news = 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 920,
+       "output_tokens": 93
+      },
+      "decision": {
+       "usd": 0.000782,
+       "calls": 2,
+       "input_tokens": 5442,
+       "output_tokens": 475
+      },
+      "total": {
+       "usd": 0.00092,
+       "calls": 3,
+       "input_tokens": 6362,
+       "output_tokens": 568
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "Exame",
+       "title": "Addiante: joint-venture entre Randoncorp e Gerdau quer dobrar frotas de locação no agro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre uma joint-venture da Gerdau com a Randoncorp no setor de locação para o agro, sem impacto financeiro claro divulgado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZW1Sa1VuZmpVb2ZleS10OVc0bDBaYldyOU5lc0dOWFhLdDk0NzZ4Y0ZOY2pzMTkwWnV3Tl92ZTl0Nkh2Y1dla3NHQWsxTnFCNTdSYzFMbWU3TGk0SzNpN0dHQk43YXJ0U1FmeTNES1BmQ0ljV05UTTFYMXFVUkItTHY0eXNUTE1qcEtFZW5lYjF3bHpLdTEyVEoxUE03Qkxaci1xTlFJQ3hkUQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00092,
+    "calls": 3,
+    "input_tokens": 6362,
+    "output_tokens": 568
+   },
+   "latency_s": 14.73
+  }
+ }
+}

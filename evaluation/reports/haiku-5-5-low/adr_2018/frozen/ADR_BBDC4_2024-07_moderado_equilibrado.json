@@ -1,0 +1,229 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de BBDC4 (R$ 12,40 em 30/07/2024) está abaixo das médias móveis de 20, 50 e 200 dias, e a média de 200 dias (R$ 14,30) segue em queda, sinalizando tendência de baixa de médio prazo. O MACD está abaixo da linha de sinal com cruzamento baixista nos últimos 5 pregões e o histograma se enfraqueceu de 0,0304 para -0,002, indicando perda de momentum. O RSI de 43,52 está neutro-fraco, sem sobrevenda que sugira reversão imediata. A ação acumula queda de 11,43% em 63 dias e ficou atrás do Ibovespa em 11,6% no período, com o volume atual 21,65% abaixo da média de 20 dias, o que reduz a convicção de um movimento de alta; o preço está a apenas 2,14% da mínima de 52 semanas, então um rompimento abaixo de R$ 12,14 poderia acelerar as perdas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-07-30",
+      "content": "Preço 13,28% abaixo da SMA 200 (R$ 14,30), indicando tendência de baixa de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD -0,0503 abaixo da linha de sinal -0,0483, com cruzamento baixista nos últimos 5 pregões; histograma caiu de 0,0304 para -0,002."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI(14) em 43,52, zona neutra-fraca, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Retorno relativo de -11,6% em 63 dias e -17,54% em 126 dias frente ao Ibovespa, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-07-30",
+      "content": "Fechamento R$ 12,40, 2,14% acima da mínima de 52 semanas (R$ 12,14) e 30,1% abaixo da máxima; volume 21,65% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000874,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 920
+   },
+   "latency_s": 5.68
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos (todos os critérios not_applicable), então a análise usa apenas valuation por LPA, dividendos e tendência de lucros. Pelo critério de preço, o P/L sobre o LPA médio de 3 anos (6,48) está bem abaixo do limite de 11,9 vinculado à Selic (percentil 0,49, em faixa intermediária, sem distorção), e o dividend yield de 12m de 10,56% é muito atraente para o objetivo de renda. Porém, a qualidade de lucros se deteriorou: LPA caiu de 2,27 (2021) para 2,06 (2022) e 1,41 (2023), uma queda recente forte que pesa contra a sustentabilidade dos dividendos e contra a tese de crescimento. Com valuation barato, mas tendência negativa e dados limitados ao checklist, a recomendação é manter, com confiança reduzida.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-07-31",
+      "content": "Empresa financeira (Bancos): critérios de Graham como size, current_ratio, debt, earnings_stability, dividend_record, eps_growth, pe_ratio e pb_ratio marcados como not_applicable; placar 0 de 8 avaliáveis."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-07-31",
+      "content": "Selic 10,5%, percentil 0,49 na faixa de 10 anos (mín 2%, máx 14,25%); limite de P/L de 11,9 e limite P/L x P/VP de 23,8, sem situação extrema de juros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-07-31",
+      "content": "P/L sobre LPA médio de 3 anos de 6,48 (rendimento de lucros 15,44%) e dividend yield de 12 meses de 10,56% no preço de decisão de 12,40."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-07",
+      "content": "LPA: 2,27 em 2021, 2,06 em 2022 e 1,41 em 2023 (demonstrações de 2023 publicadas em 07/02/2024); tendência de queda nos últimos dois anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2024-02-07",
+      "content": "Último balanço anual: exercício encerrado em 31/12/2023, publicado há 175 dias na data da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001419,
+    "calls": 2,
+    "input_tokens": 7103,
+    "output_tokens": 1418
+   },
+   "latency_s": 10.24
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,0, com 3 notícias relevantes (2 de hoje e 1 de dois dias atrás), todas neutras e sem notícia negativa de empresa hoje, o que não atinge o limiar de compra (>= 0,25) nem o de venda (<= -0,25). As notícias de hoje são a classificação de rating da subsidiária Bradesco Miami acima da matriz e a conclusão da incorporação da Bram, ambas sem impacto econômico claro, e não há virada de sinal entre hoje e os dias anteriores (net_today e net_previous são ambos 0,0). Sem catalisador positivo ou negativo identificado, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = 0.0; relevant_news = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-07-31",
+      "content": "Moody's classifica Bradesco Miami três degraus acima da matriz (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-07-31",
+      "content": "Bradesco conclui incorporação da Bram (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-07-29",
+      "content": "Os antídotos da Bradesco Asset contra os ruídos do mercado (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000209,
+       "calls": 1,
+       "input_tokens": 994,
+       "output_tokens": 219
+      },
+      "decision": {
+       "usd": 0.0009,
+       "calls": 2,
+       "input_tokens": 5760,
+       "output_tokens": 647
+      },
+      "total": {
+       "usd": 0.001108,
+       "calls": 3,
+       "input_tokens": 6754,
+       "output_tokens": 866
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Moody’s classifica Bradesco Miami três degraus acima da matriz",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Rating de subsidiária em Miami acima da matriz é notícia sobre o Bradesco, sem impacto claro de preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZHVhR2JXc29ySDAwVW5YWGJuMlNoSmx3TUVmdmJGYkF3ZmpKVWUxOExrb1haTmI3aWFXWElEbUpPWEN2UE8ta2ZIeUVOM01YMWVJUFFqMmIxNGRqdDN1MEZCbmNVQmcyTmE0RGItYlF1YTdMdGZwVTBIWEY2X3hxcHJfMnRwNFlmdXRIazV1R1c5QWlRZ1llWXlR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bradesco conclui incorporação da Bram",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Conclusão de incorporação da Bram é movimento societário operacional, sem efeito econômico claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPOUduMnNnM2w0ZV9CUlhJTGx4Z00zRTU0WHBWOXU2NjhSR01HQUFQZWpKS0JQWm5Vd1ZHODN4ZWxvWG9xY293WXFSWDFqdmpBUnJWelZ1SXdyYkpXbmU5MlhwbHRVYUU4MFVtX0x2Z3lCZnBMeGVyR2M2a1lRX19udmgwRGNQUkcya2VldmcwLXFidUJFZFdYaNIBpwFBVV95cUxQUzBQUm1aQXdvbmtnWmlhRnhHZmRQRktmdjhiUm1ZeWRhQ1dQZ2Z0d0o3WGZMTzVUMElULWhLYlFSVzBzWDRBM1ZPWVhqbUpiRWlYTXdJR0pnTllvMy1YZWkyLW9Tb2xUeHA5djRLU3ZlNGs1SWZaNzBsLWMtUm42bE8xZ2RVOGRyN2t0bUJhdF9ZQkMtaHlvN2twZlhQU05MMmN4cGxwdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-07-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Os antídotos da Bradesco Asset contra os ruídos do mercado",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre estratégia da gestora Bradesco Asset diante da volatilidade, sem fato novo relevante para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWlg0elBGeDM2cFhnb2NNWFk5UzRWMnJhVGdodWdfa3RuaDJCQlhtQjQ5MDhfMXMxNUlOMUFUeFVwcHNYRkVuOC0xUzZaMjNKS1d4a0NKRVRhRUlUckRDZWxzdHNpb3pSaHpHX29kS01RTTFqTGhwSzhSeVNTci03Wi16T1dLRDlCOUk3ckhHNTVGRjdxa0tkNDM1SFpDMTRYNERoLUIyRWhzWGY3OWF3LUdzRlo5a251UHRudDNNbDdwXzZ1MkE?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001108,
+    "calls": 3,
+    "input_tokens": 6754,
+    "output_tokens": 866
+   },
+   "latency_s": 15.49
+  }
+ }
+}

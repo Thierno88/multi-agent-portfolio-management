@@ -1,0 +1,218 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2019-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento (R$ 18,36) está praticamente sobre a SMA 20 e 1,6% acima da SMA 200, e 5,8% acima da SMA 50, o que indica tendência de curto e médio prazo ligeiramente positiva. Porém o MACD segue abaixo da linha de sinal, com histograma negativo (-0,068) e em ligeira piora frente aos 5 dias anteriores, e o RSI em 54,83 está em zona neutra, sem sinal de força extrema. A ação está 25,2% abaixo da máxima de 52 semanas e teve retorno de -19,2% em 252 dias, com desempenho relativo ao Ibovespa negativo em 126 dias (-32,7%), o que limita o viés comprador. Os sinais estão mistos, por isso a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-02-27",
+      "content": "Fechamento 18,36 praticamente igual à SMA 20 (diferença de 0,01%), 5,8% acima da SMA 50 e 1,63% acima da SMA 200, indicando tendência de curto e médio prazo levemente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-02-27",
+      "content": "MACD 0,2416 abaixo da linha de sinal 0,3096; histograma -0,068 (era -0,084 cinco dias antes), sem cruzamento recente, sinal de momentum ainda fraco."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-02-27",
+      "content": "RSI(14) em 54,83, zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2019-02-27",
+      "content": "Preço 25,2% abaixo da máxima de 52 semanas (24,56) e 26,3% acima da mínima; volume 23% abaixo da média de 20 dias, sem confirmação de volume."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-02-27",
+      "content": "Desempenho relativo vs. Ibovespa: +1,0% em 21 dias, mas -32,7% em 126 dias, mostrando fraqueza relativa no semestre."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 913
+   },
+   "latency_s": 5.44
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Qualidade está 3/3: lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 17,1%. Balanço está 0/2, pois o current ratio é 0,86 e a dívida de longo prazo excede o limite do capital de giro. Preço está 0/2: o P/L sobre a média de 3 anos é 26,4, acima do limite de 19,2 com Selic em 6,5% (mínimo da década), e o P/VP é 5,9. Pela regra, o P/L reprovado impede a compra, e a qualidade forte impede a venda, então a decisão é manter. O lucro líquido caiu 41,6% no último exercício disponível (FY2017, publicado há 364 dias), o que merece monitoramento, mas não justifica desvio da regra. A confiança é moderada porque a qualidade é sólida e o preço está claramente caro.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-02-28",
+      "content": "P/L sobre média de 3 anos de 26,42 contra limite de 19,23 (Selic 6,5%, mínimo de 10 anos); critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2019-02-28",
+      "content": "P/VP de 5,90 contra limite de 2,0; P/L x P/VP de 155,8 contra limite de 38,5; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-02-28",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; regra resulta em manter."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-03-01",
+      "content": "Current ratio de 0,86 no exercício 2017 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2018-03-01",
+      "content": "Lucro líquido caiu 41,56% no último exercício; receita cresceu 5,0%; ROE de 15,5%, com margem EBIT de 34,3%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-03-01",
+      "content": "Geração de caixa forte: fluxo de caixa livre de R$ 14.670 milhões e conversão de caixa de 2,44; dívida líquida negativa (caixa líquido de R$ 7.813 milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001424,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1328
+   },
+   "latency_s": 9.15
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2019-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.5, mas ele se baseia em apenas 2 notícias relevantes, ambas de hoje (relevant_today = 2, relevant_previous = 0), e não há histórico de dias anteriores para comparar. A notícia positiva trata da expectativa da Ambev de acelerar o crescimento em 2019 com a retomada da economia, e a neutra trata do reposicionamento das marcas Brahma e Quilmes, sem direção clara para o resultado. Como o net atinge o limiar de compra, mas o volume de notícias é muito baixo e não há notícia negativa, a regra de compra exigiria mais confirmação; por isso mantenho hold com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2019-02-28",
+      "content": "net_weighted = 0.5; net_today = 0.5; net_previous = null; relevant_news = 2; relevant_today = 2; relevant_previous = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2019-02-28",
+      "content": "Ambev espera acelerar crescimento em 2019 apoiada em retomada da economia (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2019-02-28",
+      "content": "Ambev muda posicionamento das marcas Brahma e Quilmes no Brasil (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000154,
+       "calls": 1,
+       "input_tokens": 968,
+       "output_tokens": 115
+      },
+      "decision": {
+       "usd": 0.000859,
+       "calls": 2,
+       "input_tokens": 5569,
+       "output_tokens": 605
+      },
+      "total": {
+       "usd": 0.001014,
+       "calls": 3,
+       "input_tokens": 6537,
+       "output_tokens": 720
+      }
+     },
+     "news_cutoff": "2019-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": 0.5,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2019-02-28T05:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Ambev espera acelerar crescimento em 2019 apoiada em retomada da economia",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Ambev expects faster growth in 2019, a positive outlook for the company.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORmVQM3NXX1NZYWtMODZSUVUxWmk1YnFJVjktMW5ORGlOMDRLTnVKSTd4MU00bENvMFZjYVhZbEZUTDhBVEVWVlJ4emg0eUpEYzVaNDBJeC0xT3BhakxZU1EtSVBldlF2M3FfSlVMS1BLb3VKSnJuMFZVMHhjblM3ZG9TbmNLYVd5YnM0MXd4MFlWaWNTZGk0VnJUS2xOY2l5c0tyQTA4SjlBaXpwbnVkX1BCWmE1d0RVcVpYT09oSmNSSWM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2019-02-28T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Ambev muda posicionamento das marcas Brahma e Quilmes no Brasil",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Brand repositioning is a company strategy move with no clear direction for earnings.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNc0RuNUxwVFdEdU5fblFha3NhMHNYTEtySi1NYVhRMWpIN1dsN1hFeEx4di03NV85YS1nbTk4cXljWFdZbWpnVVNnTUxtM3VUNWJRa25IQWxEbk92SDdwOVVFTWRxNk9rSWFVMUJud0xFQlZKLU9VM3pXOVlFNTdXUVJSSFRzdTlnTlgxNVlSOG9HcE1XcEhSNGUwYTNRQ3hCbWpfWjlOd2ZycVRnMUVSZlpaTm84SVRGNjFkbXhn0gHMAUFVX3lxTE1kWE9USUdzUjZYbFppanFyYk5nQlVkcnJuVjFlME41cFpOZ1pmb0V2UW5UMml3eGx4d0xPM2JlNkRTdmpUS3k4RDdLSmZpQlgwZS13SzZxYk9RWlhULVZzM0xHVDNWOWZlUUFaQ3Ytc3N5TEwyWFdmcjRxb3BhN0t3S2hGXzZLb0hGM1RFcUhJd0FDRzYyNW9kdW0wTUx3dDBGakE1RzdxN1oya0hXWjN4ckRwQzR5WXBTU3ZxUGJkX2d6TllRM0d6eXI3WQ?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2019-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001014,
+    "calls": 3,
+    "input_tokens": 6537,
+    "output_tokens": 720
+   },
+   "latency_s": 14.95
+  }
+ }
+}

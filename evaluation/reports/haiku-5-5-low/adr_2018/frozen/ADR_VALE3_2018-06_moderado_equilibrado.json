@@ -1,0 +1,251 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2018-06-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de R$ 49,07 está acima da SMA 200 (R$ 41,56, distância de 0,1806), indicando tendência de longo prazo positiva, mas abaixo das SMA 20 (R$ 50,48) e SMA 50 (R$ 50,60), o que sinaliza fraqueza de curto e médio prazo. O MACD (-0,842) está abaixo da linha de sinal (-0,5594), com histograma negativo porém em recuperação (de -0,6977 para -0,2826), e o RSI de 46,66 é neutro. A força relativa frente ao Ibovespa segue positiva (0,0349 em 21 dias e 0,3256 em 63 dias), mas a volatilidade de 21 dias (0,4421) subiu em relação à de 63 dias (0,3292). Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2018-06-28",
+      "content": "Fechamento 49,07 está 0,1806 acima da SMA 200 (41,56) e 0,0279 e 0,0303 abaixo das SMA 20 (50,48) e SMA 50 (50,60): tendência de longo prazo positiva, mas perda de força no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2018-06-28",
+      "content": "MACD -0,842 abaixo da linha de sinal -0,5594, histograma -0,2826 (era -0,6977 cinco pregões atrás): momentum negativo ainda, com melhora gradual; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2018-06-28",
+      "content": "RSI(14) de 46,66: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2018-06-28",
+      "content": "Retorno acima do Ibovespa de 0,0349 em 21 dias e 0,3256 em 63 dias: força relativa positiva."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2018-06-28",
+      "content": "Volatilidade anualizada de 0,4421 em 21 dias contra 0,3292 em 63 dias: risco de curto prazo elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 926
+   },
+   "latency_s": 5.16
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-06-29",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado (regras intermediárias), VALE3 reprova a regra de venda por dois motivos: o grupo de balanço tem 0/2 (current ratio 1.4461 abaixo de 1.75 e dívida de longo prazo de R$ 68.758,9 milhões acima do limite de R$ 20.310,4 milhões pelo capital de giro) e a estabilidade de lucros falha (6/7 anos com lucro, com prejuízo em 2015). O grupo de qualidade tem 1/3 (apenas dividend_record passa) e o grupo de preço tem 1/2 (P/VP de 1.7449 passa, mas P/L falha porque o LPA médio de 3 anos é negativo). O critério de crescimento do LPA também falha (-34,25%), o que pesa contra o objetivo equilibrado. O snapshot atenua parcialmente a leitura: a geração de caixa é forte (fluxo de caixa livre de R$ 28.004,2 milhões, conversão de caixa de 2.28), a dívida líquida/EBITDA é 1.3 e o ROE é 12.51%, mas o rendimento de dividendos de 1.83% é modesto. Por isso a confiança fica em 0.7, não mais alta, já que o caixa operacional sugere um cenário de recuperação que a regra de Graham não captura.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2018-06-29",
+      "content": "Qualidade 1/3, balanço 0/2, preço 1/2. Regra de venda acionada: balanço sem aprovação e earnings_stability reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2017-12-31",
+      "content": "Dívida de longo prazo de R$ 68.758,9 milhões contra limite de R$ 20.310,4 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2018-02-27",
+      "content": "Current ratio de 1.4461 contra mínimo de 1.75 (exercício 2017-12-31): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2018-02-27",
+      "content": "6 de 7 exercícios com lucro; prejuízo em 2015: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2018-06-29",
+      "content": "P/L não calculável porque o LPA médio de 3 anos é negativo (2015 com LPA de -8.58); P/VP de 1.7449 aprova na regra alternativa do critério pb_ratio."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2018-02-27",
+      "content": "Fluxo de caixa livre de R$ 28.004,2 milhões, conversão de caixa de 2.28 e dívida líquida/EBITDA de 1.3: geração de caixa forte que atenua o balanço."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001445,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1372
+   },
+   "latency_s": 8.06
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2018-06-29",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 0.0 e há apenas 2 notícias relevantes, ambas de empresa e de dias anteriores (neutras). Não há notícias relevantes hoje (net_today nulo), então a leitura de sentimento é fraca. As manchetes tratam de remuneração de executivos e diretores, sem impacto claro no negócio. Sem sinal de compra ou venda; a decisão deve depender mais de análise técnica e fundamentalista.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2018-06-29",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2018-06-27",
+      "content": "Presidente da Vale embolsou um quinto dos ganhos de Neymar em 2017 (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2018-06-26",
+      "content": "Remuneração de diretores da Vale mais que dobra (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000271,
+       "calls": 1,
+       "input_tokens": 1110,
+       "output_tokens": 320
+      },
+      "decision": {
+       "usd": 0.000804,
+       "calls": 2,
+       "input_tokens": 5576,
+       "output_tokens": 493
+      },
+      "total": {
+       "usd": 0.001075,
+       "calls": 3,
+       "input_tokens": 6686,
+       "output_tokens": 813
+      }
+     },
+     "news_cutoff": "2018-06-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2018-06-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Entenda a relação entre Cazuza e as fazendas históricas do Vale do Café",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale do Café\" é uma região geográfica, não a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbWNhRnZPVThCSzhKcnBTSWd5Skpnb1JPQi1tTWZfSXg4M1AxeDN1aUU0WFhpNlZoRHQtd0xzS3NMSUY1NFdLNHM5eWYzZWdMN0hJbVBqbV9aUk5JMlA5MWtlUWRpQ2plMi1hNjlHR05oekZkRmJYM2dTakFiRHpJZVUzTzZwdEtYTTZQalZGbHZCUmd3elhmaWRybUMzbEZTbDFUUWJlcTFiTVYxUnBhdUlB0gHAAUFVX3lxTE1NcEg2cHNRNUItY1F4X2FzMjdfZHNjdVFlQ00wZXpTVzZMMWF1N3ZsaHFHd0VtWEdQVUtPbnB2d09lUXRCV0plVkFfVUd0TnFzNG5aM3plUTFPQTM4bG5XaWlZa1FZNHhEd1lWUkNXQjIxUC1pSWY4Yk5odmNXNzgtUmN2aDZjelRqd2pLQWtxVTNoRG9HN2UwNnRUX3pYY09nT0FLZ21IOVJFYlJpcHBIZEhtR18yVmZGVFY2ZjFocw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-06-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Férias em família: hotéis fazenda diversificam atrações no Vale do Café",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale do Café\" refere-se a uma região turística, não à Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQ0pBOXJkdFZxUkRkdkxVOEpBZkxmazlRUUtmRklBLWx1UjdMbnpFbzkwUktITG5NX0c5eHY2NmN1YWR5NkViTkNIb0RUYkd3aF9ndU9MV1hETVg5OTRPUnQ2SVVyaS1iNXNwQXpyenFPX2VUOUpXbkVvZ0FmYTRZR1ZTYm5kVmJ0TzZxT21tZkhNQ3E1MW5UWXd1RklONTFyYzU4SUhtUXJiZHMxcUJOQnFQOXRtUdIBxAFBVV95cUxPZTBsM0tsdEVGVGtnUjNjYmQ4SjNxLS1ZYUJDZ0h2MFhkSVRrdXM5S2IyXzVFU1Zhc0g3dkxZUWZUZUFDUS1MWDhSMWVGS2hSQzRzbXBidXhqUGt5cThhSWZtb0ZCeUtyOV8tRjI5aEZUR1p6cm9kS0ZOb21IdEhKb0MtSC1GeDBZdk9ENjNfeV9mejJNMVRwUWJNYkl5eXNFQTd4d3Q1dkd6Vk9nWEZZc3JITzNtb2MweXZJS1pnUmVWSDM5?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-06-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Na Alemanha, férias mais longas e expediente menor: vale tudo para atrair trabalhador qualificado",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso idiomático de \"vale tudo\", sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRzdVRE51SUM5OUEwRW9kVXJHbTdiU0w2ZHVMN1NDRlMwLXVkTFBDWjYtbUhrTXZMNXh2S0FsaXJfcmtzNTRjNVFud2E5T2lYYW54Z043dk16MlY5U1J0ZGw4UERrelFUc1RvOVc0QU01WEY4d1Zla0xaLXI3Zk1LbFo3MThDTFRNeGI5aXA3amJGT2FjMUVkTmkydlRWVWdETVUzUGc0OGc4dHZnY2NRdFVYYWN5UERwX0JLSS1tQWpxczdESzBoeV92RnBnbTkzVnfSAeABQVVfeXFMTTVmcGpSN1JORWpvU1hSNjlaX0NiSmVsLUNBRG8xNmNYTWhuRUZicnpJSFBNd1VPRmN5T044UFg4eEdhVTBzWWtDQ2taVmkzUlFnSnlXeWxSQVNTakhhRUdBZHBDbEtHZVpYbDVDQnNEUTFRX05xNEJFaTFIUWphSmtMSlJvV1U3QW9idjVyVXB2VFhxM0xoejViYjFBNmJkLVZmbjd3OVpoZWFIcnZ4TWFVeUhxaDZOX1RnUmxpd3Jtc3VJZ1E1bWVOM1dfQnFNZDFXLXVDd1V6M0luV0ZoS3Y?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2018-06-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Presidente da Vale embolsou um quinto dos ganhos de Neymar em 2017",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre a remuneração do presidente da Vale, sem impacto claro no negócio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcXhVaDJHd3d2LUwwc05RWHFOeGZINkRwVl9vcEhrQmlIT19CZWJQRTUwRDdScEhmcWxsRzdkejRtUnNpNC16UFJkN1ZCamdsVEU4QW1NR3dxLVdaNndOb09HVUdzSl8yZmJDaW1MdWJYakRwRVhjbDBQMEtOems5SmszNHFTRVVzUHl2djFSVWU3RVJzenhIeUJoUWNhdi1DVGJCcjE5azVqTnJjblHSAbwBQVVfeXFMTlJUeHpvR0hPNjZKeWpRbzRSM1dRdFJZQ0gtcEctMjFuc1JacUViZkhXRUx5eTZfYkkweGRSXzB4RU1tc3pROG9MWkpkd1ZKanVqYjNITU1yUmhDNDlvUjNIRGFodm9OM1htZzAxaDdPM1QxQ3k0MS1JN1gyMjVqeHdYNk9kdDRxakNLNHR3dHpYOERwUVo5UFN2blNWT3l0SUxOV1hlUnVManotaWl1bmRrSmRnTk9xaUZUT0o?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2018-06-26T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Remuneração de diretores da Vale mais que dobra",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Aumento da remuneração de diretores é uma questão de governança sem efeito direto claro sobre o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNM0NMU2lVNGVEZ3JpVUxSV0R5UndBdWhxN2V4eEpwRVJVNzJuVmN6d3I2VXBHV0JER3MwWU9ET01uRGRPR2ZWV1VOMmdHU3VaVGU3R09XWnFFSjlPVGxObXpOandVT2RkVXlaZHlZRHdiVVFiWEpZanFTM2R5ZHdaOGJ5Y2FNQ19NWkx0VHpoNVY?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2018-06-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001075,
+    "calls": 3,
+    "input_tokens": 6686,
+    "output_tokens": 813
+   },
+   "latency_s": 16.19
+  }
+ }
+}

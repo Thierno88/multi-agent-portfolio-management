@@ -1,0 +1,223 @@
+{
+ "ticker": "BBDC4",
+ "as_of_date": "2022-07-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está acima da SMA 20 (17,07) mas abaixo das SMA 50 (18,37) e SMA 200 (18,78), o que mantém a tendência de médio e longo prazo negativa. O RSI em 48,8 é neutro e o MACD está abaixo da linha de sinal, embora o histograma esteja positivo e subindo, sugerindo recuperação de momentum de curto prazo. A força relativa frente ao Ibovespa é negativa em 21 dias (-4,18%), mas positiva em 63 dias (+1,61%). Sinais mistos e sem confirmação de rompimento levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-07-28",
+      "content": "Fechamento de 17,39 está 1,86% acima da SMA 20 (17,07), mas 5,31% abaixo da SMA 50 (18,37) e 7,42% abaixo da SMA 200 (18,78): tendência de médio e longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-07-28",
+      "content": "RSI(14) em 48,8, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-07-28",
+      "content": "MACD -0,2597 abaixo da linha de sinal -0,3909, mas histograma em 0,1312 (ante 0,0849 há 5 sessões), indicando melhora de momentum; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-07-28",
+      "content": "Retorno relativo ao Ibovespa de -4,18% em 21 dias e +1,61% em 63 dias, com desempenho misto frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-07-28",
+      "content": "Preço de 17,39 a 23,8% abaixo da máxima de 52 semanas (22,84) e 7,5% acima da mínima (16,18); volume de 32,8 mi acima da média de 20 sessões (27,4 mi) em 19,6%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000855,
+    "calls": 2,
+    "input_tokens": 4148,
+    "output_tokens": 881
+   },
+   "latency_s": 5.09
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado, objetivo equilibrado. BBDC4 é empresa financeira, então todos os critérios do checklist de Graham ficaram não aplicáveis (quality, balance e price com 0 critérios avaliados), e a regra de decisão não consegue disparar compra nem venda. Pela valoração por lucro, o P/L sobre a média de 3 anos (8,87) está abaixo do limite de 9,4 imposto pela Selic de 13,25% (percentil 84 da faixa de 10 anos, ou seja, juros altos e limite mais estrito), o que sugeriria preço razoável. Porém o lucro por ação caiu de 2,06 (2019) para 1,55 (2020) antes de se recuperar para 2,27 (2021), e o dividend yield de 12 meses é de 3,59%, abaixo da Selic, o que enfraquece o apelo de renda. Como o balanço publicado tem 171 dias, a análise depende de dados já defasados. Mantenho hold com confiança baixa, por tratar-se de financeira sem avaliação completa pelo checklist.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2022-07-29",
+      "content": "BCO BRADESCO S.A. (setor Bancos, is_financial=true): todos os 8 critérios retornam not_applicable; nenhum critério avaliável pelo checklist."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-07-29",
+      "content": "Selic 13,25%, percentil 84 da faixa de 10 anos (mín. 2%, máx. 14,25%); limite de P/L em 9,4 e limite de P/L x P/VP em 18,9, indicando critério mais estrito por juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-07-29",
+      "content": "P/L sobre média de lucro de 3 anos = 8,87 (abaixo do limite de 9,4); earnings yield de 3 anos = 11,28%, ainda abaixo da Selic de 13,25%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-08",
+      "content": "LPA: 2019 = 2,06; 2020 = 1,55; 2021 = 2,27. Queda em 2020 seguida de recuperação em 2021 (demonstrações de 2021 publicadas em 2022-02-08)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-07-29",
+      "content": "Dividend yield de 12 meses = 3,59%, abaixo da Selic de 13,25%, com menor atratividade para o objetivo de renda."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2022-02-08",
+      "content": "Último balanço publicado em 2022-02-08 (exercício 2021-12-31), há 171 dias da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001464,
+    "calls": 2,
+    "input_tokens": 7161,
+    "output_tokens": 1496
+   },
+   "latency_s": 10.75
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "BBDC4",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1,0, mas há apenas 1 notícia relevante (hoje, positiva, da Bradesco BBI sobre a criação de um time ESG para assessoria em emissão de dívida), e não há notícias relevantes do dia anterior. Pela regra, com menos de 2 notícias relevantes e sem notícia corporativa grave, o sinal é manter, com confiança limitada a 0,40. Não há notícia negativa corporativa hoje, portanto não há gatilho de venda. A leitura de sentimento é fraca porque o número se apoia em uma única notícia, e a notícia em si tem impacto pequeno sobre a ação.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2022-07-29",
+      "content": "[id=1] Bradesco BBI cria time ESG para assessoria em emissão de dívida (InvestNews): positive, company, weight 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "net_weighted = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "relevant_news = 1 (relevant_today = 1, relevant_previous = 0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000183,
+       "calls": 1,
+       "input_tokens": 961,
+       "output_tokens": 173
+      },
+      "decision": {
+       "usd": 0.000923,
+       "calls": 2,
+       "input_tokens": 5438,
+       "output_tokens": 758
+      },
+      "total": {
+       "usd": 0.001105,
+       "calls": 3,
+       "input_tokens": 6399,
+       "output_tokens": 931
+      }
+     },
+     "news_cutoff": "2022-07-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": 1.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Bradesco BBI cria time ESG para assessoria em emissão de dívida",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Bradesco BBI, a subsidiária de banco de investimentos, cria time ESG, o que amplia a oferta de serviços e a atuação da empresa no mercado de dívida.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPamlUeEc2S1lhbk9veS1xQmJ5cWJ4c2xRai1sb2xQWWhLZFZoSWpIbEdxLTV3cmNsUlhOcW80UVhPUUdaSllzQzlNdktuSzJCdkRTVjNyTnVvR3NtN0JDOFh6dFZpcTZVZ2VfMDB3ZVdGRW45VnRGY1o5VG52TTZRZG5GNk5FNFhRM2VYcUU4di0xSkt3LVVVMFF0V2Nhcmlf0gGmAUFVX3lxTE1uM2tmeFhNYUU0b19WZC1xY0NpRVVXZjNkaWQ2dDR0YjNjWlFaRWZmWjdrdGFJdURGX2JPQUEydlZvNnJmMnJJZVBtTFdvUnhKaFBEZUZvT2RBVDdRZWpYTHhiY29la2RRM0E0WEdYUUtENXZzY2t4dWFmQ1Baa1h1X0d4YllZcmNma0ZXZ3g4cmtPUF9id2NUcmRlUFg4MlZuT3JiV3c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Leilão de imóveis do Bradesco tem lance inicial a partir de R$ 16 mil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata-se de leilão de imóveis retomados, sem impacto relevante nos resultados ou na estratégia do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQXlLX2xxM2dtSEJwYnoyY08ybnoyaTZQdXpza2NzbnE1TXVhcEFwUU9pYVVEbE12WDlXSHh4UC1sN0JQNWpSM2pSZUFJZlFGeTBIakVfTHFmYkhzeUNraU9CS2tfNEwwQ3ZocGMzbUNlWGxLTlZFNVVILTdEeW40ZWxoVkx6c2YtUmVaX3ZvQ0lSd1AxWWViNERUZ0hNTFhleTFJZEdscXRKaGs?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\BBDC4\\2022-07-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001105,
+    "calls": 3,
+    "input_tokens": 6399,
+    "output_tokens": 931
+   },
+   "latency_s": 15.97
+  }
+ }
+}

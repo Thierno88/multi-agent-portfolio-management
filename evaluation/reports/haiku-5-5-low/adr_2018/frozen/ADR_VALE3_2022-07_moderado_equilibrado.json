@@ -1,0 +1,338 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-07-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento de R$ 70,69 está abaixo das médias móveis de 20, 50 e 200 dias (R$ 71,57, R$ 77,97 e R$ 81,58), o que mantém a tendência de médio e longo prazo negativa. Por outro lado, o MACD cruzou para cima nos últimos 5 pregões com histograma positivo, e o RSI de 41,83 está em zona neutra-baixa, sem sinal de sobrevenda. A força relativa contra o Ibovespa segue negativa em todos os horizontes (21d: -13,27%), e o volume recente está 18% abaixo da média de 20 dias. Sinais conflitantes sustentam uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-07-28",
+      "content": "Preço de R$ 70,69 está 13,34% abaixo da SMA 200 (R$ 81,58), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-07-28",
+      "content": "Preço 9,34% abaixo da SMA 50 (R$ 77,97), tendência de médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-07-28",
+      "content": "MACD -2,2727 acima da linha de sinal -2,6693, histograma 0,3966 (era -0,3606 há 5 dias), cruzamento de alta recente, sinal de melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-07-28",
+      "content": "RSI(14) de 41,83, zona neutra-baixa, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-07-28",
+      "content": "Retorno relativo de -13,27% em 21 dias e -10,23% em 63 dias frente ao Ibovespa, desempenho consistentemente inferior."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-07-28",
+      "content": "Volume de 21,8 milhões, 18% abaixo da média de 20 dias (26,6 milhões); preço 14,29% acima da mínima de 52 semanas."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 910
+   },
+   "latency_s": 6.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-07-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 4 de 8 critérios avaliados. Grupo de preço 2/2 (P/L de 7,44 sobre a média de 3 anos e P/VP de 1,71 dentro dos limites com Selic a 13,25%), grupo de qualidade 1/3 (só o histórico de dividendos passa; falham estabilidade dos lucros, com prejuízos em 2015 e 2019, e crescimento do LPA, com LPA inicial negativo) e grupo de equilíbrio 0/2 (liquidez corrente de 1,47 abaixo de 1,75 e dívida de longo prazo de 70.189 acima do limite de 41.985 pelo capital de giro). Como nenhum critério de equilíbrio passa e a estabilidade de lucros falha, a regra leva a venda. Não há deslize para compra, porque a qualidade tem só 1 aprovação e o equilíbrio zero. Não houve desvio da regra: o lucro de 2021 está em máxima histórica, e o snapshot é forte (margem líquida de 0,413, ROE de 0,641, dívida líquida/EBITDA de 0,07, conversão de caixa de 1,13 e dividend yield de 17,1%), o que reduz a confiança. O balanço foi publicado há 155 dias, e a ação já subiu muito com o ciclo de commodities, por isso a tese de Graham apoia cautela, não compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-24",
+      "content": "Dívida de longo prazo de 70.189 contra limite de 41.985 pelo capital de giro (R$ milhões): falha, com 0/2 no grupo de equilíbrio."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-24",
+      "content": "5 de 7 anos com lucro (prejuízos em 2015 e 2019): falha; dentro da regra de sell, pois não há estabilidade de lucros e nenhum critério de equilíbrio passa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-07-29",
+      "content": "P/L sobre média de 3 anos de 7,44 contra limite de 9,43 (Selic a 13,25%, percentil 0,84 da década): passa, mas o limite é apertado pela Selic alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-24",
+      "content": "Dividend yield de 12 meses de 0,171, P/VP de 1,71 e LPA de 2021 de 24,18, após LPA de 2019 de -1,29; o lucro recente é forte, mas muito concentrado em um ciclo de commodities."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-02-24",
+      "content": "Liquidez corrente de 1,47 (abaixo de 1,75) e dívida líquida/EBITDA de 0,07: a alavancagem é baixa, mas a liquidez de curto prazo está abaixo do critério."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001524,
+    "calls": 2,
+    "input_tokens": 7579,
+    "output_tokens": 1533
+   },
+   "latency_s": 9.64
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,125, acima do limiar de venda (-0,25), e abaixo do limiar de compra (0,25), o que leva a hold. Hoje há 2 notícias relevantes, ambas neutras (venda da fatia na CSP/Companhia Siderúrgica do Pecém e declaração do presidente sobre redução de riscos), com net_today em 0,0; no dia anterior o net_previous foi -0,25, com uma notícia negativa de empresa sobre trimestre fraco por produção estagnada e minério em queda. A virada do dia (shift_today_vs_previous = +0,25) melhora o tom em relação aos dias anteriores, mas sem notícia positiva, então não é suficiente para compra. Não há notícia negativa de empresa hoje, portanto não há gatilho de venda por esse critério.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "net_weighted = -0.125"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "net_today = 0.0; net_previous = -0.25; shift_today_vs_previous = 0.25"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-07-29",
+      "content": "Vale vende siderúrgica do Pecém por US$ 2,2 bi e deixa setor de aço - rotulada neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=7]",
+      "date": "2022-07-29",
+      "content": "Presidente da Vale reforça foco em reduzir riscos e reformular a empresa - rotulada neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2022-07-28",
+      "content": "Com produção estagnada e preço do minério em queda, Vale (VALE3) deve ter trimestre fraco - rotulada negative, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000531,
+       "calls": 1,
+       "input_tokens": 1511,
+       "output_tokens": 760
+      },
+      "decision": {
+       "usd": 0.001018,
+       "calls": 2,
+       "input_tokens": 6331,
+       "output_tokens": 770
+      },
+      "total": {
+       "usd": 0.001549,
+       "calls": 3,
+       "input_tokens": 7842,
+       "output_tokens": 1530
+      }
+     },
+     "news_cutoff": "2022-07-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 12,
+      "n_classified": 12,
+      "truncated": false,
+      "net_weighted": -0.125,
+      "net_today": 0.0,
+      "net_previous": -0.25,
+      "shift_today_vs_previous": 0.25,
+      "relevant_news": 6,
+      "relevant_today": 2,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 5
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 3,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Vale vende siderúrgica do Pecém por US$ 2,2 bi e deixa setor de aço",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de ativo siderúrgico por US$ 2,2 bi é decisão estratégica da Vale, com efeito incerto sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTzI5Q2pTbWF6SUEtWkdTUUFZOTNPTHRJQzZNOF9aQTA5OTBuUnRrVGJQZC1DZFc3Y2pMb21JSTZhZlNUN1JTWWFQRlhJNC11SkwxYTMtR250N0ZneUx6UHpIRFdOSllsZy1jdFpHQ0pfSGNDY1hqOHZDTzBzVTQ5NVRmVk9rQTBsalRfTTNDM1hiN2RiTGZheUozRFZhVktvZl92YnhfS2RYbEVDLXdNUVNVRHVoSy1lVXpvV2c1NTdaVXhZcEI2Y0VB0gHYAUFVX3lxTE9rdTRXRm1BUE1EOW5ZYkphQkZLcm9GV091TTdURHR6TFUxdkZNMzZGRk9UT3RxZ0ZKOGRQU0Q0NFBBS3RlWnJOMFMyX2pTdEpmRHZOaEd0SGhWM3pheVZMaFFiaE9kMm9qcFJEZzBRUlQtTWxnTFdLLW9ZNGxMR0JYQXh2RXhPWEFiTTlzWENWZm5xNDRSamxWMUpLT0g0UHBDS3pmVy13RTI5R3liblRNbEtVNHYzRDkzQ1JyZFU0LTh0LV9OQjJqRG95dW93MzA4bkdRam5zWg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "VEJA",
+       "title": "A grande diferença entre os números da Vale e da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Comparação de números entre Vale e Petrobras, sem fato novo específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQckMwUjd0YWhQbXdvTHd3clR2Z0RxR1R4a09ER0kwdV9sUVl5OV9ta2U1OFBVM082eHpsRFdjdG9WazZwRkNiQzh6Z09uRF9FS2pETm43azVSWTlQU2hXZGdrSkFhc1JtcmxSbVRaOGp6cE0yTFlWc0Z4azBMNUFuUUZvWTZUSlNLMTYta1pwM19hTWhTcWVGZ1E4S3BTbTFEUjM2NXJ3V0NGaGdZ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras (PETR4) distribui dividendos recordes: vale a pena comprar para participar da bolada?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Manchete trata da Petrobras; Vale não é o foco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPX1p3eUxoN2VsMU84YS1zSUdteWtmOVdhMTB1R2FGaGRwU08xamM3dG9iTkFyekhmM0otLXZFbGxuSkhOQWpTWjdodjk4ZTJpM08xSjI2RXloOFpPVnh4TWtoTXgxajNwTkF4a19TVWVGdWZycUxFdzVka21pN3lKakhIVmJKcmNGZDB5OENqMEl5WUEyRFh2SjB6Ui0xdGZ0U2VVMjEyS3dFWnlnb1J2V1RvdUswQkR3NzA2RWdLaUdKU3BsNVlGVDQ3YWNrUnE40gHWAUFVX3lxTE9XM2N4bEV3aVdPRjRlYmllTEhyTVQ2bWxsRnFXcVpxTWdJbHRXRl9UOXhQS0Uxc0ZVR2JhUG9EMVF1bmhlY1dMUkRkb3JGVWlMOEVDVVAyNFhjMVE3U1ZaOTl4VDlwUGtTX0hVRjNsMG9OaC1Gb0dtTWRYUFBtSTl1ME43c0ppUjAyRzAzQVVuZHU4Qkxmby00REZxRzdBeWJzTzVyUlNUOGs3SmVNRUxhNU5HeFllV0FKWUF2OXFNTGtsekxWamxYaFkxRW5mNnRfU055dXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Sergio Vale: Retrato a curto prazo é muito positivo sobre taxa de desemprego",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome Sergio Vale é pessoa, não a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQlh1Z29jUnNmTGF2TUczUjZSMldzNFJfTHhNalRhekhmRzJXVzZ0dXZoWV8tXzB5eGZLY25JekNYOWJCVXFGN2EwUUY5YzRFWVBlVXpwdkRCQ3c3Q3I1SnlfZElZcXZ6dFNoVTNkdlBMR3FDSS1jeVVRYmlsYnB1a0tlamhHRlQ2Tnk1N3oyaXBKU0NHcmRXb2ZEQXJrbFgzZjdkQmptMFJ2eXFUTVJEdl9lQkRzUmRMam9PTHlDUHpkN2ZoZkxN?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Além da Petrobras e Vale: conheça as empresas da Bolsa que mais pagam dividendos no Brasil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Lista de pagadoras de dividendos com muitas ações; Vale aparece apenas de passagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1lY1Jxd0tQOElscHh3UmdxMm1RVnFsYldLMHR1MHhlTXlhbDVyQnk4TmE0clFiZGRfQkJKaE0xeW56OEN3cmlFTTJQTjdjYjJqWm1uRXZqRHM5SUJBZnZjbkE5bU9zLVg1Qk4ycDJ2cmNJb3IzcXp4dDFNd9IBgAFBVV95cUxOTFNsRkZOUVhxajcyeXJ2ZmgxN3lfaTh6SDNKME1jV0l6Q0ZLalZwOTlpaDRhUzgwOVVQWl9Eb0wtTFpwNjdFay1OdS1IOUtQTUtsYTMzOEZLRVhCNjdtbUVmVjBkU1JGTDFGWUIyWWxmQXRDdnNmb1JQVWVHdUZORw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Governo Bolsonaro deixa sem vale-gás mães pobres que têm filhos com deficiência",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao benefício vale-gás, não à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQckNjRDFmaWp5d2FOZ2tfZmszRV9CWkFFWlZJX3BnM1d5VU5yNmRocnJHNkx0Y180U0NSMzFNOGVqT1FyUDg3T201SFh3TUk1TjIzaDVQVUg5X0ZKWFhlODBYMmY4cjFDZGZvT3hRZHJ1RDdBSFVrM1FHX21qbUx4cFVJbHdfTlFTOW9KekZUUUJkQW5qbm9ISlNnRlh4THNtMXBVbTVwZXBqaVh2c2NVa1NDLW9hck3SAbwBQVVfeXFMUFUyd19tT0dBb3hzZnpzT0pIQ1huYzhDeUlxYll6R0NPYVFWSllvVnNSZWNoaXYxMEVRb2hSWnAzR24zMlc3cTZ5YjNLNzEtdlNjVWRFT1N6c1Y3aEptZEF6QS16RlQzMldscy1FZU4zdXNlMDdFRENUSUpDTDlySndOemNMZVcwY0J5U21aTEdVcHJKWEF6YmM2X2NJWHlKRWlPeXRTcnVXX1lnOUJUQ0RnRzBQWDdYSGthWVo?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Presidente da Vale reforça foco em reduzir riscos e reformular a empresa",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração de presidente sobre foco em redução de riscos, sem impacto financeiro claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOaU91UGpIUk9ubTB5blh4aVlaaVNuNFl2RFVIUHVFSWpiTkFSZE5vU04yWDAzM2hsbUZsc0ZMYnRJQzhWMzVjNXBUS0wtaXFISTdYNmxBdUxGbU10SHJvRVlIY3JWYnRabVBCdGVjN0VZS2NFY0NxZV9RRHhTLVZONWRDV3VkUS1oVGZKbUJyY0ZGczdwTVBzeEFoZ2RnRXJSd1BtX3NaRTQ5VU1PT2o1aGJza1FYSzRSWVZUdDZkdExvQWRKc3JaRTNSeUFCVjZTYk15UlFzaUJXVlRCcTVwRVNac1ktaWpFRWN1bWtyWjZfb3fSAYICQVVfeXFMTldPb3pXaGhWOV9yWTVmUllQTk1NOG9DMVlRZzNIRGs1VlZMUVM5a21kU3lrVmluMzVwYjRnbTRNSnc0UTJGQnFtUnhremdMUlhsV3FZNFZWMmhRa0F3YWtkTnRtUVEzZ0Q4cmV5cm56akxOaUZBa2VTR2ljaEZUUVlDRTc2ajJUX2UwdEVrTmVJU3NxZERWRjd1M2NSQXpTc3pNMUgwOFk2MldiVFNKaWhxT3pEOGcyRHFQeVZvdzJFQUtNNlVtUnA0VzVPdHFRaUE3ckNhQUlvQkJGUkdsaXhWTVUzNHRWZVpGRXkyaWtaVEo2QWNmbG1mTURDM1E5ZTBn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Vale (VALE3) vende fatia na CSP para ArcelorMittal por US$ 2,2 bilhões - InvestNews",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de fatia na CSP por US$ 2,2 bi, já mencionada em outras notícias; efeito líquido incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdGl5VkZvM0UtNHM5MlR6OXlMVll0MXVKZ3JLbldxNUZrRU44RFZLY1BrdU84b0ZabHJFR1dhdlJaZ2djc09BMUFfRjMyVnhVOTItdHlzTHQxT3FfRkZKQnI2NjBSeUtRZnBabVJiVmwySjVoZHpYVHNReVB3enVkb2F2Wm13WEgtYnhYS0NhWElzSmx3dXdZNWhJS0pMOGZqUEhPd29HdmdBOEt1TjRRWDl30gG3AUFVX3lxTE5lU3lqT3k3NVZ1UThpNzBWTTBzMTNhbG1RM2h5NTlmbW93bWRLMjhEbDJ1SG1vWGtOdXZFck9jT1J0N0h5UjI0U094UEx5Ykg3OVJydWlYOHdQa283VF9WYnlyOEtucllvZEdhM0ZGTC1VUzNuUUhkREJuMlZFdjBoVWpZMGRSVVNpSXBUMEkzZENhbmEwb0JnV3ctdlAybmRzZHJROENncTRLdEhSanltS0JaM1Qycw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Com produção estagnada e preço do minério em queda, Vale (VALE3) deve ter trimestre fraco",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Produção estagnada e minério em queda indicam trimestre fraco para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcHk0Tk4wWC1XRzlqWm9PNUt6UkVyRWlxcjMxLUdjejAtVEJkaUdOSzREMWd4dEpzajhpalJoY0dmTnk4eFEtejRwazhiY2xRYWkzTGhmSWNoSjVlb2pDS29oQTdMSmxNX2lLYWFIXzFmYVJ1cnhkOHU0aGQ2aHlrMUxkQ2tCS2gxSk05R25RcjFaQWF3RndVMThKdGMzcUNCVEFWaHFGcEdGLW03TFdDNUVCQ1JkVUtpRWxmaEV3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Quanto vale uma vaga na garagem em imóveis residenciais?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso comum da palavra vale, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObEZkV3Y5Zjk4LTg5Uk5ScTNKWUdNN3k0a0luOWpaQUNqX1NxRjJWNmdBaWZMeHBNbG1QS2ROdDhjQmdvaExOMjNwZG92YTZFeUVTV1dyelRUblJwUHlYVzY2WE9LUTJlcmZKNzRFRTRUcFVSa1ctR2dYUTFxUzZ0NnR5eVVpak80TjhWbTJ2OHh3eW5nWktjZ09BY3BUeE9GdW9id0c3SQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Venda da CSP põe fim a seis décadas de investimentos da Vale na fabricação de aço",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda da CSP encerra investimentos da Vale em aço; impacto estratégico misto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNTHpEZEpNdmR6b29ETDdYc2ZWQWFDeHJsdXF2MHB3ZjRiaXU5TV9lblhkcVRsZW9XemRad3ZXQmxVbDhDbENkY0FXOExyNWN3LUZMNTBEZjJwbWJkaXJFLVNEcE1yOWlKVTdmTU1YdlE0aDYtTUNCM2xURHlWOHZKVWRXTVpGa056LXFabUNXbDRyX2ROX042RUxfV0MycGdNYTgtZThsUDNkQW11WE8yX2FQWVBTOEZOZTBlY2xpVXluN1pmUERaSXhEdFZmVGdMSm9PX2dn0gHkAUFVX3lxTE96RXM2aWwyejZPWU5mNjBSTGd2LURONlRTZ25qNVloYkRRY2hLaFdtWmdFZmRNcmp5Z1A3cDI3bTFKd3Y5YzFKdk50NGlKd3JfQzF4QUs1ZnZfMk9ZTkVIeU1UVndiU2R5Wl9JMUpRQU1NTlB6MU5DT1lOMk1QV3RvRFQ3X1luMnphNUJPNmhVN2kxNVB1RzFYLXNsUng2T2ZBOVd4ZndDMTBxcGJDaThlVktmSlRBdjlUYXFaT1VSc0RMWk5iclBWZVZValdXRXNfa24teUROQzhwUTJtenZ1TzBXVg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vale vende Companhia Siderúrgica do Pecém para ArcelorMittal por US$ 2,2 bi",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda da Companhia Siderúrgica do Pecém por US$ 2,2 bi, com efeito líquido incerto para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSGNnUnpiTTNReEhTd195UkQ4cEdXWnNUaXFwUk1wUmszNmk4RlVwd3VmZVRhcVNHd19VUEJERFA1eVg0YV9ROU8xVVVIZlhVTDFBMWJJeFZKMm83ZUhubi1PWlBKWW9iRTQyOV8xd1BMY1ZJNS10SVZyVndFNnZXNllWVXQtdTdNcjZqSk50N1Vmd0VaOVJkTUw3WTVNR1NVQUh3blpUSE9lakpDRndRdlR1N21Ec2dHc3B4MFhJODlKY0lFZWZhNNIB1wFBVV95cUxPZjMwMGVZRlh1QzJiTV96bVJ3UFhZVmF0dTMwT2lsMzhOLU9JQTFjd25MWVhXMmU1dnZpaWZRdUVUYUM5T0hQcEJ4ek9iUks5ZTZzREJXM05nMXdmMVhEU1hObllvV3gtbXpibWx2aFM1b1doUVRCSXFTVHhvdTJtWDJ1WW5xdkFiMmsyS0JRblZOcUN5aVg0STFpaGxkVEhuUHZyZ2R6Ny13RkwzUGp3TngtX1RZMGhzaTJsVV9qUTh1bTA1QjNLV280TGg4RFhBdFJtNzI5OA?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-07-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001549,
+    "calls": 3,
+    "input_tokens": 7842,
+    "output_tokens": 1530
+   },
+   "latency_s": 17.51
+  }
+ }
+}

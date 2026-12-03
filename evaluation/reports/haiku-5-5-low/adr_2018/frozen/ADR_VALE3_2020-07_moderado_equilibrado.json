@@ -1,0 +1,266 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2020-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-07-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência técnica é positiva: o fechamento de 61,27 está acima das médias móveis de 20, 50 e 200 sessões (SMA20 59,22; SMA50 56,06; SMA200 50,25), com alinhamento altista. O RSI de 59,6 indica momentum positivo sem sobrecompra, e o MACD teve cruzamento altista recente com histograma positivo (0,0248), embora ainda fraco. A força relativa frente ao Ibovespa é positiva em todos os horizontes (21d +0,0319; 63d +0,0614; 126d +0,2952). Pontos de atenção: o preço está a apenas 2,67% da máxima de 52 semanas e a volatilidade anualizada de 21 dias (38,9%) é elevada, o que sugere cautela na gestão de risco.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-07-30",
+      "content": "Fechamento 61,27 está 3,47% acima da SMA20 (59,22), 9,30% acima da SMA50 (56,06) e 21,93% acima da SMA200 (50,25); tendência de alta em todos os prazos."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-07-30",
+      "content": "RSI(14) em 59,6, momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-07-30",
+      "content": "MACD 1,6123 acima da linha de sinal 1,5875, histograma 0,0248 (era -0,0862 cinco sessões atrás), cruzamento altista nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-07-30",
+      "content": "Retorno vs. Ibovespa positivo: +3,19% em 21d, +6,14% em 63d, +29,52% em 126d."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-07-30",
+      "content": "Preço 61,27 a 2,67% da máxima de 52 semanas (62,95); volume do dia 0,32x a média de 20 dias, sem volume de confirmação."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-07-30",
+      "content": "Volatilidade anualizada de 21d em 38,89% (63d: 36,35%), elevada para gestão de risco."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00088,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 933
+   },
+   "latency_s": 5.47
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-07-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra: não há critério de balanço aprovado (0/2, com capital de giro de 1.231 abaixo de 1.75 e dívida de longo prazo de 54.037,9 acima do limite de 13.536,5) e a estabilidade de lucros falha (5/7 anos com lucro, prejuízos em 2015 e 2019). O grupo de preço está forte (2/2, com P/L de 26,0 abaixo do limite de 55,6 dado a Selic de 2,25%, e P/VP de 2,01 próximo do limite de 2,0), e a qualidade tem 2/3 (dividendos em 5/5 anos e crescimento do LPA aprovado). O preço barato não compensa a fragilidade do balanço e o prejuízo recente: o lucro líquido de 2019 foi negativo (-6.671,4), com ROE de -0,04. Como ponto positivo, o fluxo de caixa operacional (47.283,8) e o FCF (32.509,8) são fortes, mas isso não muda a regra. Confiança moderada porque o sinal de caixa diverge do resultado contábil.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.balance",
+      "date": "2020-02-20",
+      "content": "Balanço 0/2: current_ratio 1.231 abaixo de 1.75 e dívida de longo prazo 54.037,9 acima do limite de 13.536,5 pelo capital de giro (exercício 2019-12-31)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2020-02-20",
+      "content": "Falha: 5/7 anos com lucro positivo, com prejuízos em 2015 e 2019."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-07-31",
+      "content": "P/L sobre média de 3 anos do LPA de 26,0 contra limite de 55,56 com Selic de 2,25% (percentil 1% da faixa de 10 anos, limite muito frouxo)."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2020-02-20",
+      "content": "Margem líquida de -0,0449, ROE de -0,0403 e margem EBIT de 0,0151, indicando lucro contábil pressionado em 2019."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-20",
+      "content": "Fluxo de caixa operacional de 47.283,8 e FCF de 32.509,8 (R$ milhões), com cash conversion negativo (-7,09) por causa do prejuízo contábil."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2020-07-31",
+      "content": "Dividendos pagos em 5/5 anos; dividend_yield_12m de 0,0231, abaixo do ideal para perfil de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001491,
+    "calls": 2,
+    "input_tokens": 7592,
+    "output_tokens": 1463
+   },
+   "latency_s": 10.25
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,091, levemente negativo e acima do limiar de venda de -0,25, portanto sem gatilho de venda pelo critério numérico. Não há notícias relevantes hoje (relevant_today = 0), e todo o fluxo vem de dias anteriores, com 4 notícias relevantes e net_today nulo, de modo que não há virada de direção a considerar. O quadro é misto: dois negativos sobre barragens (protocolo de emergência em Nova Lima e perda da declaração de estabilidade da Mina da Mutuca) contrapostos a dois positivos (aval do TCU às renovações de ferrovias e locomotiva elétrica). Sem notícia negativa de empresa hoje e com net abaixo do limiar de compra, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-07-31",
+      "content": "net_weighted = -0.091; relevant_news = 4; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-07-29",
+      "content": "Vale dá início a protocolo de emergência em barragem em Nova Lima (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2020-07-29",
+      "content": "Vale afirma que barragem da Mina da Mutuca perderá declaração de estabilidade (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2020-07-29",
+      "content": "TCU dá aval à renovação antecipada de concessões de ferrovias da Vale (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2020-07-28",
+      "content": "Vale anuncia desenvolvimento de locomotiva 100% elétrica e projeta fase de testes (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000294,
+       "calls": 1,
+       "input_tokens": 1121,
+       "output_tokens": 364
+      },
+      "decision": {
+       "usd": 0.00098,
+       "calls": 2,
+       "input_tokens": 5963,
+       "output_tokens": 767
+      },
+      "total": {
+       "usd": 0.001274,
+       "calls": 3,
+       "input_tokens": 7084,
+       "output_tokens": 1131
+      }
+     },
+     "news_cutoff": "2020-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": -0.091,
+      "net_today": null,
+      "net_previous": -0.091,
+      "shift_today_vs_previous": null,
+      "relevant_news": 4,
+      "relevant_today": 0,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-07-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale dá início a protocolo de emergência em barragem em Nova Lima",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Protocolo de emergência em barragem da Vale é notícia de risco operacional e possível passivo para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQQjNzQXBpdG4tZVZyVE9EMU55cGdHQjdfLWtEbXNFMEtxQ1diQUNXbnBlX29UeXhUSko4bEFWQjBRelhBOGNvenJhNDE0TmE1S3RyWU0xVGxEaFUwY1V0ZnNXckFrajdrbzRiWGpsMEhMdFI1cUhodnJQbmtxbW9EMVhxOG5CNl9WLVVKZ2Y4cFQxMURhdE4xbjhDNUh0TmlPcVRtb1huRmhSdG5vS25vUFQ3TFBxTTRxUWc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-07-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Ouro vale mais do que dinheiro? Brasil entra no rali mundial, que pode estar só começando",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O termo 'vale' é uma palavra comum e não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNcHhoX3I4QlRtVUJqQXZiT2lITlFkRWJJeEp4LWw5T0dwNWRIRE40OGJzbnZUcTMzb29Cd1o5YldCTUVULWlyWnZDTGxEc3NOSkVkUTgzZkJ0TUxIekRXSmRXSlMzU3pqeUxRbm53WjVld1J3aTlISlFYaGRXdDJaWjVRdXFkUG8xd21hTENJd0hyZXZKZWFHNHI2aE5xTmRWcWN4WEhvS2QxNzBkazBPU0ZlSlNQWlRVbUhwcFJFTEJWSldPZ084ZmdKSFpoUXN1bUt2eXFIbGZ4U3FKUEp4bWtLX0R0QjRlVFVwZVg4T3FZWFNYeHZvQVpLeDnSAYsCQVVfeXFMTUM4ZXRpWnVvRWtBODJhbUpndm9lNExyXzFNb05rVmpVRWN4WEFTVHYxcGpyUGxmaGpPdDQteWRPYk9IbFJvRS10TGVBd1kzb2ZZQjhaSURIVUlEWXV6T0F5VUlwYnFZay15ZHVIQWU0Mkp1N1JTYWFYNkpGaGRGRV9ZTjVaZ0g5UDdJR3czUG1sSjVHU2p0R2hHWWlta2F6azF3bnQ3U0xPX1JwamMtMFp3d2Qtd0lSamlTNFhpYlZ2V1d6ZXZJc0lqbDdMNlNZcDQzR0tJZDNLMXFXNGNtWS1lcWQ5TjM1aWFOLVlfNFdqbnpmQ0Z3R2lBMWRwMnMxQVA0S2FIXzFZaU1Z?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-07-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Vale afirma que barragem da Mina da Mutuca perderá declaração de estabilidade",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Perda da declaração de estabilidade de barragem da Mina da Mutuca sinaliza risco operacional e regulatório para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcXBQOWhaeWVhRzhpVGU3TXViSnRRcmpaSzdTcWU3LXNQd2w3cXRvTU43Ukx6ZE5Bbm8xVGc0WlRDMnlaN1FFSDA0dlc1amwtVDl2RndEWVkxWFBjTTFCYVl5cWVfY1V1UWE3TGxhVHNaQTd6cmx3NjBJV2FWRFBKNGR1dGVab0FkUzRYUGU5U0NiSXdUQ1B4UFUtX3pMQ0tyV3JxcE9tYmluNXlocTRabzgtOTBuZi1OUEw5WGVUQWFfLS15SGcwV1FhS3BXdXR3dXdn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-07-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "TCU dá aval à renovação antecipada de concessões de ferrovias da Vale",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aval do TCU à renovação antecipada das concessões ferroviárias da Vale traz previsibilidade e segurança para seus ativos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSnpIWWZhTDlva1RkNWdXdVNqWkVZNXVoaW5wbXdWUi1HZXRZSE0xaG5BcGdVTHNGcXRxc1pGWlhxTVFsNS00blZBS2RfZkJXd2ZDWFpVZ0FjTndsOHNhMkdOWGJkb2phNEpCcThyZTdIUzdpVDdtaWo2bWdQVW9lMFpmZ2xNWk8wWmMxT1hYV0NkdE5yYklfX2sxaVU2WGNDTkZDWTNQMjZBeC0zOERZM2N0OGduOHNLUzFhTGJn0gHMAUFVX3lxTFBPZ3ZSaUtMemtQV19JeENnZGtsdHY3UVA2aGwzSVA3b3g4U2Y5Z3NoTHA2bFV4bko3bmZxbkN6MVBnZ1RnelJtMEo0eWF5cWM5LWR6emNIY2gxSkdZRmlxdXZFdHowTUR5bEpyMGhUaDg0eTZPcmk0RW9XUERmeFV0enVka01MTWVvWDVLOFdHQ0NHQmdsaW14cGF1OXhuajE3N0J5eEtGU21iRm05anJkLTBJeFlST2lMckZGX2FVTjBocWhzVkNkWVdicw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2020-07-28T04:00-03:00",
+       "source": "Money Times",
+       "title": "Vale anuncia desenvolvimento de locomotiva 100% elétrica e projeta fase de testes",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Desenvolvimento de locomotiva elétrica é iniciativa de inovação e redução de custos da Vale, com efeito modesto no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMzJGZ0hZY3FvUFBnMzFlOE5WS2I3M3NFQlZ1RUg4c19ZeHFpcVlkYU9WWmhKdjBYUy0zX09RMC0xYzkyT1FjMEo4ZzBiRDU5bUk4S1VqcjNHYkRscTJJai1PUzNtc1RRUkFCRkVSc3gwV3dWWWhfTXI4YVV4b2FKZjNfU1NYS3l4RXpxNWpPNWdnUFRPTmJ5ZW95MnN6R0NsRXZoeC1BNkhoTWhCZWJCSQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2020-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001274,
+    "calls": 3,
+    "input_tokens": 7084,
+    "output_tokens": 1131
+   },
+   "latency_s": 15.6
+  }
+ }
+}

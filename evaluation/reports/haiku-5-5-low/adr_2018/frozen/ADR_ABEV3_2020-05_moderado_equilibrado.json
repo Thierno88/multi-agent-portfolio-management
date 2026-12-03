@@ -1,0 +1,207 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2020-05-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (12,82) está acima das médias de 20 dias (11,98) e 50 dias (11,88), e o MACD (0,1783) segue acima da linha de sinal (0,0082) com histograma crescente, o que sugere momentum de curto prazo positivo. No entanto, o preço ainda está 22,2% abaixo da média de 200 dias (16,48) e a tendência de longo prazo permanece de baixa, com retorno de 252 dias de -25,5%. A volatilidade anualizada de 21 dias é de 49,5% e o RSI (57,8) está em zona neutra, sem sobrecompra. A força relativa frente ao Ibovespa é positiva em 21 dias (+2,6%) mas negativa em 63 dias (-1,2%) e 126 dias (-9,9%), indicando sinais conflitantes e levando a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-05-28",
+      "content": "Preço 22,2% abaixo da SMA 200 (16,48): tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_20 / sma_50",
+      "date": "2020-05-28",
+      "content": "Preço 7,0% acima da SMA 20 (11,98) e 7,9% acima da SMA 50 (11,88): tendência de curto e médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-05-28",
+      "content": "MACD 0,1783 acima da linha de sinal 0,0082; histograma subiu de 0,0851 para 0,1701 em 5 dias: momentum de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-05-28",
+      "content": "RSI 57,76: zona neutra-positiva, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-05-28",
+      "content": "Força relativa +2,6% em 21 dias, mas -1,2% em 63 dias e -9,9% em 126 dias: desempenho recente melhor que o índice, porém histórico fraco."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-05-28",
+      "content": "Volatilidade anualizada de 21 dias de 49,5% (63 dias de 72,0%): alta, indicando risco elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000891,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 954
+   },
+   "latency_s": 6.67
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-05-29",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham atende à regra de compra: quality 2/3, balance 1/2, price 2/2, com P/L de 20,03 abaixo do limite de 41,7 (Selic de 3,00%, no mínimo de 10 anos, o que torna o limite de P/L mais folgado). A análise é sustentada por 7 anos seguidos de lucro positivo e 5 anos de dividendos, com dividend yield de 12 meses de 3,83%, o que pesa bem para o lado de dividendos do objetivo. As falhas são o current ratio de 1,10 (abaixo de 1,75), o crescimento do LPA de -4,04% (abaixo de 20%) e o P/VP de 3,22, que só passa pelo teste combinado P/L x P/VP (64,5 contra limite de 83,3), o que torna a decisão de preço menos folgada. O snapshot é coerente, com ROE de 19,6%, dívida líquida negativa e conversão de caixa de 1,56, mas o último balanço publicado tem 92 dias. A confiança é moderada por essas falhas de liquidez e crescimento.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-05-29",
+      "content": "P/L sobre média de LPA de 3 anos = 20,03 contra limite de 41,67 com Selic de 3,00% (percentil 1% em 10 anos); passa com folga, mas o limite está frouxo por causa de juros baixos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2020-05-29",
+      "content": "P/VP = 3,22 (acima de 2,0 isolado), porém P/L x P/VP = 64,5 contra limite de 83,3; passa apenas pelo teste combinado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-27",
+      "content": "Current ratio = 1,10 contra mínimo de 1,75 (exercício 2019-12-31); falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-02-27",
+      "content": "Crescimento do LPA de -4,04% (2013-2014 média 0,76 vs 2018-2019 média 0,72) contra mínimo de 20%; falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2020-05-29",
+      "content": "Dividendos pagos em 5/5 anos; passa, e dividend yield de 12 meses de 3,83% sustenta o componente de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2020-02-27",
+      "content": "Dívida líquida de -8.852,4 R$ milhões (net_debt_to_ebitda -0,43), ROE de 0,196 e FCF de 13.311,9 R$ milhões; sólido, com balanço publicado há 92 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001536,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1553
+   },
+   "latency_s": 9.93
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-05-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O sentimento de noticias e insuficiente para uma leitura direcional: ha apenas 1 noticia relevante na janela, e nenhuma de hoje. O net_weighted e 0.0, com net_today nulo e net_previous em 0.0, portanto nao ha virada de sentimento entre hoje e os dias anteriores. A unica noticia, da InfoMoney de 27/05, sobre a parceria social da Ambev com a Biscoito Globo para ambulantes, foi classificada como neutra, sem impacto financeiro claro. Nao ha noticia negativa de empresa que justifique venda, nem noticia positiva que sustente compra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-05-29",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; n_news = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-05-27",
+      "content": "Ambev fecha parceria com Biscoito Globo para ajudar ambulantes das praias do Rio durante pandemia (InfoMoney) - neutral, company, peso 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000137,
+       "calls": 1,
+       "input_tokens": 925,
+       "output_tokens": 90
+      },
+      "decision": {
+       "usd": 0.000907,
+       "calls": 2,
+       "input_tokens": 5445,
+       "output_tokens": 724
+      },
+      "total": {
+       "usd": 0.001044,
+       "calls": 3,
+       "input_tokens": 6370,
+       "output_tokens": 814
+      }
+     },
+     "news_cutoff": "2020-05-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-05-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Ambev fecha parceria com Biscoito Globo para ajudar ambulantes das praias do Rio durante pandemia",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Parceria social da Ambev com a Biscoito Globo para ambulantes durante a pandemia, sem impacto financeiro claro sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTUJtWHVKa2dtalhpWW11WmNsWWN1LXZkS3Q1Z3RNdFpOQ0tMSHZwbWs1aUdkZU8zeHlnSmlkMnN5UUxMNGNsOG43R3dRNHRKT0laTTdFVXVGQ2dqOUZvVXg3UFNWeTh0N2ZvVS16cTBYMWhpLUZPWlJHTF90RlllbElidlZSYmRUVzFnV0o2dEN2Rk1ZeHBoNE1Udk5lc2p2ZXRYSGVtNHZTVWN3Y1J1U3JFQ2ppZDZiTmNEaG9lQlR3QXNrN3BSODRDQk53cVNIX0HSAdcBQVVfeXFMUDJGbkhnVS1laVQxTGJHVFRKelpfR0hCaGc2M2Jja2dhd01kMXI1MXZBYXRUSzFhTVR2WXNwQkZoQ3VBbUxubjRLa1lhZnctZnpDSWx2aHMxNTFKNEJHS2ZVaF9VVEFPa1VVQzhOY1J0QzFFbVZBamkxeGphM0FPa2RGcW1OTk1lWjQ0R09ZejdzMUNuS2NrS2EtX1dlMS1UZGdfRDQxMWo5ekx4QUFwamREOWRfcGRscUNRZ3ZEbGRSN2Z4NVRtdU1rNEZ0OHd5SmRvRkVwLUk?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2020-05-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001044,
+    "calls": 3,
+    "input_tokens": 6370,
+    "output_tokens": 814
+   },
+   "latency_s": 14.86
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de alta está clara: o preço (33,97) está acima das médias de 20, 50 e 200 dias (distâncias de 4,65%, 12,19% e 22,33%), o MACD cruzou para cima nos últimos 5 pregões e a força relativa frente ao Ibovespa é positiva em todos os horizontes. Por outro lado, o RSI de 78,47 indica sobrecompra, o preço está na máxima de 52 semanas e o volume do último pregão ficou 50,7% abaixo da média de 20 dias, o que sugere perda de fôlego no curto prazo. Como os sinais de tendência e momento são favoráveis mas o esticamento está elevado, a leitura é de manutenção, sem pressa para aumentar posição e com risco de correção, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) em 78,47, nível de sobrecompra, indicando momento forte mas com risco de realização de lucros no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-12-28",
+      "content": "Fechamento 4,65% acima da SMA20 (32,46), 12,19% acima da SMA50 (30,28) e 22,33% acima da SMA200 (27,77): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 0,9348 acima da linha de sinal 0,8884, histograma 0,0464 (era -0,012 cinco pregões antes) com cruzamento altista recente: momentum positivo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Fechamento de 33,97 na máxima de 52 semanas (distância 0,0%) com volume de 12,56 milhões, 50,7% abaixo da média de 20 dias (25,47 milhões): alta sem confirmação de volume."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Força relativa frente ao Ibovespa de +3,89% (21d), +10,2% (63d) e +5,67% (126d): ação persistentemente à frente do índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 898
+   },
+   "latency_s": 6.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham retornou not_applicable em todos os critérios por se tratar de empresa financeira, então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada diretamente. Pela leitura de lucro e dividendos, o LPA cresceu de 1.93 (2020) para 3.03 (2022) e o dividend yield de 12 meses é 0.037, o que sustenta a tese de fundamentos sólidos. Porém, o P/L sobre a média de 3 anos de 13.24 está acima do limite de P/L atual pela Selic (10.6), e o balanço publicado mais recente tem 325 dias (FY2022), o que deixa a avaliação defasada. Diante desses sinais mistos e da ausência de critérios avaliáveis, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-12-29",
+      "content": "Todos os 8 critérios com status not_applicable (empresa financeira); grupos qualidade, balanço e preço sem avaliação (0 de 3, 0 de 2, 0 de 2)."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-12-29",
+      "content": "Selic em 0.1175, percentil 0.62 na faixa de 10 anos; pe_limit de 10.6 e pe_times_pb_limit de 21.3, limites que não se aplicam diretamente ao banco."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-12-28",
+      "content": "P/L sobre LPA médio de 3 anos de 13.24 (earnings yield 0.0756), acima do limite de P/L de 10.6 ligado à Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA em 2020: 1.93; 2021: 2.74; 2022: 3.03, mostrando tendência de crescimento dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-12-28",
+      "content": "Dividend yield de 12 meses de 0.037 (3,7%), com renda moderada."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-07",
+      "content": "Último balanço publicado é o exercício de 2022 (publicado há 325 dias), portanto dados defasados para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001369,
+    "calls": 2,
+    "input_tokens": 7123,
+    "output_tokens": 1314
+   },
+   "latency_s": 10.83
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0 e há apenas 2 notícias relevantes, ambas de dddias atrás (2 dias antes) e de caráter neutro. Hoje não há nenhuma notícia relevante até o horário de corte (net_today nulo, relevant_today 0), portanto não há virada de sentimento a considerar. As duas notícias tratam da contratação do ex-CEO da BB Seguridade para a diretoria do Itaú, que as fontes classificaram como mudança de gestão sem efeito claro no preço. Sem sinal positivo ou negativo, a recomendação é manter, com confiança limitada pela escassez de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_weighted: 0.0; relevant_news: 2; relevant_today: 0; net_today: null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-12-27",
+      "content": "Ex-CEO da BB Seguridade vai para o Itaú Unibanco (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-12-27",
+      "content": "Ex-CEO da BB Seguridade será diretor no Itaú (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000218,
+       "calls": 1,
+       "input_tokens": 1012,
+       "output_tokens": 233
+      },
+      "decision": {
+       "usd": 0.000839,
+       "calls": 2,
+       "input_tokens": 5597,
+       "output_tokens": 558
+      },
+      "total": {
+       "usd": 0.001056,
+       "calls": 3,
+       "input_tokens": 6609,
+       "output_tokens": 791
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "VEJA",
+       "title": "Gastos com academias e produtos fitness crescem 35% em 2023, aponta Itaú",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O Itaú aparece apenas como fonte de dados de consumo, não como tema sobre a empresa ou seu negócio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPR2dTS0Iwb0tBNGQ2T003UXFRUjgydHMzeUVLZ3IyME1meUxncVRqdXNKaDJETkg3LWFka04zM3JudzI3Q0NYM2ZDSHVQT0xSVnlhSmJYY3dOTXJfeGtuSGM3blVmQW4wTXoxU29RVHFvRlU1RWlyNTRacXQ0c1NvNWZyVGVYYkJyQWpTQjZ3R0ZRLVRuZnFsREVjZ3lJNk1KOGJRWjVaNGl3ckJ0YUhpbHFSYVh6Y3h6MG52Rg?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Ex-CEO da BB Seguridade vai para o Itaú Unibanco",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Contratação de executivo pelo Itaú Unibanco é notícia de gestão com impacto pouco claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNd3B2aHdhYVlyaGctX2RWNVZITXIxRDFXZHZNVG1CNVE3QUREUHlIdklMSGtmdE5qY1RxbkhMclZEWGtCd0p3RERsVVk2Y0VpS2tZbXVybnhpcFBIQXBFSWdDWFJCbFBicC1fRVFFV1kxNV80Yi1GRUE3Q25JejJuMXl4M1pFSDE4?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Exame",
+       "title": "Ex-CEO da BB Seguridade será diretor no Itaú",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Nomeação de ex-CEO da BB Seguridade como diretor do Itaú é mudança de gestão sem efeito evidente no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYmNja0NCSE40elJBWFU1S0JGVW9IUWwyRnl2Wm1GV3NiQjhyTEJVQk00ZlZZN1Q3SVRsaXlUNkQ3QXZMdHdQbF9wVG96b0hKNmVhckhqTnJhYkNTT185dnlzbkFKTTliZlhkWVkxeUtyQldwRl9wZWNDMnMwYXBpXzJuUll1dw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001056,
+    "calls": 3,
+    "input_tokens": 6609,
+    "output_tokens": 791
+   },
+   "latency_s": 16.77
+  }
+ }
+}

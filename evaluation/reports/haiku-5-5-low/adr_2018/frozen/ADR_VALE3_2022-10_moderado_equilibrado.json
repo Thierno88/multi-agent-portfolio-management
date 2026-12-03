@@ -1,0 +1,252 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2022-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "VALE3 está abaixo das médias móveis de 20, 50 e 200 dias (preço 7,28% abaixo da SMA20, 3,08% abaixo da SMA50 e 15,62% abaixo da SMA200), com estrutura de tendência de baixa de médio prazo. O MACD está abaixo da linha de sinal com histograma negativo e ampliando a queda (de -0,1727 para -0,5386 em 5 pregões), e o RSI de 40,53 mostra momentum fraco, ainda sem sobrevenda. A ação também tem desempenho relativo negativo frente ao Ibovespa em todos os horizontes (63d: -14,32%, 126d: -26,06%), e o volume de 52,8 mi no último pregão (24,8% acima da média de 20 dias) reforça a pressão vendedora na queda de 4,88% no dia. Por outro lado, o preço está a 9,05% da mínima de 52 semanas, o que limita o risco de quedas adicionais no curto prazo; por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-10-28",
+      "content": "Close 67,45 está 7,28% abaixo da SMA20 (72,75), 3,08% abaixo da SMA50 (69,59) e 15,62% abaixo da SMA200 (79,94), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-10-28",
+      "content": "MACD 0,1397 abaixo da linha de sinal 0,6783; histograma -0,5386 vs -0,1727 há 5 dias, com aprofundamento do viés negativo e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-10-28",
+      "content": "RSI(14) em 40,53, na zona de momentum fraco, mas não em sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-10-28",
+      "content": "Retorno relativo ao Ibovespa de -6,92% (21d), -14,32% (63d) e -26,06% (126d), mostrando underperformance consistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-10-28",
+      "content": "Queda de 4,88% no dia com volume de 52,8 mi (24,8% acima da média de 20 dias); preço a 37,03% da máxima de 52 semanas e 9,05% acima da mínima de 52 semanas (61,85)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000902,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 979
+   },
+   "latency_s": 7.01
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Price está 2/2 (P/L 7,05 abaixo do limite de 9,09 com Selic em 13,75%, e P/VP 1,62), mas quality está 1/3 e balance está 0/2 (current ratio 1,47 contra mínimo de 1,75; dívida LP 70.189 contra limite de 41.985). Como não há critério de balance aprovado e earnings_stability falha (lucro em 5 de 7 anos), a regra aponta venda. Não há desvio: os resultados recentes são muito fortes (LPA 2021 de 24,18, FCF de 109.465 e dividend yield de 11,05%), então não existe colapso de lucros que justifique sair da regra. A fonte é o balanço de 2021, publicado há 249 dias, e a ação está barata, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-10-31",
+      "content": "Quality 1/3 (apenas dividend_record aprovado), balance 0/2, price 2/2. Pela regra, a combinação de balance sem aprovação e earnings_stability reprovado gera venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-24",
+      "content": "Lucro positivo em 5 de 7 exercícios (prejuízos em 2015 e 2019), reprovado frente ao exigido 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-24",
+      "content": "Dívida de longo prazo de 70.189 contra limite de 41.985 pelo capital de giro, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-24",
+      "content": "Current ratio de 1,4715 contra mínimo de 1,75, reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-10-31",
+      "content": "P/L sobre média de 3 anos de 7,05 e P/VP de 1,62; dividend yield 12 meses de 0,1105. Valuation atraente, mas o balanço e a qualidade histórica não atendem às regras."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "FCF de 109.465 (cash conversion 1,13) e net debt/EBITDA de 0,07, sinais de geração de caixa forte e alavancagem baixa, que sustentam a leitura de que a venda é por regra e não por deterioração."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001452,
+    "calls": 2,
+    "input_tokens": 7581,
+    "output_tokens": 1388
+   },
+   "latency_s": 7.63
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-10-31",
+      "content": "6 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000313,
+       "calls": 1,
+       "input_tokens": 1163,
+       "output_tokens": 394
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000313,
+       "calls": 1,
+       "input_tokens": 1163,
+       "output_tokens": 394
+      }
+     },
+     "news_cutoff": "2022-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena comprar um tablet pra jogar em nuvem?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale a pena\" é expressão comum, sem relação com a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMEVQOGFPWDVNX1RQLXFpbElhdjdSVzg4Qk1LUk1SYy1NX3ZvZVVfV09uM0J0d1ROSjdpSGxVMFZsbVVLdEprSS1KcEV1bk8wZnctbndKU2NZX1hxbmV5OXk0dTVUZjZxSGhqR25qRF8zUGZZa2VGM1V2VnRhSFgwT2FETktLaHpOZ0w1Y08yUDlCZkNvLWVkME94SFdMbEQzbE5R0gGoAUFVX3lxTE54enZQWTJPUTRZYW85R0R4NktyTmkxbF80bW03cnpiUTgxRzJYQmx0RTJSZFR4QUdpa0lZZHh3Rm9VbVB4QTFONUh4LWV1bDhzOWlfdkdzOXZOREstb0gtREpLQjZfNUZNX0VQVHBZbm9sdXJGRmYyVjJ3TEUzTjM5Nm1jcnEwa3UyTXBsRWEyWFRMVXVtNnUzbzVLX0VORVFteXJsVkRuMg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Vale a pena comprar ação do Grupo Soma (SOMA3) enquanto o conglomerado segue na luta para reestruturar a Hering?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção a SOMA3 e Hering; a expressão \"vale a pena\" não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbnFaVGZVV3VsX3oyWjNKUFFGZkh6TUZvbGxGLUNDS2JWZVhqVm9NQW5ocHd5M2RnQU9BV0R2WW5idUlaYmwtQjlTYUJGY1d3d2QzV0hTSmExZ1UzaWpZNUpteXdrbFFqUzQ4TGN1bXJ4MU5oRk5KZW9KMU1ubDM1VG9DWDZlV0c1NEx0TjBUUkM5MTQ5T2w3TW9RV2F3elFiLS1TMXNNcFJYRUlDMjV6T1NEclQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "MP que acaba com férias remuneradas não foi aprovada e não vale para 2023",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale\" usado como verbo sobre medida trabalhista, não sobre a empresa.",
+       "n_sources": 2,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUV9pdlpHM0NTdWZXM3RycUR1UzhibVR2bXp0OFNiTmNGc2tCNHZGNS0zT2pUM05xMnRlNWx3WTRJeEk3bHdRSDBON1NYZHItN3A2dnFCQVBvWS1RM1lzUDFSazM4bGx3NmhlMzZSa2xXMU9kMjFhOEh2RWh5ZEJXQzZjZTFoYUNheHExVEpVQ0xLUmRQQzMzeWR3ZDJfRlZMS1Q1NUN4elhqelJ5QnBNSXdn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-10-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Nasa vai explorar asteroide que vale mais do que a economia global",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale\" é verbo; a notícia trata de asteroide e não da mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWkVZZ0xGYUszTWV6d185LUFhM1BKSXprUEtkeU1PcEFCWWxoalhMNWpXQi1GX1VXRy03Nl90V1ZxNlRQS041bnZVTzZtcnI2VTc4X0lfbXhHRDVMUzE4eXJ1NnBEYmI1d0p1TTJ4Mjk1U2tLalpnQ0FoaHowVXJ0bFZOaktKSnZ5R1Rrc21rWFpVbU9tVjZsRk9Lb19rSTZxMWdCc2d3V0owUQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-10-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Imóvel como investimento: vale a pena? Veja se a estratégia é boa",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale a pena\" é expressão genérica sobre investimento imobiliário.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON0JFLUlyMGk4T0lhVTRfWFZmODVQZW9oa2lKLXZTbW9SYmR0bUhpd2xUNnNleS14UXRiaXA1cXhqbl85Znd1UzlHX2JQQkxJeFI3T2JXUER4ZzhXUGpqeEtsdHBrU1kzRTJwdlNWNnhlVkJNZGxqRl92SlBVUGt6Wi1WVDRuVV96MkxxLXB0amxHQTVTTWRvNnJyUGRzZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-10-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena comprar um Nintendo Switch em 2022?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale a pena\" é expressão genérica sobre console, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMFVXWUtpXy1DVW1MQVRsSHQ3ZGMyWlFqMndNc0RWcUxBby00T1VlNElPVVVFcjluZ0NfRzZjaV9naTBIQkNoS1FZc3NpMHNJYjNIZFFvZE5rVHI5bkc2VTNGdjBpMExvSHZnb2t5QVhYUWg0Zm1wV0RXRGZKY29VVTBnT2lySDhLbFJZV3ozSFJWQ2EtX2Z0Q2g5WENtcnBh0gGmAUFVX3lxTE4zZlFzaXlhdVF4bmtrYjFmRVAxRHpSVU1rNHMyV3RLRzFOMzBVU20tWldaRVN4LVlSNUhfajNDd1BueW5QeFNlY2FpSEZhTkhWRDluN0RoQ011THR0c0VIb0dXQl90LThSYWJTdEx5Vnpnb0RzRzk4MXl3MWNmcGR4c2FhZmNodUNZdnlSTDE2dWZTa1dYN1o5SnFnUXZqdXZGQjNXaGc?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2022-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000313,
+    "calls": 1,
+    "input_tokens": 1163,
+    "output_tokens": 394
+   },
+   "latency_s": 11.61
+  }
+ }
+}

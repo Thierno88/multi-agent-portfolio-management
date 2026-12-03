@@ -1,0 +1,223 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2023-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço (R$ 28,49) está acima das médias de 20, 50 e 200 sessões, com RSI em 59,39 (zona neutra-positiva, sem sobrecompra). Porém o MACD teve cruzamento de baixa nos últimos 5 pregões e o histograma caiu de 0,0993 para -0,0712, sinalizando perda de momentum de curto prazo. A força relativa frente ao Ibovespa é negativa no horizonte de 21 dias (-1,29%), embora positiva em 63 e 126 dias. Volume acima da média de 20 dias no último pregão (1,18x) e volatilidade moderada sugerem cautela; o cenário é misto, então recomendo manter com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-06-29",
+      "content": "Close de R$ 28,49 está 1,38% acima da SMA20 (28,10), 5,50% acima da SMA50 (27,01) e 7,93% acima da SMA200 (26,40): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-06-29",
+      "content": "MACD 0,4769 abaixo da linha de sinal 0,5481, histograma -0,0712 (era 0,0993 há 5 sessões) com cruzamento de baixa recente: perda de momentum de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-06-29",
+      "content": "RSI(14) em 59,39: momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-06-29",
+      "content": "Retorno 21d underperforma o Ibovespa em 1,29%, mas 63d (+3,06%) e 126d (+6,52%) mostram outperformance no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-06-29",
+      "content": "Fechamento 28,49 a 8,95% da máxima de 52 semanas (31,29); volume 1,18x a média de 20 dias, sem sinal de exaustão extrema."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00085,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 872
+   },
+   "latency_s": 6.77
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada diretamente. A análise usa apenas valuation por lucro, dividendos e tendência de lucro. O lucro por ação subiu de 1.93 (2020) para 2.74 (2021) e 3.03 (2022), e o dividend yield de 12 meses é de 5.33%, o que favorece a parte de dividendos do objetivo. Porém, o P/L sobre a média de 3 anos é de 11.21, acima do limite de 9.1 que o Selic de 13.75% (percentil 87 em 10 anos) impõe. Com juros altos, o preço não parece barato pelo critério de Graham, então mantenho posição neutra, com confiança baixa por se tratar de empresa financeira e pelo balanço não ser avaliável.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-06-30",
+      "content": "8 critérios not_applicable (empresa financeira); grupos quality, balance e price sem avaliação; a regra de decisão não pode ser aplicada e o sinal cai em hold por padrão."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-06-30",
+      "content": "P/L sobre média de 3 anos do LPA = 11.21 (earnings yield 0.0892) ao preço de decisão de 28.77."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-06-30",
+      "content": "Selic 0.1375, percentil 0.87 na faixa de 10 anos (mín 0.02, máx 0.1425); limite de P/L = 9.1 e limite de P/L x P/VP = 18.2; juros altos tornam o limite mais rígido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-07",
+      "content": "LPA: 2020 = 1.93, 2021 = 2.74, 2022 = 3.03; tendência de crescimento consistente (balanço publicado em 2023-02-07, 143 dias antes da data de análise)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-06-30",
+      "content": "Dividend yield de 12 meses = 0.0533 (5.33%), relevante para o objetivo de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001393,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1362
+   },
+   "latency_s": 9.43
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2023-06-30",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0.833, acima do limiar de 0.25 para compra, e não há notícia negativa de empresa hoje. Hoje há 1 notícia relevante, positiva (estudo que coloca o Itaú entre as marcas mais valiosas do país), e o dia anterior teve apenas 1 notícia neutra (venda de 10 milhões de ações da XP), com net_previous de 0.0, então não há virada de sentimento. O número é alto porque se apoia em apenas 2 notícias relevantes, e a principal é um estudo de marca de baixo impacto direto na operação, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-06-30",
+      "content": "Mercado Livre, Itaú e Vivo são marcas mais valiosas do Brasil, diz estudo (positive, company, weight 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-06-27",
+      "content": "Itaú Unibanco vende 10 milhões de ações da XP (neutral, company, weight 0.2)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-06-30",
+      "content": "net_weighted = 0.833"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-06-30",
+      "content": "net_today = 1.0; net_previous = 0.0; relevant_news = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-06-30",
+      "content": "company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000174,
+       "calls": 1,
+       "input_tokens": 978,
+       "output_tokens": 152
+      },
+      "decision": {
+       "usd": 0.000977,
+       "calls": 2,
+       "input_tokens": 5612,
+       "output_tokens": 831
+      },
+      "total": {
+       "usd": 0.001151,
+       "calls": 3,
+       "input_tokens": 6590,
+       "output_tokens": 983
+      }
+     },
+     "news_cutoff": "2023-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.833,
+      "net_today": 1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-06-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Mercado Livre, Itaú e Vivo são marcas mais valiosas do Brasil, diz estudo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Estudo aponta o Itaú entre as marcas mais valiosas do país, o que reforça a imagem e o valor da marca do banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVUxCaFVSSlp1d1lsN0thbnAwYm9rWXA5dnd0N3REd1hfTC1PbmlnUGk2ZnNNZ3pyS01IYXdMZzZsSFBxV1N2R09ZZE95NHE3MmJiZlRBVFhZd09uR0E4MkJQQldhRHlCTFVSOVlKN2pmVi1ORExfcUM4VVFMMUJPR2tuVHZ1MF9OX1dMRXBLV2VJUHpDaWJMNEtEQ3BUbFRmbUNVSWtvckI4WG5jYk13eFBUeVRaVGtIWUFVa1ZWTURfZ1Y0YXNYREltTQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-06-27T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Itaú Unibanco vende 10 milhões de ações da XP",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação em outra empresa é uma movimentação do próprio banco, sem impacto claro e direto na operação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1E3UlFUcW5iSWcwLVNRTmhIRnQ1UDN5M1lwM2kxZEplOVBRenVEMXFtWVh6Vjl2b2xGcEM3ck5ma1hEYXZFXzh2aXNFbjk2NGxnb2xfckxTVnFpQmQ4ejFjSDZfUkFHVWU1QTZqM01lSG03YTZTc09oOEtMaExwc3hJSWVtc0RDdmpXd3ptYjlLX2FGSmNZ0gGcAUFVX3lxTE1mMnN3cFNFZS15SjNKaXR3LUtRS3ZqU0xlS0JHbmg5N19MNTN2dkVOMUdnVkJ6V2FveVl3YjV6Q3U1SXNOOFJKSF9yak1SMExyaWJnbzI3UHJaaUFwcVA2T0VpdVpYTkhmZlJNUjlwSUdKQWlsRVpzMlI1cmFwRGFpU2RNdGZmemF5TUh3dmVkOFRnZ1dUNC04ekp0Uw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2023-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001151,
+    "calls": 3,
+    "input_tokens": 6590,
+    "output_tokens": 983
+   },
+   "latency_s": 16.87
+  }
+ }
+}

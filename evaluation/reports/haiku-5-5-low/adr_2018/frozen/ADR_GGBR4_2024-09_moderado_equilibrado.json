@@ -1,0 +1,185 @@
+{
+ "ticker": "GGBR4",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-09-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento (R$ 19,00) está acima das médias móveis de 20, 50 e 200 sessões, o que indica tendência de alta de curto e médio prazo. O MACD cruzou para cima nos últimos 5 pregões, com histograma positivo e em expansão, e o RSI de 59,74 mostra momentum positivo sem estar em sobrecompra. A força relativa vs. Ibovespa é positiva em 21 dias (5,3%), mas negativa em 63 e 126 dias, o que sugere recuperação recente ainda não consolidada. O preço está 8% abaixo da máxima de 52 semanas, então há espaço de valorização, embora o sinal seja moderado pela divergência de longo prazo frente ao índice. Os dados mais recentes são de 27/09/2024, três dias antes da data de análise.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-09-27",
+      "content": "Fechamento R$ 19,00 está 4,96% acima da SMA 50 (R$ 18,10), indicando tendência de médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD 0,1405 acima da linha de sinal 0,1057, histograma 0,0347 (era -0,034 cinco pregões antes) com cruzamento altista recente; sinal de momentum em melhora."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI(14) em 59,74, zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Força relativa de +5,3% em 21 dias, mas -3,55% em 63 dias e -2,59% em 126 dias: desempenho recente melhor que o índice, porém sem consistência no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-09-27",
+      "content": "Preço 8,0% abaixo da máxima de 52 semanas (R$ 20,65) e 13,9% acima da mínima (R$ 16,68); volume 23,7% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000858,
+    "calls": 2,
+    "input_tokens": 4150,
+    "output_tokens": 887
+   },
+   "latency_s": 5.28
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-09-30",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham (regras intermediárias) passa no critério de P/L (3,54 contra limite de 11,63 com Selic em 10,75%) e atinge 2/2 no grupo de preço e 2/2 no de balanço, com capital de giro e dívida de longo prazo dentro dos limites. No grupo de qualidade há 2/3: dividendos em 5/5 anos e crescimento do LPA passam, mas a estabilidade de lucros falha por prejuízo em 2017. A regra de compra está cumprida, mas a confiança é moderada porque o lucro vem caindo (lucro líquido -34,3% e receita -16,4% no último exercício) e o último balanço publicado tem 223 dias. Os critérios de compra não são atendidos com folga no quesito de qualidade, e a queda recente de resultados é o principal risco para a tese.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-02-20",
+      "content": "P/L sobre média de LPA de 3 anos = 3,5415 contra limite de 11,6279 (1,25 / Selic 10,75%); passa com folga, mas o LPA recente está em queda (2021: 7,21; 2022: 5,37; 2023: 3,58)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-20",
+      "content": "6/7 anos com lucro; falha por prejuízo em 2017. Critério de qualidade não cumprido."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2024-02-20",
+      "content": "Dividendos pagos em 5/5 anos; passa. Dividend yield 12 meses de 0,0459 (snapshot), relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-09-30",
+      "content": "P/VP = 0,8131 (limite 2,0) e P/L x P/VP = 2,9 (limite 23,3); preço de 19,07 abaixo do valor patrimonial por ação de 23,45."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-20",
+      "content": "Crescimento de receita -16,38% e de lucro líquido -34,34% no último ano; CAGR de receita de 3 anos de 16,3%, indicando forte ciclicidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2024-02-20",
+      "content": "Current ratio 2,59; dívida líquida / EBITDA 0,41; dívida líquida / patrimônio 0,11; balanço sólido, com fluxo de caixa livre de 5.802,4 milhões (conversão de caixa 1,48)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001422,
+    "calls": 2,
+    "input_tokens": 7611,
+    "output_tokens": 1321
+   },
+   "latency_s": 9.99
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "GGBR4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre GGBR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-09-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\GGBR4\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.36
+  }
+ }
+}

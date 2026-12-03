@@ -1,0 +1,218 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2024-02-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo permanece positiva: o preço está acima das médias móveis de 20, 50 e 200 dias e a força relativa frente ao Ibovespa é consistente nos horizontes de 21, 63 e 126 dias. Porém, o MACD cruzou para baixo nos últimos 5 pregões e o histograma recuou de 0,1893 para -0,0197, sinalizando perda de momentum de curto prazo. O RSI de 58,82 está em zona neutra-positiva, sem sobrecompra, e o preço está apenas 3,2% abaixo da máxima de 52 semanas, o que limita o potencial de alta imediato. O volume do último pregão ficou 52,5% abaixo da média de 20 dias, reforçando a falta de convicção. Em conjunto, os sinais são mistos, justificando manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-02-28",
+      "content": "Fechamento de 34,80 está 1,85% acima da SMA20 (34,17), 3,87% acima da SMA50 (33,50) e 17,88% acima da SMA200 (29,52): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-02-28",
+      "content": "MACD 0,467 abaixo da linha de sinal 0,4867; histograma caiu de 0,1893 (5 pregões atrás) para -0,0197, com cruzamento de baixa recente: perda de momentum de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-02-28",
+      "content": "RSI(14) de 58,82: zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-02-28",
+      "content": "Fechamento a 34,80, 3,2% abaixo da máxima de 52 semanas (35,95) e 53,0% acima da mínima de 52 semanas (22,74)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-02-28",
+      "content": "Retorno em excesso vs. Ibovespa de 5,14% (21d), 9,75% (63d) e 15,87% (126d): força relativa consistente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2024-02-28",
+      "content": "Volume de 13,35 mi vs média de 20 dias de 28,09 mi (-52,5%): baixa convicção no último pregão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 995
+   },
+   "latency_s": 6.96
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como Itaú é empresa financeira, o checklist de Graham retorna not_applicable em todos os critérios (qualidade 0/3, balanço 0/2, preço 0/2), então a decisão se apoia apenas em valuation por lucro, dividendos e tendência de lucros. O lucro por ação cresceu de 2.74 (2021) para 3.03 (2022) e 3.38 (2023), e o dividend yield de 12 meses é 6.87%, o que sustenta a componente de renda. Porém o P/L sobre lucro médio de 3 anos é 11.37, ligeiramente acima do limite de 11.1 do Selic atual (11.25%, percentil 58 da década), então o preço não está claramente barato pelo critério de Graham. Pela regra, sem critérios avaliáveis, a posição fica em manutenção, com confiança limitada a 0.5 por ser financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-02-05",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios retornam not_applicable; não há avaliação pelo checklist de balanço, qualidade ou preço."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2024-02-29",
+      "content": "Selic de 11.25%, percentil 58 dos últimos 10 anos; limite de P/L de 11.1 e limite P/L x P/VP de 22.2, sem extremo de juros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-02-05",
+      "content": "P/L sobre lucro médio de 3 anos de 11.37 no preço de decisão de 34.67, levemente acima do limite de 11.1."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-02-05",
+      "content": "LPA de 2.74 (2021), 3.03 (2022) e 3.38 (2023): tendência de crescimento consistente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-02-29",
+      "content": "Dividend yield de 12 meses de 6.87%, componente relevante de renda para o objetivo equilibrado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00132,
+    "calls": 2,
+    "input_tokens": 7117,
+    "output_tokens": 1217
+   },
+   "latency_s": 9.02
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0,0 e há apenas 2 notícias relevantes, ambas de dias anteriores e classificadas como neutras. Hoje não há notícia relevante (relevant_today = 0), portanto não há sinal de compra ou venda pelo fluxo de notícias. As duas notícias tratam de trocas de gestão em fundos da Itaú Asset, com impacto pequeno no banco. Sem notícia corporativa negativa hoje, a recomendação é manter, com baixa confiança por falta de notícias relevantes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "net_weighted = 0.0; relevant_news = 2; relevant_today = 0; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-02-28",
+      "content": "Itaú Asset fecha para aplicação fundos com quase 50 mil cotistas; ex-BC assume gestão (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-02-27",
+      "content": "Atrás do CDI há 3 anos, Itaú Hedge Plus passa para a gestão de ex-diretor do BC (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000177,
+       "calls": 1,
+       "input_tokens": 997,
+       "output_tokens": 155
+      },
+      "decision": {
+       "usd": 0.000841,
+       "calls": 2,
+       "input_tokens": 5628,
+       "output_tokens": 556
+      },
+      "total": {
+       "usd": 0.001018,
+       "calls": 3,
+       "input_tokens": 6625,
+       "output_tokens": 711
+      }
+     },
+     "news_cutoff": "2024-02-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-02-28T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Itaú Asset fecha para aplicação fundos com quase 50 mil cotistas; ex-BC assume gestão",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre fundos da Itaú Asset, com troca de gestão; efeito pouco relevante para o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMTFkV09YYi1wZl9TU1BKS0VLQUdKUVduNm5kQTRoVkhLNy1fNllsNUVFbUl5cXBGMEZ3dzBfbEhoclFvZzQtVWhid3BDYWRFRFBLSnVHOXBQTklMdkE1RUxKMl8xYlBNS2N1eGVwMFFZRlJ4Q25PT2Rpc2hUYmJuVVRXR053eDJGSmVmRDFpUmM1MXB4YllJUEJTN3dtNjFBVzhvNGhZWWhGWm8zNHl1LTIwSjBSc0FUcnd6VXFLSFBBeng5Umkw0gHMAUFVX3lxTFBhMnpmT192bEJ3cGNIZ2xXUzduOFg2ZXBIa2hXMEJsV09aTDlDblZPSVVJM3ZfU3R0dzVIM2tfR3o2czFBZWVvTjZIOWlybTQzOHR3MXB3TFhQTzZrUlNkT0xoLXpHRjNTTk9rZnl0RkpZZXAzLVh0OTBDMUMwNGxmU2ZNTGkyNUE1ZmttODdGaFJjdmVlakt4cFRLdng4c1VPbFNHLUhkbnliWVZCazNIUVZUdzU4Ui1ONXBXSmxQbFVBRGV6VG03N0J5dg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-02-27T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Atrás do CDI há 3 anos, Itaú Hedge Plus passa para a gestão de ex-diretor do BC",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de gestor de um fundo da Itaú Asset com desempenho abaixo do CDI; impacto pequeno no banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOVjBiTlk2VUNTZmVnVWI2RDdpVVdSVnlWVVpGUDZ6ZXNQa3FBbHhSeGlpaGlETkluWXBnRjlfU0FfeVAxWTNtRkF2MHJYeHdTQmFjUnlzdEtZSTlUTHNPNVpUNjVfdTBOUlpQVlBJREdxblNJM1JxUkx3RS1kdi1menpIalNCSmRPVHBCMDNvemU1UVh6S2JMX2ZlRXZKLXNEekFKMFh6VUhqVmo2M2pZb2tpLWRPSjJrS0tETE4zVU5MVDgzenkyZHVoQ1R4Z25mcWFVUlpWYkdKQ1dsWkNZMmVrZ3JYandtZ2d5bzByZGRsTUpMTXfSAYQCQVVfeXFMT0t2bk1jSC1KbjF2UmlsQjk2bDN6dzJYQmhqYjZtVEk2UkwxdU9XUm5heldMQnJwX2dKaEtIOC0yOEM3cVdTNDRmRWpQTW1ma0lEOGZ1MkJpeG51TmpqX1RwTWVjMS1hT3RyTmRGY1lWaFNnU2Eta3R3cERTeTlyQkpWbUpiNGVLdEdiTm0wQXkydV9WU1pDQy1ldjB3X05zRThHNW9oZ21WbF9RaWh1OW9qTC1faTlYNHNQSUZqajNxXzByZndhcDBXZnc2SDRvSU1ELU4xRGc5LUVNVjdWbEN1bUxwbEhEZTNLR2FoMEZSMjBSS0lRUHhMSFFSbDZqNkV1d0c?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2024-02-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001018,
+    "calls": 3,
+    "input_tokens": 6625,
+    "output_tokens": 711
+   },
+   "latency_s": 13.85
+  }
+ }
+}

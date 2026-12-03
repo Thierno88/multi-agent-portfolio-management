@@ -1,0 +1,387 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2021-02-26",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-02-26",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 23,19 está abaixo das médias móveis de 20 e 50 dias (R$ 27,21 e R$ 27,99), com cruzamento baixista recente do MACD e histograma negativo e em ampliação, o que indica tendência de curto prazo fraca. O RSI de 35,91 ainda não está em sobrevenda, e o preço está apenas no nível da SMA de 200 dias (R$ 23,23), o que funciona como suporte relevante. A volatilidade de 21 dias de 99,7% e a queda de 14,4% em 21 pregões mostram risco elevado. A ação também apresenta desempenho relativo negativo frente ao Ibovespa nos períodos de 21, 63 e 126 dias. Sinais majoritariamente negativos, mas com suporte na SMA 200, sustentam uma visão de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-02-25",
+      "content": "Fechamento de R$ 23,19 está 17,15% abaixo da SMA 50 (R$ 27,99), indicando tendência de curto e médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-02-25",
+      "content": "MACD -1,0052 abaixo da linha de sinal -0,4145, histograma -0,5907 (era 0,0999 há 5 pregões) com cruzamento baixista recente, indicando momentum negativo crescente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-02-25",
+      "content": "RSI(14) de 35,91, zona de fraqueza sem sobrevenda, sugerindo que ainda há espaço para novas quedas."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-02-25",
+      "content": "Preço praticamente em cima da SMA 200 (R$ 23,23, distância de -0,17%), nível de suporte técnico importante."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-02-25",
+      "content": "Volatilidade anualizada de 21 dias de 99,7% contra 64,4% em 63 dias, indicando regime de risco muito elevado."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-02-25",
+      "content": "Desempenho relativo vs. Ibovespa de -10,2% em 21 dias, -6,95% em 63 dias e -9,25% em 126 dias, underperformance consistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 996
+   },
+   "latency_s": 5.81
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-02-26",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios avaliados: qualidade 0/3, balanço 0/2 e preço 2/2. O preço passa com folga (P/L sobre a média de 3 anos de 12,43 contra limite de 62,5 com Selic a 2%, e P/VP de 0,97), mas a regra de compra exige pelo menos 2 aprovações em qualidade, o que não ocorre: houve prejuízos em 2014 a 2017, dividendos ausentes em 2016 e 2017 e LPA inicial negativo impedindo o teste de crescimento. O balanço também falha (liquidez corrente de 1,04 contra mínimo de 1,75 e dívida LP acima do limite de capital de giro). O lucro de 2020 caiu 82% e o ROE é de apenas 2,3%, com dividend yield de 12 meses zero, o que enfraquece o componente de dividendos do objetivo. Como a regra de venda também não se aplica de forma clara (há aprovação em preço), a decisão é manter, com confiança moderada pela ausência de dados insuficientes mas com fundamentos de qualidade fracos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-02-25",
+      "content": "P/L sobre média de 3 anos de 12,43 contra limite de 62,5 (Selic 2%, percentil 6% da década): passa com folga, mas o limite afrouxado pela Selic baixa reduz o peso do critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2021-02-25",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2014 a 2017): falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2021-02-25",
+      "content": "Dividendos pagos em 3 de 5 anos (ausentes em 2016 e 2017): falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,0443 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2021-02-25",
+      "content": "Lucro líquido caiu 82,29% no ano e receita caiu 9,98%; ROE de 2,33%, margem líquida de 2,61%, dividend yield 12 meses de 0,0."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2021-02-25",
+      "content": "Dívida líquida/EBITDA de 2,91 e dívida líquida/patrimônio de 1,06; fluxo de caixa operacional de 148.106 e FCF de 118.132 (R$ milhões), o que sustenta a capacidade de pagamento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001343,
+    "calls": 2,
+    "input_tokens": 7642,
+    "output_tokens": 1157
+   },
+   "latency_s": 6.8
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2021-02-26",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O net_weighted é -0.337, abaixo do limiar de -0.25 da regra de venda, com 16 notícias relevantes (4 de hoje e 12 dos dias anteriores), todas de empresa. As notícias de hoje são mais negativas que as anteriores (net_today -0.5 contra net_previous -0.186), então não há virada de sentido: o sinal negativo se intensifica. Entre as notícias de hoje, 'Bolsonaro confrontou Guedes e minou imagem liberal do governo' e 'Na crise da Petrobras, a ameaça a Bolsonaro não eram os caminhoneiros' reforçam o risco de intervenção governamental e de governança, embora sejam mais análise política do que fato econômico novo. Há ainda notícias neutras de hoje, como a da troca de presidente e a do boato de demissões desmentido, sem efeito claro sobre resultados. O lucro recorde de 2020 (dia 25) é positivo, mas está pesando menos pelo peso temporal e não compensa a sequência de notícias negativas.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-02-26",
+      "content": "net_weighted = -0.337; net_today = -0.5; net_previous = -0.186; relevant_news = 16 (relevant_today 4, relevant_previous 12); company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-02-26",
+      "content": "Exclusivo: Petrobras: Bolsonaro confrontou Guedes e minou imagem liberal do governo (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-02-26",
+      "content": "Na crise da Petrobras, a ameaça a Bolsonaro não eram os caminhoneiros (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2021-02-24",
+      "content": "Petrobras despenca mais de 20% na Bolsa. Em dois dias, estatal perde quase R$ 100 bi em valor de mercado sob efeito Bolsonaro (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=15]",
+      "date": "2021-02-24",
+      "content": "Mudança no comando da Petrobras pode parar na Justiça, diz representante de minoritários no conselho (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000651,
+       "calls": 1,
+       "input_tokens": 1805,
+       "output_tokens": 941
+      },
+      "decision": {
+       "usd": 0.00137,
+       "calls": 2,
+       "input_tokens": 8017,
+       "output_tokens": 1136
+      },
+      "total": {
+       "usd": 0.002021,
+       "calls": 3,
+       "input_tokens": 9822,
+       "output_tokens": 2077
+      }
+     },
+     "news_cutoff": "2021-02-26T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 16,
+      "n_classified": 16,
+      "truncated": false,
+      "net_weighted": -0.337,
+      "net_today": -0.5,
+      "net_previous": -0.186,
+      "shift_today_vs_previous": -0.314,
+      "relevant_news": 16,
+      "relevant_today": 4,
+      "relevant_previous": 12,
+      "company_negative_today": 2,
+      "company_negative_previous": 7,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 3,
+       "neutral": 2,
+       "negative": 7,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Presidente da Petrobras usa camisa 'Mind the gap' e manda recado em 1ª aparição após anúncio de sua substituição",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mostra a nova liderança após anúncio de substituição, sem efeito claro sobre resultados.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQQjlXN1VzYVp5OVZRV2UtT0RrLXlIVklrRUd1Qk1VdlBoUlBLMGJFX3pLaXlFLTl3Z1FOY1VaYTRWTDQ4VDJhbDZTcmZBUlJsbk1tY2M2cEU4ZEdibzQxRThKRTctZjAwUUN6N3dZaGZnbjgtdlRsMkI5LWZSOHR4T1d0cjhqeTRvV09aLWt3LTNObkpQV3ZXdEZrR1R0VV9ZdDlhalVEYWZ4SndFZG9aZGd3b3hYSFpZdFdLVVZvdHBKLTJMdTkwTkIxczBJVE4zLU5QRHFEamZEeWdybFRPSUt5OVDSAfMBQVVfeXFMTnJycnU0Q1A4a1lrc2lGS1ZrTkhTaGpvdklKdHNHQ0s4ZktDdVBDeWEwM05xbnJwM0pVcF9ZZ3ZadzBpNEVwS0tkbVpXSXRwdjR1RkRiMU5lWjJxSXk3ZzVVQ2JrSngtdldxV2hiUTVvcjNKV2Y3Mnp6QzhGQ1dUUUZvZ1ZpZkpqVEFTSHBfVVdWRkxiT1lkdlAwQm1pblVCZ1ZJUnQ3cUxsUW9COVhQajN5QTIzTEJ6TElBeUk2S29mekNSZlRBVmxqbEZzbWFGT1E2MW5IQkQ0b0kwVzY0NjJPX2licEtDR1RrWkIyV0dReGgw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "VEJA",
+       "title": "Exclusivo: Petrobras: Bolsonaro confrontou Guedes e minou imagem liberal do governo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ruído político sobre interferência do governo na Petrobras, sinal de risco de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVWZsQVZsVnFtZzhpUk9pdnNVUmZ5RTh5NjVxV25Bbm1hdlR5SHUySERZbXNJMktfdHhiNWV1UTJoVUU4SjlwTlB0UW44eHpZRXJsOUxDa3lDQ3FLQllMNEdYNjdac0lXNFA2Q1VLSDNiXzhSNENHSzdIdVRsdHlIZWdtNmpCVjBzSUI5akN4LXN5ZXR3UmRtSUhlTFloZEZQbUZ5NVhxdV9Ia201c3c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "Estadão",
+       "title": "É falso que 'novo presidente' da Petrobras tenha demitido 300 funcionários da companhia",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Esclarece boato falso sobre demissões, sem impacto econômico real.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdzBnNWpqenlxcF9iZm9sRmdqOE9FSHRPUWt6YmJKUmhQYzM1R2VyTVJDNG9oX0VSc3lOSGoxLWtBSUxNc0kyUmZEUlpRWW9fQVlQLWRDZkpPSUpKcExZR3JLTTBsVzJkbTFmdi1mRFQySnJpWTdvcVZRZFUtbmJZYnJIb2hMNTIwYmRyNllXTXZTRS05QUhhbVgzbGg0Zkd0WEM2RzlWRURQY2d5bmh1SnZvbFBwRTlTNjdMZndSQy1HblNYaGY4d1ZB0gHPAUFVX3lxTE54VjZ1ZGpJMzBzTEhrcGNtUFJvSlpZNHI1a19WVmRBb1BORFhNYVV3RXVYVmVfVjVHOTBTQUhQUEw2WnlUNEJnTFA3OEhfMXBtQUo1aGl3c0cxWGQ5MndxcEJDVTVHRzN3bmNaaldTcXNXVXAtclZNVGlXUDY1dDJ0emg0cGgyLWN2MXVhZzYyMW40VldfMHFoQk5IT0VUQkJqSy1ZNWo1UTJMUGRzN1NIMUl2WjBhWkZsMkk5S2Qzd3hoVmdnYnZ6WG9MZ01oYw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-26T05:00-03:00",
+       "source": "Globo",
+       "title": "Na crise da Petrobras, a ameaça a Bolsonaro não eram os caminhoneiros",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Analisa a crise política em torno da Petrobras, reforçando a percepção de risco de intervenção.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM3FqMHRsdGRXM2swcnlZaTNDeWI4TnVaTFVQeXNqRzJjdzFEbXNRMHdFempaV05icUNLbUs2NGI2bHh3YjF1M3BHWk1XTkd0OWstcXI1VnRiMXZScEtWUkwwU09nMF9KSlBOZ0dHd3VxRWYxM1FaYnBURGZsdTdQZkstN1dGcTJRR29uYkp5Q2p6eXhQZFJfTjdJYWI5STBzbW4xQTJiX2dmdlh6Vk1temZmYVRhMVF50gG-AUFVX3lxTE9hVmdkdU9qNHFyY2dVWHhhRmdseUh3WkNRV1AtMExHRk5pd0ZYUkYyQ2JHRVg5dEN2dFhlNzNHZTN6enJGR3puRlFOaEg1U1ZfbUVycWQweC1kbHROMFU4UDBvVFh2cGtIVVI5WkdEOFptdlVCNDM5aGRJYTlhWWRMQkdaMThqY1VMaGdyYk1rcEl5RVViTE1ZMzVNX043eENCbWNNcDMzVnJid2JZbldDX2hQWjVzaGlzUnBKOXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-02-25T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras fechou 2020 com lucro líquido de R$ 7,1 bilhões",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro líquido de R$ 7,1 bilhões em 2020 é resultado financeiro positivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYzdDQTRkM29iSEFiLTBJSXVuUlRibFBvRjM5U3NTNS1vNlZySjkzcXcwTUVBeWpWYVduMWFicmhJdzNxcUhWdjZRcHNuTnNkOU9WTURSTG5ZUnI2VFVtLUR6Vmh2OV9GMnZOc2taUUlnX1lWVGo1U2VFVndqWV95R0daV0ozMS13SkhndExqMnh0clB1RkRZdmRPVG5tNjBQQjhjTHhabExoX2hobVlMVmZn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-02-25T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "Lucro da Petrobras é o maior já registrado na história da Bolsa brasileira",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro recorde na história da Bolsa é notícia financeira favorável à companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQX0NVR3ZBUUozRVVEa0ZzVXhjZUp5TURoZU5FR2RFQlZXcWtOQVFLZTRaYmtMOUhBd3lhVUJtWnpwNnc4QUlBMEVITXpQVnlCbEVWTXRjTzJFYlJtYklmbVlQWjV6Zi1nc0FwY0lDQ2ZtU094aDN6NWdZTjI2ZUVwYnhySzNzc1BwSENRRUpiUmRlQjdDZmYxQTJvYjVES1RLbXBv?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-02-25T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Petrobras tem lucro recorde de R$ 59,9 bi no 4º tri com reversão de baixa contábil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro recorde no quarto trimestre, embora parcialmente explicado por reversão contábil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWWtMd0ZBWXhPREQxazd1ZDdWNnJBM0J1blBPRGVZdVZBUGdDcEtCNzJWQmFCNHFjdGVTNkVYQWRZOWs2aHdyamkyTGJNczUza1hlMEtibU5fNXk4U1ZlMmpsX3RJSGRZelZHbDFLMU94RFNNRERZOEVqMERsbE8walBxVHlzZ0pMQkJWWi1DcXRRV2Q5bktoOTZKODFSWkx2N19sWFo0S2xydVRMRDY2b1lIOFV6ckpuX3pSRC1CUEZoUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-02-25T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Conselho da Petrobras convoca assembleia para substituir presidente. Confira bastidores da reunião tensa",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Convocação para trocar o presidente em reunião tensa gera incerteza de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxObjU1TDNJRVVSWTE5UTlCTldVdVQ2dXJsaVJDdmRuc3NLSEdtME5MZ1ZORUJfalNxc2lXZlp6N1YwYzBWYTRaMDgzVTE1Rm9wdjBwYjVPdkpVNmJXczExcDFMU0ZuRWJFbVN6TlhlRE1fMmJobXZqNThJUUxHLVhMZDlxejY4TC0tN2dfRVBYSmR3SkxDMk5iVW5RdHR5RGdpT0JkQjZaUW5Kdmh0cVRWMzdPVVA3ODlPc2RXNWdoMkpOLU5Lakl5U3Vvdm1RR3B6VmQ1cXJCNDlsNXBvZGFj0gHuAUFVX3lxTE9iU3BRekp6ZzdVdm9fVEtyTm1CNzBVd2tYWVBjS1ZfdVZVd0JEN2xsTjVPTFJrbFdreG5VdEVQS2hTc3ZkVm5JZTRWV1ZkWk4zU0s3WUNxVHFwOUg2OXRhVHVHQkI0YWFUeW1Ob3Z3V1Y0bDU1RGxweDZ0Z1h2dzNxXzBUbXI1cUY2S0prQkJlQklDTEVLc0ljNm5raXhvWE1yZWpiQTlNd2FES0xyaVIyRzc0cFN1U0E5TzVxRWdHUGxQRUc0VTBhYXluZlhJZlBFeWFrNHRURU5fb3VoTHhpZm9BbjRFSFFnQWdaWEE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras despenca mais de 20% na Bolsa. Em dois dias, estatal perde quase R$ 100 bi em valor de mercado sob efeito Bolsonaro",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Queda forte de mais de 20% e perda de valor de mercado ligadas à intervenção política.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPcEhXcmp3V2d3bGhpQjRrZVpsMjhwd1lhMFF3c29tME0wTnRjYS1aUFJ6X2V1cTN3NmkxcmJyYVFUUXRkZWNjblRZak5nd0k4cXh0b3ZoaDFuVzZTY0E0QVBpcUs0WmlCRE5LN3R2VUY3aHo5S0p0Y1RKSURKdnZSY202LWZDRzV3YzlnMDVONEpMcVphdk5zRWlkSnZBYlo2M3pSVV9MS3Fob01IZ1V6ZlBUSzk1bnloZHFpamZJOVRPa3hMRElNSXJnWlVCckE0M2VVQkxOOW1oQVV1TW1jWlQ0ckZ2a2pxSVZxcHBTVDZNeXZQ0gGDAkFVX3lxTE8xYlc2M2puOVN6VjJiekY5Y2pkZWtBT19WVnA2VllrcTIxN1cwb0N5ci1HTjZLTGV5dFdTNEJtTnplLWVMSHVVdlQybmhMUGE0dnBWSE9kRHVuZVRaRVZUWVVDQWRiemNQMGpXZ1k5MFNmdkwyQ0dBQm1VMzc1VUJhZGxrMV8xU1NZOXJjSkF2ZEllN3hJd0dvSElwNTljbDdZMV9LWE5fY1lVM1dHT3NESF9LY204b21DMnBFS3E4bHU5MnZkaDgwYklENFNrVTNNcnMzVVNMOThtekNUU1k2bGhJdVNXRkZCblRYSjBodGh5VFpWdmM2bGQxYXlsc1Bhc0k?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Tem FGTS-Petrobras? Saiba o que fazer enquanto as ações da empresa derretem na Bolsa",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ações derretendo na Bolsa, com foco em impacto para acionistas e FGTS.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdTJ1LTc4cEtaYnF2aEpDX0ZXUHUzUGtKQVZpRG1JR0JXRDhTUE9BYS1yTjRRbjhBTU5NMHlvd3M4U19xVW1xTXdObi02eHd6WTlzTUcwOVlScUI1QWkyWkI3dTlmcXY2MDJySEdaWmZPT3hOaDJUSTJCdkozTXhTcEFlb0h4SHU0VXhldkJpTkVfZVhWSnladFU3blFxaVVGVHdnMndoSjJCVmxVX0RkQ1p5QWRMZkV6a21fNDhHYmw4QdIB0AFBVV95cUxNUnJ5MG9EU0NTLThraTc4dXN5THFrOGk5Q3QzUkx5SG04MHVtckRPN1U4Qmt0U0VzcDhELVluWDB5S3B0YkNRWGhzZEJsODQ1ZzhWcTdGWDNJb1R1ZEIwMUpYTGlqQzJDeXoxLUxrSW5NRkRrSGgyUWltdFhZNXVXYVZ6b0lldEo1dFhyMmhoSjRmZEhMRkNPTnk0MlliQTBPTElRRjRzMC1uQVJSZjFfLXY4UUR3VHc2eE42RDJXZS1uRFcyNk9VS2FFZXUtelcx?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "‘Intervenção na Petrobras é traição ao voto dos eleitores’, diz ex-auxiliar de Guedes",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Crítica à intervenção na estatal, indicando risco político para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOTBRNERWOW1rTnN0RUIwcmxpTVZPcV9ZVFFEM1dzbmhjdDNlVGI5QVN3TnZJdGpCWG1QNWVXYlV5Z2NfSHJGSzg1Y2xUV2dreWpEcDlBNFVueFQ0c1R2RnNDV3gxOUc1T1lVRmUxdGkxNjRoMHo4ZDJIYmtPUS1waFNJbnpxR09MY1RlTWEzUzRCejhNODBDY3ZXS09OWTVhc1dDQ0VfQ3Bpam5wTVhoSURTOV94eWwwZlJvRExaa2FfbmPSAdIBQVVfeXFMTU9DR2dOY1U2czIxWFpBYkVpVFhBODV4YTI1a0NsQUJ4WUo0cF9SaGpGd3pFN1lwbGJGYkFUSlZYa05KclVQd2xHS1E0T3VHZlE5MDFNcTlWbW40c3BlYWlKYjdEX1JiNXRxN2g5LW5LODVFb2ptSkRudWRkQnpJVWlYUEFMMVZYX20yXzdpY2NSdzUxalVkZVhRRVp0enVoU0JYaWlWSDlqT3hvc09uR1Y3T1JzejFGZ3BuSm5tY2kyTlJDQUc5OF8tZE82WnhFUlhR?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "De partidos de esquerda a bolsonaristas, intervenção na Petrobras inverte lados de adversários políticos",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Intervenção na Petrobras gera crise política e incerteza sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPaDhmNFRLZW1tTkRtdm54QVFlaDBSSG9TZ1VPWXNDdFN1UjlxTG1Ldm1uREstRFF1d3QtNVFUWG42ZTN0OTlrQXpPbTFPQmxMUDZpQ20xbHU4d1dSWmRfUUJEQUViejJ1VGlTbFlTRzduZ3I3NnNSb19lZWxXSzZpZlo4emtMbUY3aHI3RW5MNkcybm1xckJFRGdtRzRpeXd3bG9GRjhLNHRua3NRZl9uMEV6VGJUZ3RoUkNkUjhadTJBVDFUanJEbkN3OEtrNVRDRzM3UkJPSWZvU1pf0gHrAUFVX3lxTE5aSXFKXzJ0MzN5MDZFeGhDZHkyMlZ4ZzUtYW91MGxpVDhLMFJJeXdtVGtUWnNvZVZyeG1ybVFaVFdpUGFvVFNlUHVkb1FDYW9uc1I3MHp3ekkwVnVIeWFGcVYzcEM2V2tvQmxKSEsweUZwUkJhVlQwSG85eGxOaHVmdWlwZVp2RWs4YVZTVVFVR1NXc3hTcmlmQ1B0Z3hjQlF1TkVOWldyS3ZHRnlrM0ZzLVVSa3JvNFpWNmcyLUl6dVY0ZUVzTnpDRWZCSGJMUlVqR1lQM2NYVXJ6cWpmNjJDTDNTcXplWHB1WVU?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Conselho da Petrobras se reúne hoje para avaliar troca de comando e outros temas. Veja quais",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anuncia reunião do conselho para avaliar troca de comando, sem decisão ainda.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTWExakcxQ1YyVWhWZHkwdVUzM1I5Z2ltV0JZOUpCWk5Gc0RpM2gyV01wSVo5bHFNT1R5OTI5Ulp0M0xLRHZCRnV5QUdycUwxTTEzUnBpdDlqQnZ0SkdFdEQtMkpjcXBfbVN1QmNLU0lpb05ud1k0VUhNR2lwYm9JWVRvV0NBZThNdmdNdGo2MWVPejJFT3Z5NkVEZ3dwMS1hRzR0X0R4V0xiWXN6ZVFhemxzbm1Wa2FCTzJ5aW9MZGJIUUNlN1JJMlFhZk_SAdsBQVVfeXFMUDRaemZuTGdFX0NGMWYzVGZ2Q09wbEtqQTdYMUdSdGtYOERKTjdfOENabGdsblFlY2prTjJPMUJTczdyTnFMZC1nVkE1VzdvRXNpOWtzc25fM25fQUZ2ay1kcWJ6aGsyN2pUUFAzU3lNN2lVcXhheFFvMHIxb1M3OXVicmhZeE9SbE1CSklmbGw5Yk1CSUFKY0t5clo5aUNyRVJMNVBtTmdwNHZQWFB4eWVNbGJZMmsycEhPWnVpVTR5eERzNmR1bGNqNDJkbUdKQ09IV2w1ZE1PX2VB?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Troca no comando na Petrobras deve travar venda de refinarias e empresas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Troca de comando pode travar venda de ativos, afetando planos de desinvestimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQWFkQzFOYXpWNHZYOUdHQWlDVGE5d2ZyQWV2TEVYY0ZpamhtNjQ0MV90V3h4ZGl0YU1meDctQ3NFWFYyWFhKY2NaQWlGU2IySFpaazlTLTVVS2JxN3praVpQWUFPQjFIeGgwTXN2bTVPYkRGcjVJT3FyMWFKeWtoYmVvX25MS25ncFh2SE45UVFVcWR0UmFXejhOU1hOd3hJQjhlTXNfQ2M3RTVTakxydWxfeklXZ9IBxAFBVV95cUxPNms3NkNNYUNuNTdJX2sxVHZINF9yNUUwVEJEUWJsQ2NEYjBXRHp3S25zMFY3aEJxajFjWm9wVnpUOXpzNUgyZml5RVEyX0daZ3o1TXk3Nnl1cDZBU3E4N3pNZjA4OEtPb29faHdtN3JNV0RKOE1Hb2t4R0hldU5SZExieGlnN3c2dVBIUVFtODZyZElTZzNkeGEwdzJjaFBoeHVZTEF1SW8yc09pNDEwMHR0anhkTTlxbjJiT25uX2x0UGtT?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-24T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Mudança no comando da Petrobras pode parar na Justiça, diz representante de minoritários no conselho",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Possível judicialização da mudança de comando aumenta incerteza de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPczE1WkRyWjY5UWRYSnUtZVhiaFBPQS1JMmZYUzZUYzdVWHM0dllHdURGX3pQX09MVktvTVl1VGd5TlhFQVZTM25WZnN5c3Vjb0NBVTdWU1VlTkszX1E2S01sS0VySE9WNjlONmd3Y0ttbzVqYjk0bURlQjBLRGdHVzkwc0lSc0dLUUNOLW45cXF3MnFrTDZ2SjcyTXNYdW1VbHdDYXhxRFppaVkzMlJja2xKNk5PTGJVbUt2LWRUR1poUEJYM1VmTE8zenF5SFh4LUhBZklUQ21WMG0x0gHrAUFVX3lxTE1UZDlmcjl4NWppZUhEM2lfRFlXd3hoTnNGWVUzOW4wbFNfZWMyY1F3UUY2NmpTOUFueUpRcUs4ak5NVDVUZEdDWV9iREFISkhnRXVnU0ZJNVBaaWdDNDZyTGlkRE1LblY1ZG9ud245aWFCQ3EwVUdLMGlnVEx4Y21XcmQ1ZTRrMW1xYVQ5dWNFUzJCTlhCUzJVeF9sWUVNQW9QeVl1LVh6OEZ3dXRweE5jRjlwSmhmZG5qWVVja181bjJaMlV2Z0NuM3V4MFFoZVUzcUZoeG1UR0FoZkt1MWZEUDFKVXZ0Zmt2RzQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-02-23T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Quatro crises que abalaram a Petrobras (e o que aconteceu com as ações em cada uma)",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Retrospectiva de crises anteriores da Petrobras, sem fato novo relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQm8zSk1udjA1TEFmYVp1WUFPcWtWZ3VSa2Y0MFFzQTBBQkJFMjBhLVJCNXdXZkdncW4wTkJfbU5uSHhTcXNPbC1OY0FudnhpSnlLcDBTSmFnYWxvZTVFNUlWRVBTOVlTbW5tNUI3ZVVZVWU1VmMyRVBpMnBfM3RIdXdhZVdkX01FQnlCS012QVNFamVsRGduT3d6WlVOOTJBVTJfNEJ1SXBJSnQ2R05ISlludVJ4OXVXbTBGQdIBwgFBVV95cUxNNHFqZXl1OHJULVpNbW42UTY3TzRkQllXcmlhd2ZNYzlBUkM3Zk9UYzJzcWU4WV96SXlvWmtPem83akhMUUNmRHQxcWJ4V2Eyc1ZSWlVCXzhZUzFlRVU1S0FxeHBERTZqbFpyMF9iTFRpTG83bmF4S19ocTR4UHI3QmxHRGFpSVNUTGJMU0Jtb1duMkZGMlJsS0tFTXF2THd3Z2hjY0E1ZFdFNWJjRWNWX2R3VmdIdnplRl9ybFNQbEJ2dw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2021-02-26_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002021,
+    "calls": 3,
+    "input_tokens": 9822,
+    "output_tokens": 2077
+   },
+   "latency_s": 21.59
+  }
+ }
+}

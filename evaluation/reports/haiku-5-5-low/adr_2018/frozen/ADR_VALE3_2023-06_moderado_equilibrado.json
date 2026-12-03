@@ -1,0 +1,280 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-06-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento (R$ 65,51) está abaixo das médias móveis de 20, 50 e 200 dias (R$ 67,39, R$ 68,50 e R$ 78,55), com a tendência de médio e longo prazo negativa. O MACD cruzou para baixo nos últimos 5 pregões e o histograma está negativo e em queda, ainda que o RSI de 41,51 não esteja em sobrevenda. A força relativa contra o Ibovespa é fortemente negativa em 63 dias (-34,46%) e 126 dias (-33,67%), indicando desempenho inferior ao índice. O sinal positivo de curto prazo (retorno de 1 dia de 1,22% e volume 18,77% abaixo da média de 20 dias) é fraco e não compensa o viés de baixa, por isso a recomendação é venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-06-29",
+      "content": "Preço de 65,51 está 16,6% abaixo da SMA 200 (78,55), confirmando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-06-29",
+      "content": "Preço 4,36% abaixo da SMA 50 (68,50), indicando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-06-29",
+      "content": "MACD (-0,8354) abaixo da linha de sinal (-0,6963), histograma -0,139 ante 0,1844 cinco pregões atrás, com cruzamento bearish recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-06-29",
+      "content": "RSI de 41,51, zona neutra-baixista, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-06-29",
+      "content": "Retorno relativo ao Ibovespa de -34,46% em 63 dias e -33,67% em 126 dias, underperformance persistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000833,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 839
+   },
+   "latency_s": 6.5
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a VALE3 passa no critério de preço (P/L sobre média de 3 anos de 3,94 contra limite de 9,09 com Selic a 13,75%, no percentil 87 da década; P/VP de 1,51) e tem grupo de preço 2/2, além de boa renda de dividendos (5/5 anos, dividend yield de 8,66%). Porém, o grupo de qualidade ficou em 2/3 (falha na estabilidade de lucros, com prejuízo em 2019) e o grupo de balanço em 0/2: liquidez corrente de 1,12 (exigido 1,75) e dívida de longo prazo de 63.778 contra limite de 8.957,5 pelo capital de giro. A regra de compra exige pelo menos 1 aprovação em balanço, que não foi atingida, então o sinal é manter. O lucro de 2022 caiu 20,9% e a receita caiu 22,8%, o que reduz a força do preço barato; o balanço moderado (dívida líquida/EBITDA de 0,39) mitiga parte do risco.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-06-30",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2; placar 5 de 8 critérios avaliados, sem dados insuficientes."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-06-30",
+      "content": "P/L sobre média de 3 anos de 3,94 contra limite de 9,09 (1,25 / Selic de 13,75%); Selic no percentil 87 da faixa de 10 anos, o que torna o limite mais exigente."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente de 1,12 contra mínimo de 1,75 (demonstração publicada em 2023-02-16): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-12-31",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957,5 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no último exercício; CAGR de receita em 3 anos de 15,08%. Fluxo de caixa livre de R$ 30.017 milhões e dividend yield de 8,66%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001286,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1054
+   },
+   "latency_s": 8.19
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-06-30",
+      "content": "9 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000398,
+       "calls": 1,
+       "input_tokens": 1307,
+       "output_tokens": 534
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000398,
+       "calls": 1,
+       "input_tokens": 1307,
+       "output_tokens": 534
+      }
+     },
+     "news_cutoff": "2023-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 9,
+      "n_classified": 9,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 7
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-06-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "One Lonely Outpost: vale a pena jogar o Stardew Valley espacial?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWHZ0aVZLcWVtWHNsUlE0b3R5d0d0QW1Dc0dZeGo1QThDOGd5X0NlTkhzM0lScFg0dGdpUHNzeEVxbHpMQlY1Z0oyNGZYUEpPQWJtY3J2cS12aHBramhPV19xSHpMb0kxLS1YczVaa1ZvQnNoZGJkX2V3SVVsZEtnaHlyTkVwSnJYdlZuX2EwSDNaMEtxM3l6U2h2QzFYVWNCNHJSeUxPT1RtZ3hm0gGyAUFVX3lxTE1HZ3ZzcjhfZ1NXeU1YUFh2SlN2Q0VlYkdMakxFcFZ5MWFONjctMW84YU5RSHNGMTUzSHZ5MXNOZjFvbzdqMjM0cGoxcXZhbmtYWHFVR0lSOUhhT3ozRENoZHphOXhIdEhGR1FfMG9laXZqbndqSW5SNGFwOWNKUVlHUzdfVGxXeVNXOUhYdW9wVlh5cXNkWU1nd2NuX2lqSEpaSkFIaEluNlZQQy10T3o3SFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-06-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena ter uma escova de dentes elétrica? Veja opinião de quem usa e por que experimentar - Estadão Recomenda",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNU2NRaDhPanpWa2o4SXc0TW43NlRwU2VJNWFuYmlHMjJ0dWV3UW5SYTVOWmdsUHBsRFdqbjAyOHY5c3c3WXZuWkhTSWJtdWgtTGV1UE9QSHJ4cjl2OHM1QnBSalI1OXhLM1JqZThJYU5xZFc5NnV3MjVXNlNHOWdxNFNPMThINFZlMzZSVy1kOTdqUU41Z1HSAZsBQVVfeXFMT2stQllPdHEwQzlnNVprMTJnM2s2enJxazhfTTBtcVdnY2oxeFduRmZlNlJ2YXRxRXRXLWUxNUtoYWpJQkpydl9aX3FTU1VzSzRSUW4wSnQzeElRQklwUnZma3ItX1AxdVhCQzloYmhBTWFlZlJsZnZkN2NleG5vWEJfZ1NQd3ZCYl9JUGZObUVxNFhtZ0w1SkFaSUk?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-06-29T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Vale a pena financiar carro 'popular' com desconto do governo?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdDBPbnlRZ2VtbUxFTkFCUXlGM0VSMzJfaXdhbHdYNEg4UlJoaVRmVk42MnJ1OHdPcl8tb0EzWXlTVTFCZjB4YUhWVlpoNGFnbk11WE1TS3owdDctSEdQRTlmYTBSZ2RjY1l0ajFNZS02TVQ0bDNmWGpOSW4tVXY0VWxfRktuV2hwUFdYVnB3a0ZFZ1FSMF8zcWh4d9IBoAFBVV95cUxPMjBVZWhoclJPX0RmOTRIOGtUWWNReEtLTHJGTEpOWTJHSEdVMTlzZUlqVkI5X3h5UmxSUlVRS3BKTkZlS0NlUWxaZzFzUDc3OU9SbzJqVjNETENPc0xOTERCNGlkdWVRbGRWV2pfUll3eU95TVBlYWU2YVFDcFB3QVNuVGw3UV9uTGlQYW9QdWFRMDZSdS1kVkJIYjQwQk9D?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-06-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "SP Gastronomia: dicas do que vale a pena no evento",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZjhlYjllSzl6bnd5WURQNjU1aDRRRkktTmZfRTlNTHBaMWtzSGc4c1pwTkRXRmMydzdHaFNUVDE0MC1vb2R3WU5QZ0ZtLXh4Qzk2WVJOTlcyM1lUZkFXbWVSanVJc29BY3ptdWlQWTBtVmdKWWpJXy1YM2hFMnpqQ2dBVk5IaWViNmhkM1FvaFBnbmM2NV9GZDJpaWJjUVg3MnRXSjlYU0cwd9IBrwFBVV95cUxNeUVzUmlPLU9pWExGM0FGR05aYUU1ek5lZlhteHZqd2ktNTBjMFVKRmMwdC1JVHVBUDJFT01FdmhudFNKbDA1WVhDSlJ0VTJEeDcwOTVTX3Y1QVBNdDRtaVAxNEdyS1Vpb1E0OGx0dkRrYTZLeGFTT1ktUWNER2Y4eWZIeU9yb1RlUGQ3bC1kZ0M1ZWxEblV5SVdfeEFIUTJoNDFuR3p0d3hFOGdsT29B?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-06-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Cidade com maior aumento populacional tem duas unidades da Vale",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menciona uma unidade da Vale apenas de passagem, sem notícia relevante sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTVI2c1ZuSkEtcV9jWDNsem5FWGlLTHNrLWhiTEVKdGVrOFhXazZMeTVseVI3MzRRVkhETVd3Sk44cDg2SVJmTlJHMlBrMENlUkE2cWFYci1YaXQ3bVh1U2JBSms1X2E5Rkh3VWQtM0hYSVJoc3dXMjk1SnRsSXB6MUJ3MEYzTHFRSkVOZTJSN2dFbWFMOFV3UDl0RWd1dXNR?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-06-27T04:00-03:00",
+       "source": "UOL",
+       "title": "O município de Vila Bela da Santíssima Trindade, no Vale do Guaporé (MT), é composto por muitos quilombos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vale do Guaporé\" é uma região, não a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNWXNETDh2bjNPSjA4aUd6YjduWUVPNHZYanFua3ZwUWRzaVdsN3lka3VycmNsbURZcEtrZ2RUREJOZjc4MkpHU2ZnZkhkTUI1MUFHTU0zSGl0RmwyN2x6alVMSVZVaXpib2ZBaEhEWTFFVm8wdmgweUhtY0p3aUxSbmVxaVRiTnMtS2pLZUttcXBacm92RTFJR2NfNEMxalRGd0tXNjJZRmktRHZaNVRPZnUtOGRibm9GTVBKQ1hjWERKRWRfdXpoWFhyS3BGTy1raHdZc0pNR0RzSUlkYVVBV21yVHI0eTlMamVMRV9mcmVVRDgxRlE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-06-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Quanto vale um Xbox One usado em 2023?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"quanto vale\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1waVE4MkptZ010cHVZNDNUbDFCR2k0dkxkVWRWLXlXbFZwNjNITjA3UnpkNXBlREpOZ0lSYXNFXzdFcnVGbGkzTTBmMktpZGxRSG8wcW1EMGQ1Zy1mZUU2R053RktjNDNrNERyUFRCekswSVVVSVpGdDczSTlSbGPSAYQBQVVfeXFMTmJnUkU4eGprZ2Q1QmtMeXh6aTlQbHpFYkxIa3VFbGQ3NzRzd3M5Y05ibDVBT0h3NllyOThINDR2Smw0aEtPU0RoM3VYYzN3N2FIQ280Nnlsckx6TGdyaWd2emJRc1ZGSjFWS0FPR1RHWlhJUWl5dUxCak5iOWRXa1VLazh0?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-06-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena ver a versão original de The Office? Confira onde assistir",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"vale a pena\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTzZSQWRJZnA1cGlVbXlwek9yWTV6Q3UxT2VkX1JYS2ZZY3lXN3FnOHZyaGFPMjd6UnM4M2VwNExMdW96TGNEMjlXRk9naHF4VXBiNkx3bURPZ1gwSEtjVHJuRzgzWnUxMEZSWWo2dVR0NXI3Z0JqREtBYjY2YTdUS3YxZm5xdGhwMy1RVzhFeC1YR0s0cDFzR0t2YlByQS1pZUtxcEM5VGxuUVZsV28zRUFqYUHSAboBQVVfeXFMTTg3WEZfY3NLTFlyOW9rR0JWVzgxclFIZFJ4ajE3X1gtYXJBSE9hRjNYRm5vS00zY3dmT3RobUpXN0RDQzg0WWZkNS1PWnc1OXBVQzFFbDlQMDFBc1g4LXkweFdNWUVfRFNzdzQ0bzhYdUZFMHFEUGpYZmlra1JnQW45c1RkT2RPYktvY0FkMWFTcjJSY3JNV3V0M0FXVnJxMTE4SkRBMXhNOENtMjN3YXZ1M1JKRXVsZzB3?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-06-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Para a Justiça, quanto vale um membro amputado? 'É um dinheiro de dores', diz vítima de fuzil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"quanto vale\" é expressão comum, não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVjFrUUNIOWJIcjVWczNCbV9ycXlpaWVFRzl0V2NsTHhFVWxuSFV5VnVnX3llN1NsTlhhX0l6NjBBZnlLNVBMN0x0QmpSUkxuYmh6dE5KcnI1ZlZQRmd3NXI1U3ljQmhlLWtUbVVtTTB0LUllWHFWUFk2djlSVC1qZDFxM2ozMWpSM3pFRnF5Z2h0cllJLVhvTFRTcnRsX3NHQm5TWmp3bm9nak1wN0NwdGxrQmRsRUdJM1N6ZlJrWllEQ1ZKTmlTSWJjTS1LSW51QmVyUWFn0gHkAUFVX3lxTE80RWdsdllLVmpxSkZfaHVNYmFhbHJLNkhHV0RWbWptTE9YSFVRUVNsMENkekVLNmdqWm5VZGpIVWJjeF83UTdDUWY1ZC0wZ056X1hjN05PU3VqbXZ0enVfdEV1QXRXYVBpZXJzczd4UTBxTUVYMVk4UVBCTVRQNHlZc0pMRmlkdVlfcGF4ZjhWYlZKYU0yN2JfaVo1d29qNkhyem01RnhLT0VzNHFDUGMzdDB5RDZhNUFfdnZSaTc0SlFzVVZ3RUtvTkxFVENfNHhfMXl3emx5cHQwUGhra1lwbXF0UQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000398,
+    "calls": 1,
+    "input_tokens": 1307,
+    "output_tokens": 534
+   },
+   "latency_s": 11.9
+  }
+ }
+}

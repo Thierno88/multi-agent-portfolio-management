@@ -1,0 +1,197 @@
+{
+ "ticker": "ITUB4",
+ "as_of_date": "2022-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-02-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico é misto: o preço (R$ 25,47) está acima da SMA 50 (R$ 23,83, distância de 0,069) e a média de 50 dias se mantém acima de zero em relação ao preço, mas segue abaixo da SMA 200 (R$ 26,83, distância de -0,0506) e ligeiramente abaixo da SMA 20 (R$ 25,64). O MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,1846), sinalizando perda de momentum de curto prazo. O RSI em 53,67 é neutro, sem sobrecompra ou sobrevenda. A força relativa frente ao Ibovespa é positiva nos últimos 21 e 63 dias, mas negativa em 126 dias, e a volatilidade de 21 dias (32,6%) está acima da de 63 dias (27,4%), o que reforça a cautela para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-02-25",
+      "content": "MACD 0,4277 abaixo da linha de sinal 0,6124; histograma -0,1846 (era +0,0171 cinco pregões antes) com cruzamento baixista recente, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-02-25",
+      "content": "Fechamento R$ 25,47 acima da SMA 50 (R$ 23,83, +6,9%) e abaixo da SMA 200 (R$ 26,83, -5,1%) e da SMA 20 (R$ 25,64, -0,7%): tendência de médio prazo positiva mas de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-02-25",
+      "content": "RSI(14) em 53,67, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-02-25",
+      "content": "Retorno relativo ao Ibovespa de +3,27% em 21 dias e +0,98% em 63 dias, mas -11,46% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-02-25",
+      "content": "Volatilidade anualizada de 32,6% em 21 dias contra 27,4% em 63 dias, com aumento recente da incerteza."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000892,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 956
+   },
+   "latency_s": 6.3
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-02-28",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica, porque ITUB4 é uma empresa financeira: todos os critérios vieram como not_applicable, então os grupos qualidade, balanço e preço ficaram sem pontuação (0 de 3, 0 de 2 e 0 de 2 avaliados). A análise se apoia apenas em lucro por ação, dividendos e no contexto da Selic. O lucro por ação subiu de 1,93 em 2020 para 2,74 em 2021, e o dividend yield de 12 meses é de 0,0286. Porém, o P/L sobre a média de 3 anos (0,03) e o lucro de 2019 (2780) são valores claramente anômalos, provavelmente erro de unidade ou de série, e não podem ser usados para validar o preço. A Selic está em 10,75%, no percentil 68 da sua faixa de 10 anos, com limite de P/L de 11,6, o que pede cautela na avaliação. Sem um critério de preço confiável, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2022-02-28",
+      "content": "Todos os 8 critérios como not_applicable (empresa financeira); grupos qualidade, balanço e preço sem nenhum critério avaliável, então a regra de decisão não pôde ser aplicada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-10",
+      "content": "LPA: 2019 = 2780,0; 2020 = 1,93; 2021 = 2,74. O valor de 2019 é uma anomalia de unidade/série que distorce a média de 3 anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-02-25",
+      "content": "P/L sobre LPA médio de 3 anos = 0,03 (preço de decisão 25,47), inconsistente com o LPA de 2021; não confiável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-02-25",
+      "content": "Dividend yield de 12 meses = 0,0286 (2,86%), com base no preço de decisão de 25,47."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-02-28",
+      "content": "Selic = 0,1075, percentil 0,68 da faixa de 10 anos; limite de P/L = 11,6 e limite de P/L x P/VP = 23,3. Juros altos tornam o limite de P/L mais estrito."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001422,
+    "calls": 2,
+    "input_tokens": 7125,
+    "output_tokens": 1419
+   },
+   "latency_s": 9.67
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ITUB4",
+    "as_of_date": "2022-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de três dias atrás (venda de participação entre controladores, classificada como neutra), sem nenhuma notícia relevante hoje. Não há notícia negativa séria da empresa hoje. Com tão pouco material, não há base para compra ou venda, e a leitura de sentimento é insuficiente.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-02-28",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-02-25",
+      "content": "Walter e João Moreira Salles venderão fatia no Itaú a irmãos (neutral, company, weight 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000134,
+       "calls": 1,
+       "input_tokens": 922,
+       "output_tokens": 83
+      },
+      "decision": {
+       "usd": 0.000747,
+       "calls": 2,
+       "input_tokens": 5425,
+       "output_tokens": 408
+      },
+      "total": {
+       "usd": 0.00088,
+       "calls": 3,
+       "input_tokens": 6347,
+       "output_tokens": 491
+      }
+     },
+     "news_cutoff": "2022-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-02-25T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Walter e João Moreira Salles venderão fatia no Itaú a irmãos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação entre acionistas controladores do Itaú; não altera diretamente resultados, e o impacto no preço é incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLXBCNG95RzBOdnN2STBRUVZYVGVQUVVQWDY2R0FlT0x4NzN6T0Q0X09GNkNLOEtMZHNZdVh6U0w2eWpXd1hxTi10S2dIbUxmelFDeFVaUXFCYnJfdERaOFhYSTFPdnBtR3RYMHFFTldTT0gzRlhQZzBoSmpGY3BGYWN5elRSd291NkxaRG4ycEFrcU1aVWxGS1Viand2S3EyMUpzbkEzX2x0dnYtbnc5VzViTllmNm9Pa1HSAcgBQVVfeXFMUEtLcTA5TmlhSlctRThpXzkxVkU4ZS1kYV9mZ3c0RHh2Y3owMkxURVBUREdIMnZJekkxVmpCcXJlRXBrVDh2RC1aMmZNWXQ1VkVvT0h2NFVDdVpUTGtpQjhJeHVLaFVuUVh6OUtialg1U1BWcHJXRU50eDdNdTBtc044TjdNOFFkNERoQl95OGdUS3RxdUY0WXRKTkl5M1Z2Z25kY3hJYWxkMUVlVHhGU2hzajZtb0xwRjhYVTFINEdJa3pkdXVJSDg?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ITUB4\\2022-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00088,
+    "calls": 3,
+    "input_tokens": 6347,
+    "output_tokens": 491
+   },
+   "latency_s": 13.1
+  }
+ }
+}

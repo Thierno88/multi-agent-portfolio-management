@@ -1,0 +1,321 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (26,15) está acima das médias de 20 e 50 dias (26,02 e 25,06), o que sustenta uma leve tendência de curto e médio prazo, e a força relativa frente ao Ibovespa é positiva nos últimos 21 e 63 dias. Porém, o preço continua 10% abaixo da SMA de 200 dias (29,06), e o MACD teve cruzamento de baixa nos últimos 5 pregões com histograma negativo (-0,0669), sinalizando perda de momentum. O RSI em 51,94 é neutro, sem sobrecompra ou sobrevenda. Como os sinais estão mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-02-27",
+      "content": "Fechamento 26,15 está 0,49% acima da SMA20 (26,02), 4,36% acima da SMA50 (25,06) e 10,01% abaixo da SMA200 (29,06): tendência de curto/médio prazo positiva, mas abaixo da média de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-02-27",
+      "content": "MACD 0,2651 abaixo da linha de sinal 0,332, histograma -0,0669 (era 0,0847 há 5 pregões) com cruzamento bearish recente: perda de momentum de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-02-27",
+      "content": "RSI(14) em 51,94: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-02-27",
+      "content": "Retorno relativo ao Ibovespa de +4,5% em 21 dias e +12,6% em 63 dias, mas -15,9% em 126 dias: força recente, porém histórico de underperformance no semestre."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-02-27",
+      "content": "Fechamento 26,15 com volume 76,25 milhões, 34% acima da média de 20 dias (56,85 milhões); alta de 0,97% no dia. Preço 31,9% abaixo da máxima de 52 semanas (38,39)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 903
+   },
+   "latency_s": 5.37
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-02-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham (preço de decisão R$ 26,21) marca 4 de 8 critérios aprovados. O grupo de preço está 2/2 (P/L sobre média de 3 anos de 6,66 com limite de 9,09 pela Selic de 13,75%, e P/VP de 0,88), mas qualidade está 1/3 (prejuízos em 2015–2017, EPS inicial negativo impedindo o teste de crescimento) e equilíbrio está 0/2 (índice de liquidez corrente de 1,25 e dívida LP de 277.187 acima do limite de capital de giro de 35.001). Pela regra, a combinação de equilíbrio sem aprovações e falha em estabilidade de lucros dispara venda. O snapshot traz sinais positivos (lucro de 2021 forte, ROE de 0,30, dívida líquida/EBITDA de 0,95, fluxo de caixa livre de 168.992), mas o balanço não atende ao critério e o último balanço publicado tem 370 dias, o que reduz a confiança. Sinal de venda pela regra, sem desvio do rubric, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de R$ 277.187 milhões contra limite de R$ 35.001 milhões pelo capital de giro: falha. Balanço não atende ao critério de equilíbrio."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-23",
+      "content": "Liquidez corrente de 1,2471 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2022-02-23",
+      "content": "Lucro positivo em 4 de 7 exercícios (prejuízos em 2015, 2016 e 2017): falha. EPS inicial negativo (-1,90) também impede o teste de crescimento de EPS."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-02-28",
+      "content": "P/L sobre média de 3 anos de 6,66 contra limite de 9,09 (Selic 13,75%, percentil 0,87 em 10 anos): aprovado, valuation barato pelo critério."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-23",
+      "content": "Lucro líquido de R$ 106.668 milhões, fluxo de caixa operacional de R$ 203.126 milhões e fluxo de caixa livre de R$ 168.992 milhões (conversão de caixa 1,9): geração de caixa forte, mas não resolve os critérios de balanço e estabilidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-02-23",
+      "content": "Dívida líquida/EBITDA de 0,95 e dívida líquida/patrimônio de 0,68; balanço publicado há 370 dias, dado defasado para a data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00157,
+    "calls": 2,
+    "input_tokens": 7626,
+    "output_tokens": 1615
+   },
+   "latency_s": 14.16
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-02-28",
+    "signal": "sell",
+    "confidence": 0.72,
+    "rationale": "O net_weighted ficou em -0.5, bem abaixo do limite de -0.25 para venda, com 10 notícias relevantes (8 de hoje e 2 de ontem) e nenhuma positiva. Hoje e ontem têm a mesma direção (net_today e net_previous iguais a -0.5, shift 0.0), então não há virada de sentimento. Os destaques negativos de hoje são a redução de preços de gasolina e diesel, que pressiona receita e margens, e a possível mudança na política de dividendos, que fez as ações caírem; esta última também se enquadra como negativo grave da empresa. Os temas de conselho e diretoria são neutros e não mudam a leitura, e a fala de Gleisi sobre política de preços soma risco de intervenção.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-02-28",
+      "content": "net_weighted = -0.5; net_today = -0.5; net_previous = -0.5; relevant_news = 10; company_negative_today = 4"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-02-28",
+      "content": "Petrobras (PETR3;PETR4): ações caem com possível mudança nos dividendos (negative, company, hoje)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2023-02-28",
+      "content": "Petrobras reduz preço da gasolina para compensar alta de impostos; diesel também cai (negative, company, hoje)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-02-28",
+      "content": "Ação da Petrobras (PETR4) recua 2,7% após redução de preços (negative, company, hoje)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-02-28",
+      "content": "Gleisi fala em construir política de preços justa na Petrobras (negative, company, hoje)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=10]",
+      "date": "2023-02-27",
+      "content": "Fundo de pensão da Petrobras sugere bônus de R$ 9 milhões para executivos (negative, company, ontem)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000457,
+       "calls": 1,
+       "input_tokens": 1380,
+       "output_tokens": 639
+      },
+      "decision": {
+       "usd": 0.001209,
+       "calls": 2,
+       "input_tokens": 6953,
+       "output_tokens": 1027
+      },
+      "total": {
+       "usd": 0.001666,
+       "calls": 3,
+       "input_tokens": 8333,
+       "output_tokens": 1666
+      }
+     },
+     "news_cutoff": "2023-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 10,
+      "n_classified": 10,
+      "truncated": false,
+      "net_weighted": -0.5,
+      "net_today": -0.5,
+      "net_previous": -0.5,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 10,
+      "relevant_today": 8,
+      "relevant_previous": 2,
+      "company_negative_today": 4,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 4,
+       "negative": 4,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Money Times",
+       "title": "Ação da Petrobras (PETR4) recua 2,7% após redução de preços",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Queda de 2,7% após redução de preços de combustíveis, que pressiona receita e margens da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeEItTHZmVmM2YzZLQUtqci1YVmJZTGVNanFWNkZ1UFcydHJCRFAydGZObVF1ZnBrUXlSSlBYbGJHZ1dicFlmenpiVHJBZHYxTDJBWDUwUmc5REVwMHlaT2lqdmFlTHhONm54aHI5OVNaS3NWbmhyM1VjLUFpRGRieUxtZVkxUWVQVjhjcllXbUM4TFoyU1JpMTFZWW9uNVR4M3hUclBSa3k5TDY2ZXlZ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Centrão rejeita nomes do PT e indica aliados para Conselho da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Disputa política sobre composição do Conselho de Administração, sem efeito econômico direto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObkNMLVVsdmxxVWZLZGYzOEt1MU9ROFFuSHR2UWp3dUhVSGVvX3dSVG5TSGFERWlfYjJ0a1FxS1B3S2RONU1VZFpTVG9rYjlaZC1aWmpCR1lZWHc0aXpwNi1waDhKUHFaZEl6U19DbHJreUZmX3VHRDQ5VENodWZvZ0tfVXI5Z04yMkl0ajBIWGlWcEVQX05LV2xtRVBQNEFMejdpU1pIbFZQZktydWlF?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras (PETR4) recebe duas indicações da Fazenda para conselho fiscal",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Indicações da Fazenda para o conselho fiscal são notícia de governança sem impacto financeiro imediato.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcXR5T1B6TTJZYnNRclVNcnIyX20xelpFYXZuWEd1dmJGU2x2NC1ucnVxVWV0WWFpemRoMG56ZFJtWXA1WEc1SVlQaEEzamJqUFF5ZkhMR2ZxUTdXdEJ0VUtuRnJwT3dZVzRLODJBbVpHY0w5SF9qY1A2cXpjcnJ2eFlWLU5qb2NiVlhZQ3VqYndkbjZJd0h1RjJYLUVwUldvcHBpZk5LNXMtb0EyX2fSAbMBQVVfeXFMUEpXLU8tR2xvVzY1dTJKZF96ajhGVXp2bEhacjlTcFF2N3ZoVE1KN1VGdWp2QURxVDlsZUJWMTBPZ3JOT3Fhc01ZSFhVcEgxSEstMXNad3VnZzJ1a05vUVp3TURDUHE2RmR4UENaOV9mQ3NRUzFFZUlEdVBnR2NhLUE1OWNNYzBJMFBuMHV1VkEySk5UYndGbnJMQjJTTU9FOEVkSEw5OS1fUThTZEdsSWYyWDA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Poder360",
+       "title": "Gleisi fala em construir política de preços justa na Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Fala sobre política de preços sugere maior intervenção governamental, o que aumenta risco para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVHYwcmE1YWtqOVhUaDM2ZG1HME5xemJ2c1BZMHpvZlh2ZV9TbEdidXNTcWpIRW05NDc2bHc4dm12WHZEQnBGNGdaSmxDYWZORm9McGRtVVVrWTRMMElBOF9mbVpUUWdYdFc2aEsyMF9sUDJXQVB0YnJ5MFZEeDVDRzZhYS1DRG15eVZUSU55UWxKaW5oWVZZZnB5ZlBhaEswNl9n?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Petrobras reduz preço da gasolina para compensar alta de impostos; diesel também cai",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Redução de preços de gasolina e diesel diminui receita e margens da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaEgyWU5QeHdNdTVnUExBOC1CbHZpVUxpUGVHYUN0REV6TVVCd0J2TWdKaFRoYTcwVTZjZHBGVF9WZ0p3ajF0QW9MU3BFVm0wLUlZaEd6SEJrUW1WY3JwQkM4NVFHdmxZdFh1cU1OcTVxeDFYUXB6MVVMcFZCWDVMeWU3Qm0walhLUS0xaHJiRG8wZWNUMFVuX05IZEFDMEhrT3lGWTF2aEVOMHpGSFBnYi00d2dicDU1WUxZa0JwTWHSAcYBQVVfeXFMTS1CU19pbTFCRTgxWEhBNURVdmhHaDhvRkNTVllEdDNIVDRMSnZUMHVXN005RjNwTlAxSU1UNlExTXNHUUlzR3RMMDJKUWFXeHJaZVRjRzdDeG94VzZDaTF2WTlaNDUtZENyZV94TkpRMnJfWFlwQW04SG43MXdoSGhrbVdOREpkTXhTa3NQbUljNmlYWlNtNXpYQ1NvUVJEUXZSQ1JkaURoSzRZWDN5QzlsalBSeHhablpfNEozeTBZWEg5SVd3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Estadão",
+       "title": "Petrobras (PETR3;PETR4): ações caem com possível mudança nos dividendos",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Possível mudança na política de dividendos reduz a atratividade de proventos e as ações caem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPc2NCS1dnRWhUajZQNmV3eXFnYXJmLW1SSGxKNFlhWnBQRzRDUk51RmoycVFPcjhBRHNfMkQwNEkxTllsYjh4SEl4UVRmeTU0TEtZVmpCOXVOb3FxUS11aG02ZUQ0Wmc2YmFrN1N2SkxPTnB6Mjc5c3RXU25BdG5HX1dZa21mcjRRQkZ4aVRlcktMS2tpZHd6WXVuYUZhazREYmxleThKQWMycFlOVWs5bHh1Z0cwaVBW0gG-AUFVX3lxTE8tbTBpVUxlblQtd2VDZW00d1NESkRrSTBXZGtHbVYxMlpsQ0FIaklvWk1HbmFab25URUd5Ry1lMzN3MkM1cDF5OGFxLXRTMzZzNWNtX0x0VXZITUkxSXZYOVIzeW9VQ05TNmprU05YWkI0ZHFlYS04SGxMTy03VnQ1cmlxR1BDSHJUZ3dyajN5V2ppZ05ZUTNlLVFmZF9udTgzYWtDcmFXeU5JNG5OWjJ4MmRwVjVGb3FiNjJRQVE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Poder360",
+       "title": "Indicado à diretoria da Petrobras ironizou Dilma em 2018",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Perfil de diretor indicado com ironia a Dilma; tema político sem impacto financeiro direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVGdWSXRfV2pGOEF6VU1CeWRKRHFRS19GMDlTV0l4VWg4UFQyYkp0c0JldXd0OFFTTC14TkJfMW1YbWQ5dnJ1aDBKektfXzJoaHlydGdpaXlyVEtrS0tLNmFHQWQ1UDU4VEl2MTkwTW5XZEwzb3ljemt3dXJIVHZqSkNaT1JrZk5hN3pMempYdjVOdjFIOEQ0?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Alexandre Silveira define indicados para Conselho de Administração da Petrobras",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Definição de indicados ao Conselho de Administração é notícia de governança, sem efeito econômico imediato.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNEw5Tjkta2Y0UExkQzhLWXl5d2RhSjR4MHhYWXo4U1FKQUw4YjQ2SmtFeGhOVlBDYjNfSTNNanJCZDJXRW5YSWYzM0hfcm1vSnFYcUJMd0RtbGdXRVg1WGlsaDdzbWE0RHJ0bHJCbkRocUxPX0hDZnFyQ2Ywc1VsMHlrNmJpeTRFNl9GdmxTTXJueU9OZEg1c3JWYUtCN2xmejhGSTgwalh6bHpzZVJTUWlta0xIcHMzYndBOU9waWNTMGNRTWJ4XzB3Ykg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Indicado à diretoria da Petrobras curtiu post de Carluxo e ironizou Dilma: ‘foi alfabetizada?’",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Polêmica pessoal de indicado à diretoria, sem impacto financeiro direto sobre a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOQUZhd2FYakJlQlRPT3AzMWVraC1Na3MwNUpDVm9udlZ1R3hFM253Q0FXM0NEem42c0VxOFVIQXgtVjFqV3ppWWZFZVIyMmtQOU1YWWFzVlFKcDlKdG1oeXptUnItV2FxcmVUTy1JNG11aDFXLVZoblpzNjJYTUFFa2xJRE1nNjFiZHF0b2psUS12ZGYwQzhWZU9mZ21oV3Y2bXVldnJsTDRzUnl0LWpTNmRsWE5UTndwcnNPWlByaXZaSGlKcUVkQTAzYlVobzNMaGlIUy1Wd3pMemFDYmxNei1MWHFKWUnSAfYBQVVfeXFMUC1MWXNuQlZhWkVuNGJZWW1CZTRYcEVqSURDVk9QZFJYaktfNTJfdXA3TExOYjNxYXN2Wl9QZ0h2dDFlV2UzeFhqQmVhRDExRVV6b3VVWVJKcUxnYVVEZlJIU1RjaHVkM2RRcTJ4cHJyamVnNUtoVzY1ZGFJSG1Rb3NGRl9Md1YxOUFGLUJNR3ZQcTlJbnEtVWNfQjMyTHduWWlxcDVjR0NVOVNwUEp2Q0lScDBfSno1al8zeDN5a3N1UU0xSDRUUGh4dXh1cC1mSkdGTUJDNWVoZ1lGR3RqbXhrMkFvS3BjX3hZbV8zTXpMZER6TEtB?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Fundo de pensão da Petrobras sugere bônus de R$ 9 milhões para executivos",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Sugestão de bônus milionário a executivos, vista como pressão de custos e questão de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMlYyTmFvdnAzQy1oV2gwb0tkbEctLUNaalRYNXFmd2NFQzBuaFppV0oxeTNjYWZpaTdUVk05SzFtNl9KblQ2dDNESE1fSi02alFQWlVmd183YUZCZC1STFV0dnN0OG15Vkp3aEZIVWxuUjBvNTNlRG1LaFVWZV9CWVVyeE8ybTN2RThwcDF2MG9GQTZKb0FXLW1VV0ZlRTA4RkgyWVVBZ0txb2gtdC1LUWN6RkV5bjRUUVpuakpJNDdEOW8?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001666,
+    "calls": 3,
+    "input_tokens": 8333,
+    "output_tokens": 1666
+   },
+   "latency_s": 19.34
+  }
+ }
+}

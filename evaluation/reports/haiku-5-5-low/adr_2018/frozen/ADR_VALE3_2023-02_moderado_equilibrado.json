@@ -1,0 +1,252 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento de 85,04 está abaixo das médias de 20 e 50 dias (89,05 e 90,10), o que indica curto prazo enfraquecido, mas segue 8,01% acima da SMA de 200 dias, mantendo tendência de longo prazo positiva. O MACD (-1,3809) permanece abaixo da linha de sinal (-0,9147) com histograma negativo, porém levemente menos negativo que cinco sessões atrás, e o RSI de 32,97 se aproxima de sobrevenda sem confirmar reversão. A força relativa de 21 dias frente ao Ibovespa é negativa (-4,17%), embora a de 63 dias seja positiva (8,11%), e o volume recente está 34,77% abaixo da média de 20 dias, sem confirmar movimento. Sinais conflitantes sustentam recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20 / sma_50",
+      "date": "2023-02-27",
+      "content": "Fechamento 85,04 está 4,5% abaixo da SMA20 (89,05) e 5,61% abaixo da SMA50 (90,10), indicando fraqueza de curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-02-27",
+      "content": "Fechamento 8,01% acima da SMA200 (78,73), sinal de tendência de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-02-27",
+      "content": "MACD -1,3809 abaixo da linha de sinal -0,9147; histograma -0,4663 contra -0,4909 há cinco sessões, sem cruzamento recente, indicando momentum negativo com leve melhora."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-02-27",
+      "content": "RSI(14) de 32,97, próximo da zona de sobrevenda, sem sinal claro de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-02-27",
+      "content": "Retorno relativo de 21 dias de -4,17% vs. Ibovespa, mas de 63 dias de +8,11%, força mista."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-02-27",
+      "content": "Volume de 14,42 milhões, 34,77% abaixo da média de 20 dias, sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000905,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 984
+   },
+   "latency_s": 6.89
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-02-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham aponta venda pela regra: o grupo de balanço tem 0/2 aprovações (capital de giro 1,12 contra mínimo de 1,75; dívida de longo prazo de 63.778 contra limite de 8.957,5) e a estabilidade de lucros falha (6/7 anos com lucro, prejuízo em 2019), o que dispara a condição de venda. O grupo de preço está forte (2/2, com P/L sobre a média de 3 anos de 5,1 contra limite de 9,1 e P/VP de 1,96), e a qualidade tem 2/3 aprovações, com crescimento do LPA e histórico de dividendos aprovados. O snapshot é misto: rentabilidade muito alta (ROE de 0,4895, margem líquida de 0,4235) e dividend yield de 0,0892, mas receita caiu 0,2283 e lucro líquido caiu 0,2087 no último ano, com conversão de caixa de 0,61. A ação é barata pelos critérios de preço, porém a fragilidade do balanço e a queda recente dos resultados sustentam a venda neste horizonte; a confiança é moderada porque o preço e os dividendos são atraentes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.balance",
+      "date": "2023-02-16",
+      "content": "Balanço 0/2: capital de giro 1,1177 (mínimo 1,75) e dívida de longo prazo 63.778 contra limite de 8.957,5 (milhões de R$). Nenhum critério de balanço passa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6/7 exercícios com lucro positivo (prejuízo em 2019); critério exige 7/7 e falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-02-28",
+      "content": "Preço de 85,06 sobre média do LPA de 3 anos resulta em P/L de 5,0975, abaixo do limite de 9,0909 (Selic 13,75%, percentil 0,87 da faixa de 10 anos). Passa, mas o limite é apertado por juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 0,2283 e lucro líquido caiu 0,2087 no último ano; CAGR de receita em 3 anos de 0,1508. Desaceleração recente relevante."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-28",
+      "content": "Dividend yield de 12 meses de 0,0892; P/VP de 1,96; ROE de 0,4895. Dividendos e rentabilidade são fortes, mas o balanço é alavancado (dívida líquida/EBITDA de 0,39 e capital de giro de 1,12)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001452,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1385
+   },
+   "latency_s": 9.7
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-02-28",
+      "content": "6 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000304,
+       "calls": 1,
+       "input_tokens": 1150,
+       "output_tokens": 379
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000304,
+       "calls": 1,
+       "input_tokens": 1150,
+       "output_tokens": 379
+      }
+     },
+     "news_cutoff": "2023-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Gov’t pledges to fight crime in Vale do Javari indigenous territory",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao Vale do Javari, território indígena, não à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQYVVPNi0zby1lblExTXhBWllvQzJTcHVzMGVWenVsQ2Vyc1F5ME4yU09pMnhISl9XMVNsSmktYmFmMDNLcGdhVEwwM2VwWUlvc2RtSGdjMTV3MVUxS0ZYWjViV2l5bkpXOTQzcy1WNXFZRHZMRy1BOC1uNE5DUXBFSDQzZXE5SngzZjBFOTA1bThqa2UyU1I4X2loQzJEOTNVZjRuMHJxSzJuZHBPMWhvNlJ2eWg3ZEJiQWUxbUJ0R1JxalRoV3kyZA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "“Vale o custo”: a vida de pessoas que convivem com doenças raras",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale o custo' não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMW1IeVFXZ0taVTBCNTQ3Y0ZpSjB4aXc1bTlhcTVqX3B2QzV1RkdPMlN1aHVBcmhNTmowb1FZWUpZTTEtU1Y1WHJjLVdWNHFrbXF4OGswWU1pWjF0Z3VkUWR0SHFJcjZLUy15ZEZuWk1KZVNxNFBRQnZ6ck9jZmpJU2dOQTBkX19Mc1k2OXduSkJ5VkdnWFJxbVhMMEZ2RGVOcmV0T0pkWWF6dm16X1EtLVZpWlo?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale do Javari: la presencia del Estado aseguró la paz por muchos años",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata do Vale do Javari, nome geográfico que coincide com o da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTGVJYmtFdTZSc1hsVExBSW9GTExQV2pMVkZERHFQWTNLVFdfdGhjUVVVM2lWRFJxWGFkNmhNSEJBTEs0YlNXWk1Ja3VxcDFPQWtoU3hCY2xhLWxteEc4eDM1cE15TzRyZ256TUQzSk43UU90bjNPQnVKYUpjWFZHdDV6ajdNXzYxbVIxQWxWSEpHcTI2aWktSVRUNWI0eW1jUUljY1pOWURMUGdUcUc2c1FNQzhOWmIxOElIQzIyRU1WaDhTQ0stMlJKdE9XQzBnN3VJbw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale do Javari: Gov’t presence ensured peace for years",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata do Vale do Javari, nome geográfico que coincide com o da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdVRvSFhDYTQ3R0kzVjNBNEd4YW4xQ3FQd3NqaVAxcTRQOGlTdXEwTGVzVGZ0MkhVOV9jVGVsOG9vTFIwcGI3bTd0ejJEWktGZjVhSEdwMzhCNGNoYnZNdVN1OEktXzBGanBXOUxNU3JzQjhkb3I5Vi1vRlFfNFE2VXF4d2phY2l6dVFMZlJDUkFRSHpkWFVQMVNMcDUwbFMtSWtxRERXMWRINWtDU1E0dmNSRjhLM1V2?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-02-27T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Histórias Raras #2 🎙️Vale o custo | Radioagência Nacional",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale o custo' em programa de rádio sobre doenças raras, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQVRKYTMtWVFMRWJFZFcydHExMndPRFladlFhbklwbEpEZ3ZuSEotVmE0clg4Y283ZmplME1vYlo3YTVhS3lvdVNZZlZIOGZiUy0tX1kxVl8xblEzOXQxQ0dQUnJETVFJaERialVsSzdVRTR3SF85SVlsVC0wZEc3NXBuMUV5VlpVQWNSZVdtSmhtTmxKMHRGLU1qdlYydGxGd0JuVHVqczFaMUJITG51dXF3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-02-26T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "Justiça libera Burger King de pagar vale-refeição por dar lanche à equipe",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se a vale-refeição e Burger King, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNa0hKR0FWZjFIaUVjRWtfY19rSTU2QldVLTkySUFzbXh4RXViZl9fdjZuYXVPZG4xeFBCeG54cUt6WVBXREQwRFU5Q0ZVSmlLend2V3VxdVR1WTFpT3hJbnR3VEpmcEpFVEFjczF3TXBRTDVGNGstUFpaN2Y4N3JKWWVVVGNOdUNJV0VMOWprZ25zSTlnaFBaVXVDWXFCMk05eDFIU1RQU25uZFdKRG9UeGZTRW5paXAzTTM1RTQ4UHA2cVV5cHBkbGNCVzJWdw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000304,
+    "calls": 1,
+    "input_tokens": 1150,
+    "output_tokens": 379
+   },
+   "latency_s": 11.33
+  }
+ }
+}
