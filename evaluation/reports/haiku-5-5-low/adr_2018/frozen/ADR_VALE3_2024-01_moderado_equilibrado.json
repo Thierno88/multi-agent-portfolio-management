@@ -1,0 +1,360 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "VALE3 está abaixo das médias móveis de 20 e 50 dias (fechamento 3,28% e 5,99% abaixo, respectivamente) e apenas levemente abaixo da SMA de 200 dias, indicando tendência de curto e médio prazo enfraquecida. O RSI de 37,95 está em território de baixa, mas não sobrevendido, e o MACD permanece abaixo da linha de sinal com histograma negativo, embora em recuperação em relação a 5 pregões atrás (-0,17 contra -0,67). A ação tem desempenho inferior ao Ibovespa em 21, 63 e 126 dias, e está 30% abaixo da máxima de 52 semanas. Os sinais são predominantemente negativos, mas a proximidade da SMA de 200 dias e a melhora do histograma sugerem cautela em vez de venda agressiva.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-01-30",
+      "content": "Fechamento de 68,78 está 3,28% abaixo da SMA 20 (71,11), 5,99% abaixo da SMA 50 (73,16) e 0,51% abaixo da SMA 200 (69,13): tendência de curto e médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) de 37,95, abaixo de 50, indicando momentum negativo, mas ainda acima de 30 (não sobrevendido)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD -1,3814 abaixo da linha de sinal -1,2112; histograma -0,1702 ante -0,6724 há 5 pregões, sinalizando desaceleração da queda, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Desempenho relativo ao Ibovespa de -5,85% em 21 dias, -5,67% em 63 dias e -8,51% em 126 dias: underperformance consistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-01-30",
+      "content": "Volume de 34,37 milhões, 24,9% acima da média de 20 dias, em queda de 0,56% no dia; preço 30,02% abaixo da máxima de 52 semanas (98,29) e 12,75% acima da mínima (61,00)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000892,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 958
+   },
+   "latency_s": 5.97
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra de venda se aplica: o grupo de saldo tem 0/2 aprovações e o critério de estabilidade de lucros falha (prejuízo em 2019, 6/7 anos com lucro). Nos preços, o grupo está 2/2 (P/L de 4,08 contra limite de 10,6 com Selic de 11,75%, e P/VP de 1,57), e na qualidade 2/3 (histórico de dividendos e crescimento do LPA aprovados). Os pontos de atenção são o índice de liquidez corrente de 1,12 (limite 1,75) e a dívida de longo prazo de R$ 63.778 milhões, bem acima do limite de R$ 8.957,5 milhões pelo capital de giro. O snapshot é misto: dividend yield de 8,92% e ROE de 48,95% são fortes, mas o lucro líquido caiu 20,87% no ano e o balanço publicado tem 349 dias. A avaliação barata não compensa a fragilidade do balanço e a queda recente do lucro, e a confiança é moderada por causa dessa divergência.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de 63.778 contra limite de 8.957,5 pelo capital de giro (R$ milhões): falha; balanço não atende ao critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Índice de liquidez corrente de 1,1177 contra mínimo de 1,75: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6/7 anos com lucro, com prejuízo em 2019: falha frente ao critério de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-01-31",
+      "content": "P/L sobre média de 3 anos de 4,08 contra limite de 10,64 (Selic 11,75%, percentil 62% em 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Lucro líquido caiu 20,87% no último exercício e receita caiu 22,83%; CAGR de receita em 3 anos de 15,08%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-01-31",
+      "content": "Dividend yield 12 meses de 8,92%, P/VP de 1,57 e ROE de 48,95%; a filing de 2022 tem 349 dias de defasagem."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001423,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1328
+   },
+   "latency_s": 10.93
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted ficou em -0.156, entre os limites de venda (-0.25) e compra (+0.25), então a regra indica manter. Há 11 notícias relevantes, sendo 1 de hoje; as de dias anteriores são majoritariamente negativas, com 7 notícias de empresa negativas, ligadas à notificação de R$ 25 bilhões por ferrovias, à intervenção política e à disputa sobre a gestão. Hoje houve virada de sinal (net_today +1.0 contra net_previous -0.561): a única notícia relevante de hoje é positiva (inclusão da Vale na carteira de dividendos do BB-BI) e não há notícia negativa de empresa hoje, o que reduz o peso do passivo recente, mas não é suficiente para superar o limiar de compra. Por isso o sinal é hold, com confiança moderada por sinais mistos.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "net_weighted = -0.156; net_today = 1.0; net_previous = -0.561; relevant_news = 11; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-01-31",
+      "content": "Vale (VALE3) entra em carteira de dividendos do BB-BI; veja: positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2024-01-29",
+      "content": "\"Não descartamos cobrar a Vale na Justiça\", diz Renan Filho à CNN, após notificação de R$ 25 bilhões por ferrovias: negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2024-01-29",
+      "content": "Desfecho de investida do governo por Vale ainda é incerto, mas fatalmente afastará investidor, dizem especialistas: negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=8]",
+      "date": "2024-01-29",
+      "content": "Vendas de minério da Vale sobem 11,7% no 4º trimestre de 2023: positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000587,
+       "calls": 1,
+       "input_tokens": 1672,
+       "output_tokens": 840
+      },
+      "decision": {
+       "usd": 0.001206,
+       "calls": 2,
+       "input_tokens": 7139,
+       "output_tokens": 985
+      },
+      "total": {
+       "usd": 0.001794,
+       "calls": 3,
+       "input_tokens": 8811,
+       "output_tokens": 1825
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 14,
+      "n_classified": 14,
+      "truncated": false,
+      "net_weighted": -0.156,
+      "net_today": 1.0,
+      "net_previous": -0.561,
+      "shift_today_vs_previous": 1.561,
+      "relevant_news": 11,
+      "relevant_today": 1,
+      "relevant_previous": 10,
+      "company_negative_today": 0,
+      "company_negative_previous": 7,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 7,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Vale (VALE3) entra em carteira de dividendos do BB-BI; veja",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Inclusão em carteira de dividendos sinaliza atratividade de proventos da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqOTZsYkQ3STFqaUZFZUladnhKbmRCbjV1SWN3MFcxTWtSYVM3MDh5dzdTNUUyRm9aZDgwcmUxYlhkZXZxcjU1ZnEweWFKZ1l3RVFhWGczbHdiY2FrTHlOemxjN1hrTDlpcE9rWE9SU0ctd2ZabTR2MVlnODE5RjDSAYQBQVVfeXFMT3F2bl9OT2pORDJOb0Znd184WjBuQVFwS20xMUF5NFQ2dVN0MXYweXlYN1RFdWVBYW1teXozcG5PRDllS0kzeUFSQ3JSN2sxNm1nck8wR3dLQkxQMnRrVXdUQkVxeDZRalQ2VTdaLUN4Q1F3emlVQ2haV1lueWVvdUVDRDFu?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Incognia, a brasileira cujo ‘super GPS’ contra fraudes em apps vale agora R$ 900 milhões",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' é verbo; a notícia trata da Incognia, não da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZ0V0TFZhRG1hdGFUOHhRend1RjItQ0VScVpSRGQ3RXNlbVBERXJ4WWYtTENNM0x1eV9zdUZ2WGl3dmVnVGgtTDNsRXo5ek9TbDJacHNSV3lQUTVMSTNzaXZCNG5HcUFBZFpFV08zU3pla2YwMmRuM2hBRzNOdXFwcWZ5d3ZrUGRTR0dTcnZLYlNOR1djZXNhTmh0aTJBY1ljLVBuTUxpTzF0SU44OVlfeGhjWkItQmh0THdfZG9EZndXMVViVWxiU3VuT0dxQTJ3OXpVTmtYWURSd9IB6AFBVV95cUxOS3BhSnZrNnpUOVg4MzU3TkZuczh5LUp0dWJJREJUYWtsYjFHOUNrODBDY3JWOTJudl8tOEdOSlEzQkFMcUMzeHlUb1VCSjJrS0d6bnNfMk11dF9lZEJBb3NDdHU5R1FiTFhqQjZ0ZUtzRTJ1dnpVeEs5XzFMZDNHY241c1RvX3lHOUhCTVRvMHlzMmxTNVE2TXRxQUZ5V2N1LVpPS1hJSFM1OWVvV21LUmlPNmVHUTNaYkNwLTlwVnEzTmM3RzNJMTN0RTd4TC1fU2lSZ1FISWZLWDE3NDB5MU5SV1cxUkFm?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Forte temporal atinge Grande Rio; Alerta do Inmet vale até a próxima sexta-feira",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale até' é expressão de validade de alerta meteorológico, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOa2JpV0NrN0NqazVkNVhXNm8wZlZhWmxmNFF1U19SWXhmRG8yaUJtU0ZKdVJRdWdrdEdZVmthc3VIclcyemVOUk5SRmRFUkZfOS0zMWRqOXhfTi1jUWZtWTZOcTBLc0RlZlB3X1RNU0ctWTlTWmtWVkJ0cTYwZDlkby1jbXh4ZDdOUHpzZU5tMmNDSWU2WXhnTUNZMU92VThwZ05UYjBueW1IbWYtQXZxenZ3dlNCbi1XQWxhckVkNW9pOGtCeEdQd3ByMmtxWmctb3RQX01TS1F0VFZtUUYxd3l30gHwAUFVX3lxTE1wY0Q2V3pCSU1kWC1uRVlzU2pjUUp1N0x2NmZieVVpR2V3R3hIZTVFUnFwcGNxLXJsaHBpXzVmU2ZmbEZNdUUyU2dQNnNMS2xzVjZlT1dINmJZeG42SW9yYXExQm9venlSc21CRXp5Szc2SVRROExqOVliUUVZcFFfN2JWTjY2R19ZREZGU0JuYkFuRmJCaDhxcHkzSktSSVZVX0NGd1RMZHk2M2hEY0lpWnE1c0UwSV9nLVVNN2dsYk5nN2F1bkpKRUwtV0xTSFRXMVVrcGJ6cWVScFdrTUJseldZOHJRSDh2S3NhM2I4MA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-30T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale (VALE3) supera metas em 2023 com produção de minério sólida, mas ação cai",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Produção sólida e metas superadas são positivas, mas a ação cair indica reação mista do mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWWIwMksxT1lmYl9fRUVRMEVTRXF4UlAxOEVHQ3RreEJpX0xFRmVScTNxQXB2Y3hxNVVlVWtKQjlhWTFwdXN2dWc1RWZLakdiWjd4Z1ZsSzdDdkFWb2ZfeEE4Z3JtcWhMb00xQlJxNU1BWUFraWtFWERrTUhhTEdmU1JXYVNoYkdVM3o2QWdKSkxQbWN5bnl6NEp5MWdiQlNDdEMzU0xsNEpYcWFpOXE0VjlQbS3SAboBQVVfeXFMTTBJekxMOHpiRGo2d2h6aUdMZGRjRWFpVUNnNkgyYUZZZ0I1OVZjTlU3SllVVmNVT2VGeU9KVElNVU9zb2RzOVVuWlRYX0c1SnJfR1Nuamp4Qk90NTlUYW8yajNlYmc5ZXh0YVE1a3VfZVFGaS1zZS1WVUlwanVlaV9UVHE1NTlZMjRQMjZ5aTAyNXo4QzdPOW9obFZjbE1kU0FpSmVVM2NlQzNkS0E2UGcyQndYWkdZN3NR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-01-30T05:00-03:00",
+       "source": "Poder360",
+       "title": "Cobrança à Vale não tem nada a ver com sucessão, diz ministro",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Cobrança do governo à Vale gera incerteza regulatória e sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQM2pndnBMcTRQTTRFN19GcURzWmNCbXNHUkxaTjBFalFzdm1oNGxfZkhMWHpWamlJS3l0dTNjdU5QbWg5ZElNaVVJRkJpSGZELXhUWnFJeWtjVU1ZOVp1SHpxSWxab2ZpcXhkLXRVNW5SSERiM1JQTmE2WGEybDh6WGJSTUZqWjNJUVVNYVlNVDBhamFKY210WWh6dTZnUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-01-29T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "\"Não descartamos cobrar a Vale na Justiça\", diz Renan Filho à CNN, após notificação de R$ 25 bilhões por ferrovias",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notificação de R$ 25 bilhões e ameaça de ação judicial representam risco financeiro e legal.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOaElsLU5qRFl2bGw3TFZPT285UHp2cDh2enJJY19zMGtNSkhhSjktaU9yTGZZUVZuRlZUN0lXVVEtRGRHVEFMN3Z5ZkxxcGlGTWN3WUcycWNIbkJRQUhLU293NzVjY1lDbEFJRXRZaGpibUNFRXE4Yko1Rm90ek9SVUdFZUVlaFlFbE1GMWJ3QnctcU1EZkVHUFVpZmNzTHk5ZVhjaVNENE4wNXBvVEh1Nk5iM3FKTWJ1dzBQcGxQRk9xYXZWbmlHT0xnOWtqdjJkdDcyU3RkaWQ0MUh0TDFsZHdkZTVsN2QyeU5NVVdOVWItTTZ0?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-01-29T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Saiba se a quebra da Evergrande pode afetar a Vale",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Pergunta sobre impacto de quebra de outra empresa no setor; efeito incerto sobre a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVXVVbWFSNHlZVjZxSWdCY2RZUGN1SG9rcHRlZkNxcmJKUjJxcm1kNU5OUlFNNWE5VFI0cVRPSTNUX1l3SXRCZzk0WEtqME9UUFRNd21FSW04bnRXcU00VW1hdFBGNk50QzdmakJjUldrWTl0ckEtcEhrRGVDcVB1MHd1SFBrZmlUc3NGYTZpT25sNVJzWXhBQTZ0Zi1ac2FOVUdwSE9aTE5aN2Q20gG7AUFVX3lxTFBzLVNleWoxVFAyckdmeGxTWXhxdkJweERFREZUUmZuTnoxQWVQVEtkU2xhYlFobVYyRDZtd0lCR1FhM0p1MTJkcXZxbGVsbk9pa09GM0dKcG9xUEI3dEpjaVEzZ1BIb003Zm5fV29kblhHU29KUm9Ob3ZPcE0xTm16MVZ2RVNHc2hNbXVjWC16ZUV2bXpFNFRMUjF3bUZCUUprSE1iYi0tRlJBbmRRcHRYLUpTd0ljbVFTaG8?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-01-29T05:00-03:00",
+       "source": "Poder360",
+       "title": "Vendas de minério da Vale sobem 11,7% no 4º trimestre de 2023",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aumento de 11,7% nas vendas de minério indica melhor desempenho operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYk5hWEc4YUtVb1hQREwyX1Z0SThuNlpydURLXzZNVXUzc3lHeVpQa0xvTmZCN01yZzA3TEI2UGpiVzFNWWxBV3JtazdEX1NZMDU1MEtkSUpLU0hjcVN1cU5hdE1IdGNDRFlQNXRYcEp1d01aM2JvR29xdkJSRjlaTXBrbjNoYzh1VTdtNENUNW1vS2VySTd6eGhaVS1heDNnUjNfNDNn?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-01-29T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Desfecho de investida do governo por Vale ainda é incerto, mas fatalmente afastará investidor, dizem especialistas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Intervenção do governo deve afastar investidores, segundo especialistas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTF9ISkJCQkp1XzZQUFRLZnJzbG5BLUhJMGs2NHF2ZHVEemppcThrREVoQl83NngtUmlRYWpoZkpaT2xsamtMc2pvQ2pxU0g5VmdUYjVnc29CdjhOdG9XN3NtRFNnTThSbGdkbzNKNWFRMnpXVF85RzJVTEVfbjlCa1R2WFRZTDNXLUtBTDZwMXlLRnphOUc2Q0FUVjR1VjFpTVhGS214bWR4czltbUNsdnFDUW1fTVhzZllQZWpMcWUyZUNlVEpPaXpsV0VaRE9IbW9EcnhjYS1TNEJheGhhWnZkZzdCNDlMdWZsZy1VSExhdw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-01-29T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Vulcabras (VULC3) prepara oferta de ações: vale a pena apostar na dona da Olympikus?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vale é nome de verbo e a notícia é sobre a Vulcabras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQbVZ1TUk3eTd3UmFJbGtUdHhUdDdlOUE0UUlLcEp5NGhWRDdvcndLU3BVWExoX3ZUTldIcXpIb3dHREIzMnQwQWNKalcyR2hyNGNReEZ1NDAzbkk5VDgzWFc0TUxCblhzelc1OXlWbjdhVWVaU0tjZk84ZXNHbVZVM0o0ZC1HcS1Nb3hTdUE2VHBkNEdhVG5YeW9hd1ltWTlsRVgyaHBZSGVFMTNBT0REMjJVNVk4UXA3aHNNVXVQVzVPdWxYWnY1cVpQazRHNVpSQjVkdnNsWGNNS2x0TEFma19NdHlRX2ZodTFKUDAwRTJ6eDlOLU5NMjVjZFdyd9IBjAJBVV95cUxNRzFKU3JQX09pX2lNRThhbExvN3o1TWl0QTUxemhRSWdMbW9GaG1DQUhUbzVVT3pybkljazU2NmdlSFdHb3Fwd0o2VlMtOGtBM0ZCZDNHaGFwNG5kZXJyLTQyNjVMUHNDQURCUnI2Yl8yTG55ME8ycTg1S044bVdqaWNhdDNwVVVEZmg0ZDdhZk5aNkZ5RUZDbkduVU9OQThMZXlIMmIyU1U1V2JUbGNlYy1QN3lfOVBPSGJzNkVKTGVpOE9BMm1ONHZQMWVrY0otTjhEd1o1bi1Sb0FGVHNnWlV1WktwRlNHWVFTbXBaLTRKVVJJYUxBeXNLdmZYcFYxWjRXTllQc3Zxc3VU?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-01-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Após desastre da Vale, pataxós erguem nova aldeia e combatem grileiros",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Menção ao desastre da Vale reforça passivo socioambiental e reputacional da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYzQ1aHdIdm1uRS15dWg1c3hfdGlJUFBBM2l2MF9uc0VJejNZeHgxMENGR2JuRG9ucTE2bVRrY0VoOVZrVkRHak5vZ044dmNoOHpCRVlyMGp5NUNhNEJRTmVTWWhyblVKTThkMGViVGNmbkp4bE5MY29kbE8xYWstNXdjQTBVX210R3BKYXpSa3dnZ2ViTmp2cjVWeVBua2hNaTBqRzBIYnNaVkIzUnZFa3FXR1FORXdpY092enBDQ2VqZw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-01-28T05:00-03:00",
+       "source": "Poder360",
+       "title": "Flávio rebate crítica de Huck à \"ingerência política\" na Vale: \"Fez o L\"",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Disputa política sobre ingerência na Vale aumenta risco de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR3dudW9VVVQ5VW5rM2hGNjJhQmI1NW1jQS1wb3ZLMVh4VXEtTnYtLUUwclp2ZllYdlU3S3hvX3BPR0FpWGU1RGFIUnZxeEk4TEZYMndET21BRnJCNVliWHpfMXJWZHo5U0w3ckY4QWFSZWUwTHdzZ29NVE9rVERyMEZYUENNVjZLUGRTUlQ0dkxyZFU4Vnk0c2I3LUs4RFgzOVVCMnRtaC1PZw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-01-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Tentativa frustrada de Lula acomodar Mantega na Vale esbarrou em... Paulo Guedes",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Tentativa de colocar Mantega na presidência indica interferência política na gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSFBKdWlEQ1FhUXFkd0ZIZ1NpSW1Od0JnRGJ2UE1jZ2NVMXFKSFYxYXZHblR3amNFY2xod3QxM3N0UWFHRmR3bFNvSk5hQlU2QlJfVGF0X3l0eEllMjlqLUdDby1NZGJVbWxRU2JTSjJ1TTdNdVpFN2M1NVUyRW83aFQ5UWd6VHRZZnF3WUg4ckpKRHo5M0tQdF96Nm1ndERpd21VV0xYdm55SUZvUTBLc1JtLUcyVzV4MFJ4RkF2YzFXM1FuTndnckxvTmI0UVJfSlVBaHFyZ9IB5gFBVV95cUxNUEtiaXpZcE1aQmN2T0ZHeU4zU3lpQ3NGeTFaMG9MemY2LW9WU0t3Y2hKeU1fal9SYkVtRmxMMWFWaTh1OGtrZG0xSnZ5ZWJkR3NxZUU5RzBUYjgzRnRjMExkOVdVUHNzbEFLOHhwZEtnSXRlSFVoUl9ZNXYtcXk4VWs4TmZ4bW5VSUtuYmhyaDE4bmRvelhCSzhMbHl4ak1ERGJtMXlLV2NSWU5keUpmMmp3Rk5nUS1yR2R5TlBqWFRZRXZ2SEw1QWtoRlhwUjhCdGlmdC1sY1FlaVhudWM4UFlrNklKQQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-01-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Luciano Huck reclama de 'ingerência política' na Vale e é respondido por Flávio Bolsonaro: 'Fez o L'",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Crítica à ingerência política na Vale sinaliza risco de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOX2VqTHlnUmZ1cDRZMHRYLWJuRnVReGE0cmJOcjd6dmY5MDhGYjc5b2p4TElRa2FNaEFvdjY1cVhEckVSVVQ3MG1pbUh2WVQzLVFKYnZ3WDZfSEhXZ0ZncEtxb0JuUjdTLWdFekxBcGpJZWVzYzE1YUI1WUh3SjhzclVDNHFkYVJPb3JJbnlQLUdjQkdhV2VadU9rUloyTG92X0JuWkxoZlhrMEdtZ0pKZjYwWWY1aW9JWjdQdTVYS2dFRTlOQ2pTcWRPZHhnVGxCSWlFdTExT1dmWjRzRUwtLUxZZFpuOExCYllBRUpfanFpbW9zaDRVeVFfNFo0OU3SAY4CQVVfeXFMTVdOclBkd2FrQk9QTEVmc3Vwa3k2QjBOY0hCQWRSd1g3eGhVTkZBZUVoTDZfbVRsRlpDbVFlcjRkTC0wMlZiQllJdm0xS1JKSzg4VjJHaGMxajdlZmJwRU43QkJ6ZVlYQ0dyNXJxTnZ3NFFxWEc3aGZ0SE1HcEIxS0pGMmc4a3BqT3E1cXR4bkJyeUQ0ZHV2QzR0cWtXWnZhTHppNHRJMEMtTkdFeFhibTZ2akp0cEVtZDZwU19kQVZkbjZpVDAxLTF2RWRYRUxQdmxISk1TcU53R2lIS1hIVGdxR2ZLQmhZbWFXWGxBcnR4SDNXWTlCWTd5VHQzRGxDVlF4cHV0VlpiYk04Ynh3?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001794,
+    "calls": 3,
+    "input_tokens": 8811,
+    "output_tokens": 1825
+   },
+   "latency_s": 19.17
+  }
+ }
+}

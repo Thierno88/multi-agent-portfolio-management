@@ -1,0 +1,223 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 16,63 está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -3,75%, -7,29% e -4,68%), indicando tendência de curto e médio prazo fraca. O RSI de 36,49 está em território próximo de sobrevenda, mas sem sinal de reversão, e o MACD permanece abaixo da linha de sinal com histograma negativo (-0,0691), ainda que a diferença tenha diminuído frente a 5 pregões atrás. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d: -9,19%; 63d: -9,74%), o que reforça o viés vendedor. O fechamento de sexta-feira teve alta de 1,77% com volume 28,5% acima da média de 20 dias, um sinal ainda insuficiente para reverter o quadro.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-10-30",
+      "content": "Fechamento de R$ 16,63 está 7,29% abaixo da SMA 50 (R$ 17,94), indicando tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-10-30",
+      "content": "Preço 4,68% abaixo da SMA 200 (R$ 17,45), sinal de tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI de 36,49, abaixo de 50 e próximo de sobrevenda, mostrando momentum fraco sem sinal de reversão ainda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD -0,3406 abaixo da linha de sinal -0,2716; histograma -0,0691 (vs -0,0303 há 5 pregões), negativo sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Retorno relativo ao Ibovespa de -9,19% em 21 dias e -9,74% em 63 dias, underperformance persistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000853,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 878
+   },
+   "latency_s": 8.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-10-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados, com grupos qualidade 2/3, balanço 0/2 e preço 0/1 (P/VP sem dados suficientes). A regra de venda se aplica porque nenhum critério de balanço passa e a estabilidade de lucros falha, com prejuízos em 2019, 2021, 2022 e 2023. O P/L sobre a média de 3 anos é 16.02, acima do limite de 11.63 dado a Selic de 10.75%, que está na 54ª percentil da sua faixa de 10 anos, então a precificação não é barata. O indicador de liquidez corrente (0.89) e a dívida de longo prazo acima do limite do capital de giro também reprovam. Para o objetivo equilibrado, o rendimento de dividendos de 6.92% e o fluxo de caixa livre de R$ 7.916 milhões são pontos positivos, mas não mudam a regra. A confiança fica em 0.65 porque a regra está clara, mas o snapshot é misto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-10-31",
+      "content": "P/L sobre média de 3 anos de 16.02 contra limite de 11.63 (Selic 10.75%): reprovado; a ação está cara para o nível de juros atual."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-06",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios (prejuízos em 2019, 2021, 2022 e 2023): reprovado, principal alerta de qualidade de resultados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-06",
+      "content": "Liquidez corrente de 0.885 contra mínimo de 1.75: reprovado, indicando capital de giro negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-06",
+      "content": "Dívida de longo prazo de R$ 2.503,7 milhões acima do limite de -1.552,6 milhões ligado ao capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-10-31",
+      "content": "Dividend yield de 12 meses de 6.92% e dividend_record aprovado (5/5 anos): sustenta o lado de renda do objetivo equilibrado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-06",
+      "content": "Fluxo de caixa operacional de R$ 12.420,7 milhões, capex de R$ 4.504,3 milhões e FCF de R$ 7.916,3 milhões; dívida líquida negativa (net_debt_to_ebitda -0.11). Geração de caixa forte, mas o lucro líquido de 2023 é zero."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00145,
+    "calls": 2,
+    "input_tokens": 7567,
+    "output_tokens": 1387
+   },
+   "latency_s": 7.73
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-10-31",
+    "signal": "sell",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -1.0, bem abaixo do limiar de -0.25 da regra de venda, mas ele se apoia em uma única notícia relevante, publicada ontem (30/10), e não há nenhuma notícia relevante hoje. Como não há notícia negativa de empresa hoje, a venda vem apenas do net, e a confiança fica moderada porque a leitura depende de um único item. Não há virada de dia: net_today é nulo e net_previous é -1.0. A notícia é a análise do Goldman Sachs de que a NuCel, do Nubank, deve pressionar a TIM por concorrência, que é negativa para a empresa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-10-30",
+      "content": "Para o Goldman Sachs, a NuCel, do Nubank, deve incomodar a Tim (NeoFeed), rotulada como negative, relevance company, peso 0.5, 1 dia atrás, n_sources 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_weighted",
+      "date": "2024-10-31",
+      "content": "-1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_news",
+      "date": "2024-10-31",
+      "content": "1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_today",
+      "date": "2024-10-31",
+      "content": "0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000174,
+       "calls": 1,
+       "input_tokens": 965,
+       "output_tokens": 155
+      },
+      "decision": {
+       "usd": 0.000924,
+       "calls": 2,
+       "input_tokens": 5442,
+       "output_tokens": 760
+      },
+      "total": {
+       "usd": 0.001098,
+       "calls": 3,
+       "input_tokens": 6407,
+       "output_tokens": 915
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Para o Goldman Sachs, a NuCel, do Nubank, deve incomodar a Tim",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Análise do Goldman Sachs indica que a NuCel, do Nubank, deve incomodar a TIM, sugerindo pressão competitiva sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObFVPY0lQLWdEV1hiaWxhWEVKT2tsQkUzLVI3ZVVhX0VMSkZRU1gtakJQc2xMVDNyckY2UGdRa29hd3pqSXBfSWtsbm9PRDFtSkVGbGprOTRMVkJpM1JzNFo3a2FldVVHampQOU4zNThDSk9yVkdZNFJmanB4NXlyV0ZsbkVKYzZ0U25salMzRExnbGk5eEZ3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-28T04:00-03:00",
+       "source": "VEJA",
+       "title": "O motivo para Tiago Abravanel não voltar a fazer papel de Tim Maia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O nome Tim Maia refere-se ao cantor, não à operadora TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUkRsYXRiZW1BNUQ3NEdIUUkzaDVWOTlsMWxaU016bHFlSUpkTjRGZzRMYlZzWW5jWVVOajVjeGRYU0tWZVdRZzBsNjE4cDNSWnpSaXRqRnNvZEtPRnNiLUEtV1BCMWp0SEZKVWNwX3FHbG42WWkwTWN6bEQ0YzkwdlBuOGhXc2ctU1hnOE1DQmF2cXJQVXBWNXdlRE9fcUhDLUhNV3JQLTFubkR2N0ZiQw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001098,
+    "calls": 3,
+    "input_tokens": 6407,
+    "output_tokens": 915
+   },
+   "latency_s": 14.36
+  }
+ }
+}

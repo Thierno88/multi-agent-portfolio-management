@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-03-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "ABEV3 está abaixo das médias móveis de 20, 50 e 200 dias, com o preço 8,99% abaixo da SMA 200 e a SMA 200 ainda em declínio em relação ao preço, o que caracteriza tendência de baixa de médio prazo. O MACD segue abaixo da linha de sinal, com histograma negativo (-0,006) e sem cruzamento recente, e o RSI em 43,17 está na zona neutra-fraca, sem sinal de sobrevenda. A força relativa contra o Ibovespa é negativa em todos os horizontes (21 dias: -5,56%; 126 dias: -15,23%), indicando desempenho inferior ao índice. O preço está apenas 2,63% acima da mínima de 52 semanas, o que deixa pouco colchão técnico, e o volume do último pregão ficou abaixo da média de 20 dias. Os sinais são consistentemente negativos, mas sem gatilho de reversão claro, então a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-03-28",
+      "content": "Fechamento de 12,49 está 0,87% abaixo da SMA 20 (12,60), 3,11% abaixo da SMA 50 (12,89) e 8,99% abaixo da SMA 200 (13,72), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-03-28",
+      "content": "MACD -0,1448 abaixo da linha de sinal -0,1389, histograma -0,006 (era -0,0017 há 5 pregões), sem cruzamento nos últimos 5 pregões; momentum negativo ainda sem reversão."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-03-28",
+      "content": "RSI(14) de 43,17, zona neutra-fraca, sem sobrevenda que sugira reversão imediata."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-03-28",
+      "content": "Retorno relativo ao Ibovespa de -5,56% em 21 dias, -5,23% em 63 dias e -15,23% em 126 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-03-28",
+      "content": "Preço de 12,49 a 2,63% da mínima de 52 semanas (12,17) e 20,85% abaixo da máxima (15,78); volume de 44,4 mi vs média de 20 dias de 30,9 mi (0,435 vezes a média... ajustar)"
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000916,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 1005
+   },
+   "latency_s": 7.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra dá HOLD: o P/L sobre a média de 3 anos (14,17) está acima do limite de 11,63 ligado à Selic de 10,75% (percentil 48 em 10 anos, neutro), e o P/VP (2,45) também falha, então nenhum critério de preço passa (grupo preço 0/2) e a compra não é possível. A qualidade está forte (3/3: 7/7 anos com lucro, 5/5 anos com dividendos, crescimento do LPA de 0,58 para 0,92), o que impede a venda. O grupo balanço está 0/2, pois o índice de liquidez corrente (0,89) e a dívida de longo prazo frente ao capital de giro falham, embora a empresa tenha caixa líquido (dívida líquida/EBITDA de -0,52). O dividend yield de 5,85% e o FCF de R$ 18.707 milhões sustentam o lado de renda, mas o preço já incorpora essa qualidade, então a recomendação é manter a posição sem comprar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-03-28",
+      "content": "P/L sobre média de 3 anos de 14,17 contra limite de 11,63 (Selic 10,75%); falha. Valuation caro para o critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-03-28",
+      "content": "P/VP de 2,45 contra limite de 2,0; P/L x P/VP de 34,8 contra limite de 23,3; falha."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-03-28",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; regra dá hold (não atende compra, nem venda)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente de 0,89 contra mínimo de 1,75; falha, típico de varejo/bebidas com passivo circulante alto."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-29",
+      "content": "Dividend yield 12 meses de 0,0585; LPA 2021-2023 de 0,81, 0,92 e 0,92; ROE de 0,1774."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-29",
+      "content": "Fluxo de caixa livre de R$ 18.707 milhões e conversão de caixa de 1,7; geração de caixa forte. Crescimento de receita no ano de 0,0004, praticamente estável."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001396,
+    "calls": 2,
+    "input_tokens": 7603,
+    "output_tokens": 1272
+   },
+   "latency_s": 8.59
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 1.0, mas ele se baseia em uma única notícia relevante (relevant_news = 1), publicada há 3 dias, com peso 0.2. Não há nenhuma notícia de hoje (relevant_today = 0, net_today nulo), portanto não há virada de sentimento a considerar. A notícia positiva da Ambev sobre redução de uso de água em 55% é de eficiência operacional e tem fonte única. Pela regra, com menos de duas notícias relevantes, a recomendação é hold, com confiança baixa por falta de volume de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-03-29",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-03-26",
+      "content": "Ambev reduz uso de água para produção de cerveja em 55% (positive, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00013,
+       "calls": 1,
+       "input_tokens": 904,
+       "output_tokens": 79
+      },
+      "decision": {
+       "usd": 0.000772,
+       "calls": 2,
+       "input_tokens": 5413,
+       "output_tokens": 462
+      },
+      "total": {
+       "usd": 0.000902,
+       "calls": 3,
+       "input_tokens": 6317,
+       "output_tokens": 541
+      }
+     },
+     "news_cutoff": "2024-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-03-26T04:00-03:00",
+       "source": "VEJA",
+       "title": "Ambev reduz uso de água para produção de cerveja em 55%",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Notícia sobre iniciativa de eficiência hídrica da própria Ambev, com ganho operacional e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQR1Uzd3NPeXJTaUJoTGtDNWdvN0NvWmNIS3dlRTZWSnZRenZkd0FmUHc5eHhodDJKanM4LVZ6bjZzQzF1cjlWQ3kzRVU5bnNZZjlfb2hVUXBnUURGR3hVb2pnYThfeVBTOEZCUXFuNTNkdXNrY1pyR2FUeGk2ZlNVU1haeUtvMHdrYUhKRFhCSWdwaHppOGFPR1NB?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000902,
+    "calls": 3,
+    "input_tokens": 6317,
+    "output_tokens": 541
+   },
+   "latency_s": 12.9
+  }
+ }
+}

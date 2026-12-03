@@ -1,0 +1,190 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2019-11-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2019-11-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 42,51) está abaixo das médias móveis de 20, 50 e 200 dias (-4,3%, -3,7% e -1,7%), indicando tendência de curto e médio prazo enfraquecida. O RSI de 37,21 está abaixo de 50 e o MACD (-0,4376) segue abaixo da linha de sinal, com histograma negativo, embora em leve recuperação frente a 5 dias atrás. A força relativa contra o Ibovespa é negativa em 21 dias (-11,07%) e 126 dias (-15,06%), e o volume recente está 55,2% abaixo da média de 20 dias, sugerindo falta de convicção compradora. O conjunto de sinais aponta para viés negativo no horizonte de cerca de 4 semanas, com confiança moderada, já que o preço ainda está acima da mínima de 52 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2019-11-28",
+      "content": "Preço de R$ 42,51 está -4,26% abaixo da SMA de 20 dias (R$ 44,40), indicando tendência de curto prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-11-28",
+      "content": "Preço está -1,73% abaixo da SMA de 200 dias (R$ 43,26), sinalizando perda da tendência de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-11-28",
+      "content": "RSI de 37,21, abaixo de 50, indicando momentum negativo, ainda não em sobrevenda extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-11-28",
+      "content": "MACD -0,4376 abaixo da linha de sinal -0,1666; histograma -0,271 (vs. -0,3157 há 5 dias), com melhora marginal mas sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-11-28",
+      "content": "Retorno relativo ao Ibovespa de -11,07% em 21 dias e -15,06% em 126 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-11-28",
+      "content": "Volume de 532.887 no último pregão, -55,2% vs. média de 20 dias (1.189.553), sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000895,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 965
+   },
+   "latency_s": 5.53
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os 8 critérios vieram como not_applicable, então os grupos qualidade, balanço e preço ficam sem pontuação e a regra de decisão não pode ser aplicada com rigor. A análise se apoia no lucro por ação e nos dividendos. O LPA dos últimos 3 anos cresceu de 1.95 (2016) para 2.38 (2017) e 3.37 (2018), e o P/L sobre a média de 3 anos é 16.46, com dividend yield de 4.95%. Como o Selic está no mínimo da década (percentil 1%, 5%), o limite de P/L de 25 é frouxo e não serve como trava de segurança. O balanço publicado mais recente é de 2018 (publicado há 303 dias), o que reduz a confiança. Mantenho 'hold': o preço é razoável e os dividendos são atrativos, mas sem critérios avaliáveis e com dados defasados não há base para compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria",
+      "date": "2019-01-30",
+      "content": "Todos os 8 critérios (tamanho, liquidez corrente, dívida, estabilidade de lucros, histórico de dividendos, crescimento do LPA, P/L e P/VP) são not_applicable por ser empresa financeira; o checklist não gera sinal de compra ou venda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-11-29",
+      "content": "P/L sobre a média de LPA de 3 anos = 16.46 (rendimento de lucros 3 anos = 0.0608) no preço de decisão de R$ 42.25."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-11-29",
+      "content": "Dividend yield dos últimos 12 meses = 0.0495 (4.95%), atrativo para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-01-30",
+      "content": "LPA: 2016 = 1.95; 2017 = 2.38; 2018 = 3.37, mostrando tendência de crescimento dos lucros."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-11-29",
+      "content": "Selic = 0.05, no mínimo de 10 anos (percentil 0.01); limite de P/L = 25, portanto a régua de preço está frouxa em juros baixos."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2019-01-30",
+      "content": "Último balanço é de 31/12/2018, publicado há 303 dias; dados defasados para a decisão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001404,
+    "calls": 2,
+    "input_tokens": 7111,
+    "output_tokens": 1385
+   },
+   "latency_s": 7.92
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2019-11-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-11-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-11-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2019-11-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.45
+  }
+ }
+}

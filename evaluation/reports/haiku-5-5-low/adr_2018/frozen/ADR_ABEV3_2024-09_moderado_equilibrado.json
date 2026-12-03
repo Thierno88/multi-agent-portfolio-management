@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 12,92) está logo acima das médias móveis de 20, 50 e 200 dias (SMA 20 em R$ 12,91; SMA 50 em R$ 12,61; SMA 200 em R$ 12,51), o que indica tendência de alta de médio prazo intacta. O RSI de 54,77 está em zona neutra-positiva, sem sobrecompra. Porém o MACD está abaixo da linha de sinal, com histograma negativo (-0,039) e ainda em contração frente a 5 pregões atrás (-0,0542), sugerindo perda de momentum de curto prazo. A força relativa frente ao Ibovespa é positiva (21d: 2,9%; 63d: 6,4%), mas o preço está 13,1% abaixo da máxima de 52 semanas, e o volume está ligeiramente abaixo da média de 20 dias, o que deixa o quadro misto e favorece manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-09-27",
+      "content": "Close R$ 12,92 acima de SMA 20 (R$ 12,91), SMA 50 (R$ 12,61) e SMA 200 (R$ 12,51); distâncias de 0,11%, 2,48% e 3,32%, indicando tendência de alta intacta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI(14) de 54,77, zona neutra-positiva sem sobrecompra, sem sinal extremo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD 0,0374 abaixo da linha de sinal 0,0764; histograma -0,039, ainda negativo e menos negativo que 5 pregões atrás (-0,0542); sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Retorno relativo ao Ibovespa de 2,9% em 21 dias e 6,37% em 63 dias, indicando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-09-27",
+      "content": "Fechamento R$ 12,92 com 13,1% de distância da máxima de 52 semanas (R$ 14,87); volume 1,9% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000887,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 948
+   },
+   "latency_s": 6.71
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. O checklist de Graham dá 4 de 8 critérios aprovados: qualidade 3/3 (lucro em 7 de 7 anos, dividendos em 5 de 5 anos e crescimento do LPA de 0,5722 acima do mínimo de 0,20), saldo 0/2 (liquidez corrente de 0,8917 abaixo de 1,75 e dívida de longo prazo de 2203,0 acima do limite de capital de giro de -4663,9) e preço 0/2 (P/L sobre LPA médio de 3 anos de 14,68 acima do limite de 11,63 com Selic a 10,75%, e P/VP de 2,54 acima de 2,0, com P/L x P/VP de 37,3 contra limite de 23,3). Como o bloco de preço e o de saúde financeira falham, a regra não permite compra, mas também não configura venda, pois a qualidade é forte e a empresa gera caixa (FCF de 18707,3 e dividend yield de 0,0564). Não houve desvio da regra. A decisão é manter, com confiança moderada por causa do preço acima dos limites e da liquidez corrente abaixo do mínimo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-09-30",
+      "content": "P/L sobre média de LPA de 3 anos = 14,68 contra limite de 11,63 (Selic 10,75%, percentil 0,53 em 10 anos). Reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-09-30",
+      "content": "P/VP = 2,54 acima de 2,0; P/L x P/VP = 37,3 contra limite de 23,3. Reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente = 0,8917 contra mínimo de 1,75. Reprova; dado publicado em 2024-02-29."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-09-30",
+      "content": "Qualidade 3/3, saldo 0/2, preço 0/2. Pontuação 4 de 8 avaliados."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-29",
+      "content": "Geração de caixa forte: FCF de 18707,3 milhões, cash conversion de 1,7, ROE de 0,1774 e dívida líquida negativa (net_debt_to_ebitda de -0,52)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-09-30",
+      "content": "Dividend yield 12 meses de 0,0564, mas crescimento de receita de 0,0004 no último ano, o que limita o componente de crescimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001329,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1139
+   },
+   "latency_s": 7.91
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas ele se apoia em uma única notícia relevante, publicada ontem (29/09) e com peso 0.5. Não há nenhuma notícia relevante hoje (relevant_today = 0, net_today = null), então não há leitura do dia. A notícia é uma parceria social da Ambev com o Comida Invisível, de tom positivo mas sem impacto financeiro direto. Pela regra, com menos de duas notícias relevantes e sem notícia corporativa grave, o sinal é hold com confiança baixa. Não há virada de sentimento para considerar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-09-30",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-09-29",
+      "content": "Parceria entre Ambev e Comida Invisível reduz desperdício e leva alimentos a quem mais precisa (positive, company, peso 0.5, n_sources 1)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000137,
+       "calls": 1,
+       "input_tokens": 920,
+       "output_tokens": 91
+      },
+      "decision": {
+       "usd": 0.000844,
+       "calls": 2,
+       "input_tokens": 5441,
+       "output_tokens": 600
+      },
+      "total": {
+       "usd": 0.000982,
+       "calls": 3,
+       "input_tokens": 6361,
+       "output_tokens": 691
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-09-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Parceria entre Ambev e Comida Invisível reduz desperdício e leva alimentos a quem mais precisa",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parceria da Ambev com projeto social de combate ao desperdício de alimentos; tom de imagem positiva, sem impacto financeiro direto relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRm9ybzNzWGcyZUpfOE5PU3YwQkhZaTI4aVZYeXpSWWR2VXRrbVkxN05WTDJWb1FYeU1wMWEzQS00djRLcF95aURPY1R6ZHNyVC1KeGY1aHFOOElhYW1BcmVncDdvOUxWNW4yVG52cFJhd3NoalhpVENsblQxeUp3Tkl6WUh0bi1oc2VvQ05yUnE3TG1kM3dUTXhpb1ZhVjBOWEF0QW5EbGRjVkt4MFcxb2hubHA0RUZI?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000982,
+    "calls": 3,
+    "input_tokens": 6361,
+    "output_tokens": 691
+   },
+   "latency_s": 13.36
+  }
+ }
+}

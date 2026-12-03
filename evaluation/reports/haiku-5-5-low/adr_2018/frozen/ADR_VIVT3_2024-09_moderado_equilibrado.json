@@ -1,0 +1,246 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 dias e o RSI em 63,49 indica momentum firme sem sobrecompra extrema. Porém, o MACD está abaixo da linha de sinal, com histograma negativo e ampliando a queda em relação a 5 dias atrás, sugerindo perda de força de curto prazo. O preço está a apenas 1,78% da máxima de 52 semanas (56,61), o que cria resistência próxima, e o volume recente está 15,98% abaixo da média de 20 dias. A força relativa frente ao Ibovespa é forte (21d: 0,0973; 63d: 0,1589), mas os sinais de curto prazo conflitam com a tendência, justificando posição neutra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-09-27",
+      "content": "Preço de 55,60 está 10,5% acima da SMA 200 (50,32), confirmando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI de 63,49: momentum positivo, mas ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD 0,9204 abaixo da linha de sinal 1,0548; histograma em -0,1345 (contra -0,0272 cinco pregões antes), indicando perda de momentum de curto prazo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2024-09-27",
+      "content": "Preço a 1,78% abaixo da máxima de 52 semanas (56,61), com resistência próxima."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-09-27",
+      "content": "Volume de 1.945.900 está 15,98% abaixo da média de 20 dias, sem confirmação de volume na alta recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Retorno 21d superou o Ibovespa em 9,73 p.p. e 63d em 15,89 p.p., força relativa consistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 926
+   },
+   "latency_s": 5.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados, com o P/L (18,11 contra limite de 11,63 com Selic de 10,75%) reprovado, o que impede compra pela regra. Grupos: qualidade 2/3 (lucro positivo em 7 anos e dividendos em 5 anos aprovados; crescimento do LPA de -37,85% reprovado), balanço 0/2 (índice de liquidez corrente 0,96 e dívida LP acima do limite de capital de giro reprovados) e preço 1/2 (P/VP 1,32 aprovado; P/L reprovado). Não há base para venda, pois há critério de preço aprovado e a estabilidade de lucros é aprovada. O snapshot é misto: dividend yield de 4,8% e geração de caixa (FCF de R$ 9.974,6 milhões) são pontos fortes, enquanto ROE de 7,28% e a alavancagem moderada (dívida líquida/EBITDA 0,67) são aceitáveis. Como o objetivo é equilibrado, o rendimento de dividendos sustenta a tese, mas não basta para mudar a regra; o lucro líquido cresceu 23,12% no ano, o que sugere recuperação, ainda sem reversão do LPA de três anos. Os dados mais recentes são de 2023 (publicados há 223 dias), o que limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-09-30",
+      "content": "P/L sobre média de LPA de 3 anos = 18,11 contra limite de 11,63 (Selic 10,75%, percentil 0,53 em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-02-20",
+      "content": "LPA médio 2022-2023 de 2,75 contra 4,42 em 2010-2011: variação de -0,3785, reprovado frente ao mínimo de 0,20."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-20",
+      "content": "Liquidez corrente de 0,9582 contra mínimo de 1,75 (exercício 2023): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-09-30",
+      "content": "P/VP de 1,32 (limite 2,0) aprovado; P/L x P/VP de 23,9 contra limite de 23,3, no limite."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-09-30",
+      "content": "Dividend yield 12 meses de 0,048 e FCF de R$ 9.974,6 milhões no exercício 2023; ROE de 0,0728."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001411,
+    "calls": 2,
+    "input_tokens": 7604,
+    "output_tokens": 1301
+   },
+   "latency_s": 8.57
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante nos últimos dias, que é neutra. Não há notícias relevantes hoje (net_today nulo), então não há sinal de compra ou venda. A única notícia relevante é um programa de troca de celulares da Vivo operado por parceiro, com impacto financeiro pequeno e incerto. Com tão pouca cobertura, a leitura de sentimento é fraca e a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-09-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2024-09-27",
+      "content": "Trocafy assume programa da Vivo que troca celular usado por desconto em novo (neutral, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000403,
+       "calls": 1,
+       "input_tokens": 1120,
+       "output_tokens": 581
+      },
+      "decision": {
+       "usd": 0.000762,
+       "calls": 2,
+       "input_tokens": 5424,
+       "output_tokens": 440
+      },
+      "total": {
+       "usd": 0.001165,
+       "calls": 3,
+       "input_tokens": 6544,
+       "output_tokens": 1021
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-09-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Flamengo x Athletico-PR no Brasileirão: onde assistir ao vivo, horário e escalação",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"ao vivo\" é expressão de transmissão, não cita a Vivo como empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcmZxT0xyT1JDUDJWQ3F3WFVQVERwdTVkMTNBSDlZNm56d3lJTmNZWE13STFwaUJKczNPdUZhdWlaak8xT1BiVmZUQzd5VDdrQkFOQUtLZ2l6eV9zdWVnaXdRNU9FMmIyMUFieXNhSGtwSGZyYVlicnFsZEc4RDVBeW8zZGxFLUdkbnBqR0xWdzAxZURqYnZIOExCMktQRU1WMVJxd3lBM1lOY1XSAbABQVVfeXFMTXdiTWl3aWRpN0RfMXFuNi1QcjFLT201MDZUZUliaVJlaWYxX01qXzN1UldzSWlaZktJLVFYbFg0anlxREdGWFYwOTgzT3lKMU1oZWt5aWl4b3hvYmVhanRMNXhkUTlMcW9BZkNMTGVjX1ozdjIwcXV0QmRoQVNVUk1uRTdBQy1rUWNnbFN5TDlVQjFyekhrb2VRdWIxcmstc1UxeGYzdDJoSEJZM3RLNjk?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-09-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Jogos de domingo, 29 de setembro, onde assistir ao vivo e horários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Calendário de jogos; \"ao vivo\" não se refere à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRHU3MUNGaC00NnZGNlBVYmFmMGtud0lrNnh2am5CTVhENVNhNHVQaFFETnpPZUhYRnJrRFlRN0RLMmFaR2pCN3ltS2RKNUd1TmlWbU5vVzFfUmpOWXBzRms2RlgzS190Q2NpR0xsbDZ5WlJYamlCUjE0c2k2OUFKMUdnRm15UnFVOTZ2RENVempxcThtYmc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-09-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Jogos de sábado, 28 de setembro, onde assistir ao vivo e horários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Calendário de jogos; \"ao vivo\" não se refere à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdjR0SkgzOE1QaWxIQUJudmtaUGh0VXJEdHFISllsNkpGb1k3eHVtbURpV3FNdm5od2wyM0luTGdBRnNvckNlSnRPQ0x4V2JUVWxhVU1wMERwU2d0cXQ3WmNYT2JMNW1xQXFucWhyRFkyNDlSd1hhR3dNa0Z0TVdYTG5ab0FMb2VwTVZnYzhTWkhsLVF1?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Milan x Lecce na Serie A: onde assistir ao vivo, horário e escalação",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Jogo de futebol italiano; \"ao vivo\" não se refere à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSkNib1h6RG5VUW9NWXcyQ1dDaDVoM2dqY0hyT3ZpaF9tYlVwWERXZkh3NkRtZEhsb3lNVkVrNVcxei1nZVhabmlqWTdSdjBwNGRmNkFkeGNETEVGY0Z1WnY4VEhDNS1QcVRGSXhXS21aaWFGR1hEU2dxbllsSFU0dUI0Y2lPMFBtUWpUcVJHQzhMNTQ1MG5sQzFPV1NpZEZzSjFXZ1JKVUVKTExtTFN4SNIBtgFBVV95cUxPVEdpMmJSVHAwdV9zVWlIVmhZQjBPeEViWi1OOEFzWGxhUE9rczhfaV81c0lWN2wySVZnWkZ4VEkxSW9pMU0tSVZrdEVzalVxVkQzU3hnU1RsaWpfUDRCckxydkFUVVFTcjk3MDRBeUEzay1tZ2RwUnY1c0lrbDM1d1UweldJbVBIcGN3SmNFc3pqZlJwWFhaRGxjbTRZTF9KOWg1ckVYT3IyY0hDaFJEVHNvY0RQUQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Trocafy assume programa da Vivo que troca celular usado por desconto em novo",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre programa de troca de celulares da Vivo operado por parceiro; impacto financeiro pequeno e incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQbVl4aTZheHY4cFpPampEa0dGWHlGZnVpMllhMF9IOE1HckVreHo5U1lvRC1lYWxraXJBM1EySndIUng5MnAxQTI1MzlVN3oxZUE3QkZTVnJpclJvdXR4LVRuSHZCMThpWmp6R1ZNZ1Zudl9BRXJpNUxVb3BCWlNOcElQYWhNWmFrVGVQSk8zOHdmQXhaNWdlSkdYRURLdkJMVTl0NHlaTDAya1JDNFd6U0F2bE45eGE0ekJBekxjalVyQVpWM2Zucm8xWVVsMmfSAd4BQVVfeXFMTUpPclVvN19qR2VqM2IybmpvX094OHQ2X2UwZURjZUZNWjhGWWdkcUVYUC13aHlvSGxXSE1Gak11RGJRbVNiSXY0X0tsVTVZbDZJU1JqLUZoY3FuSVN3ejVISkhoSGsyczQ4MzBFU0ZsOFNaNGEtQ0VINWxlLVppWXhOUTRzdVRGZ0FlVDAwamlTYkk2QmVEQVJoWm9PWG1sLUt2RUxMVk56VURySW5uVmJ2SF9zYl9wbmdVd3hkbC1qeVZoRHJocU5WZVBwNmhSUXFubnE0ZXNEZ3V3VWxB?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001165,
+    "calls": 3,
+    "input_tokens": 6544,
+    "output_tokens": 1021
+   },
+   "latency_s": 15.27
+  }
+ }
+}

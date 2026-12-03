@@ -1,0 +1,277 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de PETR4 (R$ 35,23 em 29/11) está acima da SMA 200 (29,76) e praticamente em cima das SMAs 20 e 50 (35,42 e 35,22), o que mantém a tendência de médio/longo prazo positiva, mas sem tendência de curto prazo definida. O MACD cruzou para baixo nos últimos 5 pregões e o histograma ficou negativo (-0,0886), sinalizando perda de momentum de curto prazo. O RSI em 48,45 é neutro, sem sobrecompra ou sobrevenda. A força relativa vs. Ibovespa caiu para -11,89% em 21 dias, embora siga positiva em 63 e 126 dias. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-11-29",
+      "content": "Preço 18,38% acima da SMA 200 (29,76), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-11-29",
+      "content": "Preço praticamente na SMA 50 (35,22; distância de 0,02%), sem tendência definida de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 0,0497 abaixo da linha de sinal 0,1384, histograma -0,0886 (era 0,006 há 5 pregões) e cruzamento bearish recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) em 48,45, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-11-29",
+      "content": "Retorno relativo vs. Ibovespa de -11,89% em 21 dias, mas +1,30% em 63 dias e +17,77% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2023-11-29",
+      "content": "Volatilidade anualizada de 26,44% (21d) e 30,17% (63d); volume 22,83% abaixo da média de 20 pregões, sem confirmação de movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 928
+   },
+   "latency_s": 6.27
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 4 de 8 critérios aprovados. Preço 2/2 (P/L de 4,59 abaixo do limite de 10,2 com Selic em 12,25%, e P/VP de 1,27), qualidade 1/3 (só o histórico de dividendos passa; o LPA cresceu mas partiu de base negativa, e há 2 prejuízos em 7 anos) e balanço 0/2 (circulante 0,9959 contra 1,75 exigido; dívida de longo prazo acima do limite pelo capital de giro). Pela regra, a ausência de aprovação em balanço combinada com falha na estabilidade de lucros leva a venda, apesar de o preço ser atraente. O snapshot é forte (ROE de 0,4996, FCF de 205.754 e dividend yield de 0,2071), mas o balanço da última demonstração publicada tem 273 dias, o que reduz a confiança. Não há colapso recente de lucros que justifique desviar da regra, e o objetivo balanceado não basta para reverter a decisão.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-03-02",
+      "content": "Grupos: qualidade 1/3, balanço 0/2, preço 2/2. Regra de venda acionada: balanço sem aprovação e estabilidade de lucros reprovada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-11-30",
+      "content": "P/L sobre média de 3 anos de 4,5933 contra limite de 10,2041 (Selic 12,25%, percentil 0,65 da faixa de 10 anos): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Índice de liquidez corrente de 0,9959 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "Lucro positivo em 5 de 7 exercícios, com prejuízos em 2016 e 2017: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-11-30",
+      "content": "Dividend yield 12 meses de 0,2071; P/VP de 1,27; LPA dos últimos 3 anos de 0,54, 8,18 e 14,44. Preço de decisão de 35,46."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-03-02",
+      "content": "Dívida líquida / EBITDA de 0,61 e dívida líquida / patrimônio de 0,62, com ROE de 0,4996 e FCF de 205.754 (R$ milhões). Filing com 273 dias, o que limita a atualidade dos dados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001485,
+    "calls": 2,
+    "input_tokens": 7619,
+    "output_tokens": 1447
+   },
+   "latency_s": 8.01
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,27, mas todas as 6 notícias relevantes são de dias anteriores, já que net_today é nulo e não há notícias de hoje até o corte das 10h. Por isso a regra de venda entra pelo valor agregado (net <= -0,25), não por notícia negativa de hoje. Os negativos vêm de ações de ontem e anteontem (rescisão e reestatização da refinaria no Ceará com pedido de indenização, ação da Grepar sobre a Lubnor), e o único positivo é a fala de Prates sobre parcerias com a Arábia Saudita. Como o sinal negativo é antigo e não há leitura do dia, a tendência de venda é fraca e o sinal fica em manutenção, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-11-30",
+      "content": "net_weighted = -0.27; relevant_news = 6; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-11-29",
+      "content": "Petrobras rescinde contrato e ‘reestatiza’ refinaria no Ceará; compradora vai pedir indenização (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-11-28",
+      "content": "Grepar vai à Justiça contra Petrobras por suspensão da venda da Lubnor (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-11-29",
+      "content": "Parcerias entre Petrobras e Arábia Saudita estão avançando, diz Prates (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-11-27",
+      "content": "Petrobras desiste da venda de refinaria no Ceará (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000333,
+       "calls": 1,
+       "input_tokens": 1183,
+       "output_tokens": 430
+      },
+      "decision": {
+       "usd": 0.001013,
+       "calls": 2,
+       "input_tokens": 6318,
+       "output_tokens": 763
+      },
+      "total": {
+       "usd": 0.001347,
+       "calls": 3,
+       "input_tokens": 7501,
+       "output_tokens": 1193
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": -0.27,
+      "net_today": null,
+      "net_previous": -0.27,
+      "shift_today_vs_previous": null,
+      "relevant_news": 6,
+      "relevant_today": 0,
+      "relevant_previous": 6,
+      "company_negative_today": 0,
+      "company_negative_previous": 3,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 2,
+       "negative": 3,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Parcerias entre Petrobras e Arábia Saudita estão avançando, diz Prates",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Avanço de parcerias com a Arábia Saudita, comentado pela presidente da Petrobras, pode ser visto como positivo para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTkd5bVBLd0E0LVhOQkk5cy1JdExTTEFLX3czc0wyVzdQX3ZQVnpHd1ZWemJ2Y3A2VkdPSWpvR2Z4UFBSVU8zRzV0WUdJdGxoMENqb0E2WjJtWDhDaXNFNWNEWWo1eF9UMV9SZ3FabXQ0bmVSM2pwd3g2N3J6RkJ3QXhYWTdhWXcyaU1iX1dZbFlqaDR1UU92OXBGMnZoZnAtaTg3SkQ5ZW42WXhkT3hjbGJGVXZPVExkeTAwNDVDOA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "Estadão",
+       "title": "Petrobras rescinde contrato e ‘reestatiza’ refinaria no Ceará; compradora vai pedir indenização",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Rescisão de contrato e reestatização de refinaria geram risco de indenização e possível perda de receita para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcm85V2xEZTZjVU5PekE5S0hsVzVfUFp2YXdHMEtZRjN5Y1JINHE0MjY5ZXlHc2pBRndWWlVaeDQ3dmRLSkcxaHhvLVRnUU1HWm0tWFdKSGpOUG5Nc0VUYlQ4YU95c2w4MWE2eEZZLWY2RFktaTlmSG5ta29FV1k4TFZzbDFMQzVabm5qSHJ1WkNrSVIwdS1RcnQ5WTE5OG45VUZWS1pkZy1XZkJHcDQyS3A4NG5LY0JiQ191U1ZFNXdrVzl6VFlxQ2c5bTJhTEJtT1Q4RNIB2gFBVV95cUxNakd5U2pwbV9fcGdDank4c0FHNEpsbHhKTzcydTRNQ2ZVNjZzLWw2WG5McXBRQ09fRHFWWGo0amdYZG1jMDUyUm1iYjBIdWM1b0kyRmdkbG5aTm14ODZyUXN4ekl4Z2ZTczV2VDRqcm5LRmpUSU9RSTFGSWxwU2RYYU01M3EyMGItSEE5ZkFrUWI3WHRUZFE4NlNfaXVhOVhpdUJQR3dOaERPbUZxVXJGbHFSckxuS3NobFJ1eDRpdy16Tkp3MkZTdklPYThOWmdKNVhNZTRDam5DUQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras quer acelerar discussão sobre uso da marca BR em postos pela Vibra, que analisa fusão com Eneva",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Discussão sobre uso da marca BR pela Vibra envolve outra empresa e tem impacto incerto para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPYVJkRHA1aVFOUFhsVjBfUjlSSUN3UmVEZnYxOGUtdVJPRG5DeDlzcE1WNDdTNWt6TlFydURHRDFWUC14RnBsYzFCV29ZZVZMbHM0VmVLc1hfbU95TDlMUnR4UEoxSGJCSF9OTF83RWl0VjNNRWZvajUtQ0tsY2FzMmF0Qjl2SVZka3I4TTY3OW9fOWc3ZzBkbXQxZHV1UlZRMlV3Y1Nyd2lBY1ZuQy1DZ25IODV2TEtxQjlyRjM2bXB1M1VIamN3M3piX21KWVVTMnkwc0g2UVY2Q2s4aWMxWHN1cjg1NTNlYkFvaV9aWWxMMzgzaU50LWgyZUJWUjM2RkHSAZACQVVfeXFMTkxnZUJZR1V0TzQzRXhZRVpyNi1ULXNzMWJVLVRDbWhseXpRQzBMVWpnX0trZVNnemxWR1ZxY0luSEhRRzhMMGJ6aUVycnE3V0dfRmU4NEtSOThUQWU4bGZPODl4MDZiUUxXMFk1RFZUU3drSmxwYmJyT2FRa1FTWFI1SGlOUHhvc3ZJQ2pkUjlyRnFPTUlUTDA2b1pkcXF4NExhT2FScWVVcmx6Q1ZCOUtZdkxSTHBQblh5SXJVWVdsN185LUl3MTh5S1lYYWtVdUhTVnJiSjdTY2ZEdGFoLVVGUnJUTDJLUUw2YTAxTlJkcTVSZnNGMFl1TFctS2o2TzNfck8tal9HWmpkR2c1Tjk?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "Poder360",
+       "title": "Grepar vai à Justiça contra Petrobras por suspensão da venda da Lubnor",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Ação judicial de fornecedor contra a Petrobras pela suspensão da venda da Lubnor cria risco de litígio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSGlqTXQ4N2NwaXU3Y0hSY0xzWVFfaUh0UDNUeFpibGpBakZsZHhoZUdKcHROTkpOVm52UUQ4QjhYLWxwZkpVbzNGcjRqblQxTGFaekNIdjZDa3ZRT19jQmgxbTlObV9WMEdUVkZSMWVHaHN4XzVoLTk3R1ZDaTdsZy1jNUJNVEhXXzI1VldkVjJPQ0lNQVYtUk41cFVCc1VMaDdrX2lYVzQxamMy?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras seleciona escolas públicas para receber doação de notebooks",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Doação de notebooks para escolas é ação social de pequeno impacto financeiro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSVpTbXoxOTd3dE1kQjFSaHI4VU81czh1aFRjRDRJM05EaEZTczF6N016N05CeU11M3djSmJlNDhhZjRFR3NUa3UydU80MUIzVjhqOUtLcnoxRnFpLVJSX2FrMFFFU0JOQjNZQnY4ODNoa1lQaVVkQ1Vhd3hHWnRyb3F3dlJ5SkZxUUJsY0YyWEpwb18zUGtBTHBqcGxXN1hGSjVPU2tOZGhWV05ocV9pQ04zZDhqMV9PTzRqWkNndklBQQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-11-27T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras desiste da venda de refinaria no Ceará",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Desistência da venda de refinaria no Ceará indica menos desinvestimentos e possível revés em planos de desinvestimento.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLVc1NEJGcVhjQlQ4ZmJQM3o5amlxUmlrR3dYVnRKTGYwSjRqOTlsZFB0cmZxVmZjYnhKUlJPc0xuamVnTU9sWHdJTFFXZlBIalR1azNTWWVYajQ0U3pwVDd3XzFHM1ZzdDRicGx2Zll3akR3WmVNaXZ3NC1qMDVZZGRTS1RRYkJ4d3VTamdVZzdNU3o5eDRYb2hVcTdqdm5RZVdzZkZJajZJUQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001347,
+    "calls": 3,
+    "input_tokens": 7501,
+    "output_tokens": 1193
+   },
+   "latency_s": 17.94
+  }
+ }
+}

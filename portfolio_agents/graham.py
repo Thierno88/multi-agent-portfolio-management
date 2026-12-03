@@ -1,15 +1,16 @@
 """Checklist de Graham ("O Investidor Inteligente") por perfil de investidor.
 
-Os mesmos 8 critérios, com limites que dependem do perfil (config.GRAHAM_PROFILES):
+Os mesmos 7 critérios, com limites que dependem do perfil (config.GRAHAM_PROFILES):
 conservador (investidor defensivo), moderado (meio-termo) e arrojado (critérios
-do investidor empreendedor + valuation mais tolerante).
+do investidor empreendedor + valuation mais tolerante), adaptados ao mercado brasileiro
+(balanço mais tolerante, piso no limite de P/L e sem o critério de dividendos — ver config).
 
 Cada critério devolve um Criterion com valor, limite e status:
   pass | fail | insufficient_data | not_applicable
 Falta de dado NUNCA reprova (insufficient_data). Financeiras: not_applicable.
 
 O placar também é agrupado em três blocos, que a rubrica do agente usa:
-  quality = earnings_stability, dividend_record, eps_growth
+  quality = earnings_stability, eps_growth
   balance = current_ratio, debt
   price   = pe_ratio, pb_ratio
 (size fica fora dos grupos: é pré-requisito, não qualidade.)
@@ -28,7 +29,7 @@ from portfolio_agents.fundamentals import price_to_earnings
 
 PASS, FAIL, INSUFFICIENT, NOT_APPLICABLE = "pass", "fail", "insufficient_data", "not_applicable"
 GROUPS = {
-    "quality": ("earnings_stability", "dividend_record", "eps_growth"),
+    "quality": ("earnings_stability", "eps_growth"),
     "balance": ("current_ratio", "debt"),
     "price": ("pe_ratio", "pb_ratio"),
 }
@@ -41,12 +42,12 @@ class Profile:
     current_ratio_min: float
     debt_to_wc_max: float
     earnings_years: int
-    dividend_years: int
     growth_years: int
     growth_avg_years: int
     growth_min: float
     pe_avg_years: int
     pe_multiplier: float
+    pe_floor: float
     pb_max: float
     pb_combined: float
 
@@ -55,6 +56,11 @@ def get_profile(name: str = config.DEFAULT_RISK_PROFILE) -> Profile:
     if name not in config.GRAHAM_PROFILES:
         raise ValueError(f"Perfil desconhecido: {name!r}")
     return Profile(name=name, **config.GRAHAM_PROFILES[name])
+
+
+def pe_limit(p: Profile, selic: float) -> float:
+    """Limite de P/L: pe_multiplier / Selic, nunca abaixo do piso do perfil (Selic alta)."""
+    return max(p.pe_multiplier / selic, p.pe_floor)
 
 
 @dataclass
@@ -133,23 +139,6 @@ def earnings_stability(i: GrahamInputs, p: Profile) -> Criterion:
                      detail=f"prejuízo em {', '.join(losses)}" if losses else "")
 
 
-def dividend_record(i: GrahamInputs, p: Profile) -> Criterion:
-    n = p.dividend_years
-    rule = f"dividendos pagos em cada um dos últimos {n} anos" if n > 1 else "pagou dividendos no último ano"
-    years = range(i.as_of_year - n, i.as_of_year)
-    paid = i.dividends_by_year
-    if i.dividends_source == "none" or paid.empty or paid.index.min() > years[0]:
-        covered = len([y for y in years if y in paid.index]) if not paid.empty else 0
-        return Criterion("dividend_record", rule, INSUFFICIENT, years_covered=covered,
-                         detail=f"fonte: {i.dividends_source}; histórico não cobre {years[0]}-{years[-1]}")
-    missing = [y for y in years if paid.get(y, 0) <= 0]
-    return Criterion("dividend_record", rule, FAIL if missing else PASS,
-                     value=f"{n - len(missing)}/{n} anos com dividendos", threshold=f"{n}/{n}",
-                     years_covered=n,
-                     detail=(f"sem dividendos em {', '.join(map(str, missing))}; " if missing else "")
-                     + f"fonte: {i.dividends_source}")
-
-
 def eps_growth(i: GrahamInputs, p: Profile) -> Criterion:
     n, k = p.growth_years, p.growth_avg_years
     what = "LPA" if k == 1 else f"média do LPA de {k} anos"
@@ -171,11 +160,12 @@ def eps_growth(i: GrahamInputs, p: Profile) -> Criterion:
 
 def pe_ratio(i: GrahamInputs, p: Profile) -> tuple[Criterion, float]:
     k = p.pe_avg_years
-    rule = f"preço / média do LPA dos últimos {k} anos <= {p.pe_multiplier} / Selic"
+    rule = (f"preço / média do LPA dos últimos {k} anos <= {p.pe_multiplier} / Selic "
+            f"(limite mínimo {p.pe_floor:g})")
     eps = _last_n(i.eps, k)
     if i.price is None or not i.selic or len(eps) < k:
         return Criterion("pe_ratio", rule, INSUFFICIENT, years_covered=len(eps)), np.nan
-    limit = p.pe_multiplier / i.selic
+    limit = pe_limit(p, i.selic)
     pe = price_to_earnings(i.price, eps)
     if pd.isna(pe):
         return Criterion("pe_ratio", rule, FAIL, value=np.nan, threshold=limit, years_covered=k,
@@ -204,17 +194,17 @@ def pb_ratio(i: GrahamInputs, p: Profile, pe: float) -> Criterion:
 
 
 def evaluate(i: GrahamInputs, profile: Profile | None = None) -> list[Criterion]:
-    """Os 8 critérios, na ordem do livro, com os limites do perfil."""
+    """Os 7 critérios, na ordem do livro, com os limites do perfil."""
     p = profile or get_profile()
     if i.is_financial:
-        names = ["size", "current_ratio", "debt", "earnings_stability", "dividend_record",
+        names = ["size", "current_ratio", "debt", "earnings_stability",
                  "eps_growth", "pe_ratio", "pb_ratio"]
         return [Criterion(n, "", NOT_APPLICABLE,
                           detail="empresa financeira: balanço sem ativo/passivo circulante")
                 for n in names]
     pe_criterion, pe = pe_ratio(i, p)
     return [size(i, p), current_ratio(i, p), debt(i, p), earnings_stability(i, p),
-            dividend_record(i, p), eps_growth(i, p), pe_criterion, pb_ratio(i, p, pe)]
+            eps_growth(i, p), pe_criterion, pb_ratio(i, p, pe)]
 
 
 def group_scores(criteria: list[Criterion]) -> dict:

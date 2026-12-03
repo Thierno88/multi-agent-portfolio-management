@@ -1,0 +1,185 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-04-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 47,93) está abaixo das médias móveis de 20 e 50 dias (SMA20 R$ 49,52; SMA50 R$ 51,39) e apenas levemente abaixo da SMA200 (R$ 48,26), indicando tendência de curto e médio prazo fraca. O RSI de 31,7 está próximo de sobrevenda, mas o MACD segue abaixo da linha de sinal, com histograma negativo, embora em recuperação em relação a 5 dias atrás. A força relativa contra o Ibovespa é negativa em 21, 63 e 126 dias, e o retorno de 63 dias é -6,39%. O conjunto de sinais favorece cautela, com viés de venda moderado, sem confirmação de reversão no curto prazo.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-04-29",
+      "content": "Preço 6,73% abaixo da SMA50 (R$ 51,39), indicando tendência de médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.sma_200 / close_vs_sma_200",
+      "date": "2024-04-29",
+      "content": "Preço 0,69% abaixo da SMA200 (R$ 48,26), próximo à média de longo prazo, sem rompimento claro de tendência."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI de 31,7, em região próxima de sobrevenda, sugerindo pressão vendedora já intensa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD (-0,983) abaixo da linha de sinal (-0,8957); histograma negativo (-0,0873), mas menos negativo que 5 dias atrás (-0,1406), sinal de perda de momento em desaceleração."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Força relativa negativa vs. Ibovespa: -4,69% (21d), -5,13% (63d), -7,34% (126d)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000836,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 846
+   },
+   "latency_s": 6.39
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra Graham leva a HOLD: o P/L sobre a média de 3 anos (15,53) está acima do limite de 11,63 ligado à Selic de 10,75%, então pe_ratio falha e a compra não se aplica. Os grupos ficam assim: qualidade 2/3 (lucro em 7 de 7 anos e dividendos em 5 de 5 anos passam; crescimento do LPA de -37,85% falha), balanço 0/2 (liquidez corrente de 0,96 e dívida LP acima do limite do capital de giro), preço 1/2 (P/VP de 1,13 passa, P/L falha). A regra de venda não se aplica, pois há um critério de preço aprovado e o lucro é estável. O rendimento de dividendos de 5,05% pesa a favor do objetivo de renda, mas a queda do LPA e o balanço fraco impedem a compra. A Selic está em 49º percentil de 10 anos, então o limite de P/L não está nem especialmente frouxo nem rígido.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-04-30",
+      "content": "P/L sobre média de LPA de 3 anos = 15,53 contra limite de 11,63 (Selic 10,75%); falha. Preço de decisão R$ 47,74."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-02-20",
+      "content": "LPA médio 2022-2023 de 2,75 contra 4,42 em 2010-2011, variação de -37,85%; falha. O crescimento de lucro líquido no ano foi de 23,12%, mas o LPA de três anos segue em queda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-20",
+      "content": "Liquidez corrente de 0,958 contra mínimo de 1,75; falha no balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-20",
+      "content": "Dívida de longo prazo de R$ 14.261,6 milhões contra limite de -881,2 milhões pelo capital de giro negativo; falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-04-30",
+      "content": "Dividend yield 12 meses de 5,05%, P/VP de 1,13 e ROE de 7,28%; renda atrativa, mas retorno sobre o patrimônio baixo."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-20",
+      "content": "Fluxo de caixa livre de R$ 9.974,6 milhões e dívida líquida/EBITDA de 0,67; geração de caixa forte, o que sustenta os dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001448,
+    "calls": 2,
+    "input_tokens": 7605,
+    "output_tokens": 1376
+   },
+   "latency_s": 8.03
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-04-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.08
+  }
+ }
+}

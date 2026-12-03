@@ -1,0 +1,190 @@
+{
+ "ticker": "UGPA3",
+ "as_of_date": "2022-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2022-09-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "A tendência técnica é claramente baixista: o preço está abaixo das médias móveis de 20, 50 e 200 sessões (-10,67%, -12,55% e -14,12%, respectivamente), com médias em queda e alinhadas de forma negativa. O RSI(14) em 27,88 indica sobrevenda, o que pode gerar rebotes técnicos de curto prazo, mas o MACD segue abaixo da linha de sinal com histograma negativo e ampliando-se em relação a cinco sessões atrás. A força relativa frente ao Ibovespa é negativa em todos os horizontes (21d: -14,04%; 63d: -13,25%; 126d: -7,74%), e o preço está apenas 2,38% acima da mínima de 52 semanas, sem suporte técnico claro. Sinal de venda com confiança moderada-alta, ressalvando risco de alívio pela sobrevenda.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-09-29",
+      "content": "Fechamento em 11,60, 14,12% abaixo da SMA 200 (13,51), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / sma_20",
+      "date": "2022-09-29",
+      "content": "Preço 12,55% abaixo da SMA 50 (13,27) e 10,67% abaixo da SMA 20 (12,99), confirmando tendência de curto e médio prazo baixista."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-09-29",
+      "content": "RSI(14) em 27,88, zona de sobrevenda, sugerindo possível rebote técnico de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-09-29",
+      "content": "MACD -0,4017 abaixo da linha de sinal -0,2234; histograma -0,1783 ante -0,0604 há cinco sessões, sem cruzamento recente, momentum negativo e acelerando."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-09-29",
+      "content": "Retorno relativo ao Ibovespa de -14,04% em 21 dias e -13,25% em 63 dias, indicando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_low",
+      "date": "2022-09-29",
+      "content": "Preço a apenas 2,38% acima da mínima de 52 semanas (11,33), com queda de 26,77% frente à máxima de 52 semanas."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000912,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 996
+   },
+   "latency_s": 5.7
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 4 de 8 critérios aprovados, e a regra resulta em manter. Qualidade ficou em 2/3: lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos, mas o LPA caiu de 1,41 (2015-2016) para 0,80 (2020-2021), reprovando eps_growth. Balanço ficou em 1/2: liquidez corrente de 1,98 passa, mas a dívida de longo prazo (14.671,1) excede o limite pelo capital de giro (13.003,1). Preço ficou em 1/2: P/VP de 1,20 passa, mas o P/L de 17,81 está muito acima do limite de 9,09, que é apertado porque a Selic (13,75%) está no percentil 87 da sua faixa de 10 anos. Como o P/L reprova, a compra não se sustenta. A venda também não, pois há critérios de preço e de balanço aprovados. O objetivo balanceado pesa dividend yield de 5,05%, mas o net debt/EBITDA de 5,08 e o lucro líquido em queda de 4,8% limitam a convicção.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-09-30",
+      "content": "P/L sobre média de LPA de 3 anos de 17,81 contra limite de 9,09 (Selic 13,75%, percentil 87 em 10 anos): reprovado, valuation caro frente aos juros altos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2022-02-23",
+      "content": "Crescimento do LPA de -0,433 (LPA 2015-2016 de 1,41 vs. 2020-2021 de 0,80): reprovado, apesar do histórico de lucro positivo em 7 anos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-23",
+      "content": "Dívida de longo prazo de 14.671,1 contra limite de 13.003,1 pelo capital de giro (R$ milhões): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-09-30",
+      "content": "P/VP de 1,204 abaixo do limite de 2,0: aprovado, preço próximo do patrimônio contábil."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-02-23",
+      "content": "Net debt/EBITDA de 5,08 e net debt/equity de 1,3, com liquidez corrente de 1,98: alavancagem alta, apesar de liquidez adequada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-09-30",
+      "content": "Dividend yield 12 meses de 0,0505 e margem líquida de 0,0078 (ROE de 0,0835): retorno para o acionista vem sobretudo de dividendos, com lucro fraco."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001432,
+    "calls": 2,
+    "input_tokens": 7640,
+    "output_tokens": 1336
+   },
+   "latency_s": 8.88
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre UGPA3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-09-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\UGPA3\\2022-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.15
+  }
+ }
+}

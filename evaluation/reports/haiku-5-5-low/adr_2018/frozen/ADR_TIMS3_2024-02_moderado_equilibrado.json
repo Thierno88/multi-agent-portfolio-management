@@ -1,0 +1,197 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-02-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-02-29",
+    "signal": "buy",
+    "confidence": 0.7,
+    "rationale": "A tendência técnica está claramente positiva: o fechamento de R$ 18,85 está acima das médias de 20, 50 e 200 sessões (SMA20 18,03; SMA50 17,79; SMA200 15,77), com as médias em sequência ascendente. O MACD cruzou para cima nos últimos 5 pregões e o histograma passou de negativo (-0,0374) para positivo (0,0838), indicando momentum de alta. O RSI de 66,23 está forte, mas ainda abaixo de sobrecompra, e a força relativa frente ao Ibovespa é positiva em todos os horizontes (21d 0,0667; 63d 0,0734; 126d 0,1823). O preço está próximo da máxima de 52 semanas (-0,74%) com volume perto da média (0,0406 acima da média de 20d), o que sugere continuidade, mas também risco de realização de lucros em resistência.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-02-28",
+      "content": "Fechamento 18,85 está 4,54% acima da SMA20 (18,03), 5,94% acima da SMA50 (17,79) e 19,54% acima da SMA200 (15,77); tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-02-28",
+      "content": "MACD 0,2567 acima da linha de sinal 0,1729, cruzamento altista nos últimos 5 pregões; histograma subiu de -0,0374 para 0,0838."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-02-28",
+      "content": "RSI(14) em 66,23: momentum forte, ainda abaixo de 70 (zona de sobrecompra)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-02-28",
+      "content": "Retorno acima do Ibovespa em 21d (6,67%), 63d (7,34%) e 126d (18,23%)."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-02-28",
+      "content": "Fechamento 18,85 próximo da máxima de 52 semanas 18,99 (-0,74%); volume 7,32 milhões vs. média 20d de 7,03 milhões (+4,06%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000866,
+    "calls": 2,
+    "input_tokens": 4140,
+    "output_tokens": 903
+   },
+   "latency_s": 5.3
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-02-29",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra: o critério de P/L falhou (18,25 contra limite de 11,11 com Selic de 11,25%, percentil 58% na série de 10 anos), e o grupo de preço ficou em 0/1 avaliado, enquanto o balanço ficou em 0/2 e a estabilidade de lucros falhou (3 de 7 anos com lucro). A qualidade teve 2 aprovações (histórico de dividendos em 5/5 anos e crescimento do LPA), o que impede o sell pela primeira condição, mas a segunda condição é atendida. O dividend yield de 9,23% e o crescimento de receita de 10,7% são pontos favoráveis para o objetivo de renda e crescimento, mas não mudam o resultado da regra. O critério de P/VP ficou como insufficient_data, então a avaliação de preço não está completa. Há uma inconsistência nos dados: o snapshot mostra lucro líquido e ROE zerados, enquanto o LPA de 2023 é 1,17, o que sugere dado ausente e reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-02-29",
+      "content": "P/L sobre média de LPA de 3 anos = 18,25 contra limite de 11,11 (1,25/Selic com Selic de 11,25%); reprovado, sem folga para compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-06",
+      "content": "Lucro positivo em apenas 3 dos últimos 7 exercícios; prejuízos em 2019, 2021, 2022 e 2023; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-06",
+      "content": "Liquidez corrente de 0,885 contra mínimo de 1,75; reprovado. Dívida de longo prazo de 2.503,7 milhões contra limite de -1.552,6 milhões pelo capital de giro; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-02-29",
+      "content": "Qualidade 2/3 (dividendos 5/5 e crescimento do LPA aprovados), balanço 0/2, preço 0/1 avaliado com P/VP insufficient_data."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-06",
+      "content": "Dividend yield de 12 meses de 0,0923 com preço de decisão de 18,80 (pagamento de renda relevante); fluxo de caixa livre de 7.916,3 milhões, com geração operacional consistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001452,
+    "calls": 2,
+    "input_tokens": 7567,
+    "output_tokens": 1391
+   },
+   "latency_s": 7.96
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é -1,0, mas ele vem de uma única notícia relevante, publicada há 3 dias (peso 0,2), sobre a condenação judicial da TIM por ligações abusivas de cobrança. Não há nenhuma notícia de hoje (net_today nulo), então a virada de sinal não se aplica. Como há menos de 2 notícias relevantes e a única notícia de empresa é antiga e não é um evento grave de hoje, a regra indica hold com confiança baixa. A notícia negativa já está no contexto de dias anteriores e pode estar precificada. Recomendo acompanhar novas notícias da empresa antes de tomar posição.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; company_negative_previous = 1; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-02-26",
+      "content": "TIM é condenada por ligar mais de 30 vezes por dia para cliente em PE — label: negative, company, peso 0.2 (3 dias atrás)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000131,
+       "calls": 1,
+       "input_tokens": 912,
+       "output_tokens": 79
+      },
+      "decision": {
+       "usd": 0.000962,
+       "calls": 2,
+       "input_tokens": 5422,
+       "output_tokens": 839
+      },
+      "total": {
+       "usd": 0.001092,
+       "calls": 3,
+       "input_tokens": 6334,
+       "output_tokens": 918
+      }
+     },
+     "news_cutoff": "2024-02-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-02-26T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "TIM é condenada por ligar mais de 30 vezes por dia para cliente em PE",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Condenação judicial da TIM por práticas de cobrança abusivas gera risco de passivo e desgaste reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSWp4d1RCVlZ2RzB6cU9ONjFLbE5ZYk92X1lUR3BaMS1KR05OYmdDc21yeEFLMTlrNHI0WXZhUWlrRGY1YkZ3aUhkR3N5N01LYnNHd0RNSFp6MW9SaHB2TVVYUFdvMWJRdTVqbG1SenNzRVI4bnZ0d2NGdXFSMXNwZ2J0M3ZCUjNReVhZ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-02-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001092,
+    "calls": 3,
+    "input_tokens": 6334,
+    "output_tokens": 918
+   },
+   "latency_s": 14.76
+  }
+ }
+}

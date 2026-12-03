@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-02-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo segue positiva, com o preço acima das médias de 50 e 200 dias e a 200 dias bem acima (+19,5%). No entanto, no curto prazo houve virada: o fechamento ficou abaixo da SMA de 20 dias, o MACD cruzou para baixo nos últimos 5 pregões com histograma negativo, e a queda de 5,16% no dia veio com volume cerca de 2x a média de 20 dias. O RSI em 45,98 é neutro, sem sobrevenda. Como os sinais de curto prazo estão em conflito com a tendência de fundo, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-02-28",
+      "content": "Fechamento de 40,43 está 3,22% abaixo da SMA20 (41,78), mas 2,73% acima da SMA50 (39,36) e 19,5% acima da SMA200 (33,83): tendência de médio/longo prazo positiva, perda de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-02-28",
+      "content": "MACD 0,7826 abaixo da linha de sinal 1,0157, histograma -0,2331 (era +0,0246 cinco pregões atrás) com cruzamento baixista recente: momentum de curto prazo enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-02-28",
+      "content": "RSI(14) em 45,98: zona neutra, sem sinal de sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-02-28",
+      "content": "Volume de 112,3 milhões, 2,00x a média de 20 dias, na queda de 5,16% (retorno 1d -0,0516): venda com volume elevado."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-02-28",
+      "content": "Força relativa vs. Ibovespa: +10,96% em 63 dias e +15,23% em 126 dias, mas apenas +0,26% em 21 dias, indicando perda de ritmo recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000854,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 882
+   },
+   "latency_s": 5.32
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-02-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. O grupo de preço está 2/2 (P/L de 5,26 contra limite de 11,1 com Selic a 11,25%, e P/VP de 1,45), mas qualidade está 1/3 (apenas o histórico de dividendos passa; a estabilidade de lucros falha por prejuízos em 2016 e 2017, e o crescimento do LPA falha por LPA inicial negativo) e equilíbrio está 0/2 (capital circulante de 0,996 e dívida LP acima do limite). Como nenhum critério de balanço passa e a estabilidade de lucros falha, a regra de venda é acionada, apesar de o preço ser atrativo. O objetivo equilibrado e o yield de dividendos de 18% não bastam para contrariar a regra. A confiança é moderada porque o balanço usado é do exercício de 2022, publicado há 364 dias, e os dados de 2023 não estão disponíveis.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-03-02",
+      "content": "Grupos: qualidade 1/3, equilíbrio 0/2, preço 2/2. A regra de venda vale porque o equilíbrio tem 0 aprovações e a estabilidade de lucros falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "5/7 anos com lucro (prejuízo em 2016 e 2017), abaixo do exigido de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0,9959 contra mínimo de 1,75; falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de R$ 233.053 milhões contra limite de R$ -713 milhões pelo capital de giro; falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-29",
+      "content": "P/L sobre LPA médio de 3 anos de 5,26, P/VP de 1,45 e dividend yield de 12 meses de 0,1809. Preço atrativo, mas baseado em lucros de 2022 (LPA de 14,44 em 2022 contra 0,54 em 2020)."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-03-02",
+      "content": "Dívida líquida / EBITDA de 0,61 e dívida líquida / patrimônio de 0,62; alavancagem moderada, mas a liquidez corrente de 1,0 segue abaixo do exigido."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001469,
+    "calls": 2,
+    "input_tokens": 7618,
+    "output_tokens": 1414
+   },
+   "latency_s": 9.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.231, abaixo do limiar de 0.25 para compra, e não há notícia negativa de empresa hoje, então não há gatilho de venda. Hoje há só 1 notícia relevante, neutra (alta do preço sem motivo informado), com net_today 0.0, enquanto o dia anterior teve net_previous 1.0 por uma notícia positiva sobre a fita anticorrosiva com PET reciclado, de impacto financeiro pequeno. Assim, o sinal positivo vem de notícia antiga e de baixo peso, e o shift_today_vs_previous de -1.0 mostra que o fluxo perdeu força hoje. Com apenas 2 notícias relevantes, a leitura é fraca e o sinal é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "net_weighted = 0.231; net_today = 0.0; net_previous = 1.0; shift_today_vs_previous = -1.0; relevant_news = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-02-29",
+      "content": "Ações da Petrobras (PETR4; PETR4) sobem nesta quinta-feira. Label: neutral, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-02-27",
+      "content": "Petrobras cria fita anticorrosiva com PET 100% reciclado e vai produzir em massa. Label: positive, company, peso 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "company_negative_today = 0; company_negative_previous = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000206,
+       "calls": 1,
+       "input_tokens": 1040,
+       "output_tokens": 204
+      },
+      "decision": {
+       "usd": 0.000994,
+       "calls": 2,
+       "input_tokens": 5595,
+       "output_tokens": 870
+      },
+      "total": {
+       "usd": 0.0012,
+       "calls": 3,
+       "input_tokens": 6635,
+       "output_tokens": 1074
+      }
+     },
+     "news_cutoff": "2024-02-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.231,
+      "net_today": 0.0,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": -1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-02-29T05:00-03:00",
+       "source": "Estadão",
+       "title": "Ações da Petrobras (PETR4; PETR4) sobem nesta quinta-feira",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Relato de alta do preço sem motivo informado relevante para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONXI3dUVTdlZ4amFKcFVVd0FpekozYktxcUFjaW5xY1NkaTZGRG1Ud21zeWJBRVg1ZWFOeVRfT1NldFRJZDRzMk1ZNzlnOUhkdUZwcUVnUjZJNHB4QXVYamYtdm5UX3h4R2tPeFJFYkRMcDh0NF83WmZwNzJXUUFNX2VtUUdjcjh0WjJHZGdQendjbDhFSHVub01iZnR3WTEwWXAwYkpnZHc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-02-27T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Braskem (BRKM5); Petrobras (PETR4); Suzano (SUZB3): Veja os destaques das empresas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Lista de destaques com vários tickers; a Petrobras é apenas mencionada de passagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOenU0eUU5TWJsNnBSXy1fV3ktdC05ZmhCM19oaFhuTF91OW1sMWY0OEVCTUtnbHgtVWhUaUlHLVpGXzlfRjI1N1VJWklXczhEVy1Na1FtMENnUVY3WTRpODlQRjdCR2JNQ0hMYWdZVkRmQW1yM1pEVHF3QkFCUUdhWVlvaS0zWjI2UWNGOEpwdGRJQmRUS0VLYXU2UHZkanVRSG9jTDZ2UnU2NE1TQVF4QV9wQVVxODlRU0xaV0Y1MXhjczlYNjdCckdpcjY2ZTZqZXU2bEV6c3ZHcmhYRHdEajg2UkRjeDJYVzNaNGNqcXpUZndn0gGDAkFVX3lxTE43NW53cWQyZG0wYmdrUkdZWHozZHV0eUFFaHFqbnNCWlNIZjVGaW8yLTQwLUZvRFJEV2tmNWY1aVlrUUl6dTJmZk52WTZKaFFfN3NUZU05WDFfbE5Id0l6QXRTNC1vUFd5dmxqellLUVV1OU1NM0pTUXJxSDJ2Zllwajd1WDMzZXFTVUYzbWtydDNydjBDMzkwSGVfTVdlbEg5MURDbl9fRUtEM3Eya3RBMUhmNXN0R3pCYndTcWhueU1hOWFmUTR1RnV0bU9rMkVrbkEzb3d0dzN0TWNOUG1GZEZNQUo5MWZvMmxpY1J2UDBOTEJsOExpeHpVb2RNWmFLUFk?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-02-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Petrobras cria fita anticorrosiva com PET 100% reciclado e vai produzir em massa",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lançamento de produto com PET reciclado e produção em massa, notícia positiva para a empresa, embora de impacto financeiro pequeno.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQQnpSZ2twQ0R6RjQybjkwdklWdG0xN3pzWHUycnJ4RFd2bjhZZUZULUZmSnRQc0RwbUVzdjVBbEE2TVFQRWE0VS10UWVnT01YVk90R3g4MEFPa2pveTdCTEt4RmQ2cHJEcURManF5LUcwakdCUDk5dTlqTk5nSmdoYnNRREZWUzhvS2FmRFJVSUVjU3lLQk5zVk5MdjU0eDRyQ0IxT1hhbkJYSE5faEotRDRfOEtjajFrT2tfQ0JkaElRdDhOYm8xMnVHTVBkVjNUcHpKX3U4TFlXRWpF0gHrAUFVX3lxTFBPc1RLMktCRS0tcGRVS3lxVnVzWWpMa1hWY1Y0cXBzQ2NxWG5mVEZWSDZSb3g5OGV1TG1LcFJDWkJxX1NfUW5jQTVBZXBMU0NFRWpoNU51Rnh4SUZVNnptMlFUSEs2TGR3U2ZvVjdtMWpNMlY0UEd5MzdBRlViTmdVMVV0Xzc3TGVGM3FJUkRhVmtZRHVyc1Z5TzZZVW1GbXR4QVQ3Ny05VURuU2NmYWcxMXhiUzFlaExfV3dXMmY4OHVYNkV0dFVSLTN5a0hUTGRHSnJkblJIT1lUTDd4ckNLdmpSVkJCUFdGZDQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-02-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0012,
+    "calls": 3,
+    "input_tokens": 6635,
+    "output_tokens": 1074
+   },
+   "latency_s": 15.11
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (12,10) está praticamente na média de 20 dias (12,11) mas abaixo das médias de 50 (12,47) e 200 dias (13,40), o que mantém a tendência de médio e longo prazo negativa. O MACD mostrou cruzamento de alta nos últimos 5 pregões e o histograma está positivo e ampliando, sinal de melhora de momentum de curto prazo. O RSI em 45,78 é neutro, sem sobrevenda nem sobrecompra. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d -2,53%, 63d -7,08%), e o preço está 2,28% acima da mínima de 52 semanas, então os sinais se contrapõem e a recomendação é manter com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-04-29",
+      "content": "Fechamento 12,10 vs SMA20 12,11 (-0,07%), SMA50 12,47 (-2,93%) e SMA200 13,40 (-9,69%): preço abaixo das médias longas, tendência de médio/longo prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD -0,14, sinal -0,1661, histograma 0,0262 (era -0,0118 há 5 pregões) com cruzamento de alta recente: momentum de curto prazo melhorando, ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI(14) em 45,78: zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Retorno relativo ao Ibovespa: 21d -2,53%, 63d -7,08%, 126d -15,30%: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-04-29",
+      "content": "Fechamento 12,10, faixa 52 semanas 11,83 a 15,78; volume 26,5 mi vs média 20d 27,5 mi (-3,68%); volatilidade anualizada 21d 16,13%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000866,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 904
+   },
+   "latency_s": 5.11
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados: qualidade 3/3, balanço 0/2 e preço 0/2. A qualidade é sólida (lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 0,58 para 0,92 entre os biênios), e o dividend yield de 6,04% reforça o lado de renda. Porém o P/L sobre a média de 3 anos (13,7) está acima do limite de 11,6 com a Selic a 10,75%, e o P/L x P/VP (32,5) excede o limite de 23,3, de modo que o preço não está barato pelos critérios. O balanço reprova em liquidez corrente (0,89 contra 1,75) e na dívida de longo prazo frente ao capital de giro, embora a empresa tenha caixa líquido. Pela regra, falta um critério de preço e um de balanço para compra, então a recomendação é manter, sem caracterizar venda porque a qualidade e os dividendos ainda sustentam a tese.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-04-30",
+      "content": "P/L sobre média de 3 anos de 13,703 contra limite de 11,63 (Selic 10,75%, percentil 49% em 10 anos); reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-04-30",
+      "content": "P/VP de 2,37 (limite 2,0) e P/L x P/VP de 32,5 contra limite de 23,3; reprova."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-04-30",
+      "content": "Qualidade 3/3 (lucro 7/7, dividendos 5/5, crescimento do LPA 0,572); balanço 0/2; preço 0/2; 4 de 8 avaliados, nenhum insufficient_data."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente de 0,8917 contra mínimo de 1,75; reprova (demonstrações publicadas em 2024-02-29)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-04-30",
+      "content": "Dividend yield 12 meses de 6,04%, P/VP 2,37, LPA 3 anos 0,81/0,92/0,92; ROE 17,74%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-29",
+      "content": "Fluxo de caixa livre de R$ 18.707 milhões e conversão de caixa de 1,70 sobre o lucro; dívida líquida negativa (caixa líquido) de R$ -12.835 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001329,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1139
+   },
+   "latency_s": 8.87
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0,0 e há apenas 1 notícia relevante, de 3 dias atrás (27/04), sobre o lançamento de um novo drinque spritzer pela Ambev, classificada como neutra e sem impacto financeiro quantificado. Não há notícias relevantes hoje (net_today nulo) e nenhuma notícia corporativa negativa grave, então a regra de poucas notícias se aplica e o sinal é manter. A leitura de sentimento é fraca por falta de cobertura, e não há virada entre hoje e os dias anteriores para ajustar o sinal.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-04-27",
+      "content": "Ambev entra na categoria de spritzer e lança novo drinque pronto; conheça — sentiment neutral, relevance company, weight 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 910,
+       "output_tokens": 85
+      },
+      "decision": {
+       "usd": 0.000826,
+       "calls": 2,
+       "input_tokens": 5425,
+       "output_tokens": 566
+      },
+      "total": {
+       "usd": 0.000959,
+       "calls": 3,
+       "input_tokens": 6335,
+       "output_tokens": 651
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-04-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Ambev entra na categoria de spritzer e lança novo drinque pronto; conheça",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Lançamento de produto novo da Ambev, sem impacto financeiro quantificado; efeito pouco relevante para o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN1lHYlczLVZqRXJBYnV5TzRLaFBWdDFqR2p0ajBBNDVVaERobEJyS0x6TjR6cVNSUmRMenR3eE5Jd1hvRndDS01VYVZPY2RiMVlvOUp3d2FraGhCV096bmFrcXNTQWx3S21UVmNmQ0h6cGhXaHhIM0xKTm9ScE9MdjhUMFRCb1JMRmppdzhJTFVjaE9GZ3RvU2F6aW5PTWFVNUVV?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000959,
+    "calls": 3,
+    "input_tokens": 6335,
+    "output_tokens": 651
+   },
+   "latency_s": 15.63
+  }
+ }
+}

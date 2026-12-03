@@ -1,0 +1,239 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 17,16) está acima da SMA 200 (15,36), o que mantém a tendência de longo prazo positiva, mas abaixo das SMA 20 (17,38) e SMA 50 (17,49), indicando fraqueza de curto prazo. O MACD (-0,0341) está abaixo da linha de sinal (-0,0168) após cruzamento de baixa recente, com histograma negativo e ampliando, e o RSI em 42,63 mostra momentum fraco, porém não em sobrevenda. A força relativa frente ao Ibovespa é levemente positiva (21d: 0,0076), e o volume do último pregão (0,53x a média de 20 dias) não confirma movimento vendedor intenso. Sinais mistos, com viés levemente negativo no curto prazo: recomendo manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-01-30",
+      "content": "Fechamento 17,16 está 1,88% abaixo da SMA 50 (17,49), sinal de fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-01-30",
+      "content": "Fechamento está 11,71% acima da SMA 200 (15,36), mantendo tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD -0,0341 abaixo da linha de sinal -0,0168, histograma -0,0173 (ante -0,0125 há 5 pregões), cruzamento de baixa nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) em 42,63, zona neutra-fraca, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Retorno em 21 dias excede o Ibovespa em 0,76%; em 126 dias, em 13,07%, indicando força relativa de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-01-30",
+      "content": "Volume de 7,53 mi vs média de 20 dias de 4,91 mi (0,53x no último pregão, queda de 1,72% no dia)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000883,
+    "calls": 2,
+    "input_tokens": 4140,
+    "output_tokens": 937
+   },
+   "latency_s": 6.74
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova a TIMS3: P/L de 25,86 contra limite de 10,64 com Selic de 11,75% (percentil 62% em 10 anos), e P/VP sem dado. Grupos: qualidade 1/1 (dividendos 5/5), balanço 0/2 (liquidez corrente 0,79 e dívida LP acima do limite de capital de giro), preço 0/1. Como nenhum critério de preço passa e a qualidade tem no máximo 1 aprovação, a regra aponta venda. Estabilidade de lucros e crescimento do LPA ficaram como insufficient_data, não como falha, o que reduz a confiança. O dividend yield de 10,06% e o FCF positivo (4.698,6 R$ mi) são pontos favoráveis para o objetivo de renda, mas não mudam a regra. O último balanço publicado tem 356 dias, e a snapshot mostra margem líquida e ROE zerados, o que sugere dado incompleto e exige cautela na leitura.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-01-31",
+      "content": "P/L sobre média de LPA de 3 anos = 25,86 contra limite de 10,64 (Selic 11,75%, percentil 62% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-09",
+      "content": "Liquidez corrente = 0,79 contra mínimo de 1,75 (exercício 2022): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-09",
+      "content": "Dívida de longo prazo = 3.704,9 R$ mi contra limite pelo capital de giro de -2.891,3 R$ mi: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2024-01-31",
+      "content": "Dividendos pagos em 5 de 5 anos: aprovado (qualidade)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-01-31",
+      "content": "Dividend yield 12 meses = 0,1006; LPA dos últimos 3 anos: 2020 0,08, 2021 1,22, 2022 0,70, com lucro muito volátil."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2023-02-09",
+      "content": "Geração de caixa: fluxo de caixa livre 4.698,6 R$ mi, dívida líquida/EBITDA 0,02; margem EBIT 0,1468 e crescimento de receita 0,1923."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001472,
+    "calls": 2,
+    "input_tokens": 7530,
+    "output_tokens": 1438
+   },
+   "latency_s": 7.96
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.8,
+    "rationale": "O net_weighted está em -0.8, bem abaixo do limiar de -0.25 para venda. Hoje há 2 notícias relevantes, ambas negativas e de empresa, e a leitura piora em relação ao dia anterior (net_today -1.0 contra net_previous 0.0). As duas reportagens de hoje, de Estadão e Folha, dizem que a TIM sabia de ataques por software espião e não alertou a Anatel, o que configura risco regulatório e reputacional grave. A notícia do dia anterior sobre o fundo criado pela TIM e Upload é neutra e sem impacto financeiro. Como há notícia negativa séria da empresa hoje, o sinal é venda com confiança alta, pois há duas fontes apontando na mesma direção.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-01-31",
+      "content": "Tim, Vivo e Claro não alertaram Anatel mesmo sabendo de possível ataque espião, diz jornal — negative, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-01-31",
+      "content": "Tim, Vivo e Claro sabiam de ataques por software espião, mas não alertaram Anatel — negative, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-01-30",
+      "content": "Fundo criado por TIM e Upload escolhe startup — neutral, company, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "net_weighted = -0.8; net_today = -1.0; net_previous = 0.0; relevant_news = 3; company_negative_today = 2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000218,
+       "calls": 1,
+       "input_tokens": 1024,
+       "output_tokens": 232
+      },
+      "decision": {
+       "usd": 0.000994,
+       "calls": 2,
+       "input_tokens": 5805,
+       "output_tokens": 828
+      },
+      "total": {
+       "usd": 0.001213,
+       "calls": 3,
+       "input_tokens": 6829,
+       "output_tokens": 1060
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.8,
+      "net_today": -1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": -1.0,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "Estadão",
+       "title": "Tim, Vivo e Claro não alertaram Anatel mesmo sabendo de possível ataque espião, diz jornal",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Reportagem aponta que a TIM não alertou a Anatel sobre possível ataque espião, o que traz risco regulatório e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcDZ5MU43MkpKVkttYjRvN3N3TkpYSDJxYXVaZTVDN1plMHYwWFF6c1lRNEpRbFpvVS15MnVzTk0zUXNmWEViTXlxZUIwZ3lqdldJVEU0OVM1TG50VXkxNUVoTmpJR1habmlORXgzcUZMS2xhVUVacENaTjZqWEFicjNuSS1JSUcwNlpHazQzMVlvQWwzblpiY1ZLV1diX3NKWU83SnRaYzBDMHozTWtWTGZ1dEc0Y2swYmlIUGdud3dVV3pmT1VOVzZDMnFsN2VNZ2VmT0Y3dWlMUdIB3wFBVV95cUxNM3p0RlVvcEVBQVhOOHdMYlJEanZkOEhkQWtid3BqcHNOcVVLUVlGSzQyc1ZOXzhfN241MndfY0I0aUF6OVlKaDdnNjJNMFpPNV9TTEZOX2RrT0s5QXFmckw5QUJYQy1oVjNRSUJKRUgwLTRDbjJORXBoWFpEX1pSd0Fmb1ZjZTk3OUllOWt2a2tBUy1vblFzZU5EbFJLNC12LWNtdGN1T05QNkFKVG53X25QNXdyVk5Bb2xBM2JISHdrcDVRa1dYbFdScm5CdW95LWQyYmVnVDZETFdxRnln?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Tim, Vivo e Claro sabiam de ataques por software espião, mas não alertaram Anatel",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Notícia afirma que a TIM sabia de ataques por software espião e não alertou a Anatel, gerando risco regulatório e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNnhhbWoxMVk1dTRCUmhnSlBtNFBWOUcyVDFwNjFiSDFnS2d6NnNZM1luZklpTWlwb0RJSGVhYXhueVJNaUZsOGJCeDJtVllDSkZvWU5NaVJvNWVkNzFqeHF4Y0VLaWd3RG9nN2VxbHBoWTNOam9USkNTRGN0bGZpeUJ0eHZhWm45UHp4TGw4X0VWLXF0MHppLUNYUWh5aXRRamxURU85bG9rMXN4RnZOaUhCTFFYZWZyWDIzQUU4RHhmNlJDckRvNdIBzgFBVV95cUxPNmZJTng2ME1YQUNVekNGZEg3TTBJSnpDdmprdWIwNHJnOXRWNGJ2YzZ3WC1XQmo4dXVvYlVRenlqb3oySldqYkJ6SjhJanAxTzl2dVp6YWU5UmlxVjlSb0lNZzA5N2hjSW1fcFkzdHBlbjZyeElhb0dzd2ZydkVTdjFSZUZ3ak1jbG5XbnVNVlV5NDEwRS0ySXQ2d3dJT01qTEdhTHdjdGFESGt0Y0hRZFlYekhKMy1mckxncUFBRUpkQ1M2ZWRURmRDTVhMQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-30T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Fundo criado por TIM e Upload escolhe startup",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre escolha de startup por fundo criado pela TIM, sem impacto financeiro relevante para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQeVNiR0ZseDQteGR5Nk9pUzJhODJmbDkyLWlWTjdZbUZkNHcyX1drbUtLRXFkeURnbmhHei1telRpc0dSN3hxNzUwTTNibW8xSWhpUWdDU2NibExLTWhzUEpGUnVPY0YyclVwR3FGckxwTktXRzNydjd5WDl6a202QlRjVkN6c2lwNElRdFBIeFRKWnJtZTZPS1VXSmFlUFMwWlVGTm930gG0AUFVX3lxTFBSNlVIWkRMQlZoUDd3cGhkUlhfaGNCOW92cXVRTTV3aWJHY3k3UmxMejgyS19jU0JjUXVibTFFVjhLb1BXYlVLSFlXRTVRckdrYzBJZF84MVE3U3RnWEtuREJuN3V2T0FGc3hfTlBsWHgxSXpGd2FDaVduZlFTd2dobUxuZ3l6b0VTUmsySzlkUXFNbjI3X1h3a3A3enBSWlduSUw5R3RfMDlzU0w4NGtTOU5GMg?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001213,
+    "calls": 3,
+    "input_tokens": 6829,
+    "output_tokens": 1060
+   },
+   "latency_s": 16.1
+  }
+ }
+}

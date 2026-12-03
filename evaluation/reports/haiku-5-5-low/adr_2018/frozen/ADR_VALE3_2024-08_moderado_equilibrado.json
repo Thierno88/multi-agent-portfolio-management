@@ -1,0 +1,268 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 59,30) está acima da SMA 20 (57,56) e do RSI neutro (53,95), e o histograma do MACD (0,4549) está em expansão, sinais de melhora de curto prazo. Porém, o preço segue abaixo das SMA 50 (60,13) e SMA 200 (65,24), e o MACD permanece negativo, indicando tendência de médio e longo prazo ainda fraca. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d: -10,35%; 63d: -15,63%), e o volume atual está 25,4% abaixo da média de 20 dias. Os sinais estão mistos, então a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-08-29",
+      "content": "Close 59,30 está 3,02% acima da SMA 20 (57,56), mas 1,39% abaixo da SMA 50 (60,13) e 9,11% abaixo da SMA 200 (65,24): recuperação de curto prazo sem confirmação de tendência de médio/longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD -0,2955 abaixo da linha de sinal -0,7504 com histograma 0,4549 (ante 0,2337 cinco pregões antes): momentum de alta em recuperação, mas ainda em território negativo e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) de 53,95, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Desempenho relativo ao Ibovespa de -10,35% em 21 dias e -15,63% em 63 dias: a ação vem perdendo para o índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-08-29",
+      "content": "Preço 25,4% abaixo da máxima de 52 semanas (78,55) e 6,89% acima da mínima (55,48); volume 25,4% abaixo da média de 20 dias, sem confirmação de compra."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000863,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 900
+   },
+   "latency_s": 5.32
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-08-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 5 de 8 critérios aprovados: qualidade 2/3, balanço 0/2 e preço 2/2. A regra de venda é acionada porque o balanço não tem nenhum critério aprovado (circulante 1,276 contra mínimo de 1,75; dívida LP de 62.464 contra limite de 20.560) e a estabilidade de lucros falha (prejuízo em 2019). O preço é atraente (P/L sobre média de 3 anos de 3,28 contra limite de 11,9 com Selic de 10,5%; P/VP de 1,28), e dividendos e crescimento de LPA passam, mas o lucro líquido caiu 58,36% no último exercício e a receita recuou 8,14%. Os dados de fluxo de caixa são fortes (FCF de 36.459 e dividend yield de 12,12%), o que mantém a confiança moderada, sem justificar desvio da regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de 62.464 contra limite de 20.560 pelo capital de giro (falha); indica alavancagem de longo prazo acima do critério defensivo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Liquidez corrente de 1,276 contra mínimo de 1,75 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "Lucro positivo em 6 de 7 exercícios, com prejuízo em 2019 (falha), o que enfraquece a qualidade do histórico."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 0,5836 no ano e receita caiu 0,0814; receita CAGR de 3 anos de -0,0007, sinalizando deterioração recente dos resultados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-08-30",
+      "content": "P/L sobre média de 3 anos de 3,28, P/VP de 1,28 e dividend yield de 12,12% ao preço de R$ 59,12; valuation barato, mas apoiado em lucros em queda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-22",
+      "content": "Fluxo de caixa operacional de 65.905 e FCF de 36.459 (conversão de caixa de 1,65), sustentando dividendos apesar da queda do lucro."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001442,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1366
+   },
+   "latency_s": 8.77
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "",
+    "evidence": [],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000394,
+       "calls": 1,
+       "input_tokens": 1278,
+       "output_tokens": 532
+      },
+      "decision": {
+       "usd": 0.000272,
+       "calls": 1,
+       "input_tokens": 2431,
+       "output_tokens": 57
+      },
+      "total": {
+       "usd": 0.000665,
+       "calls": 2,
+       "input_tokens": 3709,
+       "output_tokens": 589
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 8,
+      "n_classified": 8,
+      "truncated": false,
+      "net_weighted": 0.6,
+      "net_today": null,
+      "net_previous": 0.6,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 6
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Samsung Galaxy A15 ou Xiaomi Redmi Note 12S: qual vale mais a pena em 2024?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' é usada em comparação de celulares, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQT21naFIwRzdwYUxpZHF6RjFSdWlaTy1XTlk3eWRBeUdzd1dtRWFtS1lIbndXc0I2QWRWUGVkRnk3R3FHYWFRZ3BNcUxCa2J1em1SM1R6emNoMmQycHBySDlLNUtZVHZwbFVHeXlXUzhkUHhFbGxMUk1SdXpWMFBKUlR5Umw2dTNpOGlSZXJkdC1meW04MzdxdXh1VjhFcWZKanI3eVhtUFp4SW5tZFJrUDNR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Redmi Note 13 ou POCO X6 Pro: qual vale mais a pena em 2024?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' é usada em comparação de celulares, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOclBLQnFJQkc5NjNMRGg4Z3c5VmUzUUlyYXlsMDBkMndxQkNBZ2w5TUdQUWNRSFRock10VklYdTNZRGxNeWtYRnhrLXF3eEY0UENtQ0szTUE1RWdPcHRqdlM4R1BCOWs1ZWxxUjVuWm0tQWhBTkI2VUJSdlBYdXJmbmNxOHNJcmRuaTlCUGFrZVBjTkx6QWFvWmpNRHlpZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Iguatemi tenta despejar Americanas em SP, em loja que ‘vale ouro’",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O 'vale ouro' refere-se a uma loja, não à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNV9tU0hNMkdPZ2t1S0I5M055bzRPZU9ueHRldGVnZklQWkUxRzBFYmhxV0M5NmVkM0xiM1k5RGphZURrZlZLdldHbkxDallBeklrM2ZvNUlUSDB1SVVuR1pxZkluNzZXNkVmeDJmRnBpWUprWmk0MklXSEd2TnNFUkFSQ0FaM1oxZUFvak0zTnc1eW5fLUg3Rzd5NnM2MHlVYmdudTE5bVRsQnROZ2FkMlFWWW42VHlQekJwMtIBywFBVV95cUxQSm9WM2hKbkhKY3B4Q1dpdUhrVUxrNjdENEVnX3h6MmRYbzc2QjNxNTJacmFNOS1GeXVLMlVocXNaYlpsUU9lYnRlUWJsOVJkMEdKLVNMRm40VV9uYXVCUFZmM2pOVm1RRUtTN2lWWWlLOVh5ZkV1cE1CMDJrUmxlMHBNZGl5dGQxSHZEOVNuSnBtOXd2M0JFazhpWjNBRDJERFBoVFpCb0h6bFo5cXhBQlF0dVNqeml3RVBzbURIT3ducVRaQU1qMHZpSQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Xiaomi Redmi Note 12S ou Redmi Note 13: qual vale mais a pena em 2024?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' é usada em comparação de celulares, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObFl6ZHpOQnJnc1QwTDBKLVpYY1Z1amNWQmFYQnd4X1dpbEVWeEptQzQwcFV0QWY4LXZhVlhtVDQwZmZUdzBlQWtMSkdpZHY1MWIzZFNQVG9USk1QWEZwMkpkX2NITHRYeFRNXzZLOE53aWpVQW12bFFrN3V2VjFvcG5lX01UOFRPRHFzM2VJMGNyU0tqRy1SVllVWUJwNVY5QUN5QXc2QlFpdDQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Samsung Galaxy A55 ou Samsung Galaxy M54: qual vale mais a pena em 2024?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' é usada em comparação de celulares, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOckZhZHlXYU5xMFFpNEFPWGg5WVRuQmhEY3pKak9pU1o0NTdxVzRVYndlMThfQ3lFSDFxQ01XcEQ0SU1LZlhhX2E4bDRpM3pMWmJCeVhMYTJTOENxZF9MbE9aeE83QVJ0b3ZtSjJYVmdPQ2h3bkNrQzBES2xXOTVuM2ZFSnhaYTFQYjBrVHljblEzMHROSXRBc1FRYUVkbmtDZFBxMTFFTjltR2ZnNFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "Exame",
+       "title": "iPhone 13 ou iPhone 11: qual vale mais a pena em 2024?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' é usada em comparação de celulares, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNX2MwLWFZRW9BM2tZU1lnN1RsZlk4b2ZtdUgzb2F2SE1hZ3pCOGdvVGw3eGE2c1pqaWdISk5MbU4yYVdlcmtqVThiTnk3UVkySVRlMUhjQW5DMWQtVER6UzA4bkNTdGczQzFwcHZKMGlGTGNycnVFdkRzeWJHc3JLWFVpRDlEWThJLTI3QkhwVVR4dFlUMXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Vale (VALE3): Como ganhar R$ 10 mil em dividendos?",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Artigo sobre ganhos potenciais com dividendos da Vale, o que tende a atrair investidores.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBjbXFlMEVXbDBjdV9Felo5R0d1NXpRX3VIcGZYRjRtVVV2b2xXcEJ3eTRwb3dGTkJxak92M0VYU3NyUWh4Zm44Rno4R0RvVFZJRHEtck9DcnpXVWwyRVZFS2JNSmxka2hNWWxral9LT3M3TllZNEswSnZ1MEvSAYIBQVVfeXFMTTJockpvMnh5YnoyeVdpSjNLVEE4NkVEZHN2djRaRTNMQlBjSjZCVUlSdS1YSF9GWXRxWXFPTzhqODJ4amFTQ1p6WGNZVl81dG52ZzdFUXhLX1hKcG5ZdlNhc2cySS1MS1J5MFFIaEFlcFBnWHVzU3M4LXotQ24xaE10QQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Vale elege novo presidente",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de presidente é notícia de governança relevante para a empresa, mas o título não indica efeito de sentido definido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQTUo0QXE4bHdqNm9pYnRmVGFad19uVXQ2YUNKUzlkUWxHTGtZTnoza3NuOGFnYlc4bXFmXzNEU2lad0hsYVhjU0JheUVGZ3VNeU13d0hOZ1JCejlTYlo2SVZMWUF1eUZseHUybW5DbEpRSmlCbzFNeWxsTTNWSHprTS1ERjBfTXBLM29rYw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000665,
+    "calls": 2,
+    "input_tokens": 3709,
+    "output_tokens": 589
+   },
+   "latency_s": 13.82
+  }
+ }
+}

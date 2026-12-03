@@ -1,0 +1,245 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-09-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 15,49 está abaixo das médias móveis de 20, 50 e 200 dias (-3,9%, -6,8% e -5,1%), indicando tendência de curto e médio prazo enfraquecida. O RSI de 36,75 está abaixo de 50, sem sinal de sobrevenda extrema, e o MACD permanece abaixo da linha de sinal com histograma negativo, embora em recuperação frente a 5 dias atrás. A performance de 21 dias (-9,8%) e a força relativa negativa frente ao Ibovespa no mesmo período (-2,6%) reforçam o viés baixista, mas o retorno de 126 dias próximo de zero e a força relativa positiva em 63 dias sugerem que o movimento pode ser de correção dentro de um cenário mais neutro. Assim, o quadro técnico favorece cautela, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-09-29",
+      "content": "Fechamento de R$ 15,49 está 6,82% abaixo da SMA 50 (R$ 16,62), indicando tendência de médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-09-29",
+      "content": "RSI(14) em 36,75, abaixo de 50, indicando momentum fraco sem sinal de sobrevenda extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-09-29",
+      "content": "MACD -0,3484 abaixo da linha de sinal -0,3123; histograma negativo em -0,0361, porém menos negativo que -0,0879 de 5 dias atrás, sinalizando perda de força vendedora."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-09-29",
+      "content": "Retorno de 21 dias 9,84% negativo, com força relativa de -2,63% frente ao Ibovespa; em 63 dias a força relativa é positiva (+3,12%)."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-09-29",
+      "content": "Fechamento 5,14% abaixo da SMA 200 (R$ 16,33), confirmando viés de tendência de longo prazo negativo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000872,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 916
+   },
+   "latency_s": 6.67
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-09-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham avalia 3 de 8 critérios, com preço de R$ 15,55 e Selic de 6,25%. O grupo de qualidade passa em 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos, mas o crescimento do LPA falha com -5,6%). O grupo de balanço tem 0/2 (liquidez corrente de 1,06 contra mínimo de 1,75 e dívida de longo prazo acima do limite pelo capital de giro). O grupo de preço tem 0/2: o P/L sobre a média de 3 anos é 21,5, acima do limite de 20,0 com a Selic atual, e P/VP de 3,26 e P/L x P/VP de 69,9 também reprovam. A regra não dá compra, pois o P/L falha e não há critério de preço aprovado; também não dá venda, pois a estabilidade de lucros passa. Pelo objetivo equilibrado, o dividend yield de 3,15% e a geração de caixa forte (FCF de R$ 14.163 milhões) são pontos positivos, mas não bastam para contrariar a regra. O snapshot é misto: margens altas e caixa líquido, contra um lucro líquido de -3,4% no ano e um laudo com 217 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-09-30",
+      "content": "P/L sobre média de 3 anos de 21,475 contra limite de 20,0 (Selic 6,25%, percentil 22% da faixa de 10 anos); reprova o critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-09-30",
+      "content": "P/VP de 3,26 contra limite de 2,0; P/L x P/VP de 69,9 contra limite de 40,0; reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2021-02-25",
+      "content": "Crescimento do LPA de -0,056 (média 2014-2015 de 0,78 contra 2019-2020 de 0,74) contra mínimo de +0,20; reprova, mas o lucro segue positivo em 7/7 anos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,056 contra mínimo de 1,75 no exercício 2020; reprova."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de R$ 14.163 milhões, conversão de caixa de 1,66, dívida líquida negativa (-0,67x EBITDA) e dividend yield de 3,15%, indicando capacidade de sustentar dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00143,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1341
+   },
+   "latency_s": 8.63
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-09-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 0,8, bem acima do limiar de 0,25, e não há notícia corporativa negativa hoje (company_negative_today = 0). Hoje há 1 notícia relevante, positiva (carbono neutro, nova cervejaria e maltaria), e nos dias anteriores há 3 notícias relevantes, duas positivas (aumento de preço das cervejas, confirmado em duas fontes) e uma neutra (programa de startups). O net_today (1,0) é um pouco mais forte que o net_previous (0,667), então o sentimento se fortalece hoje. A confiança fica moderada porque o conjunto é pequeno, com apenas 4 notícias e cada uma de fonte única, e parte do efeito do reajuste de preços já pode estar refletida no preço.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-09-30",
+      "content": "net_weighted = 0.8"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-09-30",
+      "content": "net_today = 1.0; net_previous = 0.667; shift_today_vs_previous = 0.333; relevant_news = 4; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2021-09-30",
+      "content": "id=1 Ambev anuncia cervejaria e maltaria carbono neutro no Brasil (positive, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2021-09-29",
+      "content": "id=3 Ambev vai aumentar o preço das cervejas a partir de outubro (positive, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines",
+      "date": "2021-09-29",
+      "content": "id=4 Ambev confirma aumento no preço da cerveja a partir de sexta-feira (positive, company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00024,
+       "calls": 1,
+       "input_tokens": 1047,
+       "output_tokens": 270
+      },
+      "decision": {
+       "usd": 0.000973,
+       "calls": 2,
+       "input_tokens": 5921,
+       "output_tokens": 762
+      },
+      "total": {
+       "usd": 0.001213,
+       "calls": 3,
+       "input_tokens": 6968,
+       "output_tokens": 1032
+      }
+     },
+     "news_cutoff": "2021-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.8,
+      "net_today": 1.0,
+      "net_previous": 0.667,
+      "shift_today_vs_previous": 0.333,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-09-30T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Ambev anuncia cervejaria e maltaria carbono neutro no Brasil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Anúncio de nova cervejaria e maltaria carbono neutro da própria Ambev, sinal de investimento e sustentabilidade.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdG81ckNyUlBwT1NzUXVhV243UFFFTVRtU3Nnak9GTncwZFQ5aC0wRDI1cEZxQjE3ckN1akZILVlzaVE0VDdEMmNxeW9GbVhWRDBxSW5hZFJXWW9idzduUjF4TFp0aFVuU3FSdVJjc2t5TV9wRmJPSHZfVzBoRjZESS0zbGNaWkVWc1lCY2cyMWdvZjVObjVoXzJSZ3Nhalh3c0xfeld2SQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-09-29T17:17-03:00",
+       "source": "Exame",
+       "title": "Ambev está em busca de startups para acelerar; veja como participar",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Busca por startups para acelerar é uma iniciativa de programa de inovação sem impacto financeiro claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE44VWdVRk1fVHVYQllQTHFsNmE5Y3J6Vlk4RmhLUHZndEtUbjYxZ0YtLXBvUVRwaExZYnN2eHp0MFVZcy1ESGlCYnNLSk8tWmFEUTBGM2RneWtPc0ZvU01lblRlMjdCVERaRUt4RWJydjJYdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-09-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Ambev vai aumentar o preço das cervejas a partir de outubro",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aumento de preços das cervejas tende a elevar margens e receita da Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcEo2ZVNqdWJFVGlROXZCVFBLQTNuNlB0TjRmNDNfV2NoUjFHTmhacDNTM1lSV0Q0MGNlU0VUQ3VpLVZVYlNvcUtQZHU5YnpTdDNuektGbG9vdFhRZURQLXFDVmFXdkpzVWhZcXk5LXp3T2hvVjh1aG1GZ1prR2ItOHpBV2VncXZaaXNkX3lmX2vSAZ8BQVVfeXFMTnc2NTVCZDRPSDR0eE12UWs0SUJidUJmUGpTU0VzTkszdFJNOWlTOXFUaHVka1lyTGFzajNxaGpoRFpJRWNTYnU5QTlYVjlTV2NZQlExdkFHVFpndFMyUXdjSmFzRG0yYTRfbkUta2RpNUxVQS1yeTdPLVFZbHBDQ1Q2V3BUZUdpa3NDZ1JJRG11eFpGNFFpVm5HTXpPU0tB?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-09-29T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Ambev confirma aumento no preço da cerveja a partir de sexta-feira",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Confirmação do reajuste de preço da cerveja indica poder de precificação e possível melhora de margens.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORkZMWTNTMVFrbmhaQ3hpM1BpcGM4Zi1iVkQ5QWJXRm5JZ3lyQlBpUkZwNUhmQ2RRZUs0QVNVR3FXWjVBVTI4UmlXUGFzMjRaUFVKc1h5dEJLQ3ZSWmRGdmNmRlJXWTQ5NVNXVDMtS0ZSTEVqV2thcE9fMEFYVU1CZXdDN3RfNGwxWXhZUUxEbi1xTlJCelN3Q1J3?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001213,
+    "calls": 3,
+    "input_tokens": 6968,
+    "output_tokens": 1032
+   },
+   "latency_s": 22.55
+  }
+ }
+}

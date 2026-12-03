@@ -1,7 +1,7 @@
 """Ferramentas do agente fundamentalista: montam os dados prontos para o LLM.
 
 Três ferramentas, todas determinísticas e point-in-time:
-  get_graham_checklist     -> os 8 critérios de Graham + placar + contexto da Selic
+  get_graham_checklist     -> os 7 critérios de Graham + placar + contexto da Selic
   get_fundamental_snapshot -> valuation, rentabilidade, crescimento, dívida, caixa
   get_financial_history    -> até 10 exercícios das linhas principais
 
@@ -160,7 +160,7 @@ def _selic_context(ctx: Context, profile: graham.Profile) -> dict | None:
         "percentile_10y": num((hist <= ctx.selic).mean(), 2) if len(hist) else None,
         "min_10y": num(hist.min()) if len(hist) else None,
         "max_10y": num(hist.max()) if len(hist) else None,
-        "pe_limit": num(profile.pe_multiplier / ctx.selic, 1),
+        "pe_limit": num(graham.pe_limit(profile, ctx.selic), 1),
         "pe_times_pb_limit": num(profile.pb_combined / ctx.selic, 1),
     }
 
@@ -180,7 +180,7 @@ def _criterion(c: graham.Criterion) -> dict:
 
 def get_graham_checklist(ticker: str, as_of_date: date,
                          profile: str = config.DEFAULT_RISK_PROFILE) -> dict:
-    """Os 8 critérios de Graham com os limites do perfil, placar por grupo e contexto da Selic."""
+    """Os 7 critérios de Graham com os limites do perfil, placar por grupo e contexto da Selic."""
     ctx = load_context(ticker, as_of_date)
     p = graham.get_profile(profile)
     criteria = graham.evaluate(graham_inputs(ctx), p)
@@ -293,7 +293,7 @@ TOOLS = [
             "Evaluates Benjamin Graham's stock-selection checklist (adapted to Brazil) for a B3 "
             "stock, with thresholds set by the investor's risk profile, using only data published "
             "before the analysis date: size, current ratio, long-term debt vs. working capital, "
-            "years of positive earnings, dividend record, EPS growth, P/E vs. Selic, and P/B (or "
+            "years of positive earnings, EPS growth, P/E vs. Selic (with a floor), and P/B (or "
             "P/E x P/B). Each criterion has status pass, fail, insufficient_data (missing data - "
             "NOT a failure) or not_applicable (financial companies). The summary groups the "
             "criteria into quality, balance and price scores. Also returns the decision price and "

@@ -1,0 +1,230 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 42,02) está praticamente sobre a média de 50 dias (R$ 42,08) e a média de 20 dias (R$ 42,25), com leve queda de 1,73% no último pregão, o que indica um cenário de lateralização. Acima da SMA 200 (R$ 40,33, +4,18%), a tendência de longo prazo segue positiva, mas o preço está 5,64% abaixo da máxima de 52 semanas. O MACD (-0,0072) segue abaixo da linha de sinal (0,0106), com histograma negativo, embora em recuperação frente ao valor de 5 dias atrás (-0,0591). O RSI de 49,01 é neutro, e o volume do último pregão ficou 31,71% abaixo da média de 20 dias. Os sinais estão mistos, então a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-08-30",
+      "content": "Fechamento de R$ 42,02 com distância de -0,14% em relação à SMA 50 (R$ 42,08): preço em zona de equilíbrio, sem tendência definida no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-08-30",
+      "content": "Distância de +4,18% em relação à SMA 200 (R$ 40,33): tendência de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-08-30",
+      "content": "MACD -0,0072 abaixo da linha de sinal 0,0106, histograma -0,0178 (vs. -0,0591 cinco pregões atrás): momentum negativo, mas com perda de intensidade; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-08-30",
+      "content": "RSI(14) de 49,01: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-08-30",
+      "content": "Volume de 1.311.600 no pregão, -31,71% vs. média de 20 dias: participação abaixo do normal na última queda de 1,73%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 897
+   },
+   "latency_s": 5.66
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, o checklist de Graham dá 3 de 7 critérios avaliados. Qualidade 2/2 (lucro positivo em 7 anos e dividendos em 5 anos), balanço 0/2 (liquidez corrente de 0,78 e dívida LP acima do limite do capital de giro) e preço 1/2 (P/VP de 1,03 passa, mas P/L de 14,08 supera o limite de 9,43 com Selic em 13,25%, percentil 74 da faixa de 10 anos). Como o P/L falha, a regra não permite compra, e a venda também não se aplica porque há critério de preço aprovado e a estabilidade de lucros passa. Ponto a favor: dividend yield de 5,64% e FCF de R$ 9.047,8 milhões. Ponto contra: lucro líquido caiu 34,5% no ano e ROE é de apenas 5,9%. O critério de crescimento do LPA não pôde ser avaliado (insufficient_data). O balanço de 2022 foi publicado há 197 dias, então o dado pode estar defasado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-08-31",
+      "content": "P/L sobre média de LPA de 3 anos = 14,08 contra limite de 9,43 (Selic 13,25%): falha. A Selic está no percentil 74 da faixa de 10 anos, o que deixa o limite apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-08-31",
+      "content": "P/VP = 1,03 contra limite de 2,0: passa, com P/L x P/VP de 14,4 frente a limite de 18,9."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-15",
+      "content": "Liquidez corrente = 0,78 contra mínimo de 1,75: falha (exercício 2022)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-15",
+      "content": "Dívida de longo prazo de R$ 13.281,9 milhões contra limite de -R$ 5.131,2 milhões pelo capital de giro negativo: falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-08-31",
+      "content": "Dividend yield de 12 meses = 5,64%, com histórico de dividendos em 5 anos, o que favorece o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth.net_income_growth_yoy",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34,53% no ano, e o ROE é de 5,9%: sinal de alerta sobre a qualidade recente dos lucros."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001422,
+    "calls": 2,
+    "input_tokens": 7583,
+    "output_tokens": 1327
+   },
+   "latency_s": 8.86
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-08-31",
+      "content": "4 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000257,
+       "calls": 1,
+       "input_tokens": 1119,
+       "output_tokens": 290
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000257,
+       "calls": 1,
+       "input_tokens": 1119,
+       "output_tokens": 290
+      }
+     },
+     "news_cutoff": "2023-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Governo Lula fala a jornalistas sobre Orçamento de 2024",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Manchete sobre Orçamento federal; 'ao vivo' não se refere à Vivo nem à Telefônica.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQb1VaVGR3NmNvQ3h5bDl0eHRfcU1FRURzQUV2eURSYjJIS28zWkFDRkZCdU10RlJjaXdUNFd2MGZXUF9JMFVVb0drLXgyTzVSeElKZThNUkxVcGNTcTRFclRId3FMX0dxekFNZkc4TUt1NzRmdHBrQVQ4ZW9GN0U0OG9oLW44eDc3OGZYZTBaeTBmWWRTRWZFZzVyY0pIaGhONFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Ao vivo: assista ao depoimento de Ronaldinho Gaúcho à CPI das Criptomoedas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Depoimento de Ronaldinho Gaúcho à CPI das Criptomoedas, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQamh5cUNHVmhnQXMxWmZyRXM3Z25SY0k4QzVrMXlfSGNWcER1YUZQd0w4VFRUVVZoMU5BemhqMHdKQU04ZTBYY2VKUEJobTZydzZHVU1CR0NwMzdxRzlTS0tmcnNteE4ybnpOcXUwcFNjMG5mZ20wT1dmQzJMX2pubTNXWQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Após caso de parasita vivo no cérebro de uma mulher, especialista dá 4 dicas para se proteger dos vermes mais comuns",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso da palavra 'vivo' em sentido comum sobre parasita, não menciona a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQczVSeEVGTGZTbFhoMHdiTWgyUWxWVm5fc1dLa2xtcW01bURhc0dCSnpLeEUtTWl3dWR2LWVjeHRzMDFfcnRqdk5yLWJVR2JXazhoa1VnZkI0dUVhYm1GZHBzSDZJLUZWTm8yLUZkNmg1RkpiNUZLbzhYR25MMVBsekNjb29EU1B1YWI5dGI3bjZOdkZSXzFYMFR1UWlIMk9pakJFRXl4Rlh6d01VVkVCLVZSWVFfQlpjZTVxSDUtMWRHVEtoWXJQa01BaGUxRDBLMWtxS0RxUVlJSEdnc1hzbC0tdzllYXVvQW9kQ1BrcmJnM0IwNmh6ajg2aXg4Q21V0gGPAkFVX3lxTE1NU3NJWGQwNDdZWVBaem1jTWtEczJ2TnExdUV5eEd0MEtVYnM1RmM2RHdqTnczNmJMd1Q2eHpPWGlnQ3pHTElhb1pXUGVrbGZMSlJtMVN3VFctZkdPWU1WSmQ1dkUxUFgzM1JyWklrVGJQN2lOWkVVYUQ0MFpjQjZXbm9nVExuWGhfY3Nvai1FZEZnYXhUOGx6ZzBaNDBpU19pd2tsZTJUUEhtMWp6MFdMc2NJblp6S0lFdW9OSDhfeEJ2VnNFVzJZakxrZ2kyZDVDQXp3NVBqYTJtQ3pnZ1VnWEdfSkU0NmdYbWJBQ09WSEcyeTRPNDRwWkU2OGlqYmVWN2Mxc2lmNkROeTB6V3M?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-08-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Médicos encontram pela primeira vez verme parasita vivo no cérebro de uma mulher, na Austrália; entenda",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia médica sobre verme parasita; 'vivo' não se refere à operadora Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPMHVEMEdhdEVXMDhYQ0hQV3NtLUVhc2toZjdXcTFmRXNOZ3ctMUtUYmpDb1dYaWdkSkpDZUUwY0dSZW1QaEdJMlVlS09ib3FRNkt6aUdfS18wdmlOTFd6OGRkalNMd3N1N25NWmQ4bUJHcWhwOGF6Vms4UjljX2xTVGVBSHoxME0tQ0xjcGxnODNiamNpYWV0S05uZ1ktelVkNGNDZkdQU1pLVHhWU25FRVFQbWxXdUxvTXl0M3g5YlYtb1NWXzlXR29ENl9FemxvcG1OZDJyRDItMWdwX1dRX3JSRkZvQmPSAfYBQVVfeXFMTXZSTmQ2bF9jUzVwU1dQSmJFclFmUUdreWY1Z2lXelRKeEg1cWpyWGtBWEZfenRxcEx3RWJJcV9oRkJJbHJ3ZUtPVmYxX3NBcFZVcDRPYW5YenkzNWRyakJIQ0paOHhUenV1NmZzTzBhUGVpRHRjMDRaU0puZFBCWFNpRjZDSkkxSmZPZmo5OTJMY3YzSEJZLVJTcXRLbGdLTFJCb0pPay1fWm5JVE5zSU04dGwyR3E3WlFDV1BQOVpQbkFYTFNjSlR4Yl82RTVzU1ZsdFJ2WmV0REU5d29mamgta1lBc3AzczhhczRYbnRHQ2o4VkJB?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000257,
+    "calls": 1,
+    "input_tokens": 1119,
+    "output_tokens": 290
+   },
+   "latency_s": 11.53
+  }
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-07-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-07-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 17,13) está abaixo das médias de 20 e 50 dias (SMA20 em R$ 17,36 e SMA50 em R$ 17,95), o que indica enfraquecimento de curto prazo, mas segue 8,5% acima da SMA200 (R$ 15,78), mantendo a tendência de longo prazo positiva. O RSI em 45,45 está neutro e o histograma do MACD ainda negativo, embora bem menor que cinco pregões atrás (-0,0621 para -0,0077), sinalizando perda de força da pressão vendedora. A força relativa frente ao Ibovespa é positiva em todos os horizontes (21d: 0,37%; 63d: 7,58%), e o volume de 1,38x a média de 20 dias na última sessão veio acompanhado de queda de 1,15%. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-07-29",
+      "content": "Fechamento de R$ 17,13 está 1,31% abaixo da SMA20 (R$ 17,36) e 4,58% abaixo da SMA50 (R$ 17,95), mas 8,54% acima da SMA200 (R$ 15,78): tendência de curto prazo fraca e de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-07-29",
+      "content": "RSI(14) em 45,45, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-07-29",
+      "content": "MACD -0,2183 abaixo da linha de sinal -0,2106; histograma em -0,0077, ante -0,0621 cinco pregões antes, indicando desaceleração da pressão vendedora, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-07-29",
+      "content": "Desempenho relativo ao Ibovespa de +0,37% em 21 dias e +7,58% em 63 dias: ação vem superando o índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-07-29",
+      "content": "Volatilidade anualizada de 26,25% em 21 dias e 32,14% em 63 dias; volume do dia 1,38x a média de 20 dias, com queda de 1,15% no fechamento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 971
+   },
+   "latency_s": 6.92
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-07-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 4 de 8 critérios aprovados, com o preço de R$ 17,00 como referência. Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 1/2. O P/L sobre a média de 3 anos (23,48) está abaixo do limite de 29,4 com a Selic em 4,25%, o que sustenta o preço, mas o P/VP de 3,56 ultrapassa o limite e o P/L x P/VP (83,6) fica acima de 58,8. O balanço reprova: liquidez corrente de 1,06 contra mínimo de 1,75 e dívida de longo prazo de R$ 2.053,5 milhões acima do limite de R$ 1.957,9 milhões. Pela regra, falta um critério de balanço aprovado para a compra, por isso a recomendação é manter. Pelo lado do objetivo equilibrado, o rendimento de dividendos de 2,88% e a geração de caixa (conversão de 1,66 e FCF de R$ 14.163 milhões) são pontos positivos, mas o EPS de 2014-2015 para 2019-2020 caiu (-5,62%) e o lucro líquido recuou 3,4% no ano.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-07-30",
+      "content": "P/L sobre média de 3 anos de 23,48 contra limite de 29,41 (Selic 4,25%, percentil 15% da faixa de 10 anos): critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-12-31",
+      "content": "Liquidez corrente de 1,056 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-12-31",
+      "content": "Dívida de longo prazo de R$ 2.053,5 milhões contra limite de R$ 1.957,9 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-12-31",
+      "content": "Crescimento do LPA de -5,62% (média 2014-2015 de 0,78 para média 2019-2020 de 0,74) contra mínimo de 20%: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2021-02-25",
+      "content": "Dividend yield de 12 meses de 2,88% com 5 de 5 anos de dividendos pagos; lucro positivo em 7 de 7 anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Fluxo de caixa livre de R$ 14.163,1 milhões e conversão de caixa de 1,66; ROE de 16,53%. Demonstrações de 2020 publicadas há 155 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001438,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1357
+   },
+   "latency_s": 7.1
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-07-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 0,783, bem acima do limiar de 0,25, e não há notícia negativa de empresa hoje. Não há nenhuma notícia relevante de hoje (até as 10h); todo o sinal vem de 5 notícias relevantes de ontem e de anteontem, todas de empresa. Os destaques são o lucro de 130% no 2T21 com forte volume, os volumes históricos com recordes de BEES e Zé Delivery e o crescimento de 12,7% em volume no Brasil. A leitura cai em 'sem novidade hoje' e não há virada de direção entre hoje e os dias anteriores, por isso a confiança fica na faixa intermediária, em 0,6.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-07-30",
+      "content": "net_weighted = 0.783; relevant_news = 5; relevant_today = 0; relevant_previous = 5; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-07-29",
+      "content": "Ambev (ABEV3) vê lucro crescer 130% no 2T21 com forte volume de produção (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-07-29",
+      "content": "Vendas da Ambev crescem 12,7% em volume no Brasil, impulsionadas por marcas premium (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-07-29",
+      "content": "Ambev tem volumes históricos; BEES e Zé Delivery entregam recordes (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2021-07-28",
+      "content": "Mirando larga escala, Ambev lança cerveja que não depende de produtos importados (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000282,
+       "calls": 1,
+       "input_tokens": 1137,
+       "output_tokens": 337
+      },
+      "decision": {
+       "usd": 0.001056,
+       "calls": 2,
+       "input_tokens": 6128,
+       "output_tokens": 887
+      },
+      "total": {
+       "usd": 0.001339,
+       "calls": 3,
+       "input_tokens": 7265,
+       "output_tokens": 1224
+      }
+     },
+     "news_cutoff": "2021-07-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.783,
+      "net_today": null,
+      "net_previous": 0.783,
+      "shift_today_vs_previous": null,
+      "relevant_news": 5,
+      "relevant_today": 0,
+      "relevant_previous": 5,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 4,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-07-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Ambev (ABEV3) vê lucro crescer 130% no 2T21 com forte volume de produção",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro de 130% no 2T21 com forte volume é resultado muito positivo para a Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95U09NS3k3TnFzTWFrNDlUWEdPcEF4a0ktZ0dKVjVrZEVKN2U5R1FSbGRVRk5TdEtuUE0wOWE5UURJdWgwdDk1czJDTTVIWXhKV3hRbHUzNS10RTdEMU5zWjNMUzdTU3FlQTlOdzVpb1ZoS2vSAXhBVV95cUxPbTJRYk16UEpUS3N0TVpld1NZMlVHcTZsVmo1UlNpZmFEbW1Uc1JUOHFIYnk0N1NxbUNfUkY4SEM0TXBub2hrb1dnX0R4VGJkOWRxbklqd1FjMVdvZTltbTJuSlRRT3VxcWVZMlRWRFpoTk91QkE4NTI?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-07-29T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Ambev tem volumes históricos; BEES e Zé Delivery entregam recordes",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Volumes históricos e recordes de BEES e Zé Delivery indicam bom desempenho operacional da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRWRkRWQ3RWRjRTQxLW81ejBGQkpBNWg3MEQtQXJFZklrMXRZbERFUlJmS1NWQmpxSElmTWNhNEhNUFB4cG5EUWZmemV6TkFfVTItWG9wTkVITTlpczlNaTlCcWhKM2I5cjRLNmJXcFVTLVJsRkdocmEwT0FhR0RBUkc2UjVnTTkwNjdiWHM3aUxvcnh1R0E?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-07-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Após Ambev dobrar lucro, confira o que os analistas acharam do balanço",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Manchete trata da repercussão de analistas sobre o balanço sem indicar a direção da avaliação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPZG1hZ1Z6ZkgwT2E5dmpKcDI5ZVFPQzRNekVmcVY2Nm1Zc1hFWGxfLTVmUERKbVJtRXROdW9KUkZhOXFXcG5rVG9aNFhFVDFyRXpTdGxFWXlOUmU4cEZ6RFlhNDdKVnJ0WG5kNEktSUhSdm1MWnVBTFhPZHhtVllCWFNDWGtNM1c2UGNQeU9KOEVrZTFpZEZvQ2VzelJnWW1NZkJHODNabGNKTDRnb1VxQmpUdTRvcUZGY21WZkpDenhZdDU0MXVKQjhrS2U5MTRrZnFGQ29yYVBadm9QcWlPRkEyX1VKdFh6M083OW1hQdIB_gFBVV95cUxNOV9fQ3p0ZHZYXzI2S0dIZ19WRjBCb2VFSmpTNUFtcEM2LTdRa3NKVlVISlNGQURfM1drVmx2NW5JekRsSEtYejI3Rzljd3oyUVpHUU5JMkdqb3RXVFBuNnlfUWtLZWNMajZ4RFliUDRpb1hOOEV6ZGVxYm9Rd2pERlNRSlRlS3Z3a0pmQVJKNW1nbjRJdW8zdnJfYWFUVnZXRHU1ZldFNUtGQ0ZiajN6dy1JcTlKb25xOVJIRlBGVzd0ME5YZklKOTdWN1R4UmFNUTlXWk9aZ0JJMGpVWXdvT09GTWF6ejNYZTRjcmRCNEZKWnY3QzllN09DNExWZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-07-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vendas da Ambev crescem 12,7% em volume no Brasil, impulsionadas por marcas premium",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Crescimento de 12,7% em volume no Brasil, puxado por marcas premium, é notícia favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPTTdCOFc3QVBJZERyWF9BQzFRRWVobkhMTG1FVmNKS3RfUEJoN0hwVGpHVVE1Q0hENHdTaS1rb19McnUycU83dk92Tnc2ZXdhc09yd1JlYnlvT2MwNU9ySG1OLUt2N0Y1a2UwbUptRlpSakgxV0ZOWDBTd3JjOGRsOFloNlBlQ0NpLVJKUzlqYkRJQW03TFdFdXhreUpSaXlUQUFXdE1SNC15WUFlWmdEQ1NlZ1MyTS1IVk5pUGFRWlVoMU1Td3JUSTRteDVxQ1g5dTBTbm9nNFZYUlhfYVHSAewBQVVfeXFMT0czSk5pZDN6Tlo4SE5vX2tRODFOdFdvLVQxcmVZdi1ZczYwUnRNTEU3ZXZOU19kY0hHWmxkUXhFN05TQVhmLThESnc3U3Q4NGQwVDhjNGVWMWJTNXdNVUotVEVkRlVtN3pvNUUxTjJsa0F6RkFyakRuYTFBOHY2aFJjMHh2WXNlaF92cnhDMFd3SlRNNW1hU1Q0cjh1aXFHcUI4YWJ6TjM4T0lhRlV3cXUtdnIwUmdSV3UwSE54dGJ4QmpVMU5uaC1wYVFIazlWZ0c3bzN2em95T1ZYWmp1N054ZmVyXzBZVURkQUs?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-07-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Mirando larga escala, Ambev lança cerveja que não depende de produtos importados",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lançamento de cerveja em larga escala sem depender de importados pode ampliar a base de vendas e reduzir custos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNV0c0SFNWcGRvV3lLZGFUbDIwV0pTWjBkQ2pWeE9mU2daS1N4SWtiWjJxVC1URF9OVXNRZkpIWEMxbkZkckU5elhCWHdfSHFmYk5qSHFXTDdrczVEYnpuRkNYVVo3YlFqWDJ5dEx0dmFkSXdUUXpuZWdNdHh6aE1xMnZKYmFrcVZGTWVURUFRcVNTeldISkxtdFp1aHBjRV9wZFNyUkUzanY5UUdIeUpJVloxQVlYQUx6V2tERDBaajZNazg1amdpTi12UQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-07-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001339,
+    "calls": 3,
+    "input_tokens": 7265,
+    "output_tokens": 1224
+   },
+   "latency_s": 15.64
+  }
+ }
+}

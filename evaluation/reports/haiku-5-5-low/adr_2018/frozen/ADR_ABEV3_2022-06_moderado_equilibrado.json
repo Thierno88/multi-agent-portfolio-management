@@ -1,0 +1,218 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2022-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (13,61) está acima da SMA 20 (13,55), mas abaixo das SMAs 50 (14,01) e 200 (15,05), o que mantém a tendência de médio e longo prazo fraca. O MACD teve cruzamento altista nos últimos 5 pregões e o histograma virou positivo, sinalizando melhora de momentum de curto prazo. O RSI em 48,21 é neutro, sem sobrevenda ou sobrecompra. A força relativa de 21 dias (0,0687) contra o Ibovespa é positiva, mas em 126 dias é negativa (-0,0676), e o volume está abaixo da média de 20 dias, o que sugere convicção limitada. Os sinais estão mistos, por isso recomendo manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-06-29",
+      "content": "Close 13,61 está 0,44% acima da SMA 20 (13,55), mas 2,84% abaixo da SMA 50 (14,01) e 9,57% abaixo da SMA 200 (15,05): tendência de curto prazo positiva e de médio/longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-06-29",
+      "content": "MACD -0,1568 abaixo da linha de sinal -0,2185; histograma subiu de -0,0436 (5 pregões atrás) para 0,0617, com cruzamento altista recente: melhora de momentum, ainda em território negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-06-29",
+      "content": "RSI(14) de 48,21: zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-06-29",
+      "content": "Força relativa vs. Ibovespa: +6,87% em 21 dias e +6,24% em 63 dias, mas -6,76% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-06-29",
+      "content": "Volume de 27,46 mi vs. média de 20 pregões de 20,89 mi (0,31 acima da média); preço 25,1% abaixo da máxima de 52 semanas (18,17) e 6,25% acima da mínima (12,81)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000877,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 927
+   },
+   "latency_s": 5.32
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados, com grupos qualidade 2/3, balanço 0/2 e preço 0/2. A regra de decisão não leva a compra, porque o P/L (17,6 contra limite de 9,4 com Selic em 13,25%, percentil 84 da década) e o P/VP (2,50 contra limite de 2,0) falham e nenhum critério de preço passa. A venda também não se aplica, já que a qualidade tem 2 aprovações e a estabilidade de lucros passa em 7/7 anos. A empresa é lucrativa e pagou dividendos em 5/5 anos, com dividend yield de 4,51% e geração de caixa forte (conversão de caixa de 1,81 e FCF de R$ 15.224 milhões), mas o LPA médio caiu (-3,9% no critério de crescimento) e o capital circulante é insuficiente (current ratio 0,99). Como o objetivo é equilibrado, dividendos e crescimento pesam em partes iguais, o que não é suficiente para mudar a decisão. O preço está caro para o nível de juros atual; a posição fica em espera. Os dados do balanço são de 2021 (publicados em 24/02/2022, há 126 dias).",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-06-30",
+      "content": "P/L sobre média de 3 anos de 17,61 contra limite de 9,43 (Selic 13,25%, percentil 84 da década): reprovado; preço caro frente aos juros altos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-06-30",
+      "content": "P/VP de 2,50 contra limite de 2,0; P/L x P/VP de 44,1 contra limite de 18,9: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-06-30",
+      "content": "Qualidade 2/3 (lucro 7/7 e dividendos 5/5 aprovados; crescimento do LPA reprovado em -3,87%); balanço 0/2 (current ratio 0,99 contra 1,75; dívida LP 2.253 contra limite de -251); preço 0/2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-24",
+      "content": "Dividend yield 12 meses de 4,51%; P/VP 2,5; LPA dos últimos 3 anos 0,75, 0,72 e 0,81; valor patrimonial por ação de R$ 5,34."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Fluxo de caixa operacional de R$ 22.901 milhões, FCF de R$ 15.224 milhões e conversão de caixa de 1,81 sobre lucro líquido de R$ 12.671 milhões; dívida líquida negativa (caixa líquido de R$ 15.442 milhões)."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2022-02-24",
+      "content": "Margem bruta de 51,05%, margem EBIT de 23,29%, margem líquida de 17,39% e ROE de 15,92%; crescimento de receita de 24,8% no ano e CAGR de 3 anos de 13,2%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001527,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1535
+   },
+   "latency_s": 10.0
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-06-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted da ABEV3 é 0,0 e há apenas 1 notícia relevante (company) nos últimos dias, o que é pouco para ler um sentimento claro. Não há notícias relevantes hoje (net_today nulo) e a única notícia relevante do dia anterior é neutra, a parceria de educação para funcionários da Ambev, com impacto pequeno no preço. Não há notícia negativa de empresa hoje, então não há gatilho de venda, mas também não há sinal positivo para compra. Sinal de hold com baixa confiança, dado o volume escasso de notícias.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-06-29",
+      "content": "Ambev fecha parceria com plataforma de educação e passa a oferecer 4 mil cursos aos funcionários: neutral, relevance company, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-06-30",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-06-30",
+      "content": "relevant_news = 1; relevant_today = 0; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000171,
+       "calls": 1,
+       "input_tokens": 976,
+       "output_tokens": 147
+      },
+      "decision": {
+       "usd": 0.000806,
+       "calls": 2,
+       "input_tokens": 5426,
+       "output_tokens": 526
+      },
+      "total": {
+       "usd": 0.000977,
+       "calls": 3,
+       "input_tokens": 6402,
+       "output_tokens": 673
+      }
+     },
+     "news_cutoff": "2022-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-06-29T10:55-03:00",
+       "source": "Exame",
+       "title": "Ambev fecha parceria com plataforma de educação e passa a oferecer 4 mil cursos aos funcionários",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Parceria de educação para funcionários é notícia da empresa, mas com impacto pequeno no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWUw3VnF2aUpCOGhLSGtuaHRxMUhOa3dGa3lVZlNpUko0T2dkMDhNaUhWSUtZMFE2WUppQWVwOVU5VUg1SHNTQ1VCLVBJcFRwc0ozYkJvWGE1TExENXFPVDRUVV9BUHU4QU9NVkNXSWZlMnVSZGN6OGd6MzdSR3RabHZrNDA0VnFhQ1VJWjFfcXo5ZmIxRWFWanNSb3QxbGp0WXZLclZoSl9jOHRHOE1HLTdnamtXUlJfMmhOSmQ1SnRkZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-06-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Ex-Ambev, 99 e LivUp, Stella Brant assume como CMO da Afya",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Ambev aparece apenas como empresa anterior de executiva que foi para a Afya; não trata da Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVDBiZm1rTzhGSXR3NEtySFBxUmc5bkZpWnlUT2oxdk5XbjEwVXF2VTlnUlJZZkRvd1p6bURUSEQ1VXVLYlVwS1MtbnN4Tk1Ma3ptTU95dlRvNzdpMUNtVnp6UUo1aHNMSVJyeWMzRm8wQS1RNmNhaFB6QjZSdkFzenJXRzZVVjJPbjh6WmZ5WGV3LVVBQ3Nqb2V1UUpyRHJT?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2022-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000977,
+    "calls": 3,
+    "input_tokens": 6402,
+    "output_tokens": 673
+   },
+   "latency_s": 15.46
+  }
+ }
+}

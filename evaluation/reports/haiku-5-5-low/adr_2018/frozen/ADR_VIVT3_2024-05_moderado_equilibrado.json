@@ -1,0 +1,214 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço (R$ 44,66) está abaixo das médias móveis de 20, 50 e 200 dias, com o fechamento 8,46% abaixo da SMA 200, o que indica tendência de baixa de médio prazo. O RSI de 33,55 está próximo da zona de sobrevenda, mas não sinaliza reversão por si só. O MACD teve cruzamento altista recente e histograma positivo, porém ainda opera abaixo da linha de sinal e em território negativo, sinal de recuperação fraca. A força relativa contra o Ibovespa é negativa em todos os horizontes (63 dias: -14,13%), e o volume do último pregão ficou 36,26% abaixo da média de 20 dias, sem confirmação compradora. Sinais majoritariamente negativos sustentam uma visão de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Close 4,16% abaixo da SMA 20 (46,60), 8,03% abaixo da SMA 50 (48,56) e 8,46% abaixo da SMA 200 (48,79): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 33,55, próximo da sobrevenda, mas sem sinal de reversão confirmado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,981 abaixo da linha de sinal -0,9988 (histograma 0,0179, ante -0,0258 cinco dias atrás); cruzamento altista recente, porém ainda em território negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo ao Ibovespa de -3,18% em 21 dias e -14,13% em 63 dias: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-05-29",
+      "content": "Volume de 1,82 milhão, 36,26% abaixo da média de 20 dias (2,86 milhões); preço 21,11% abaixo da máxima de 52 semanas (56,61)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000864,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 900
+   },
+   "latency_s": 6.97
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham mantém VIVT3 em HOLD. Qualidade 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos, mas crescimento do LPA falhou com -37,85%), balanço 0/2 (liquidez corrente de 0,96 e dívida de longo prazo acima do limite de capital de giro) e preço 1/2 (P/VP de 1,05 passa, mas P/L de 14,44 fica acima do limite de 11,90 imposto pela Selic de 10,50%). Como o P/L não passa e o balanço não pontua, a regra de compra não é atendida. A regra de venda também não se aplica, pois há um critério de preço aprovado e a estabilidade de lucros passa. O dividend yield de 5,95% e o fluxo de caixa livre de R$ 9.974,6 milhões sustentam o lado do rendimento, mas não compensam a falha no P/L e no balanço. O critério de tamanho também falhou. Não há dados insuficientes, mas os sinais são mistos, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-05-31",
+      "content": "Qualidade 2/3, balanço 0/2, preço 1/2. Pela regra, compra exige P/L aprovado e balanço com pelo menos 1 aprovação; nenhuma das duas condições é atendida, então o sinal é HOLD."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-05-31",
+      "content": "P/L sobre média de LPA de 3 anos = 14,44 contra limite de 11,90 (1,25 / Selic de 10,50%). Falha; o limite está em nível médio da faixa de 10 anos da Selic (percentil 0,47)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente de 0,96 contra mínimo de 1,75. Falha, indicando pressão de capital de giro de curto prazo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2023-12-31",
+      "content": "Crescimento de LPA de -37,85% (2010-2011 média 4,42 vs. 2022-2023 média 2,75). Falha, apesar de o lucro líquido ter crescido 23,12% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-20",
+      "content": "Dividend yield 12 meses de 5,95%, P/VP de 1,05 e fluxo de caixa livre de R$ 9.974,6 milhões. Indica suporte de dividendos e valuation patrimonial razoável, com ROE baixo de 7,28%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001439,
+    "calls": 2,
+    "input_tokens": 7604,
+    "output_tokens": 1358
+   },
+   "latency_s": 9.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-05-31",
+      "content": "3 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000215,
+       "calls": 1,
+       "input_tokens": 1039,
+       "output_tokens": 222
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000215,
+       "calls": 1,
+       "input_tokens": 1039,
+       "output_tokens": 222
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "MC Brinquedo sofre acidente e faz reflexão: \"vivo pra tristeza do inimigo\"",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vivo' é usada no sentido de 'estar vivo', sem relação com a empresa Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmx1N0s1aDlPUTJ1NEEtVzB2c1R4Zll4c1dLWHRsNVk2X3FISU9qZG95VWcyaHNjak51QURialE5X2kyZmhUdEhpc2VCTV9rendoMUpHR3RiQmQ2SVRfM0FuUlNsWGpfVWhOVGNMM3FJeVlPdXJFcUs1QjhXRm1oTi1nNzJlWVBxbWxvRzZQYlFOVm1VTGFnMXpWdmVVYlJYWEdUeVZCcGRtMFpoZDVOaHJIZVVDNWc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Autoridades participam da Marcha para Jesus, em São Paulo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' é expressão de transmissão e não se refere à Vivo nem à Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTmR6czlDbDNsRlBmWGJoUTk1akM4SlFlT0trS2VPVFg3VnQ0MFdVR2RfOS1ZQk9EWFFDSUpUeTBfeF9zUl9VOGdaNVdpdkxnZmlvZHZPajlWaDBxTU95MS1QOHM4QklLdTMxcHgtWDYzeW5vZ0VzTTIxVFl0dnd4TjlmLVVsQjZCZDYxRXpSNDVCNE5pT2ZXVjNDSkZQaTBqNnR3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Dinheiro vivo é usado em apenas 22% das compras no Brasil. Veja como é em outros países",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Dinheiro vivo' é o termo para papel-moeda, sem menção à empresa Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdGVwOGVWUkl5dW80OEdVUUd5TXo0eW5aRmZXaFlPVnNjOW9RVzRDOTZKRFE4bGNLNjMxaE9DdWhTMVNnUE5kZkdrRlhjSGFSWF9ZRkFHLWMtRWZCVkdnMHpDUlh3c0NXUElUUlhLUVFtRDBnSnE2R3RNeEg2WFpOay16WGw5SmFfNVAtVnJQT0xNOUZYaGlicWJRd201WVM2YWhfbzA3YUZUeHdZSExuMFhNQVh2Mk1aeEZsUFBGbGcyNG5JUXRCMGhFTFhOVWZ1NWVUT0wyUUNqcVlmelRFeFlSMFktNHBPQld5QTd5YXV4d9IBgAJBVV95cUxQTmIxZi0tX1FsOXhOaTRuS3NWTXpJcjI1YmVPSjBxMDJ3cDgzaG9UZVpGRzgtaGNha2Nha0RWUDJrUUp6QXE4TF9Vc0J4TXdEOWoyeUpuZzV1a21nYUZfVGlxbEZaeU5SQU5HZS1xY0U4T0h2WkN6OGhBanZ2M3JkOXdJLTVOVl94OXNOV3JQT2duU0pfdGpISFdYVWhxSF9uMkstY2N0dUtwSU9SNWh0OThfc2ZKTzJxdl9HTVdWX1VuZHp1UHlQZ0JIcUx1TjZtQ3ZsWk9fdjJiMTRteXR6VVF5bWhHN0pIcDZXblh4aWhLMDB1eUdJbE5UVDQ0blhs?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000215,
+    "calls": 1,
+    "input_tokens": 1039,
+    "output_tokens": 222
+   },
+   "latency_s": 11.01
+  }
+ }
+}

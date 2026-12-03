@@ -42,7 +42,7 @@ TCC/
 │   │
 │   ├── indicators.py          matemática do técnico (SMA, RSI, MACD, força relativa...)
 │   ├── fundamentals.py        matemática do fundamentalista (tabela anual, P/L, DY, CAGR...)
-│   ├── graham.py              os 8 critérios de Graham por perfil + placar por grupo
+│   ├── graham.py              os 7 critérios de Graham por perfil + placar por grupo
 │   ├── sentiment.py           matemática do sentimento (pesos, saldos, rubrica)
 │   ├── consensus.py           matemática do master (pesos, score, divergências, rubrica)
 │   │
@@ -262,7 +262,7 @@ ou sem preço → `LookupError` (descartado **sem gastar API**). Depois,
    - `quotes.decision_price` (em live, a cotação do momento; em backtest, a abertura do dia);
    - `store.selic_at` e `store.selic_history` (10 anos);
    - patrimônio por ação e se o ticker está no universo top 50.
-3. `graham.evaluate(inputs, perfil)` aplica os 8 critérios com os limites de
+3. `graham.evaluate(inputs, perfil)` aplica os 7 critérios com os limites de
    `config.GRAHAM_PROFILES["moderado"]`. Cada critério sai como pass/fail/insufficient_data/
    not_applicable. `graham.summary()` agrupa em **quality / balance / price**.
 4. O prompt traz a **rubrica dos grupos** (buy se P/L passa, quality ≥ 2 e balance ≥ 1; sell

@@ -1,0 +1,376 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de R$ 37,75 está abaixo das médias de 20 e 50 dias (ambas em R$ 38,94), o que indica fraqueza de curto prazo, mas segue 2,2% acima da SMA 200 (R$ 36,93), mantendo a tendência de longo prazo positiva. O RSI de 43,01 está em zona neutra-fraca, e o MACD permanece abaixo da linha de sinal, embora o histograma negativo tenha diminuído de -0,5852 para -0,1758, sugerindo perda de força da pressão vendedora. A força relativa vs. Ibovespa é negativa no curto prazo (21d: -6,79%) e o volume está 29% abaixo da média de 20 dias, sem confirmação de reversão. Sinais mistos justificam manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Close 37,75 está 3,06% abaixo da SMA 20 (38,94) e 3,07% abaixo da SMA 50 (38,94), mas 2,22% acima da SMA 200 (36,93): fraqueza de curto prazo com suporte de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 43,01, zona neutra-fraca, sem sinal de sobrevenda nem de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,7945 abaixo da linha de sinal -0,6188; histograma -0,1758 ante -0,5852 cinco pregões atrás, indicando desaceleração da pressão vendedora, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo vs. Ibovespa: -6,79% em 21 dias, -0,91% em 63 dias e +9,29% em 126 dias; desempenho recente abaixo do índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-05-29",
+      "content": "Volume de 29,2 milhões vs. média de 20 dias de 41,3 milhões (-29%); retorno de 21 dias de -10,44% e preço 12,09% abaixo da máxima de 52 semanas (42,94)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000885,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 944
+   },
+   "latency_s": 5.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil moderado, objetivo equilibrado. Pelo rubrico, o sinal é venda: o grupo de equilíbrio tem 0/2 (current ratio 0,9582 abaixo de 1,75 e dívida de longo prazo acima do limite do capital de giro), e a estabilidade de lucros falha (6/7 anos com lucro, prejuízo em 2017). Preço e qualidade parcial não bastam para compra, porque a compra exige ao menos 1 critério de equilíbrio aprovado. O grupo de preço está 2/2 (P/L sobre média de 3 anos de 3,53 contra limite de 11,90 com Selic de 10,50%; P/VP de 1,28), e a qualidade está 2/3 (histórico de dividendos e crescimento do LPA aprovados). O snapshot é misto: ROE de 0,3337, geração de caixa forte (FCF de R$ 155.381 milhões, conversão de caixa de 1,73) e dividend yield de 0,1935 favorecem o objetivo de renda, mas o lucro líquido caiu 0,3384 e a receita caiu 0,2016 no último ano. Não há desvio do rubrico; a confiança é moderada porque a leitura de preço é forte e o sinal depende das regras de balanço e de estabilidade.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-05-31",
+      "content": "Qualidade 2/3, equilíbrio 0/2, preço 2/2. Pela regra, equilíbrio sem aprovações combinado com falha em estabilidade de lucros resulta em venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-03-08",
+      "content": "Current ratio de 0,9582 contra mínimo de 1,75 (exercício 2023-12-31): falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-03-08",
+      "content": "Dívida de longo prazo de R$ 247.281 milhões contra limite de R$ -7.191 milhões pelo capital de giro: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-03-08",
+      "content": "6 de 7 exercícios com lucro, com prejuízo em 2017: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-05-31",
+      "content": "P/L sobre média de 3 anos de 3,53 contra limite de 11,90 (Selic de 10,50%, percentil 0,47 em 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-03-08",
+      "content": "Receita caiu 0,2016 e lucro líquido caiu 0,3384 no último ano; CAGR de receita de 3 anos de 0,2346. Crescimento recente negativo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-05-31",
+      "content": "Dividend yield 12 meses de 0,1935; ROE de 0,3337; FCF de R$ 155.381 milhões e conversão de caixa de 1,73."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001508,
+    "calls": 2,
+    "input_tokens": 7630,
+    "output_tokens": 1490
+   },
+   "latency_s": 7.95
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 0,155, abaixo do limiar de 0,25 para compra e longe do -0,25 para venda, e há 15 notícias relevantes. Houve virada de sentimento: net_today é -0,5 (1 negativa e 1 neutra hoje) contra net_previous de 0,571 nos dias anteriores, com shift de -1,071, e a notícia negativa de hoje é de empresa. A manchete negativa de hoje (pedido de convocação de assembleia de acionista estrangeiro para confirmar Magda Chambriard) trata de governança e não se enquadra nas situações graves listadas na regra, então não força venda. O fluxo dos dias anteriores é positivo (Argentina comprando gás, reação positiva da bolsa e sinais de retorno ao acionista), mas parte dele já pode estar precificada, e a virada de hoje impede a leitura de compra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "net_weighted = 0.155; net_today = -0.5; net_previous = 0.571; shift_today_vs_previous = -1.071; relevant_news = 15; company_negative_today = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-05-31",
+      "content": "Acionista estrangeiro da Petrobras pede convocação de Assembleia Geral para confirmar Magda Chambriard no cargo (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-05-31",
+      "content": "Comissão de Ética põe ex-executivos da Petrobras em quarentena remunerada (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-05-29",
+      "content": "Petrobras retoma abastecimento de gás à Argentina em meio a escassez no país (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=11]",
+      "date": "2024-05-28",
+      "content": "Em 'estreia', nova CEO da Petrobras diz que estatal tem que dar retorno ao acionista (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000614,
+       "calls": 1,
+       "input_tokens": 1675,
+       "output_tokens": 893
+      },
+      "decision": {
+       "usd": 0.001342,
+       "calls": 2,
+       "input_tokens": 7783,
+       "output_tokens": 1128
+      },
+      "total": {
+       "usd": 0.001956,
+       "calls": 3,
+       "input_tokens": 9458,
+       "output_tokens": 2021
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 15,
+      "n_classified": 15,
+      "truncated": false,
+      "net_weighted": 0.155,
+      "net_today": -0.5,
+      "net_previous": 0.571,
+      "shift_today_vs_previous": -1.071,
+      "relevant_news": 15,
+      "relevant_today": 2,
+      "relevant_previous": 13,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 7,
+       "neutral": 6,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Acionista estrangeiro da Petrobras pede convocação de Assembleia Geral para confirmar Magda Chambriard no cargo",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pedido de convocação de assembleia para confirmar a presidente questiona a governança e a estabilidade da gestão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOWG80b1dXV1pLcW51aHl0RkFQcW1ZYXczNXpkb3pMMkNXd2ZtcFF6ME5nZzBSeWNzNnQtdHdtQUg5ckNiWmNzUWtua0RIblo1SzJoOVRIZ3A3czVjRFFKX1B2eEdlNDBCd3o2aGZuS0w4Mlp6cmFKaGxFQlluUFZPc2hVeFVKNVd5dUtpeXZvdDVIS0FONzNuRnkwRHdqWmVleUJjSGVGMnZ6bEpaTkdvWnZfTHozaTE3ZGZTNDdRZThqTTZJYVBscHRFMEo1YlFDR3UxWGZpR2FQSGdXVXpnVkZGdF93NEdtM0VxZXM0eFZzZm9OVXRPdVNRNXlmQnc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Comissão de Ética põe ex-executivos da Petrobras em quarentena remunerada",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Quarentena remunerada de ex-executivos é regra de ética pouco relevante para o resultado da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTlRMUmtDQ1JXWnNwUE1LWEFsc0JaLWVsVHFKUHVfOTl4aUNCS25rQllXclZiS1E0WVkyUFA2RktTdklUR0pMbG14UEkzVkMyUTlNWGVkTnBMWjR4d3VEOEdjUzkzV3RlOFRXNndmNlZHdzBQVWFKbWhoYkJ2ejhmWGZPSU1pdTZ4c2dNSGpacWNyV2ZVZ090NG4xVV80ZzlBaDQ3UzZEWmEtQ3MtRWd3STBXMW1mcS13VGZqeG9nUTZldE90OFprWXhjd1VtWlVYdVHSAeABQVVfeXFMTXVFZVd4NE5RVnU2dnBJMFFqbWNzYVNwSWNleWxXR3dWeDJLM240VFUwU2s3dHc0SlJUY0o5cEtUMFRicURndHZGZWVNOUJreE0tYzUtN0tLSHNZMjdFcWJ3clJELTkwWUJjWXo3WDl3OXNBLXY0anJldzVQeHRTMmRaWm5UdWo5TXhNaXcxWHN4RW4zUUFXOVQ0OS1YSnJneERUSGFQT3BSdFVyVXQyVEJoU3pCTC1vYTh1dEJNQS13bTVKVS05TkVpMDZ0UExMVHBZbXpDNTV0UU1sMERkLWM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Argentina compra gás natural da Petrobras para conter escassez",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de gás natural à Argentina gera receita em um momento de escassez de oferta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUmN4QlJWTnprc3A2eENISmhfbVJETmdPTEtQMjlOWklOYlg0TGxOeXBqZkdGYzIwa19aWXhsbUE5R0l5aFBSbVdtRmdubTEySmsyc0FxSDNrbnFiUW9HQlR2bUlVS1NWTm1HMXlYUmJQRWQyRXMwSTVkZGp1LTJZWEVHRWNyYk1paUhhNkV1M19Ba3lyN19CZmlyeE9xX04xbmcxV1pjcTFLNHJ2aFcxXzFuQUZQMkNPNXBMWQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras retoma abastecimento de gás à Argentina em meio a escassez no país",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Retomada do abastecimento de gás a outro país é fonte de receita para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQWplbUVldUVVbXIzSGpFZEQ2aHF6V050eXB4UEtLaUR3bmk4MGtzbWp4eFZnbmhjM0ZJY3RmeWZtcTd1aEplek1ZLWdkX2h5cGJvWlo2Y3hnbERpandVX25BSHBJNWRCanBwbVIxZkFERzVwVW8xSUFZcm5DQ3ZWRFotazlMTGZLdHA3dURvSHplUE1QZFRBVlJ4dDU1MXJDMHlGY2trOGpqQmlqOVI2dDVDckhUaTd6WThpRVV0ZXdyM01ZZWJaTA?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Argentina recorre ao gás da Petrobras para suprir alta demanda energética",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Demanda energética elevada da Argentina por gás da Petrobras favorece vendas.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSFh1QWZJQzBOYW5oMlgwekdpU2xtWHhaWDhlNS1nYVpIMVRsaEhjcFRIWDlobXJ4c2pCUkR6dzVyeTJlbjNlbnBvOXhUWUQ4cDhQZHhVRDllbVV5dGg4U2F5MUZjZGE0c2ZwM0JTbV8yM2l0Mm80WXVRVlpUTldYRV9WTkxLMDY3LUxmVlh3OHFubzRtbDVEbHhBSHlNbW1QN3lyN2hZN0RWVEhhM0hRR2xvaW42R1JyT3BsSDNWZThNNFXSAcgBQVVfeXFMTXdtbllEUHVIakxUWHBwYkdGemVIaU9HaFZUb3JzTmtiUmwwWDhEeWdRMjFzdTNWTktwdnN3YnZ2WlpKYmY2UGhWNFp4TUxLTlcyd3BhOTBOWWdiS3cwTG9HSEYtOUxVRWJfR1owdXJPVGJXWjBHeUV2cmUxemlPVnZwN25rMmVCbHlfdzBRMGFUakp4MTYxcl9xWTJGM3hyOWpHckdtRFpHYzUybW5LcUg0SnloanQwY3FPc0N2cl9uM3hiYlZXd1I?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras sobe na bolsa após falas de Chambriard",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Alta da ação após falas da nova presidente sugere reação favorável do mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcmY5cUlBWGtXWjlhUjhBQTdkRlQ4V0tEWlZWcW8yTWlpNV9JQ1lTNHlLMXJBd045MTAzam0wTUxLN2Qxb2pjTjF0aGlTXzVpMWtOb0E4N09kNWJQUTBHLXRnY3ZvWXZiUTFiT1VtSUl1dUZqc2Ric04zWU9jSEo1X1RBOHFxQU9Ja1BsalpJSlpyU3o5V2hvZmhrQ240U0FpR3JMN2FvSEJYd9IBuAFBVV95cUxPOGtWY19oWW9iRUR6TUVfa3k5SktUZDhqT1FpU0VSQ2VNQ1A1RHE1ZmFJZEd3NEVHaTdickh1dmxxUWhtMlZWZnE5c1R6ZUc1N3ZNTzhlTHN5Mktld19XQjRtbUpNRHlWVDc3MnFodm96ZW0xUHBxTWFLTUYtTE5hc0k5ZDNaTXVqdnZjY0JvS0VYQjR6bGxnbmtnQzVEaUtvNWRBcDNiQ1dIUFQzbFoyU3Ruci1ZUGwz?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras vende participação na Brentech para a Enegen por R$ 10,6 milhões",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação pequena em subsidiária de valor modesto tem impacto limitado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU0FRNllnZDh5NlozN20tZWJua3NGa0VUSEJHcGRJRHJxSENseS1PQ0cxb3NjWFB4T283b0tHMWxOOUN6WWp0cjliZWxBLUxWNkxoUE5yT1A5NHJRUm9Ybk5hWk9XSzVvckpLdXRlMTJib3VLZHlQaGF2MXpac1JpN2lzRkZwX3BzNndDUU5mYm9XQmlzc3ZuUzMtdHY0bjhDaFlKcHF3cVd1RS1BMV9hN3BKUG8tVkhXMkpiblIyRURMZ1RnaS1qcVZ30gHYAUFVX3lxTE04OTZuR0ptb1NCNG1mWlJxVmVGeUszNTl6SjhSQVcwQUF0dUZqS3Q5ZHEtdi1uTjluT05ST2VHTlhJRXZULTJpUi14YW5rMG1fdkxHUURQUkJKdmxzMkl1Zm1Jb2Z0VlRYUnA5dDdfSUtLU3pkZjFxWFdqbGhUTlYybFlOODdma2hfa3p0bWctQ3pRNUhPM1B0czJuVFJGTnV6Q1RLR1AzMXljbTJSMkZfNHJmVU5lSXJUODA1bVROTDhUSVdLM19kRnFGVFdnLVpCejVDek9OZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras vende fatia na Brentech para Enegen por R$10,6 mi",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mesma venda da fatia na Brentech, de valor modesto e impacto limitado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa3ZuSDgzeE81VVFIamJOUXY0M0hVdEd5NEF5dEVnUGRvYWh1UnBySllZN0VBcl85N1M1dGdxMkx4dXBydG9aMXM0NEptejVycVQ1RzNOU0lPVlVGY1FmTi1FbFhtbUpzMjJBc3gwMExCd1kxUG9GUDFGdm9NOC1qeXp3WUFaSTFYMmp4SjQ4S3JWS1ZJdW9YNzlndHhOVjBhRnRQb3ZFTDJ6UXUwY0kw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Petrobras (PETR4) liderando e Nubank (NU) em ascensão: 10 maiores empresas da América Latina somam US$ 620 bilhões em valor de mercado",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Lista de maiores empresas da América Latina com a Petrobras citada entre várias, sem fato específico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPamEwbHJtT2RHMUlvblZZdjdHT0dIN2s5d0V6SjBIQVNTLXJRMU9MZFExbjA2bHRQSDZhSFhZYTV4dks5YWxMWHNjUlY3clRuS0tHZThHMnJLQWF4c2VIUnFqWjNjclhJcW1jcU4wbmlBenRLRjRHV01tTUhwTFh2d19KQVdOWExvcndwdVR4Z1ptR0x6ZEsxNGM2ZTlYVzBvYlRnaWRwaVNFVzcxZmI4VGpQdWVMSnlMRll5T20tWkRyR0xQM3dVN3FXcWQzcDE3V1ZzMTJsUkZTTkRnQ3NOUHFVZlpubUdMUmd4NVlXWTk?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Money Times",
+       "title": "Petrobras (PETR4): Se nada mudou com Magda Chambriard, oportunidade está na mesa?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise de oportunidade de investimento após troca de gestão, sem fato novo definido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOa0ZGeEVhcEloVFp6VVlNaktsQk54UmtabWU3VjhPWmRMRHd3eFRuUjVMMnhDdDdSWGdiT0Q4eGJXajhZQjE0RnExUXFJWEVzNElIc0k1cm5Zc3ppRk1HMjVtVFFnSTd6V3QyRGpaZ1AyWVhScWoxek9OVXVHbUFxdHhSZEJCbkhSVEZldnY5dkVibUZ3aDlLYQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Em ‘estreia’, nova CEO da Petrobras diz que estatal tem que dar retorno ao acionista",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Nova CEO sinaliza foco em retorno ao acionista, aspecto valorizado pelos investidores.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQdi1ZRnNNWkl5c2I2SWotV241N0d3SGQ3V2hvZ244ZWRoVzd2NTBZMGRfbVluVzRtcXBvREV0VmU0dXhKVzRiWnJ4WjRNOEFvODBaQWJPNVZ0UVctdG5CYm1vT0VCd1NWWkYxMzVXZ09NQ3FSR2hPVml2cDBqdllHMXd3aUlOQjRLamJYeVl1dXZVWVlIck1fTU0zSEs0eHExeFJEV2owWnhQSWh0Ti1RUm80NkozRWdmMG0yTm1YSFJrSE83OWxxTDFmd1nSAeABQVVfeXFMUHVzUUlQcFV6S2s3bkJXeUpvSTc4R1RnWHVibGNYS0xzUEZjYlBMLXNaSWphZVFYSzBUREg3WFUzVTFLZ085X0pUbEtFS3c0d2tXVVRJR1owZzBxRGNIOU11Z2gzRWN3X2pINVZ2cUM3cEd5Q0ZfREJuemZQdFZlRzlidk00SUxKbS1GUzZDY2xXeTNCdXFYeTFQMDNmU2xvN0pkWGZCblBFbWZmTml3SG1NSWF0TElWMTdJSk14UVI1dGRxTnp2NzF2M0ZuT3BJVDlVX1VTbVRmbm95ZGhuQV8?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Bora Investir B3",
+       "title": "Nova presidente da Petrobras defende políticas de preços em vigor",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Defesa das políticas de preços em vigor mantém incerteza sobre margens.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWnExOGJPUVRLa1NtMzNZSVdOdWRPTnJvdFpvcTlWRzdhYjRWOVNHcG5qOFZveFNMS0NzVGdXazE3bncwaFItWVF1UmFHeHZVejYwdEQyMHdPOG44T1R3MktZemZkREppTVRXX3lLQjFsbnJtdGFWdUJ3enZobnZjblU0VTZUU052VUlVUzYyclRIX3VrQUxJcllKeXZ2cHNiSW93cFl6WHZZS3Naa2lNMGtCRGp2QQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Petrobras com nova presidente: o que investidores pensam sobre dividendos, preço e futuro",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria de expectativas sobre dividendos e preço sem decisão concreta.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSHZtbzFMWVprSEZpeVJQQWd5QkRBWmRZLVVVODNWWk1KRVF3Z2VMMm41NzVKYmctTWs3MEVFTXROSWdLSzZ1YzRyeW5EZVhnekZRcGFmNFRmT3VWdkdFMEVlZ0RtRjN2TTdhYThRLVZyUlRnRXFzN0xzeFF6OUg5ZkdBS1RsNTJmQ1cwdjFfU0VtODF0UHJvX2twaDVISXNiR0o4STNsUTFmcnUybnBrSndfYTBGOHk0Q0NyNV9pWk1vUdIBxwFBVV95cUxNR3ZMQ1Vuc2JzV285OGpVa0Zydl94U2YyVGZxajktVGZNQ2kyam94ZlJrMUc3Z1dRZGNGaU5aQXl2NktPd0RWRGtUazJVcjRWRVJTSEQtcFpZNEk1cUZfMkxnTnVKQ1FHeHdFdGVPVWg5TThSbXNleWdpYW9RNTByQlVQQ21SX0hYWVZOZmFFa19tQjdNZ1poUWhRUHFFakRFdXh1N1pTaWNIR0dwR0U2U3lCTi1Ja2lDYlZMNGtGbFRYOHRCaFdJ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Magda aposta em fertilizante: “Petrobras não rasgará dinheiro”",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aposta em fertilizantes com disciplina de capital pode agregar valor.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSFdMZmM4d1hmeXVtVzBwMTlvWmhxYmx1SU5lYzVtaDRBWUtwSWpLclFFUDUtV3BCNWxsbGpmX3FaMkV6V3pzZWlWTUJaa093UW5WZlhYU0V0anc1TTY0M3U4NTlXNU9aX0NPYk5RZVNrYnF6WmI3VlVRbHExeTJtbmVmQ1BWdThjQTZSTVlPZ1Ztal9YYUdMdDhRRGtENDNPWXpma01YV2VPSXUzd2xSX2ZmSndXS2QtM3dpY3Rwd2pBaXc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-05-28T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Magda diz que a Petrobras vai priorizar a exploração de novos poços",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Priorização da exploração de novos poços sinaliza crescimento de produção.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNVDFvTGNRS2RyV1VFTlo3UXZzY1p2X25QUjZZcFpJSWx0MFU2eUxkcXpfMGZnUkp2S0hlQm1TVVBzSC1GcGFySUpaWXhKamxOMTZmbG1lMlJyOXYyV0JWYTd4dDM3aHRuNF8zWWdiZW1wTlVOdHctcE1KajN3WDJuaUJFb1Ixb3EtVFFNaUdLdENvZDVTb2VWZkpleGdQYXNGdU5jMEwzQ1pBX0dBelZvamdEUXJwRU14aWF3QmJyNHEwbENjc1NJdk00RmxVTlA2WG5ud19QMmdCODktUkdj?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001956,
+    "calls": 3,
+    "input_tokens": 9458,
+    "output_tokens": 2021
+   },
+   "latency_s": 19.66
+  }
+ }
+}

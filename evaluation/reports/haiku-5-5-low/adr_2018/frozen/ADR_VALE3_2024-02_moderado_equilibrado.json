@@ -1,0 +1,197 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-02-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (66,74) está praticamente na SMA 20 (66,75), mas abaixo das SMAs 50 (70,42) e 200 (68,53), o que indica tendência de médio prazo ainda fraca. O MACD (-0,8405) segue abaixo da linha de sinal (-1,1125), porém o histograma positivo e em alta (0,272 contra 0,2037 há 5 sessões) sugere perda gradual de momentum vendedor. O RSI de 45,33 é neutro, sem sobrevenda. A força relativa contra o Ibovespa é negativa em 21, 63 e 126 dias, e o volume recente está 25,68% abaixo da média de 20 dias, sinais mistos que sustentam uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-02-28",
+      "content": "Preço de 66,74 em linha com SMA 20 (66,75), mas 5,22% abaixo da SMA 50 (70,42) e 2,61% abaixo da SMA 200 (68,53): tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-02-28",
+      "content": "MACD -0,8405 abaixo da linha de sinal -1,1125; histograma positivo de 0,272, acima de 0,2037 cinco sessões antes, indicando melhora gradual do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-02-28",
+      "content": "RSI(14) em 45,33, zona neutra, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-02-28",
+      "content": "Retorno relativo ao Ibovespa de -4,89% em 21 dias, -13,18% em 63 dias e -4,31% em 126 dias: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-02-28",
+      "content": "Volume de 20,33 milhões, 25,68% abaixo da média de 20 dias (27,36 milhões); preço 26,09% abaixo da máxima de 52 semanas (90,30) e 9,41% acima da mínima (61,00)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 899
+   },
+   "latency_s": 6.91
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-02-29",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham sinaliza venda pela regra: o grupo balanço tem 0/2 aprovações (capital de giro 1,276 contra mínimo de 1,75 e dívida de longo prazo de 62.464 contra limite de 20.560) e a estabilidade de lucros falha (6/7 anos com lucro, prejuízo em 2019), o que aciona a segunda condição de venda. O grupo preço está 2/2 (P/L sobre LPA médio de 3 anos de 3,7 contra limite de 11,1 com Selic a 11,25%, e P/VP de 1,44), e qualidade tem 2/3 (dividendos 5/5 e crescimento do LPA aprovados). O lado do objetivo equilibrado é forte: dividend yield de 9,13% e geração de caixa livre de 36.459 milhões, mas o lucro líquido caiu 58,36% no ano e a receita caiu 8,14%, então a barata aparente depende de lucros que estão em queda. Os dados são completos e a última demonstração foi publicada há 7 dias, por isso a confiança é moderada-alta.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups.balance",
+      "date": "2024-02-22",
+      "content": "0/2 aprovações: current_ratio 1,276 abaixo de 1,75 e dívida de longo prazo de 62.464 acima do limite de 20.560 pelo capital de giro, indicando balanço fraco pelos critérios defensivos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "6/7 anos com lucro, com prejuízo em 2019; o critério exige 7/7 e falhou, o que aciona a condição de venda junto com balanço sem aprovação."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-02-29",
+      "content": "P/L sobre média de 3 anos do LPA de 3,70 contra limite de 11,11 (1,25 / Selic de 11,25%); passa com folga, mas o LPA de 2023 (9,15) está bem abaixo da média de 2021-2022."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,36% no ano e receita caiu 8,14%; CAGR de receita de 3 anos de -0,07%, sinalizando que os lucros recentes estão em queda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-29",
+      "content": "Dividend yield de 12 meses de 9,13% e P/VP de 1,44; a geração de caixa livre de 36.459 milhões (cash conversion 1,65) sustenta o dividendo, mas o balanço tem alavancagem líquida/EBITDA de 0,62."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00146,
+    "calls": 2,
+    "input_tokens": 7589,
+    "output_tokens": 1402
+   },
+   "latency_s": 7.94
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é -1.0, mas vem de uma única notícia relevante, publicada ontem (28/02), e não há nenhuma notícia relevante hoje; net_today é nulo, então não há virada de sentido no dia. A fala de Lula ('A Vale não pode pensar que é dona do Brasil') é negativa e pode gerar pressão política e risco regulatório, mas é uma declaração, não uma intervenção concreta nem um fato grave da empresa. Pela regra de poucas notícias (relevant < 2 e sem notícia séria da empresa), a recomendação é manter, com confiança limitada; se surgirem mais notícias negativas hoje, a leitura pode mudar para venda.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; net_today = null; net_previous = -1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-02-28",
+      "content": "Lula: 'A Vale (VALE3) não pode pensar que é dona do Brasil' - negative, company, weight 0.5 (1 dia atrás)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000131,
+       "calls": 1,
+       "input_tokens": 923,
+       "output_tokens": 77
+      },
+      "decision": {
+       "usd": 0.001028,
+       "calls": 2,
+       "input_tokens": 5428,
+       "output_tokens": 971
+      },
+      "total": {
+       "usd": 0.001159,
+       "calls": 3,
+       "input_tokens": 6351,
+       "output_tokens": 1048
+      }
+     },
+     "news_cutoff": "2024-02-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-02-28T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Lula: ‘A Vale (VALE3) não pode pensar que é dona do Brasil’",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Declaração do presidente criticando a Vale, o que pode gerar pressão política e risco regulatório para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLThfQl82bmFPNEdOeUUyR0czUXdNNUdGUTdYS3VNclA1el84NXR0WDY1czZ5UTZDSGhXWFotX2xzVEYzc2F4VDNYZXhwTWhSTUlpcFVRYnhoRXdNdWZyZzlERU1vR0tud002LTBPVDBOM0M3MnJFRXpudUJTajJtX25NVjJKbTZzSVdHOHVBMndiVVM40gGaAUFVX3lxTE43cC1pWlZndUluRlIzdjBrVU5zTmE3UjBoZUFvTTBacFRlS2RUb2MzME5LSmdBbzg3SnVJWEl2aklhUkh3djcwMmM5VnE4MlNkcWhkRWEtVnI4M0RxTjJLUE1hMjFGeVg2ZVZ1YV9CZFR1RjFOWC0xSXhmUFc1cUtUR2lEdHZWYUVlbUdIVi02aDJyaTZYT2JhNHc?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-02-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001159,
+    "calls": 3,
+    "input_tokens": 6351,
+    "output_tokens": 1048
+   },
+   "latency_s": 16.71
+  }
+ }
+}

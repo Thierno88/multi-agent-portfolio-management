@@ -1,0 +1,213 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-09-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "VIVT3 está em tendência de baixa: o preço (40,37) está abaixo das médias de 20, 50 e 200 dias, com a maior distância na média de 200 dias (-16,12%), e o preço fechou próximo à mínima de 52 semanas (40,20 de diferença de 0,01 acima). O RSI de 35,25 ainda não está em sobrevenda, e o histograma do MACD melhorou (0,0369 contra 0,1299 de 5 dias atrás), mas o MACD segue abaixo da linha de sinal, sem cruzamento recente de alta. A força relativa contra o Ibovespa é negativa em todos os horizontes (63 dias: -23,9%), o que reforça o viés de venda para as próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-09-29",
+      "content": "Preço de 40,37 está 16,12% abaixo da SMA de 200 dias (48,13), indicando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / close_vs_sma_50",
+      "date": "2022-09-29",
+      "content": "Preço está 7,07% abaixo da SMA de 50 dias (43,44), confirmando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_low",
+      "date": "2022-09-29",
+      "content": "Preço está apenas 1% acima da mínima de 52 semanas (39,97) e 27,06% abaixo da máxima de 52 semanas (55,35)."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-09-29",
+      "content": "RSI de 35,25 indica momentum fraco, mas ainda não em zona de sobrevenda (abaixo de 30)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-09-29",
+      "content": "MACD (-0,7585) abaixo da linha de sinal (-0,7955); histograma positivo de 0,0369, porém menor que 0,1299 de 5 dias atrás, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-09-29",
+      "content": "Retorno relativo ao Ibovespa de -23,9% em 63 dias e -1,88% em 21 dias, underperformance persistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000879,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 931
+   },
+   "latency_s": 5.74
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá HOLD: a regra de compra exige P/L aprovado, e o P/L de 11,79 supera o limite de 9,09 com a Selic em 13,75% (87º percentil dos últimos 10 anos, o que torna o limite mais rígido). Grupos: qualidade 2/2 (lucro positivo em 7 anos e dividendos em 5 anos), balanço 0/2 (capital de giro 0,94 e dívida LP acima do limite) e preço 1/2 (P/VP de 0,97 aprovado, P/L reprovado). Não há gatilho de venda, porque a estabilidade de lucros passa e há critério de preço aprovado. Para o objetivo equilibrado, o dividend yield de 9,31% e o lucro líquido em alta de 30,8% no ano sustentam a tese de renda, mas o balanço fraco e o preço acima do limite impedem a compra. O critério de crescimento do LPA não pôde ser avaliado (apenas 5 anos de LPA), e o balanço publicado há 220 dias é antigo. A confiança é moderada por esses sinais mistos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-09-30",
+      "content": "P/L sobre média de LPA de 3 anos = 11,79 contra limite de 9,09 (1,25 / Selic de 13,75%): reprovado. Com Selic no 87º percentil de 10 anos, o limite está apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-09-30",
+      "content": "P/VP = 0,97 (limite 2,0) e P/L x P/VP = 11,4 (limite 18,2): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-22",
+      "content": "Liquidez corrente = 0,94 contra mínimo de 1,75: reprovado, com balanço de curto prazo fraco."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-22",
+      "content": "Dívida de longo prazo de R$ 10.027 milhões contra limite de -R$ 1.469 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-09-30",
+      "content": "Dividend yield 12 meses = 9,31%; ROE = 8,94%; dívida líquida / EBITDA = 0,55; FCF de R$ 8.777 milhões; crescimento de receita 2,1% e de lucro líquido 30,8%."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2022-02-22",
+      "content": "Crescimento do LPA não avaliado (insufficient_data): só 5 anos de LPA disponíveis. Último balanço publicado há 220 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001466,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1415
+   },
+   "latency_s": 7.89
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-09-30",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000183,
+       "calls": 1,
+       "input_tokens": 993,
+       "output_tokens": 168
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000183,
+       "calls": 1,
+       "input_tokens": 993,
+       "output_tokens": 168
+      }
+     },
+     "news_cutoff": "2022-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Compra de imóveis em dinheiro vivo e mansão da ex-mulher: entenda as acusações envolvendo a família Bolsonaro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"dinheiro vivo\" não se refere à empresa Vivo, sendo apenas um termo comum do texto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOOHlVdmFIdlFDb2JZMUxmMWxfVFhtOEY0XzZoeTVOM2I1MVg3b0VPeTVqNnJhZUtOdzJfZTRoN1FKcXRVMGUwWHEzLTQxUlgtajZnZE5iYThkOElWRURTSmNNNHI5dGJQV2E0LVVIVzVEb2xxbkZPNE5zTE55eUFNVlZHSXlsbHh1Y3dPYlBOVmRDc19UNWlHcXRob0pONDltS2J0TjVITjAtZi1UeTI4Tk1JWWpsYnJ6VUlyNlNFd0RPNVJYVWJHempuN0NaeVZaQnMtRDIxMFNzOGV5SEhCTWEzRzc3cU9rTW9mRUJKX3dTX09uSWQwVVpFYUxwMmp0QzhjY2hzYy00UdIBmAJBVV95cUxNaUdCRmg0NUN6RlUzcklHaGQ0SkwzSHJUeGNXYWY4S0hWUHkwd2pnak5jenlkdjZNVXBWd1Fvak1nM3hqOW1JNHJ0VmkwT2RPMHFINTRyeVpZaW1SUGpNc0U0ak1Ya2Rya0p3YzdaeVhTQWlja2x5dlRnX25ZQkU5TmlyaVR2V19nLXowX3NxRHRBUjBhRjJYTnhMUTlQMEVTYzdiand4YTdoM3R3ZTFVckJfRnIyazFsZkhDdWppbXhYWmlleHpfVF9zd0syelZ2LTRpdF9BR0JBdlJDTGJYN09SS0taTkxwbXM3ZmRVN3BLSFo3RGVHMmh6VEF3RGhndFdER3ZpMENUSVZrV0c4RFpfTlUzUGs2?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-09-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "CNN terá 48 horas ao vivo de maratona no fim de semana das eleições",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra \"ao vivo\" é apenas uma expressão de transmissão e não menciona a Vivo ou a Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQaFpvdmJYVEJFQzFqSHg1YzUzaU5SQ2I3dEJpR1VjMTZHVThHcFUyNEZzdm9qVWU3YmNTdXFERXhyUDl2SXdPV2MtdG9QVzQxWXh2WHZSbHg3SWlLM2JrbUtxZVVWRlRVWGU5RXJJcXExNmx2QklLSVZEblZHX2hhcV9ZUC1uUEtibXpNbXZ6WDBSWHJKZnN6RmJVblFjTkoxTzkyOXRpREZndw?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000183,
+    "calls": 1,
+    "input_tokens": 993,
+    "output_tokens": 168
+   },
+   "latency_s": 10.71
+  }
+ }
+}

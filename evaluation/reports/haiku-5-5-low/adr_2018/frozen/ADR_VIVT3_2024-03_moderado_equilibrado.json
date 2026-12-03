@@ -1,0 +1,192 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está acima da SMA 200 (50,60 vs. 47,57, distância de 0,0637), o que mantém a tendência de longo prazo positiva, mas está abaixo das SMAs 20 e 50, indicando fraqueza de curto e médio prazo. O MACD segue abaixo da linha de sinal, com histograma negativo porém em leve recuperação frente a 5 pregões atrás (-0,1838 vs. -0,2367), sem cruzamento recente. O RSI de 39,86 está na zona neutra-fraca, sem sinal de sobrevenda. A força relativa contra o Ibovespa é negativa em 21 dias (-0,0761), o que reforça a cautela; o conjunto de sinais é misto e justifica manutenção.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-03-28",
+      "content": "Fechamento de 50,60 está 0,0637 acima da SMA 200 (47,57), mas 0,0232 abaixo da SMA 20 (51,80) e 0,0351 abaixo da SMA 50 (52,44): tendência de longo prazo positiva com fraqueza de curto/médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-03-28",
+      "content": "MACD -0,6744 abaixo da linha de sinal -0,4906; histograma -0,1838, melhor que -0,2367 de 5 pregões atrás, sem cruzamento nos últimos 5 pregões: momentum negativo, mas perdendo força."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-03-28",
+      "content": "RSI(14) de 39,86: zona neutra a levemente fraca, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-03-28",
+      "content": "Retorno relativo de -0,0761 em 21 dias e -0,0197 em 63 dias frente ao Ibovespa: desempenho inferior ao índice no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2024-03-28",
+      "content": "Volatilidade anualizada de 0,2006 (21d) e 0,2091 (63d); volume do dia 2.209.300 vs. média de 20 pregões de 2.139.975 (+0,0324), sem sinal de pico de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 936
+   },
+   "latency_s": 6.97
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra Graham dá HOLD. Qualidade 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos, mas crescimento do LPA falhou com -37,9%). Balanço 0/2 (liquidez corrente 0,96 contra mínimo de 1,75 e dívida LP acima do limite de capital de giro). Preço 1/2: o P/VP de 1,20 passa, mas o P/L sobre a média de 3 anos de 16,46 não passa o limite de 11,63 com Selic de 10,75%. Como o P/L não passa, não há compra. A venda também não se aplica, pois há um critério de preço aprovado e a estabilidade de lucros passa. O dividend yield de 3,94% e o crescimento de receita de 8,45% sustentam o lado de renda e crescimento, mas não superam as falhas de preço e balanço. O Selic está no percentil 48 da série de 10 anos, portanto o limite de P/L não está nem especialmente frouxo nem apertado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-03-28",
+      "content": "P/L sobre média de LPA de 3 anos = 16,46 contra limite de 11,63 (Selic 10,75%, percentil 48 em 10 anos). Reprova: a ação está cara frente à taxa livre de risco."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente = 0,96 contra mínimo de 1,75. Reprova; capital circulante insuficiente."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-12-31",
+      "content": "Dívida LP de R$ 14.261,6 milhões contra limite de -881,2 milhões pelo capital de giro. Reprova; a empresa tem capital de giro negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-02-20",
+      "content": "LPA médio 2022-2023 de 2,75 contra 4,42 em 2010-2011: variação de -37,85%. Reprova no longo prazo, embora o lucro de 2023 tenha crescido 23,1%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-20",
+      "content": "Fluxo de caixa operacional de R$ 18.785,9 milhões e FCF de R$ 9.974,6 milhões; dívida líquida/EBITDA de 0,67. Geração de caixa forte, com alavancagem moderada, o que reduz o risco do balanço."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00138,
+    "calls": 2,
+    "input_tokens": 7610,
+    "output_tokens": 1237
+   },
+   "latency_s": 7.14
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-03-29",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 927,
+       "output_tokens": 94
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 927,
+       "output_tokens": 94
+      }
+     },
+     "news_cutoff": "2024-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-03-27T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Lula e Macron participam de cerimônia de lançamento de submarino no RJ",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra \"vivo\" aparece apenas no sentido de \"ao vivo\", sem relação com a Vivo/Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZHRTVXNsUTVObjhMVWZQMWFPQTlMc2dzTHFwZW5Bb25WZzRUYm4ybm94Z185dGVpaU9PR1Qyc1NnbzBQSXNJWlF6VENhOVNYbVhIZ2t2LUVOYlFvRGFCLUVQeDRZMlNFNUJSSHI4SFhhcjBiQS03VmNjTVcxUEk2YjBCQTVPSldtbTRJd3lLLWNUV3A4Rmp1UHV4Y2xicndraUxwOHZyVWNqU2tJMExGQ0FGQlVIQQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00014,
+    "calls": 1,
+    "input_tokens": 927,
+    "output_tokens": 94
+   },
+   "latency_s": 10.53
+  }
+ }
+}

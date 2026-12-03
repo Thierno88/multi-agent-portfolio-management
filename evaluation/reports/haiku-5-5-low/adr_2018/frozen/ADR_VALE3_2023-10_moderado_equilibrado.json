@@ -1,0 +1,251 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "VALE3 recupera no curto prazo: o fechamento de 68,18 está 3,42% acima da SMA 20 (65,92) e 3,06% acima da SMA 50 (66,16), e o MACD cruzou para cima nos últimos 5 pregões com histograma positivo (0,2251). Porém, o preço continua 7,10% abaixo da SMA 200 (73,39) e 30,63% abaixo da máxima de 52 semanas, o que mantém a tendência de longo prazo fraca. O RSI em 58,67 está em zona neutra-positiva, sem sinal de sobrecompra. O conjunto de sinais é misto: recuperação de curto prazo contra resistência da média de 200 dias, justificando recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-10-30",
+      "content": "Close 68,18 está 3,42% acima da SMA 20 (65,92) e 3,06% acima da SMA 50 (66,16), indicando recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma.sma_200",
+      "date": "2023-10-30",
+      "content": "SMA 200 em 73,39; preço 7,10% abaixo, tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-10-30",
+      "content": "MACD -0,2105 acima da linha de sinal -0,4356; histograma 0,2251 vs -0,4897 há 5 pregões, com cruzamento de alta recente, mas MACD ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-10-30",
+      "content": "RSI(14) em 58,67, zona neutra-positiva sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2023-10-30",
+      "content": "Preço 30,63% abaixo da máxima de 52 semanas (98,29); 11,77% acima da mínima (61,00)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-10-30",
+      "content": "Retorno relativo vs Ibovespa: +4,98% em 21 dias e +6,30% em 63 dias, mas -12,36% em 126 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 916
+   },
+   "latency_s": 5.06
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá sell pela regra: o critério de estabilidade de lucros falha (prejuízo em 2019, 6/7 anos com lucro) e o grupo de balanço tem 0/2 aprovações (capital circulante 1,12 contra mínimo de 1,75 e dívida LP de 63.778 contra limite de 8.957,5). O grupo de preço é forte (2/2: P/L sobre média de 3 anos de 4,06 contra limite de 9,80 com Selic de 12,75%, e P/VP de 1,56), e a qualidade tem 2/3 (dividendos 5/5 e crescimento do LPA aprovados). A regra de compra exige pelo menos 1 aprovação em balanço, o que não ocorre, e a combinação de falha de estabilidade com balanço zerado leva ao sell. O snapshot é misto: ROE de 0,49, dividend yield de 6,0% e alavancagem líquida/EBITDA de 0,39 são positivos, mas a receita caiu 22,8% e o lucro 20,9% no último exercício, com conversão de caixa de 0,61. Não apliquei desvio da regra, pois a queda do último exercício não configura colapso; a leitura de dividendos do objetivo equilibrado não altera o resultado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6/7 anos com lucro, prejuízo em 2019 (falha, exige 7/7); critério de estabilidade de lucros falhou, o que aciona a condição de venda junto com balanço sem aprovações."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Capital circulante de 1,1177 contra mínimo de 1,75 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de 63.778 (R$ milhões) contra limite de 8.957,5 pelo capital de giro (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-10-31",
+      "content": "P/L sobre média de 3 anos do LPA de 4,06 contra limite de 9,80 (Selic 12,75%, percentil 0,69 em 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no último exercício; CAGR de receita de 3 anos de 15,08%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-10-31",
+      "content": "Dividend yield de 12 meses de 5,96%, P/VP de 1,56 e ROE de 48,95%; conversão de caixa de 0,61 e FCF de 30.017 (R$ milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001486,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1453
+   },
+   "latency_s": 8.6
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante (relevant_news = 1) e nenhuma notícia relevante hoje (relevant_today = 0, net_today nulo), então a leitura de sentimento é fraca demais para gerar compra. Não há notícia corporativa negativa hoje nem nos dias anteriores. A única notícia relevante é uma recomendação positiva de analista publicada há 2 dias, com peso 0.3 e fonte única. Pela regra de cobertura mínima, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-10-29",
+      "content": "'Saiba do risco que você corre ao não comprar Vale (VALE3)' aponta analista; veja por que você deveria investir na mineradora. Rótulo: positive, relevance: company, n_sources 1, peso 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000279,
+       "calls": 1,
+       "input_tokens": 1134,
+       "output_tokens": 332
+      },
+      "decision": {
+       "usd": 0.001273,
+       "calls": 3,
+       "input_tokens": 9149,
+       "output_tokens": 717
+      },
+      "total": {
+       "usd": 0.001553,
+       "calls": 4,
+       "input_tokens": 10283,
+       "output_tokens": 1049
+      }
+     },
+     "news_cutoff": "2023-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-10-31T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "X, antigo Twitter, já vale menos da metade do valor pago por Elon Musk",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao X (antigo Twitter), e o termo 'vale' é verbo, não a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSWcybDdvcU5rdHMzejNUU3p0Vzl6UmZUMUwzWEZyWndMMnRKdENoYk1qQ0tSQ3IzVUEzQmotNXl5RUJ2azVLcGpIM3dGVkw3ZGJWR011OWpZWFZScWpScElTR05hejh0OTNHaXFxd2J3d01RVDFGN3VnaWQ3cEdVUXJFWVZhNUtPbmIwYlFJbEJNdmI0SWhXSHdMbWVpVnJEaFlydXIxT3RaNVBsdkpub2hR0gHGAUFVX3lxTE5UUFVtbzhaNXFlaW1RelhwQ3hJZEU0QWZZb1ljbS1MeVZvTHBSMmlJYkVqX0I5NzIyR3dOQkhHY3JjS3lIc2dUSmQxU0lpVHpsT3VqMlpMeWRUVkhzUm9GVU1XSGVLMU51MENTZFlDQmF1ZTFMd1FuR0FlMUstbHR6WWotang1UmY5dWstV3B6bHJVWkRIRWZwSFdrdmdLR3FBZWRGZE0tYVdPNlljbkUtWnd4SXE1VERILWEyM0RaeG9qZzQxUQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-10-31T04:00-03:00",
+       "source": "Guia Folha",
+       "title": "Merenda da Cidade oferece comida de qualidade, mas não vale o hype",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' é verbo ('não vale o hype') e não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQeE53ZXdic3RXdEJFaktVV2FEdHRnSUNJZ3pQNGtEV2VibDAwYU9PLXI3Y2dhNmdCTUhDbmFyNGg5U1VpeDJCdDA3TWI1WmhZS0Job3ByZ3g5d29KaW53SXpzUUpXbDcyUTFMZmlTTG5sZW1PZjJWenB0RG5TUWdPV0JqWHBsdkVNSUc3U1JpQ1BpT1IwVXlVSDRwNWoyZTZtaDhTNnEtUnNPY081R2Y0TENjaXFtNjJRZTl5Zk95QdIBxAFBVV95cUxPZmJLY3QzZ2lET3lLYVBqdFFHcUtqTGpUaUZrTUhfejUzTXVGU2RMekJNZlhhUTIxWGRqY0VSU2hqT2NzZG84M29XT3dNcUVIWlVzVy15eUNyblViQWxXakJ4ajExWlJfZUh5TE02WnhJeGJVTkZtYWJ3OFJnRkNwVEVUYVBjNjJncjlsVjEyeEY2V0U1Q0pFSlpuT3BXdjQ5NXB3OVhSTnpkU1lsTndPMXVtN0tvQ050eXVEcGdLZzBJY3Fs?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "'Sem propósito para empreender, não vale a pena'; entrevista",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale a pena' é expressão idiomática sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNU82b1l5WE41YnhDS1ZWbXZEcHhNZkZRSGxjSUZLVjhNcUJ3N0Z1R1Y3NFpVa1N2MGJLUE5wTTBOaXVpbnZteHdBdVZyMFRaTWh5M1h4WEE0SnJJdVB6UUZFTUVUUXRpeUJRU0dWcmFubDdVTTItcTQ0aGNLanhBUktaWnJ3eFlJQktVZVJ0WWtCS1V0TEtPWURqTm10V3lOb3hUR1dNeUVNaVZQS2NPNEYtU2JBQdIBxAFBVV95cUxNa1p2S0FCWjFfZ1hwUnVrTFF4Nm5wdGFwbUJzejh5SnZxQ2xaaGpRQll4ejdaOVNFUlZjMkNiQ19VOW5hRWY4ZmRZVmwxLVkzcWFHVi1hM2tYOFdOWVBjSDFUTDF0LVVZZEFVV1doUjc4RFlZcTNidXVoY1F6S3hjOTJCV21lWWlRODRoWTdSWklPalhyUWNWbzVuOTh4M0lWN0hSYm5kVzVXUENDZkI2V2EtYWdYVy1hVEV6UTBtTnpia25s?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "‘Saiba do risco que você corre ao não comprar Vale (VALE3)’ aponta analista; veja por que você deveria investir na mineradora",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Analista recomenda investir na Vale (VALE3), o que é uma recomendação favorável sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNYV9LZzFXbU9rZHVnOGpQRGNINGNOUWktTW1SQXNfSTVXX0FFWG5DNmE3Ml9kYW1KSzRmMTg1NnNDVmpJX0hHb1czVXduWE5wU0Y0bWlZR3FYWlZLRFI5dFVSdlhNNDBJd3JHN0VRMlRycC1RdEY2OWpManhxblVnalUwdm1CLXV2dFM5R2hUQnpKWHhTQ2pCVEZLTi1VUzdGRjdFRzExeG5CYTRvTU9jVmlxMW96b2NDYzA3SVY0U1NVYzBkWExMLW9hUzNWa2RZa0JYNklsWUpxQlZhR2pEcFdVNExtRzRiNURWV2VQazlpWTNwcnNVTmt1clFaNldEeDNkQXFiemE4UVk?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Depressão, ansiedade, pânico: como está a saúde mental no Vale do Silício",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao Vale do Silício, região dos EUA, sem relação com a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPa3lxalBNVkxMNU04Y3NObk1iRnNlZWNMamRDUVNCTFgwQTB3UEtjVHJwWHQ5Mko1OFQxRlJYbUxKTU1NamU3RXNVWV9XSFdhaUprZm5HSDVVQV9ES2VONnBMalprUGpSZHlkN1VmR1lmWTVEYzBHcl9LYWRBTEVIemNtRG00Mzk0ckpxVXBkR3lHZDhUOEE4WXYxMnI3bF9EcG5EOFJuVE9hcFZxSVlv?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001553,
+    "calls": 4,
+    "input_tokens": 10283,
+    "output_tokens": 1049
+   },
+   "latency_s": 17.88
+  }
+ }
+}

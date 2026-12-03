@@ -1,0 +1,185 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento (14,48) está praticamente em cima da SMA 50 (14,46) e um pouco abaixo da SMA 20 (14,58) e da SMA 200 (14,74), o que indica tendência lateral sem direção definida. O MACD (0,074) segue abaixo da linha de sinal (0,078) após cruzamento de baixa recente, com histograma negativo (-0,004), e o RSI de 47,46 está neutro. A força relativa é positiva no horizonte de 63 dias (+4,98%), mas negativa em 21 dias (-2,08%) e 126 dias (-8,17%), e o preço está 14,22% abaixo da máxima de 52 semanas. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-05-30",
+      "content": "Fechamento de 14,48 com distância de +0,17% sobre a SMA 50 (14,46): preço praticamente sobre a média de médio prazo, sem tendência clara."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-05-30",
+      "content": "Distância de -1,74% em relação à SMA 200 (14,74): preço ligeiramente abaixo da média de longo prazo, sinal levemente negativo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "MACD 0,074 abaixo da linha de sinal 0,078, histograma -0,004 e cruzamento de baixa nos últimos 5 pregões: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI(14) de 47,46: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Retorno relativo ao Ibovespa de +4,98% em 63 dias, mas -2,08% em 21 dias e -8,17% em 126 dias: força relativa mista."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00084,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 853
+   },
+   "latency_s": 6.22
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham resulta em 4 de 8 critérios aprovados, com decisão de hold. Qualidade está 3/3: lucro positivo em 7 de 7 anos, dividendos em 5 de 5 anos e crescimento do LPA de 0.3572 contra mínimo de 0.2. Balanço está 0/2 (liquidez corrente 0.9328 contra mínimo de 1.75 e dívida LP de 2788.1 acima do limite de capital de giro), embora a empresa tenha caixa líquido, com net debt de -11610.2. Preço está 0/2: P/L sobre média de 3 anos de 17.7 contra limite de 9.09 com Selic a 13.75% (percentil 0.87 da faixa de 10 anos, o que torna o limite de P/L bastante rigoroso), e P/VP de 2.73 contra máximo de 2.0. Como o P/L falha, a regra de compra não é atendida; a regra de venda também não, porque a qualidade passa e o lucro é estável. O objetivo equilibrado valoriza dividendos (yield de 5.28%) e crescimento, mas isso não basta para superar a precificação cara.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-05-31",
+      "content": "P/L sobre média de 3 anos do LPA = 17.7 contra limite de 9.09 com Selic a 13.75% (percentil 0.87 em 10 anos); falha no critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-05-31",
+      "content": "P/VP = 2.73 contra máximo de 2.0; P/L x P/VP = 48.3 contra limite de 18.2; falha no critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente = 0.9328 contra mínimo de 1.75; falha no critério de balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2023-03-02",
+      "content": "Média do LPA de 2 anos cresceu 35.72% (LPA 2016-2017 de 0.64 para 2021-2022 de 0.86); aprovado, sustentando a qualidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2023-03-02",
+      "content": "Fluxo de caixa livre de 14109.1 milhões, conversão de caixa de 1.43 e net debt/EBITDA de -0.5; geração de caixa forte e balanço líquido de caixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-05-31",
+      "content": "Dividend yield 12 meses de 0.0528 e ROE de 0.1728; retorno ao acionista atrativo, mas o preço já reflete esses atributos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001463,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1407
+   },
+   "latency_s": 9.28
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-05-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.34
+  }
+ }
+}

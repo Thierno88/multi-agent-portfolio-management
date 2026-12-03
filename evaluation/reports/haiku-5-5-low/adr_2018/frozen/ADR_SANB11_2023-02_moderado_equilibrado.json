@@ -1,0 +1,180 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2023-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (28,70) está praticamente sobre as médias de 20 e 50 dias (distâncias de 0,13% e 0,50%) e abaixo da média de 200 dias (-2,74%), o que indica tendência lateral sem direção definida. O MACD (0,2019) permanece acima da linha de sinal (0,1543), mas o histograma caiu de 0,1344 para 0,0476, sinalizando perda de momentum, e o RSI de 48,61 é neutro. A força relativa frente ao Ibovespa é positiva nos últimos 21 e 63 dias (+6,77% e +6,23%), porém o volume do dia ficou 23% abaixo da média de 20 sessões, sem confirmação de compra. Sinais mistos levam a recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-02-27",
+      "content": "Close 28,70 vs SMA20 28,66 (+0,13%), SMA50 28,56 (+0,50%) e SMA200 29,51 (-2,74%): preço consolidado perto das médias curtas e média longa ainda acima, tendência lateral."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-02-27",
+      "content": "MACD 0,2019 acima da linha de sinal 0,1543, histograma em queda de 0,1344 (5 sessões atrás) para 0,0476: momentum enfraquecendo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-02-27",
+      "content": "RSI(14) de 48,61: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-02-27",
+      "content": "Retorno 21d de 6,77% e 63d de 6,23% acima do Ibovespa: força relativa positiva no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-02-27",
+      "content": "Volume de 1.393.800 vs média 20d de 1.810.205 (-23%); fechamento -1,51% no dia; faixa 52 semanas 25,52 a 37,36 (preço 23,18% abaixo da máxima)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 897
+   },
+   "latency_s": 5.27
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como banco, o checklist de Graham não se aplica (8 critérios not_applicable; grupos de qualidade, balanço e preço sem avaliação), então a análise se apoia só em lucro por ação, dividendos e valuation. O P/L sobre o lucro médio de 3 anos é 7,58, abaixo do limite de 9,1 ligado à Selic, mas a Selic está em 13,75%, no percentil 87 da série de 10 anos, o que torna o limite mais exigente e reduz a atratividade relativa. O dividend yield de 6,37% é razoável, porém abaixo da Selic, e o lucro por ação visível vai só até 2020 (3,37, 4,40 e 3,60), sem tendência clara de crescimento recente. Sinais mistos levam a manter, com confiança limitada pela ausência de critérios avaliáveis.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-02-28",
+      "content": "Empresa financeira (setor Bancos): todos os 8 critérios aparecem como not_applicable; a regra não é aplicada e a confiança fica limitada."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-02-28",
+      "content": "Selic em 13,75%, percentil 87 da série de 10 anos (mínimo 2%, máximo 14,25%); limite de P/L de 9,1, que torna a avaliação mais exigente em juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-02",
+      "content": "P/L sobre lucro médio de 3 anos de 7,58 (rendimento do lucro de 13,2%), frente a um preço de decisão de 28,70 em 2023-02-28; dado de publicação de 2023-02-02 (exercício 2022)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-02-02",
+      "content": "Dividend yield de 12 meses de 6,37%: remuneração relevante ao acionista, mas abaixo da Selic de 13,75%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-02",
+      "content": "LPA de 3,37 (2018), 4,40 (2019) e 3,60 (2020): lucro oscilante e sem avanço contínuo nos anos disponíveis; os anos de 2021 e 2022 não aparecem na série."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001425,
+    "calls": 2,
+    "input_tokens": 7111,
+    "output_tokens": 1427
+   },
+   "latency_s": 9.76
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-02-28",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2023-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2023-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.75
+  }
+ }
+}

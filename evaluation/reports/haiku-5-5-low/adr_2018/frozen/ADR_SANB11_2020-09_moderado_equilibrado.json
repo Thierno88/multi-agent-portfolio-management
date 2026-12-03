@@ -1,0 +1,190 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2020-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2020-09-30",
+    "signal": "sell",
+    "confidence": 0.68,
+    "rationale": "O preço (R$ 26,01) está abaixo das médias móveis de 20, 50 e 200 dias (-4,4%, -6,5% e -16,8%), com médias de longo prazo em queda e tendência primária de baixa. O MACD segue abaixo da linha de sinal, com histograma negativo, mas em contração (de -0,18 para -0,09 em 5 dias), sugerindo perda de força vendedora. O RSI em 40,4 está neutro-fraco, sem sobrevenda. A força relativa vs. Ibovespa é levemente positiva no mês (+0,9%), mas negativa em 63 e 126 dias, e o volume recente está 38% abaixo da média de 20 dias. No conjunto, o quadro técnico favorece venda ou manutenção defensiva, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-09-29",
+      "content": "Preço de R$ 26,01 está 16,8% abaixo da SMA 200 (R$ 31,26), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / sma_20",
+      "date": "2020-09-29",
+      "content": "Preço 6,5% abaixo da SMA 50 (R$ 27,82) e 4,4% abaixo da SMA 20 (R$ 27,19); curto e médio prazo também em baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-09-29",
+      "content": "MACD -0,5054 abaixo da linha de sinal -0,419; histograma -0,0864 contra -0,1846 cinco dias antes, com contração da pressão vendedora e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-09-29",
+      "content": "RSI(14) em 40,36, zona neutra-fraca, sem sinal de sobrevenda que sustente reversão imediata."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-09-29",
+      "content": "Retorno relativo vs. Ibovespa: +0,9% em 21 dias, mas -2,1% em 63 dias e -29,3% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-09-29",
+      "content": "Volume de 1,73 mi vs. média de 20 dias de 2,80 mi (-38%); queda de 2,45% no dia, abaixo da máxima de 52 semanas em 49,49 (-47,5%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000907,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 987
+   },
+   "latency_s": 6.97
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2020-09-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: os oito critérios vieram como not_applicable, com scores de qualidade, balanço e preço todos sem avaliação (0 de 3, 0 de 2 e 0 de 2), então a regra de decisão não pode ser cumprida e o sinal de compra não é atingível pelo critério. Pela avaliação por lucro, o P/L sobre o lucro médio de 3 anos é 7,76 e o dividend yield de 12 meses é 10,68%, com o LPA subindo de 2,38 (2017) para 3,37 (2018) e 4,40 (2019), o que sugere preço atrativo e forte tendência de lucros. Porém, o dividend yield elevado pode refletir distribuições extraordinárias, não há histórico de dividendos avaliado pelo checklist, e o último balanço publicado (exercício 2019, divulgado em 2020-01-29) tem 245 dias, sem os dados de 2020. Por isso mantenho posição neutra, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2020-09-30",
+      "content": "Empresa financeira (Bancos): todos os critérios do checklist são not_applicable; summary.groups sem critérios avaliáveis, impedindo a aplicação da regra de compra ou venda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-01-29",
+      "content": "P/L sobre o LPA médio de 3 anos de 7,76 (earnings yield 12,88%), indicando valuation baixo em relação ao lucro histórico."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-09-30",
+      "content": "Dividend yield dos últimos 12 meses de 10,68%, alto, mas que pode incluir distribuições extraordinárias e deve ser verificado quanto à sustentabilidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-01-29",
+      "content": "LPA de 2,38 (2017), 3,37 (2018) e 4,40 (2019): crescimento consistente do lucro por ação nos três anos."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2020-01-29",
+      "content": "Último balanço usado: exercício encerrado em 2019-12-31, publicado há 245 dias; dados mais recentes de 2020 não estão disponíveis na análise."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-09-30",
+      "content": "Selic em 2,00%, no mínimo de 10 anos (percentil 0); o limite de P/L de 62,5 é muito permissivo e não serve como referência de preço neste cenário."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001407,
+    "calls": 2,
+    "input_tokens": 7111,
+    "output_tokens": 1391
+   },
+   "latency_s": 8.35
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2020-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-09-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2020-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2020-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.95
+  }
+ }
+}

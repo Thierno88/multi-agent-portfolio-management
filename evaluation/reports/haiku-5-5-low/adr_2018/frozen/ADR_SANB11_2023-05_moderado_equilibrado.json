@@ -1,0 +1,197 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 28,87) está ligeiramente abaixo da SMA 20 (R$ 29,20) e acima das SMA 50 (R$ 27,58) e SMA 200 (R$ 28,65), o que indica tendência de médio prazo ainda positiva, mas de curto prazo enfraquecida. O MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,1546), sinalizando perda de momentum. O RSI de 51,49 está neutro, sem sobrecompra ou sobrevenda. A força relativa vs. Ibovespa é positiva em 21 dias (+3,1%), mas negativa em 63 dias (-2,49%), e o preço está 15,1% abaixo da máxima de 52 semanas. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-05-30",
+      "content": "Fechamento R$ 28,87 está 1,14% abaixo da SMA 20 (R$ 29,20), 4,68% acima da SMA 50 (R$ 27,58) e 0,76% acima da SMA 200 (R$ 28,65): tendência de médio prazo positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "MACD 0,4805 abaixo da linha de sinal 0,6351, histograma -0,1546 (era +0,068 há 5 pregões), cruzamento baixista recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI(14) de 51,49: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Retorno relativo vs. Ibovespa: +3,10% em 21 dias, mas -2,49% em 63 dias: desempenho recente melhor que o índice, porém de médio prazo inferior."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-05-30",
+      "content": "Fechamento R$ 28,87, 15,14% abaixo da máxima de 52 semanas (R$ 34,02) e 14,25% acima da mínima (R$ 25,27); volume 36,98% acima da média de 20 pregões, com queda de 1,5% no dia."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 969
+   },
+   "latency_s": 5.39
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. Como o Santander Brasil é uma empresa financeira, todos os critérios do checklist de Graham ficaram como não aplicáveis, então os grupos qualidade, balanço e preço têm 0 critérios avaliados e a regra de compra não pode ser atendida. O preço/lucro sobre a média de 3 anos (7,61) está abaixo do limite de P/L ligado à Selic (9,1), mas a Selic está no percentil 87 da sua faixa de 10 anos, o que torna o limite mais restrito e pede cautela ao interpretar essa folga. O dividend yield de 12 meses de 6,16% é atraente para o objetivo de renda, porém o snapshot mostra lucros por ação apenas até 2020 (3,37; 4,4; 3,6), com queda em 2020, e o balanço usado é o de 2022, publicado em 2023-02-02 (118 dias antes da data de análise). Sem uma tendência de lucros recente e completa, mantenho a posição em espera.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2023-05-31",
+      "content": "Empresa financeira (Bancos): is_financial=true; todos os 8 critérios retornaram not_applicable, com 0 aprovados e 0 reprovados."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-05-31",
+      "content": "Selic de 13,75%, percentil 87% na faixa de 10 anos; limite de P/L de 9,1 e limite de P/L x P/VP de 18,2, indicando limite de P/L restrito pela taxa alta."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-05-31",
+      "content": "P/L sobre o lucro médio de 3 anos de 7,61 e rendimento do lucro de 13,14%, abaixo do limite de P/L de 9,1 da Selic."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-05-31",
+      "content": "Dividend yield de 12 meses de 6,16%, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-02",
+      "content": "LPA de 2018 a 2020: 3,37; 4,4; 3,6. Dados de LPA não mostram 2021 e 2022, e a queda de 2020 precisa de confirmação com o histórico recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-02",
+      "content": "Demonstrações do exercício encerrado em 2022-12-31, publicadas em 2023-02-02, com 118 dias desde a publicação na data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001547,
+    "calls": 2,
+    "input_tokens": 7112,
+    "output_tokens": 1671
+   },
+   "latency_s": 10.61
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-05-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000148,
+       "calls": 1,
+       "input_tokens": 923,
+       "output_tokens": 112
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000148,
+       "calls": 1,
+       "input_tokens": 923,
+       "output_tokens": 112
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-05-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Bradesco (BBDC4) e Santander (SANB11): É hora de encher carrinho com ações enquanto é tempo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O título é uma recomendação genérica sobre Bradesco e Santander e não traz fato específico sobre o Santander (SANB11) que altere o preço; a menção é de passagem em comparação com outro banco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUWh4SlpHWDNIR1BTTWFVU29lNWFwY1FmMFJZM09OVTgyNjJ0aFJXYW05TXQzUHB1N1lCWkJwUUdyZWVJc1pjRUpNNVB1NG5fVkxabDhZbWxFOVU0MTgzWFVYeUFSR0hXSlpGc0RQMzkzaU44NzV5QUdsUi12QXd1LU13ZDcwZTZlc2tGOWpNUXJqbS1LbzlIYVg1MnBZSTFhMjBHSnd3VTc4R0NoWFVEQmdTQWJGS3FU?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000148,
+    "calls": 1,
+    "input_tokens": 923,
+    "output_tokens": 112
+   },
+   "latency_s": 9.58
+  }
+ }
+}

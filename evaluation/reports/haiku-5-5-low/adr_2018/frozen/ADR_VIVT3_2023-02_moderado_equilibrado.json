@@ -1,0 +1,197 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (39,43) está praticamente em cima da SMA 20 (39,66) e acima da SMA 50 (38,86), mas abaixo da SMA 200 (42,50), o que mantém a tendência de médio prazo fraca. O MACD (0,1508 contra sinal 0,2028) cruzou para baixo nos últimos 5 pregões com histograma negativo e ampliando, sinal de momentum enfraquecendo, enquanto o RSI em 49,63 está neutro. A força relativa frente ao Ibovespa é positiva em 21 e 63 dias (+5,93% e +4,80%), o que sustenta o ativo, mas o volume do último pregão ficou 68,86% abaixo da média de 20 dias, indicando falta de convicção. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-02-27",
+      "content": "Fechamento 39,43 está 0,59% abaixo da SMA 20 (39,66), 1,47% acima da SMA 50 (38,86) e 7,22% abaixo da SMA 200 (42,50): tendência de curto prazo neutra e médio prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-02-27",
+      "content": "MACD 0,1508 abaixo da linha de sinal 0,2028, histograma -0,052 (era -0,0004 cinco pregões atrás) com cruzamento baixista recente: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-02-27",
+      "content": "RSI(14) em 49,63: zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-02-27",
+      "content": "Retorno relativo ao Ibovespa de +5,93% em 21 dias e +4,80% em 63 dias, mas -2,78% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2023-02-27",
+      "content": "Volume de 798.300 contra média de 20 pregões de 2.563.475 (-68,86%): pouca participação no último pregão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000865,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 902
+   },
+   "latency_s": 5.05
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 7 critérios avaliados, e a regra indica hold. Qualidade ficou em 2/2 (lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos), mas o EPS growth não pôde ser avaliado por falta de histórico. Balanço ficou em 0/2: o current ratio de 0.78 e a dívida de longo prazo acima do limite do capital de giro reprovam a empresa. Preço ficou em 1/2: o P/VP de 0.96 passa, mas o P/L sobre a média de 3 anos de 13.14 fica bem acima do limite de 9.09, imposto por uma Selic de 13.75% no percentil 87 da sua faixa de 10 anos. O dividend yield de 7.75% é atraente para o objetivo de renda, porém o lucro líquido caiu 34.5% em 2022 e o ROE de 5.9% é baixo, o que justifica manter a posição em hold e não comprar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-02-28",
+      "content": "P/L sobre média de 3 anos de 13.14 contra limite de 9.09 com Selic de 13.75% (percentil 87 de 10 anos): reprovado; juros altos tornam o limite de P/L mais rígido."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-02-28",
+      "content": "P/VP de 0.96 (limite 2.0) e P/L x P/VP de 12.6 (limite 18.2): aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-15",
+      "content": "Liquidez corrente de 0.78 contra mínimo de 1.75 no exercício 2022: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-15",
+      "content": "Dívida de longo prazo de R$ 13,281.9 milhões contra limite de -R$ 5,131.2 milhões pelo capital de giro negativo: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34.53% no ano e receita cresceu 9.1%; ROE de 5.9% e margem líquida de 8.5%, sinal misto de qualidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-28",
+      "content": "Dividend yield de 12 meses de 7.75% sobre preço de R$ 39.43; FCF de R$ 9,047.8 milhões e alavancagem líquida/EBITDA de 0.88, o que sustenta o dividendo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001406,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1295
+   },
+   "latency_s": 7.61
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-02-28",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 931,
+       "output_tokens": 93
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 931,
+       "output_tokens": 93
+      }
+     },
+     "news_cutoff": "2023-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-02-25T05:00-03:00",
+       "source": "Exame",
+       "title": "Onde assistir ao vivo o jogo Botafogo x Flamengo hoje, sábado, 25; veja horário",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'ao vivo' é apenas coincidência de nome; a manchete trata de um jogo de futebol, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMmpGOGVoVlJ2bkZ3QnlzbXlkZHdka0IyaUxyQXFaX2ZXVlNYdF9Pd3ZqS1ZGVmh4WTdqb1Y2RDdndDVEaVFCcllhSTJPTGRJYk1kUXVBOGpDa3RaeW1nNkpHOTE4RW9CVkdZRDVocGl3eFdBTDZiS2J0TTRLd3dPamlxakJGRFdEUkw5UDZqMHBoTFpoYUtrVzJVRVRSRnhyRkhTRjJ3?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00014,
+    "calls": 1,
+    "input_tokens": 931,
+    "output_tokens": 93
+   },
+   "latency_s": 10.6
+  }
+ }
+}

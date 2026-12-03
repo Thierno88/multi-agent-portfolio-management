@@ -1,0 +1,306 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço está ligeiramente acima das médias móveis de 20, 50 e 200 dias, com RSI em 54,35 (zona neutra) e MACD com cruzamento de alta recente e histograma positivo, o que sugere melhora de momentum. Porém, a força relativa frente ao Ibovespa é negativa nos prazos de 21 e 63 dias, e o volume do último pregão ficou abaixo da média de 20 dias, sinais que enfraquecem a convicção de alta. O preço também está 9,74% abaixo da máxima de 52 semanas, sem um rompimento claro. Diante de sinais mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-07-28",
+      "content": "Fechamento de 42,37 está 0,66% acima da SMA de 50 dias (42,09), indicando tendência de curto e médio prazo positiva, mas próxima da média."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-07-28",
+      "content": "RSI(14) em 54,35, na zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-07-28",
+      "content": "MACD -0,0535 acima da linha de sinal -0,2433, com histograma em 0,1897 (ante -0,155 cinco dias antes) e cruzamento de alta nos últimos 5 pregões: momentum melhorando."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-07-28",
+      "content": "Desempenho relativo ao Ibovespa de -3,22% em 21 dias e -12,05% em 63 dias, indicando underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-07-28",
+      "content": "Volume de 1.404.000 ante média de 20 dias de 2.107.545 (-33,38%), e preço 9,74% abaixo da máxima de 52 semanas (46,94)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00083,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 833
+   },
+   "latency_s": 5.35
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados. Qualidade 2/2 (lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos), balanço 0/2 (liquidez corrente 0.78 e dívida de longo prazo acima do limite de capital de giro) e preço 1/2 (P/VP 1.03 passa, mas P/L de 14.15 reprova frente ao limite de 9.09 com Selic de 13.75%, no percentil 87 da faixa de 10 anos). Como o P/L não passa, a regra de compra não é atendida. A regra de venda também não se aplica, porque há um critério de preço aprovado e a estabilidade de lucros passa. O critério de crescimento do LPA ficou como insufficient_data, e o lucro líquido caiu 34,5% no último exercício. Para o objetivo equilibrado, o dividend yield de 5,04% sustenta a tese de renda, mas o lucro em queda e o balanço fraco impedem uma recomendação de compra. Mantenho a posição em espera.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-07-31",
+      "content": "P/L sobre média de LPA de 3 anos de 14.15 contra limite de 9.09 (Selic 13.75%, percentil 87 da década). Critério reprovado; o valuation está caro para a taxa de juros atual."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-07-31",
+      "content": "P/VP de 1.03 (limite 2.0), com P/L x P/VP de 14.6 contra limite de 18.2. Critério aprovado, único ponto positivo de preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-15",
+      "content": "Liquidez corrente de 0.78 contra mínimo de 1.75 no exercício 2022. Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido com queda de 34.5% no ano e receita com alta de 9.1%; a margem líquida caiu para 8.5% e o ROE é de 5.9%, indicando rentabilidade fraca."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-07-31",
+      "content": "Dividend yield de 12 meses de 5.04%, com FCF de R$ 9,047.8 milhões e dívida líquida/EBITDA de 0.88. A geração de caixa e o yield sustentam a parte de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001397,
+    "calls": 2,
+    "input_tokens": 7584,
+    "output_tokens": 1278
+   },
+   "latency_s": 8.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas ele se apoia em uma única notícia relevante de empresa, publicada há 3 dias (peso 0.2). Hoje não há nenhuma notícia relevante: as 5 notícias de hoje foram classificadas como irrelevantes, e net_today é nulo. Com menos de 2 notícias relevantes e sem notícia séria negativa da companhia, a regra indica hold com confiança baixa. O único fato relevante é positivo (resultado forte da Vivo com perspectiva de dividendos), mas é antigo e tende a estar precificado. Não há sinal de virada de direção no dia, pois não existe base de comparação hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2023-07-28",
+      "content": "O que o ótimo resultado da Vivo (VIVT3) significa para os futuros dividendos da companhia? - positive, company, peso 0.2 (3 dias atrás)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_weighted = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "relevant_news = 1 (relevant_today = 0, relevant_previous = 1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_today = null; counts_today: positive 0, neutral 0, negative 0, irrelevant 5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00048,
+       "calls": 1,
+       "input_tokens": 1465,
+       "output_tokens": 667
+      },
+      "decision": {
+       "usd": 0.000924,
+       "calls": 2,
+       "input_tokens": 5435,
+       "output_tokens": 762
+      },
+      "total": {
+       "usd": 0.001404,
+       "calls": 3,
+       "input_tokens": 6900,
+       "output_tokens": 1429
+      }
+     },
+     "news_cutoff": "2023-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 10,
+      "n_classified": 10,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 5
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Vivo Money levanta R$ 250 milhões para FIDC",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vivo Money é a fintech/braço financeiro da Vivo, mas a notícia trata de captação de FIDC, sem impacto claro na Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA5dWU5V29iMFlCc1NIRDZzWW1XYmcxR1JDcVJRaE8wMVdRaEE4RmdLaUVKcFhuT3o5T2hwcmdsREJBdTdPa1g3bzFnS2NueUM2QTQyZHJfN1duNjFoaDZDMVNCV0FCaDlvcHR6Z1V6b095Qk95cWcw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Panela de pressão 'explode' ao vivo em programa de TV e apresentador continua: 'super segura'; vídeo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso da palavra 'ao vivo' em programa de TV, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPV3dSbE5ucTg5YUlESmY5VmZELTJBQ1duYlBWSHFuWERCSGpqN0VzV0R2RHBvSGNtQkVrRlFhSnN5dWpqaEtMNnpnRFVDUE9mLUgxbVN1OHl5OVBxTTBNekp2Ql9XM2VOekhfdUlYaENuQnkxZmJQVXBRMjJkV3B6MUhvNXhkbVN1YlVuTWtsODJyd3p6V2FpVVozcjJFN19yV0pBMThyU3hyeDJ6X3NPR0JVMjl3Tl9uMkd6UnlqeTM3ZXdqdlotUm1fa3dmWG0zaGJEaW1DS1hwbFdQcm93WHd0QWNCRG1qWmJSRF9GdE0yYXFl0gGDAkFVX3lxTE5PTUdIeEJhV3RGY0VYLVdiaDV6XzNWeDdJVEktY1ZoMjdzeXFsTm04ZlJQZ2M5ei1zaXh1LWZZbEk4NjhhaDBEN1o5QTUwd05BZW12bl9YTVZrdXlnWmdabXRkOGFrSGJuam5ScDhzZnRzbkl0ZEM4UFBjUE9nNTVELWdnLWtmOTNkVk1va0dDdjUwTkhQSjVjX1Z1UFJaSlZPbDRMSnN2ZHpLNDhieXlsUlRoTlE4WDFIOGlYN1BSU2RtMlhJandPOXRHTDVsa1N6ZmdZSGpRdWJCeUhyaTduV1c0UmY2TzVIQk5jNFZ2U1VHU1QwVDVDaG05d1hlNVR4RnM?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Canadá x Austrália ao vivo: acompanhe o jogo da Copa do Mundo Feminina",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' se refere a transmissão de jogo de futebol feminino.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNelRXOFJqeVluRkFINmlKVkdiV0JKbEtoZXZoWnVVVDh3SktIUEptaHk5UDdFMGhXYVZhZVd2d0VneU9UX0xLQTYxVUFXTHdVd01QMTd2MW5VRzlDU2NKUjJNazBGckJjVDJGam9fdHR2OGxnbUt2b1NNTkRWTTk1cXd6SmZmRGc2Mk5HQ18zUGJJNENMM0tkMDhuOFk2cjJ0NWRmY3RLb0hmNUcwRTk0OVQtRTVIVUtsT0V2NGdWellpd19VdXQzMkN1NkFGSERhdEVOYw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "Exame",
+       "title": "Rio Pinheiros: 'vivo', mas ainda doente, projeto de revitalização de R$ 1 bilhão enfrenta desafios",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vivo' é adjetivo sobre o rio Pinheiros, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWVRnU281MnduUVpfQV9kT2hpMWctYlVQTHJSMFVpMFQ5a3U1TU84NXFscTlCTzg2NG9DVkpaUElPbDA2SWlFcjZPUmkyU0l0b0Y0NkIyRXhxanN1ZDFCUjJNeldNdzVNUVVsUHE1UkxfYUFLSnpMRXJOWUFISGtVT3pJdGxHVC1pRkF3NThkSk9fSnloREdSdjhBY2F5aVFXQ3dXNkRESEdKdy1rSXVjTHpFUUVnb2RES1E?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Sem 'Saia justa' ao vivo, Larissa Luz se dedica às gravações de nova série documental do Globoplay",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'ao vivo' em contexto de programa de TV, não a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNcUxKcjdsS1drUVF4TERBWTdGUDNxeXBLWUx0enRBc3E1TE9YaFdfa2Nmc3lpcnVDbnBsSEZFOU5QcFNRWDBjM0dmTFNxWTBaaF9WaG9sVW1FdnlTSHV4ZnFacXR4RzlidlpiTnhXSVpNLTVkcGo1ajdBQ2lJdkZob050TnJGX0JEMlBoWkV2dzFrUXpQMlRQN05oeWY2SUVvLS1rVGhTQUNfRjJoWEJIdjN0eDFxQURaQkZTWmpUcDctQ3IzUjVmOUtpQ0dQakNaTWo4a1JVRm9QVGZ1ZHBvV1dVU1ZOUDFvYWM5elZn0gH8AUFVX3lxTE9KQ19HaTJDTnJEMURSOGxqUUtYZGgwbWtFTHF0WGZQb1AyaGozUW5oUFVMajhXU2xLOUl0TTc4ZUhVTndOTFBONmhwV0RfSnp2c3B5SWF0M0QxNXgwbVpKQW1JM0VHWklWS0ljdS13a24xQTd6LUNTd21peDVEbEUtMDdEaWhlYkRTTVVwYmU2aGVLR3lZb1owcndsZnNsTjVyNlpXeXItQkFYTEhPb01ZOHRmVHVNX1E2MmRKMWw3ZklMWHNfWEp0UE9hNlVJeFUybjFxYmNqVWJHODg2aEstMUdmQUJXNmRXQmJpOHoyTzJwRUk5R0Z1STg1TA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-07-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Botafogo x Coritiba hoje: onde assistir ao vivo o jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' refere-se a transmissão de partida do Brasileirão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZ2UGxRM3VQNXBMelBub245U1lMazBLRUtJUFFnZC1veDg4dk13aWFoN1dXWHByUDVnMVNfVGtKSmRZSndrZEpsQ1AtSGwwcEhBYzFtNkRCc2M0OXNZNEhxUV9ZUTlXTjZ4TnBITjhvUWhPcEZLbU1zWVZXN1l4aHFwdktGV1JWRTBhYk0xWWJYVmsydkV2X015dw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-07-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Brasil x França feminino: onde assistir ao vivo e horário do jogo pela Copa do Mundo Feminina",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' refere-se a transmissão de jogo da Copa Feminina.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTUFNSENBSjB1Z2p6bVRVQUcxNG1DcTJJeE1xQjhUNGVsVXV1Vl9HUVd2dkVfS3l2THZuejdQczJTX1NGSDVZMUY0QkRkckdJNzkyb005UUV0Mi01S05rNG00eklxZnVuaHBmalJjbVl2dGd2TzZEb3g3VHRTTlVUVXFGTzd3cGhSTjB3OWxiYjRBU3Z6clViQ3c1MllNcU9NOWZkZmlZWXNuTFVwQ3hvOEFhOS1DSkxRTUhj?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-07-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Futebol ao vivo: onde assistir aos jogos da Copa e do Brasileirão no fim de semana",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Lista de transmissões de futebol, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPZFJ4dVlrX3dXbElVQmxpeTR4S3JneURheUZpSVBLZnpGQ2k0SEczYUt4MDlHZkdDRnRiWTdzODRSa3dUeGxwRENqenNZMnBuWTcyQ1luelNPS2oxZHVoUXd5TXdWTTlDWUZVa0lkMzVWRkdYWEFpTEtEdzhqX3BYQzdhU3dsRExpYU5QUDNrZkVIMHlYSDlWMVU2eGZwaU1hdUFuU2pmTnY4R0VpSWQ4TTRJWjBoUjdhMTk4T2ZaRmUxRXlJdmJ1RmJQLVdIOTk0ZC1meFZrYWtfeUUzTHc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "O que o ótimo resultado da Vivo (VIVT3) significa para os futuros dividendos da companhia?",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Ótimo resultado da Vivo (VIVT3) com perspectiva de dividendos futuros, favorável ao acionista.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVVZ6dTNKeHFtdlR4RlBNU1l1X1BJYUFsZDJFTmloRzJWRnMtQWdSa0NHX05GY2JxUDRqa0szOVcydERaT0xUYjhjYkpHNy1ZUXFDRVlFc3BFemtBV3FlT19uMDRSVUtpb05KNG9uMmtrbWdKQXdqOElFWTF4bVdfcnhYN1o3RkVYYTZrdzYxLTY1RUlPZFBZaDhPa0ZMY0oyMFZBUQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Guilherme Arantes, 70 anos: ‘Enquanto eu estiver vivo, ninguém vai me clonar!’",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'enquanto eu estiver vivo' em entrevista, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSU1UN1hkOUpoOEFCZTVlTU45UmxEY00tbkRZZ2w3V19iR080TTdnV19uNUhJMkREMmtpR3pDbTRLNmFMc0pydnczalhIRnJTdGdBQWdXZF9VZU96dE1pZjQ4YUxJZW9fUlZKZlhDY2VIUkZvc1hZbjdidGpnUXNuc3JrQzFkSHRNbi0xblZiOXVTbzd1c1hadmNlaU84WHJxVXNKMFA4MWtNemJyeVMzSm0yUTEtRDBsNjhlNUJDNVJiV184aWZsNjltaGlONVhldkJr0gHiAUFVX3lxTE9PVmZpSDh6em1haF9lVlpmVWFCSlVTZGFVeklrYWVhN21TQVFoRGg4SWVNRUh5Tkw0ck5wLWhJZGhLdktmZXlxSW5kQXVlNUdzRjFLaWhJVkEzb0VETEpBZWVuSXZXU1MxZzNub2xMMXEyRFBRVlJyTDFiZm5IUjBtVXJITDhmRTJIYV82cHE5bm9zWFV5SXdBcGNFYldpczVoZnhHTk9ZNFFpZnhEVzBpT1hYWDc3R1FwYXJNUTVqdmZWWUVwVTdWQUQyb2tNZDREa2VwX2dvLW9LeS1nQk9femc?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001404,
+    "calls": 3,
+    "input_tokens": 6900,
+    "output_tokens": 1429
+   },
+   "latency_s": 17.22
+  }
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-06-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está acima da SMA 200 (17,29 vs 15,28) e da SMA 50 praticamente na média, o que mantém a tendência de longo prazo positiva, mas está abaixo da SMA 20 (18,72), indicando fraqueza de curto prazo. O MACD está abaixo da linha de sinal com histograma negativo e ampliando a queda, e o RSI em 39,47 sinaliza momentum enfraquecido, porém ainda não em sobrevenda. A força relativa contra o Ibovespa é negativa nos últimos 21 dias (-4,54%), embora positiva em 63 e 126 dias. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-06-29",
+      "content": "Fechamento de 17,29 está 7,65% abaixo da SMA 20 (18,72), mas 0,47% abaixo da SMA 50 (17,37) e 13,14% acima da SMA 200 (15,28): tendência de longo prazo intacta, curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-06-29",
+      "content": "MACD -0,0304 abaixo da linha de sinal 0,2818; histograma em -0,3122 contra -0,1846 cinco dias atrás, com aprofundamento do viés de baixa e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-06-29",
+      "content": "RSI(14) em 39,47, abaixo de 50 indicando momentum fraco, mas fora da zona de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-06-29",
+      "content": "Desempenho relativo de -4,54% em 21 dias contra o Ibovespa, porém +2,69% em 63 dias e +2,38% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-06-29",
+      "content": "Fechamento em 17,29 (-1,2% no dia), volume 46,9 mi, 46% acima... em relação à média de 20 pregões de 32,1 mi? Volume de 0,46x a média de 20 dias, indicando participação reduzida na queda; 12,9% abaixo da máxima de 52 semanas (19,86)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 937
+   },
+   "latency_s": 7.08
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-06-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham marca 4 de 8 critérios aprovados, com decisão de HOLD. Grupos: qualidade 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos aprovados; crescimento do LPA reprovado com -5,6%), balanço 0/2 (liquidez corrente 1,06 abaixo de 1,75 e dívida LP de 2.053,5 acima do limite de 1.957,9), preço 1/2 (P/L de 23,7 abaixo do limite de 29,4 aprovado; P/VP de 3,59 reprovado frente a 2,0, e P/L x P/VP de 85,0 acima de 58,8). A regra de compra não é atendida porque nenhum critério de balanço passa, apesar do P/L aprovado e da qualidade adequada. A venda também não se aplica, pois há aprovação de preço e de estabilidade de lucros. O balanço tem pontos fortes: caixa líquido (dívida líquida negativa), geração de caixa forte e conversão de caixa de 1,66, mas o preço já incorpora boa parte disso (P/VP alto). O objetivo equilibrado não altera a decisão, já que o rendimento de dividendos de 2,86% é modesto e o crescimento do LPA é negativo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-06-30",
+      "content": "P/L sobre média de LPA de 3 anos = 23,68 contra limite de 29,41 (Selic 4,25%, percentil 14% em 10 anos): aprovado, mas próximo do limite, com valuation sensível à Selic."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-06-30",
+      "content": "P/VP = 3,59 contra limite de 2,0; P/L x P/VP = 85,0 contra limite de 58,8: reprovado, o preço está caro em relação ao patrimônio."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio and debt",
+      "date": "2020-12-31",
+      "content": "Liquidez corrente 1,0557 (mínimo 1,75) e dívida LP 2.053,5 contra limite de 1.957,9 pelo capital de giro: ambos reprovados, sem critério de balanço aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2021-02-25",
+      "content": "Média de LPA 2019-2020 (0,74) abaixo da média 2014-2015 (0,78), variação de -5,62% contra exigência de +20%: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet and cash_flow",
+      "date": "2021-02-25",
+      "content": "Dívida líquida de -13.998,1 (caixa líquido), dívida líquida/EBITDA de -0,67, fluxo de caixa livre de 14.163,1 e conversão de caixa de 1,66; ROE de 16,53% e margem líquida de 19,49%: sólido, com balanço de liquidez corrente apertado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-06-30",
+      "content": "Dividend yield 12 meses de 2,86%; receita cresceu 10,99% no ano, mas lucro líquido caiu 3,4%, o que mostra crescimento fraco do resultado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001517,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1515
+   },
+   "latency_s": 9.68
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-06-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em -0.5, abaixo do limiar de -0.25 para venda. Hoje há uma notícia de empresa negativa (net_today -1.0): concorrentes Heineken e Itaipava ganhando espaço e pressionando a liderança da Ambev. Nos dias anteriores o saldo foi neutro (net_previous 0.0), com um alerta negativo do BofA e uma notícia positiva sobre a nova fábrica de latas, então a leitura de hoje reforça a direção negativa sem virar o sinal. São 3 notícias relevantes, todas de empresa, mas o volume é pequeno, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-06-30",
+      "content": "Heineken e Itaipava crescem e pressionam domínio da Ambev (negativa, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-06-29",
+      "content": "Grupo Petrópolis e Heineken crescem e podem se tornar problema para Ambev, alerta BofA (negativa, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-06-29",
+      "content": "Ambev inaugura fábrica de latas para acompanhar mudanças nos hábitos de consumo (positiva, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-06-30",
+      "content": "net_weighted = -0.5; net_today = -1.0; net_previous = 0.0; relevant_news = 3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000204,
+       "calls": 1,
+       "input_tokens": 1019,
+       "output_tokens": 204
+      },
+      "decision": {
+       "usd": 0.000982,
+       "calls": 2,
+       "input_tokens": 5771,
+       "output_tokens": 810
+      },
+      "total": {
+       "usd": 0.001186,
+       "calls": 3,
+       "input_tokens": 6790,
+       "output_tokens": 1014
+      }
+     },
+     "news_cutoff": "2021-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.5,
+      "net_today": -1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": -1.0,
+      "relevant_news": 3,
+      "relevant_today": 1,
+      "relevant_previous": 2,
+      "company_negative_today": 1,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-06-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Heineken e Itaipava crescem e pressionam domínio da Ambev",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Concorrentes ganhando espaço e pressionando a liderança da Ambev, o que tende a pesar sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE91amNOVFJLZy1UY0wtX3FfVUMta1I2cHJLVHdkUmhNYTZTUGkzTWNWR3ZDTjkyMVVVTGdDU19IY081aFQ4anNqUnM1ZVVqanF3dk81cU5hVWhXajdUUldqMEVkaWFEUUhCTS1OQ0ZaUlAtQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Grupo Petrópolis e Heineken crescem e podem se tornar problema para Ambev, alerta BofA",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Analista do BofA alerta que concorrentes podem se tornar problema para a Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYzI0eTFXSE1fbXJMeFc2ckpKcFlIZlNNT19wTkFHazBZUElmY0haNnA5eE5EdkFTa0F6cXNNdzVTcFdzUDJJMXVldUgtVGFhTDRfVTRJRTJuREZ1Z1lkR0ctUDY2elFwRmFqN0t2VHdpSnVkOEZRem9ZbzdXSXQya3dra1NRNjVSSHluRGJTRXF1dDIxcUp0Q2dhYldBRVQ3UW12OXdxT3FuTUVlUW4tMURFelZHUlU?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-06-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Ambev inaugura fábrica de latas para acompanhar mudanças nos hábitos de consumo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Investimento em nova fábrica de latas para acompanhar mudança de consumo é notícia operacional positiva.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVW4wU0xtVWg4bUxGdS1hbG1DTWdpRW5Bdjd1OGtsdFBTU0lkekxVd2VITFVGZHc1NzJ5VFF5VEdsa2tneEEwOHJjRVBybkdvU3BDQnA3Qk1Bczc0cGxGRmRNVGhIbWJOMG44S01PV1R5Wmlid3NiVlFUeU91Q0dwU0EtYmxrRW5iZ19yMzZ1Qlh2eEFKR1JoLUFqVkROYW83Qkd3NVJHT19JTkViWmJ3SjcwalZ6RG95NFlWUzlQakFlYVVOSkF2UEJDNVU?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001186,
+    "calls": 3,
+    "input_tokens": 6790,
+    "output_tokens": 1014
+   },
+   "latency_s": 16.64
+  }
+ }
+}

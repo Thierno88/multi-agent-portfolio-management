@@ -1,0 +1,185 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-01-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência técnica de PETR4 é de alta: o preço (40,32) está acima das médias SMA 20 (38,53), SMA 50 (36,79) e SMA 200 (32,27), e o fechamento está próximo da máxima de 52 semanas (40,74). O MACD cruzou para cima nos últimos 5 pregões e o histograma voltou a ser positivo (0,1756), o que sugere momentum ainda favorável. O RSI de 69,95 está perto da zona de sobrecompra, o que limita o potencial de curto prazo e pede cautela. A força relativa frente ao Ibovespa é positiva em todos os horizontes, especialmente em 21 dias (0,1333). No conjunto, o quadro favorece compra com confiança moderada, dado o risco de realização de lucros após a alta recente.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-01-30",
+      "content": "Preço 40,32 está 24,96% acima da SMA 200 (32,27), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2024-01-30",
+      "content": "Fechamento a -1,03% da máxima de 52 semanas (40,74), mostrando preço próximo de topos recentes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) em 69,95, em região de momentum forte, mas próximo da sobrecompra (70)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD 0,8262 acima da linha de sinal 0,6506; histograma 0,1756 (vs. -0,1276 há 5 pregões) com cruzamento bullish recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Retorno relativo ao Ibovespa de +13,33% em 21 dias e +1,94% em 63 dias, indicando desempenho superior ao índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000828,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 829
+   },
+   "latency_s": 6.5
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham aprova 4 de 8 critérios. Grupos: qualidade 1/3, balanço 0/2, preço 2/2. A regra de venda é acionada porque nenhum critério de balanço passa e a estabilidade de lucros falha (lucro negativo em 2016 e 2017, 5/7 anos). O preço é atraente: P/L sobre média de 3 anos de 5,21 contra limite de 10,64 com Selic a 11,75%, e P/VP de 1,44. Porém o balanço é fraco: índice de liquidez corrente de 0,9959 contra mínimo de 1,75, e dívida de longo prazo de 233.053 acima do limite de capital de giro. O crescimento do LPA não foi avaliado como aprovado, pois o LPA inicial foi negativo (-0,58). A decisão segue a regra sem desvio, pois não há colapso recente nos lucros: a snapshot mostra crescimento de lucro de 76,6% no ano. O dividend yield de 18,3% favorece o objetivo de renda, mas não altera o sinal. O balanço publicado mais recente é de 2022, com 335 dias de defasagem, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-01-31",
+      "content": "Qualidade 1/3, balanço 0/2, preço 2/2. Balanço sem nenhum critério aprovado e estabilidade de lucros reprovada acionam a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "5/7 anos com lucro; prejuízos em 2016 e 2017. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0,9959 contra mínimo de 1,75. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de 233.053 contra limite de -713 pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-01-31",
+      "content": "P/L sobre média de 3 anos de 5,21 contra limite de 10,64 (Selic 11,75%, percentil 62% em 10 anos). Aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2023-03-02",
+      "content": "ROE de 0,4996, margem líquida de 0,2937 e fluxo de caixa livre de 205.754, com conversão de caixa de 1,36. Qualidade operacional forte, apesar do balanço fraco."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001468,
+    "calls": 2,
+    "input_tokens": 7619,
+    "output_tokens": 1413
+   },
+   "latency_s": 7.9
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre PETR4 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-01-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.98
+  }
+ }
+}

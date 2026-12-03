@@ -1,0 +1,219 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "VIVT3 está em tendência de baixa: o preço (38,44) está abaixo das médias móveis de 20, 50 e 200 dias, e a distância para a SMA 200 é de -0,1724. O RSI de 38,33 se aproxima de sobrevenda, mas ainda não a atingiu, e o MACD segue abaixo da linha de sinal com histograma negativo, embora em recuperação em relação a cinco pregões atrás. O preço está praticamente na mínima de 52 semanas (38,20), com a ação underperformando o Ibovespa em 21d (-0,0281), 63d (-0,0776) e 126d (-0,2529). O volume abaixo da média de 20 dias (-0,1929) não sugere forte convicção compradora. O conjunto favorece viés vendedor de curto prazo, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-11-29",
+      "content": "Fechamento 38,44 abaixo da SMA 20 (39,94, -0,0374), SMA 50 (40,26, -0,0452) e SMA 200 (46,45, -0,1724): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-11-29",
+      "content": "MACD -0,5615 abaixo da linha de sinal -0,4258; histograma -0,1357 ante -0,2163 há 5 pregões, sem cruzamento recente: momentum negativo, mas com perda de força."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-11-29",
+      "content": "RSI(14) em 38,33, próximo de sobrevenda, indicando momentum fraco sem sinal de reversão confirmado."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-11-29",
+      "content": "Fechamento 38,44 praticamente na mínima de 52 semanas (38,20; distância +0,0063) e 30,55% abaixo da máxima de 55,35."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-11-29",
+      "content": "Retorno relativo vs. Ibovespa: 21d -0,0281, 63d -0,0776, 126d -0,2529; desempenho persistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2022-11-29",
+      "content": "Volume de 2.394.300 é 19,29% abaixo da média de 20 dias (2.966.675), sem confirmação de compradores."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 995
+   },
+   "latency_s": 7.13
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados, com 1 insufficient_data (eps_growth, só 5 anos de LPA). Qualidade fica em 2/2 (lucro positivo em 7 exercícios e dividendos em 5 anos), balanço em 0/2 (current ratio de 0.94 contra mínimo de 1.75 e dívida LP acima do limite de capital de giro) e preço em 1/2. O P/L sobre a média de 3 anos (11.23) falha contra o limite de 9.09 com Selic em 13.75%, no percentil 87 da série de 10 anos, o que torna o limite mais rígido. O P/VP de 0.92 passa, mas o critério de P/L é obrigatório para compra, então a regra leva a manter. Pelo objetivo equilibrado, o dividend yield de 8.84% e o lucro líquido em alta de 30.79% sustentam o interesse, mas o ROE de 8.94% e o crescimento de receita de 2.1% são fracos e o último balanço publicado tem 281 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-11-30",
+      "content": "P/L sobre média de LPA de 3 anos = 11.23 contra limite de 9.09 (1.25 / Selic 13.75%); reprovado. Selic no percentil 87 da faixa de 10 anos, limite apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-11-30",
+      "content": "P/VP = 0.92 contra limite de 2.0; aprovado. P/L x P/VP = 10.3 contra limite de 18.2."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-22",
+      "content": "Liquidez corrente = 0.94 contra mínimo de 1.75 (exercício 2021); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-22",
+      "content": "Dívida de longo prazo = 10027.1 contra limite de -1469.2 pelo capital de giro (R$ milhões); reprovado, pois o capital de giro é negativo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-11-30",
+      "content": "Dividend yield 12 meses = 0.0884; ROE = 0.0894; crescimento de receita YoY = 0.021 e de lucro líquido YoY = 0.3079; última publicação em 2022-02-22 (281 dias)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001385,
+    "calls": 2,
+    "input_tokens": 7587,
+    "output_tokens": 1253
+   },
+   "latency_s": 8.3
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-11-30",
+      "content": "3 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000226,
+       "calls": 1,
+       "input_tokens": 1053,
+       "output_tokens": 241
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000226,
+       "calls": 1,
+       "input_tokens": 1053,
+       "output_tokens": 241
+      }
+     },
+     "news_cutoff": "2022-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-11-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Cristiano Ronaldo comemora vitória de Portugal: 'Nosso sonho continua bem vivo'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Bem vivo\" é expressão comum sem relação com a Vivo; trata-se de Cristiano Ronaldo e da Copa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQUTBVYWExdElpN1lkOVpiTTZZcllSTG5tdjZ0TjFRaU11aWd4VzBOS0xwWHVBOVNwa0c1Z0MzdkE3UlluNEF2LWh5R3dWNVVBS0xmV19lQm1BV2ZVVFFOendHZnlJdFpTcGRUZHRzeVA0YTgyTGlfZWRUeEFEd21kdTFRNjRlc2JqMVpUM0lOd05lc0hMYVBSZ2JsSmVZYnNwQVEwcnlVay1mTGpZZk43eFlTc3JCNFU3S1F1a05FUlp3M2UwelZ3aWNRS0RWa19tYWV4dng0YmVXN0HSAeoBQVVfeXFMTnEybmh5Z0VfaUJ1cWpFV2pPd1dKd3U4MTdlSkVPUmFoRjkydTUxbi0xMTRiR0JUY3lKU3lYVU5IdFhILWpFNExyWUluTnB0aWhrNk1nRWNZWFlhY2VFaU5aZ0Q2Mjk2RXFQcVpPT0hKc1NHSHBhNWhoV1BOeWUtbUtQaHhNMnM2N2d6ZXJnUFg4MGJmVHlOUDF4VkhDZFRzdGlBS3V2eDJKUWx0RkVzR1k4NkNzc1BQdmlrbWNXejVod2Q4ek03NmxGM25lYmdkMl9rd2tjUE4xb2dNVDdrWlFvbmJpdnB6eUZR?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-11-27T11:18-03:00",
+       "source": "Exame",
+       "title": "Alemanha x Espanha: como assistir ao vivo e horário do jogo da Copa do Mundo hoje",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se à transmissão de jogo da Copa do Mundo, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVTFSUHVtR25majcxcXdrbkpNd0VLUHFJamJTOVRYdGdWY1lZNnFYMGMzeXpBb3VQYzhqLWlPOFpxZGZua1ByaEk4UHJ0M1dSNXNyNUdKX3ZSV3c5SnNaVlBfdC1zODZJMWVfVUhZdXNsbTZXSVhhQXpvamo3bnlzSTB4SXdHbmhxcTgxZThEQVZ5V3pqOUdHbEZXak9XOWVsenBUZGUyeXE3YTg?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-11-27T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Carolina Dieckmann: 'Vivo o amor e o sexo com Tiago de uma maneira plena e emocionante'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Vivo\" é verbo sobre a vida pessoal de Carolina Dieckmann, não a operadora Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNV1RJYzFFV3pvWDRka0dIMGdndGNXaWlGS0VRa1JoZVBTbm52Q1B5QWxXQzdzYzdRSzFHS3huTVlSc3FpdS15eVF0d3M5NF9nRUhpV3M5QzVVbUVEdk5iUGUySTVnLXBOc3FBRTFzbVNMZmRPOWNQYmxocFFtUnY3TFZueFh2N1IteFN5N3BhcGtaaTdMN1B4SlpTYy0xaWhHb2h0UmxxUURjeVd2U1d1bFF2U3Y0MUx6SmR0WUtfV2UyNXhOcFdzYU80NTN4VFVtYkJpbl84VXfSAecBQVVfeXFMTWJ6V1llcXJrb0tKbklVdU16V1ExZk5jQ0pORXp0R0dPOG84SVFicmEwV2labDBieUx3a1BpRE1nM2Niek1JN19veEd3UFZJTVdWaFlTOWVtcG5Ub1RaSjV6cmlUeVg0NzR6cWVsQ0lZekowMGUzYlFyU3pBZ1RKWHRqN29yeERhQXBYX04wT05IMjhGNFVINmVudUpsY2xoRnV2TFk1YmRjTFJyOXZSUTFpRHRyamlxVlVUSnBOVnRsdm1zaVR1ZTNac2R2eEZZVE9IWHF6QThfR2ViWWNLSGI4MnpacVF3?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000226,
+    "calls": 1,
+    "input_tokens": 1053,
+    "output_tokens": 241
+   },
+   "latency_s": 11.68
+  }
+ }
+}

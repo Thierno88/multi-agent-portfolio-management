@@ -62,7 +62,7 @@ def fake_base(tmp_path, monkeypatch):
 def test_checklist_is_complete_and_json_serializable():
     out = tools.get_graham_checklist("ALFA3", AS_OF)
     json.dumps(out)
-    assert len(out["criteria"]) == 8
+    assert len(out["criteria"]) == 7
     assert out["latest_filing"]["fiscal_year_end"] == "2023-12-31"  # 2024 ainda não publicado
     assert out["selic"]["rate"] == 0.105
     assert out["decision_price"] == {"value": 10.0, "date": "2024-06-03", "type": "open"}
@@ -73,7 +73,8 @@ def test_checklist_values():
     assert crit["earnings_stability"]["status"] == "pass"   # 10 anos de lucro
     assert crit["current_ratio"]["value"] == 2.5             # 500 / 200
     assert crit["pe_ratio"]["value"] == 10.0                 # 10 / LPA médio 1.0
-    assert crit["pe_ratio"]["status"] == "fail"              # limite 1/0,105 = 9,5
+    assert crit["pe_ratio"]["status"] == "pass"              # limite max(1/0,105 = 9,5; piso 10) = 10
+    assert crit["pe_ratio"]["threshold"] == 10.0
     assert crit["eps_growth"]["status"] == "fail"            # LPA estável
 
 
@@ -109,8 +110,8 @@ def test_profile_changes_checklist_thresholds():
     aggr = tools.run_tool("get_graham_checklist", {"ticker": "ALFA3"}, AS_OF, profile="arrojado")
     assert (cons["risk_profile"], aggr["risk_profile"]) == ("conservador", "arrojado")
     pe = {d["risk_profile"]: {c["name"]: c for c in d["criteria"]}["pe_ratio"] for d in (cons, aggr)}
-    assert pe["conservador"]["status"] == "fail"   # P/L 10 > 1/0,105 = 9,5
-    assert pe["arrojado"]["status"] == "pass"      # P/L 10 <= 1,5/0,105 = 14,3
+    assert pe["conservador"]["threshold"] == 10.0   # max(1/0,105 = 9,5; piso 10)
+    assert pe["arrojado"]["threshold"] == 15.0      # max(1,5/0,105 = 14,3; piso 15)
     assert "groups" in cons["summary"]
     # perfil só vale para o checklist; as outras ferramentas o ignoram
     tools.run_tool("get_fundamental_snapshot", {"ticker": "ALFA3"}, AS_OF, profile="arrojado")

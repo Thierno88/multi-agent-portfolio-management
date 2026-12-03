@@ -1,0 +1,246 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "O preço de fechamento de R$ 62,47 está levemente acima das médias móveis de 20, 50 e 200 dias, o que indica uma tendência de curto prazo neutra a positiva, mas sem força clara. O MACD apresentou cruzamento de alta nos últimos 5 pregões e o histograma passou de negativo para positivo, sinal de melhora de momentum, enquanto o RSI em 56,98 está em zona neutra. Por outro lado, o preço está 20,47% abaixo da máxima de 52 semanas, o retorno de 21 dias é negativo e a força relativa contra o Ibovespa está negativa nos últimos 21 e 126 dias, e o volume atual está 45,79% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-10-30",
+      "content": "Fechamento de R$ 62,47 está 0,42% acima da SMA 200 (R$ 62,21); preço acima das médias de 20 (+1,56%) e 50 dias (+4,00%), mas a tendência de longo prazo é apenas marginalmente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD 0,3885 acima da linha de sinal 0,3273 com histograma de 0,0612 (era -0,4111 cinco pregões atrás) e cruzamento de alta recente, indicando melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI(14) de 56,98, em zona neutra-positiva, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2024-10-30",
+      "content": "Preço 20,47% abaixo da máxima de 52 semanas (R$ 78,55) e 12,6% acima da mínima (R$ 55,48)."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Força relativa vs. Ibovespa negativa: -0,71% em 21 dias e -4,36% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-10-30",
+      "content": "Volume do pregão de 12,26 milhões está 45,79% abaixo da média de 20 dias, sinalizando participação fraca no movimento recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000911,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 996
+   },
+   "latency_s": 5.47
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-10-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Pelo perfil moderado e objetivo equilibrado, o checklist de Graham dá sinal de venda pela regra: o grupo de preço passa 2/2 (P/L sobre LPA de 3 anos de 3,46 contra limite de 11,63 e P/VP de 1,35), mas o grupo de qualidade tem 2/3 e o de balanço 0/2. Como nenhum critério de balanço passa e a estabilidade de lucros falha (prejuízo em 2019), a regra de venda é acionada. O lucro líquido caiu 58,4% no último exercício e a receita recuou 8,1%, o que reforça a cautela apesar do dividend yield de 11,5% e do FCF positivo. Limitação: o balanço usado é o de 2023, publicado há 252 dias, e a sua dívida de longo prazo (62.464) supera o limite pelo capital de giro (20.560). Os dados de preço e de P/L são favoráveis, então a confiança fica moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-02-22",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2 (5 de 8 critérios aprovados). Pela regra, sem nenhum critério de balanço aprovado e com estabilidade de lucros reprovada, o sinal é venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de 62.464 contra limite de 20.560 pelo capital de giro (reprovado); current ratio de 1,276 contra mínimo de 1,75 (reprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "Lucro positivo em 6 de 7 exercícios, com prejuízo em 2019 (reprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-10-31",
+      "content": "P/L sobre LPA médio de 3 anos de 3,46 contra limite de 11,63 com Selic a 10,75% (percentil 54% da faixa de 10 anos); aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,4% no último ano e receita caiu 8,1%; CAGR de receita de 3 anos de -0,07%. Queda clara de resultados."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-22",
+      "content": "Fluxo de caixa livre de 36.459 e conversão de caixa de 1,65; dividend yield de 12m de 11,5%. A geração de caixa sustenta os dividendos, mas o lucro vem caindo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001481,
+    "calls": 2,
+    "input_tokens": 7589,
+    "output_tokens": 1444
+   },
+   "latency_s": 8.37
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-10-31",
+      "content": "5 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000262,
+       "calls": 1,
+       "input_tokens": 1104,
+       "output_tokens": 303
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000262,
+       "calls": 1,
+       "input_tokens": 1104,
+       "output_tokens": 303
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 5
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena sacar o FGTS para quitar dívidas e investir?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à Vale nem à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbXAxcDVZSk1KOHB4X1g4MFF2LWZSMGZTMTVIektPbUVMTU5CSVZIazlzRUoxX0g1Zmd1clRGdkhJX0xYVjVyOVhPT1RpczBia2VIcmlyMjdXcDZfc0NfRlh3bEJsempwdkFYUTNtZlhZU3NzVGliWkRjVFRSaXdiR1dCdDhNVVhVVFV3ejB2cFEwd9IBlwFBVV95cUxNOUtMUkJqaGpfV0lTcDZ1LWhPbUxyVThOUDFMNloxUEpRaGMzUTltRXAyMXpNS0JCSlNUbE1DRjJYQkZUc2Q1OWdXUzNPTFFDUmM1QzEzSVNXZ2N4TllqOE1tRktlNHExX2pOOTNQcmNBeVNZZkNXQ2JCR1puSWE4WFFlcXNKWklkLV9TdFhSZ01EcmZZaElF?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Previdência privada vale a pena? Saiba como planejar a aposentadoria de forma estratégica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à Vale nem à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQcHVpeWtWWldNZU5qVnBMWW52WTUweTRMXzVIc0dpWE5aTWtMZUlpNmVBR05oLXNaaEFlSEEyOTcxQzJ5SDJ3SEVjaGFWQTczVURNTDlRQjYtS0o2cFN1cEJVYXRXZzJiR3R3TExtV1M2QjdCS1ZEWjM0M2hHcGMzamNFY9IBqAJBVV95cUxOSllrNFJ3SWhtOS1MaFdDZkZ0RlpkQUpKcHFfNGxiR0xBV1N4Zk4yUFV4ckN3eS1yaHpVYnE2TnNBZGh2aDlVUGI3LWhNUjJwellzWlN3OWFhN3I5VkplZW9RSTNwNjJ6OXBUaVEwTzQ3ZmRuWF80WnZpWlE1UU0wLVZmcUhaaTBpY0RHS1NqSHgtZU1fazZRdkRtbGlyM25qZDYtdlMwdXI3M3QxMWViZzVMS0pkdThQUjF3bHpnRmtpU2h2SUlvdk9kVWs0V3hLYW1DeldxMGN2WFUyQ2NRVm1SRjlyZF9FYWhKNG9HX2xRZVpoRDBHSjJxYlpnUVNTY1k4a2RqOFhUYVJfc292aEZrcHlVa1NNbTA3TklRRGlpRGZrREVMVw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Da serra ao Vale do Café: interior do RJ é espetáculo natural repleto de história",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Café' é uma região geográfica, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQUNaS3FCM0ZCcTJReUd2X1lVLXBtUFVhaFdGR2V1eDB6TFdqOW5BT2hFUFljRmtIeDdyLXhabHk4U2NtWHZkYlp4bzUwTTRvb0pIdlY0SHV4OXRDSDJNM2RhWkV6bDVRc0UyOUJBZFpIZmZKU21pNlFBWUN1OGJ2aGtWa3pSQTVsaElFdFhEX0h2c1Ffa1BLa051T0ZQWjlFb3hoLWdjR3Q1VDVJN29lNUd0Xy0xZ3Y0emNqQjRucWQ5NTc4eF9sYjNfZEJONFNyM0E?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Na tecnologia educacional, o professor vale mais que as máquinas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vale' é um verbo, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQX0dwMmhFWWtONnFxbU9DNGhHYUs1T2Z2Mjh3eFZaV0wtYWctZjNGQ2w1UHdjN3VURmlqcFhaLVpaZ2VPU0lKTkFfWmxZdHc1TXlYMzloOHZBM1Z6RnlSUEFBZkZSNVM4bEJhWjVWc0RRY2pXRV9HV1VaM0ZtcWNsWl85cHhSVnJiSUVDR3hWZDVNbVVha0dSY1QxcXFYRlZBbG9vUTdvVXhyNExQakZmV2wzeEfSAboBQVVfeXFMT2JOTUtwQ3B0TGpTeWVYTDhpMC1LczhXN2FlUkZad3owWjhrQ3VrYV80ZjVGUDdzQ2llNk1sR2pqMTQ3eXVlZmMtVXlYYWdJOWxoU1FzbUg4X0ZuSVNuZjNsR1Jyc3k3T1pzRDFrWGE2MmRhTTZocWZKYjhMZTVpU1lObG5VSlZsd2tDUHI2UWd4RWl4UVZ4OVVhbDd2dFY0TXhpTzEydzNWY1VJaFpicUVzMTBpSTJ1VW13?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena comprar um protetor solar em bastão? Confira",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à Vale nem à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUm43Rm9pVXRIam56VWp4V0hncUpKWEJVQWVNY3RUUFZlcWJabjJBUU5EM1BqTW9ORk93VF9xcnBUV200eGtINDZJNjVWeExLQWoweGlidlRRTEw2bWhkaFlIODhfMWZDYTNON0poVTcwVE56UDN4eEg5T0hkUm5iUFFpVzdidEZIZFI1X2plUUZSX1lZZW1KMG1SLTVOWnJodkFzaVZGREQzUWdtMWQzQ2k1RVlRb3BOamFGYjZuTUZUWlVHZU9xdUVlSFRRNVNrdVJiV2I0bVlZLVHSAeABQVVfeXFMT3VYLVliaUg0VzNjS19CWEl3N2FfUjEtcXhWbWhVM3k4dVRYU2xLeXptejhKLXVUMjVIR2doTTI2ZnExc3lGNHZ6NTlqSkxnckpGa1owYmRXS2RSLXVTZllheW5hUnMyUGJGbXZhTGVkenJsSW81SVNNVzZRNVZDT2pQblNZeDNHa0txM09GYTBySm11Nk1MNnY4R1phVTlhV2tsR0txdFNDNm53T3IxTXpwTGc1VjNPcHVGQkJ6TEktRlBMQ0d1OGxzSUNUS2JBNlF6d2tkdjJrS0ZBcW1TUDY?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000262,
+    "calls": 1,
+    "input_tokens": 1104,
+    "output_tokens": 303
+   },
+   "latency_s": 11.29
+  }
+ }
+}

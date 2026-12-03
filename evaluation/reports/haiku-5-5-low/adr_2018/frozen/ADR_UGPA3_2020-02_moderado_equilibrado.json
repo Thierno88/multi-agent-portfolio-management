@@ -1,0 +1,185 @@
+{
+ "ticker": "UGPA3",
+ "as_of_date": "2020-02-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2020-02-28",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "A tendência técnica está claramente negativa: o preço (8,82) está abaixo das médias móveis de 20, 50 e 200 dias, e a MACD segue abaixo da linha de sinal com histograma negativo e ampliando-se. O RSI(14) em 21,27 indica forte sobrevenda, o que pode gerar um repique técnico de curto prazo, mas não reverte a tendência de queda. A força relativa contra o Ibovespa é fortemente negativa nos últimos 21 e 63 dias (-0,1756 e -0,1031), e a volatilidade de 21 dias subiu para 0,4694 ao anualizado. Como a sobrevenda pode ser seguida de alívio, a convicção é moderada, não alta.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2020-02-27",
+      "content": "Preço de 8,82 está 20,31% abaixo da SMA 20 (11,07), indicando tendência de curto prazo fortemente negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-02-27",
+      "content": "Preço está 22,7% abaixo da SMA 50 (11,41), confirmando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-02-27",
+      "content": "RSI(14) de 21,27, em zona de sobrevenda extrema; sinal de possível repique técnico, mas sem reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-02-27",
+      "content": "MACD -0,5444 abaixo da linha de sinal -0,2509; histograma em -0,2935 contra -0,10 há cinco pregões, indicando momentum negativo que se intensifica."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-02-27",
+      "content": "Retorno relativo ao Ibovespa de -17,56% em 21 dias e -10,31% em 63 dias, mostrando underperformance persistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000827,
+    "calls": 2,
+    "input_tokens": 4145,
+    "output_tokens": 824
+   },
+   "latency_s": 6.44
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "Para o perfil moderado, o checklist de Graham atende à regra de compra: P/L de 9,19 contra limite de 29,4 (Selic de 4,25%), P/VP de 0,97, price 2/2, qualidade 2/3 e balanço 1/2. Pela regra mecânica seria compra, mas o lucro de 2019 caiu 67,5% (LPA de 1,06 para 0,34), a margem líquida é de apenas 0,42% e o ROE de 3,8%, o que configura uma queda forte e recente dos resultados. A dívida de longo prazo (14.657,6) excede o limite de capital de giro (10.356,1) e a alavancagem líquida/EBITDA é de 4,43. Como o objetivo é equilibrado, o dividend yield de 2,89% e os 5/5 anos de dividendos sustentam a tese, mas o crescimento do LPA falha (-38,5%). Por esses motivos, desvio da regra para manter em vez de comprar, até que o lucro se recupere.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-02-28",
+      "content": "P/L sobre média de 3 anos de 9,19 contra limite de 29,41 com Selic de 4,25% (percentil 1% em 10 anos): passa com folga, mas o limite é muito frouxo porque a Selic está no mínimo histórico."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-19",
+      "content": "Dívida de longo prazo de R$ 14.657,6 milhões contra limite de R$ 10.356,1 milhões pelo capital de giro: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-02-19",
+      "content": "Média do LPA de 2013-2014 de 1,14 contra 0,70 em 2018-2019, variação de -38,5%: falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2020-02-19",
+      "content": "Lucro líquido caiu 67,5% no ano e receita caiu 1,5%; LPA 2019 de 0,34 contra 1,06 em 2018 e 1,45 em 2017: colapso recente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2020-02-19",
+      "content": "Margem líquida de 0,42%, ROE de 3,8% e margem EBIT de 1,44%: rentabilidade muito baixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-28",
+      "content": "Dividend yield 12 meses de 2,89% sobre preço de decisão de R$ 8,75; P/VP de 0,97 com valor patrimonial por ação de R$ 9,05."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001448,
+    "calls": 2,
+    "input_tokens": 7640,
+    "output_tokens": 1368
+   },
+   "latency_s": 8.92
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2020-02-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre UGPA3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2020-02-28",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2020-02-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\UGPA3\\2020-02-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 26.22
+  }
+ }
+}

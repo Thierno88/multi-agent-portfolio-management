@@ -1,0 +1,185 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-03-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de VALE3 (R$ 60,83) está abaixo das médias móveis de 20, 50 e 200 dias, com a tendência de médio e longo prazo claramente de baixa e o preço a apenas 2,5% da mínima de 52 semanas. O RSI em 36,83 ainda não está em sobrevenda e o histograma do MACD virou positivo com cruzamento altista recente, sinais de alívio de curto prazo. Porém a força relativa frente ao Ibovespa é negativa em todos os horizontes (21d -7,28%, 63d -16,59%, 126d -20,97%) e o volume recente está abaixo da média de 20 dias, o que indica falta de convicção compradora. Assim, o quadro técnico favorece venda ou manutenção defensiva, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-03-28",
+      "content": "Fechamento de 60,83 está 2,98% abaixo da SMA20 (62,70), 7,16% abaixo da SMA50 (65,52) e 10,64% abaixo da SMA200 (68,08): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-03-28",
+      "content": "RSI(14) em 36,83, abaixo de 50 mas acima de 30: momentum fraco, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-03-28",
+      "content": "MACD -1,6657 acima da linha de sinal -1,6876; histograma em 0,0219 (era -0,1817 cinco pregões atrás) com cruzamento altista nos últimos 5 dias, sinal de recuperação incipiente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-03-28",
+      "content": "Retorno relativo ao Ibovespa de -7,28% (21d), -16,59% (63d) e -20,97% (126d): desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-03-28",
+      "content": "Volume de 18,47 milhões contra média de 20 dias de 26,25 milhões (-29,64%): participação fraca no último pregão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 911
+   },
+   "latency_s": 6.58
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-03-29",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 5 de 8 critérios aprovados, com grupos qualidade 2/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (3,38 contra limite de 11,63 com Selic a 10,75%, percentil 48% em 10 anos) e o P/VP (1,32) passam, e o dividendo se manteve em 5 de 5 anos com dividend yield de 11,49%. Porém a regra de venda se aplica: o balanço falha integralmente (liquidez corrente 1,276 contra mínimo de 1,75; dívida de longo prazo de R$ 62.464 milhões contra limite de R$ 20.560 milhões) e a estabilidade de lucros falha (prejuízo em 2019), o que dispara a condição 'sem critério de balanço aprovado e estabilidade reprovada'. Como sinal adicional de deterioração, o lucro líquido caiu 58,4% no último exercício e a receita caiu 8,1%, mas a decisão segue a regra sem desvio. A confiança é moderada porque o preço e o crescimento de LPA são favoráveis e a geração de caixa é forte (conversão de caixa de 1,65), mas o balanço e a queda recente de resultados pesam mais.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Liquidez corrente de 1,276 contra mínimo de 1,75 no exercício 2023 (publicado em 22/02/2024): reprova o critério de liquidez."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de R$ 62.464 milhões contra limite de R$ 20.560 milhões pelo capital de giro: reprova o critério de endividamento."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "Lucro positivo em 6 de 7 anos, com prejuízo em 2019: reprova o critério de estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-03-28",
+      "content": "P/L sobre média de 3 anos de 3,38 contra limite de 11,63 (Selic 10,75%): aprova o critério de preço, com margem ampla."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,36% no ano e receita caiu 8,14%, com CAGR de receita de 3 anos de -0,07%: sinal de deterioração recente dos resultados."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-22",
+      "content": "Fluxo de caixa livre de R$ 36.459 milhões e conversão de caixa de 1,65, com dividend yield de 11,49%: geração de caixa forte que sustenta os dividendos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001507,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1495
+   },
+   "latency_s": 9.4
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VALE3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-03-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.62
+  }
+ }
+}

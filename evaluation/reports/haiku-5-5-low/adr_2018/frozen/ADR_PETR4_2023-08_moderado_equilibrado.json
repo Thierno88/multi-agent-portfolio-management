@@ -1,0 +1,245 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-08-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de 32,62 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 4,44%, 6,98% e 22,14%), o que confirma tendência de alta de médio prazo. O MACD (0,6176) segue acima da linha de sinal (0,5034) com histograma em expansão (0,1142 contra 0,0733 há 5 pregões), e o RSI de 65,12 indica momentum forte sem sobrecompra extrema. A força relativa frente ao Ibovespa é positiva em todos os horizontes (21d: 9,66%; 63d: 14,69%), reforçando a liderança do papel. Como ponto de atenção, o preço está 15,03% abaixo da máxima de 52 semanas e o volume do dia ficou 33,73% abaixo da média de 20 pregões, o que sugere cautela em rompimentos e leva a uma confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-08-30",
+      "content": "Preço de fechamento 22,14% acima da SMA 200 (26,71), indicando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-08-30",
+      "content": "MACD 0,6176 acima da linha de sinal 0,5034; histograma 0,1142 ante 0,0733 há 5 pregões, com momentum positivo em expansão."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-08-30",
+      "content": "RSI(14) em 65,12, em zona de força sem sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-08-30",
+      "content": "Retorno relativo ao Ibovespa de 9,66% em 21 dias e 14,69% em 63 dias, indicando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-08-30",
+      "content": "Fechamento de 32,62, 15,03% abaixo da máxima de 52 semanas (38,39); volume 33,73% abaixo da média de 20 dias, sinal de cautela em rompimentos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000846,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 866
+   },
+   "latency_s": 6.47
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-08-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham avalia 4 de 8 critérios. Preço 2/2 (P/L de 4,24 abaixo do limite de 9,43 com Selic de 13,25%; P/VP de 1,17), qualidade 1/3 (apenas dividendos aprovados; estabilidade de lucros falha com prejuízos em 2016 e 2017; crescimento do LPA não avaliável por LPA inicial negativo), balanço 0/2 (capital circulante de 0,996 e dívida de longo prazo acima do limite). Como nenhum critério de balanço passa e a estabilidade de lucros falha, a regra manda vender, embora o price esteja aprovado. O snapshot é forte (ROE de 0,4996, geração de caixa com FCF de 205.754 e crescimento do lucro de 0,7656), mas isso não justifica desvio, pois não há colapso nos lucros recentes. O objetivo equilibrado não altera a decisão. A confiança é moderada porque o balanço do exercício de 2022 tem 182 dias e o sinal de compra barato coexiste com fundamentos operacionais fortes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-08-31",
+      "content": "P/L sobre média de 3 anos do LPA = 4,237 contra limite de 9,434 (Selic 13,25%, percentil 0,74 em 10 anos); passa, indicando preço barato."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "Lucro positivo em 5 de 7 exercícios, com prejuízos em 2016 e 2017; falha no critério de 7/7 anos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Índice de liquidez corrente de 0,9959 contra mínimo de 1,75; falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de R$ 233.053 milhões contra limite de R$ -713 milhões pelo capital de giro; falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2023-03-02",
+      "content": "ROE de 0,4996, margem líquida de 0,2937 e alavancagem de 0,61 de dívida líquida/EBITDA; qualidade operacional forte, em contraste com o checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2023-03-02",
+      "content": "Fluxo de caixa livre de R$ 205.754 milhões e conversão de caixa de 1,36; geração de caixa robusta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001487,
+    "calls": 2,
+    "input_tokens": 7616,
+    "output_tokens": 1450
+   },
+   "latency_s": 7.86
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-08-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em -0.667, abaixo do limiar de -0,25 para venda, com 3 notícias relevantes, todas de empresa, nos dias anteriores. Hoje não há nenhuma notícia relevante até o corte (relevant_today = 0), então não há mudança de direção no dia; o sinal vem do sentimento acumulado negativo. Os destaques são o corte de dividendos de US$ 6,3 bilhões (negativo, 30/08) e o estudo da CNT ligando a política anterior ao disparo do diesel (negativo, 30/08), com a venda de dois campos no ES (positiva, 28/08) como único ponto favorável e de peso baixo. A confiança é moderada porque a leitura depende de notícias de dias anteriores, que podem já estar precificadas, e não há notícia de hoje para confirmar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-08-31",
+      "content": "net_weighted = -0.667; relevant_news = 3; relevant_today = 0; net_today = null; net_previous = -0.667"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-08-30",
+      "content": "Petrobras faz maior corte de dividendos do mundo no 2º trimestre, de US$ 6,3 bilhões: negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-08-30",
+      "content": "Preço do diesel disparou com política anterior da Petrobras, diz estudo da CNT: negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-08-28",
+      "content": "Petrobras conclui venda de dois campos de petróleo na Bacia do ES: positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000257,
+       "calls": 1,
+       "input_tokens": 1095,
+       "output_tokens": 296
+      },
+      "decision": {
+       "usd": 0.001026,
+       "calls": 2,
+       "input_tokens": 5796,
+       "output_tokens": 892
+      },
+      "total": {
+       "usd": 0.001283,
+       "calls": 3,
+       "input_tokens": 6891,
+       "output_tokens": 1188
+      }
+     },
+     "news_cutoff": "2023-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.667,
+      "net_today": null,
+      "net_previous": -0.667,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-08-31T04:00-03:00",
+       "source": "Money Times",
+       "title": "Por que Guilherme Aché, da Squadra, não perde tempo com Petrobras (PETR4), BB (BBAS3) e outras estatais",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Petrobras é citada apenas de passagem em entrevista sobre estatais e outras ações.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZm1hN2R1Q3JGaHBmSjRNRTV6ZXMzVGcwSXRnM0dSeWF3UTdxVGRrNHlxT2ZaSEl6RWhrWEhFcHpDNU1zSGtfUkkwYWF4SGJUV1lWUDAzV3BiTjZCSHpLNzlrMDhYTFVOY2FwdlpDWDdMNVpWVVFVdjZCZWk2MF9NYlJiN3JTLUhEbzlMTWF2RkdhSFU2VDZUSm1TUGl0WmRsWDJqTjVnenFEWlFVVFBRS1lNeXdUQkZSMkNJNlZXbDA3ZWVsOXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-08-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras faz maior corte de dividendos do mundo no 2º trimestre, de US$ 6,3 bilhões",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Corte de dividendos de US$ 6,3 bilhões é notícia negativa direta para os acionistas da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNG5NTEg5R1VLclBSejJBTTluWGZHUjY4SUZQbFYtMmlDR3FOMTNxdnI2bDVoS001WXRCbl9VclRITFZwWWR0eUNUSERQd1gwX25GMjVVNy1nSU4zQzkyOWh3dHhuSmR2eWVZQk0wUU5XQ1ZDYy1mNzZTM1lYOGQ1bjFiT1NuUndQWGVDRjFBaXlWS1RFeVZuWGR1c3JGQW5XWWZ1RGkxVGo1OHdUZmpiVTRYQmpTejNYTkE3SFhwajMyaDjSAcgBQVVfeXFMTWIyZ1hvQ0NzWjItX3duMVR4ZERfckdwVG1NVGYyUm05cHRXdlB4N2xwaW9QOFIybUNUOXpUR0N4UWlUbnkxYW9xYnp3SU9QcDdDN041X0cxNVRJX0ZvaGlMMDlic2tlWDVvZUZmOXZGM3BJR1h0UklHWXdranduY09vZGV0SWd2bWJJUmRmRnFIVkJLWTJOVnFMNU9ZTkpZUE1LNTVHNzkyRE9WSWFvLWx5RklMWGVwRm55bFE5ZnZMVXhMTU1aNFE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-08-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Preço do diesel disparou com política anterior da Petrobras, diz estudo da CNT",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Estudo associa a política anterior da Petrobras ao disparo do preço do diesel, o que traz risco regulatório e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYW1zUnpRWEtkWkFVZTRLSnh4RTVLUnRYRWpjWEpJYTVLYmhOVExVNTJONGFBbmRWaW9kR3lZNXpFVTFxX2Vtc09KUUVPMElQV3pVRkVxYjlndV9wXzJMWUlldlNzUlhzVDh2MWU0SzJ5bk9EUG95SUk1NVVoZWZNSHdwaGx1WjR5VG5rd01kOE1uX1ZIN2RneVdKWEtvcm12cWJJUGlKM2tZOVVkVk9LNVBYSzI5ZnFDeGRhUDE0ZnJDNjRPbm9zSW13?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-08-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras conclui venda de dois campos de petróleo na Bacia do ES",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Venda de campos de petróleo é um desinvestimento concluído pela Petrobras, geralmente visto como passo positivo de gestão de portfólio.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZVotQ3lhMk1IMGZWaHpQUWlxWFpHazdUbFF4eEs5X20wcU9vLVJ1UGp0ckdObjBFcUlBT3VEczUwUDFfZnE0UXJfYUVvR2xyWElSejg4MTZCRVpJdWVqdmZvYUNIQkdpWFJSTTJnam55aGx0M3lpdG5RQ0xsY3dacDlLTGFQOUs5emRCczhCWW1CNlh0Wm43eXAyMFFXUndHdTlTNjNfNVYyX2xWNTFlSEQzRGxPbHVKVDVrYUNsZVE?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001283,
+    "calls": 3,
+    "input_tokens": 6891,
+    "output_tokens": 1188
+   },
+   "latency_s": 16.16
+  }
+ }
+}

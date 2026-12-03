@@ -1,0 +1,213 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "A tendência de médio e longo prazo é positiva, com o preço acima das médias de 20, 50 e 200 dias (acima da SMA200 em 0,076), e o RSI em 55,17 indica momentum neutro-positivo sem sobrecompra. Porém, o MACD está abaixo da linha de sinal com histograma negativo e ampliando a queda em relação a 5 sessões atrás, e a ação subperformou o Ibovespa nos últimos 21 e 63 pregões (-0,0362 e -0,0851). O volume da última sessão ficou 33,5% abaixo da média de 20 dias, sem confirmação de compra. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-06-29",
+      "content": "Fechamento de 43,10 acima das SMA 20 (42,77), 50 (41,84) e 200 (40,06); distância de +0,076 vs SMA200, indicando tendência de alta de médio e longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-06-29",
+      "content": "RSI(14) em 55,17, zona neutra-positiva, sem sinal de sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-06-29",
+      "content": "MACD 0,3072 abaixo da linha de sinal 0,4148; histograma negativo em -0,1076 (vs -0,0301 cinco sessões atrás), indicando perda de momentum de curto prazo sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-06-29",
+      "content": "Retorno relativo vs Ibovespa de -0,0362 em 21 dias e -0,0851 em 63 dias, porém +0,0588 em 126 dias: desempenho recente abaixo do índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-06-29",
+      "content": "Volume de 1.749.200 contra média de 20 dias de 2.631.580 (-0,3353), sem confirmação volumétrica da alta; preço 0,1091 abaixo da máxima de 52 semanas (48,38)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 897
+   },
+   "latency_s": 5.31
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados: qualidade 2/2 (lucro positivo em 7 exercícios e dividendos em 5 anos), balanço 0/2 e preço 1/2. O P/L sobre a média de 3 anos (14,46) ultrapassa o limite de 9,09 com a Selic em 13,75%, percentil 87 da década, o que torna a regra de P/L reprovada; o P/VP (1,05) passa. Pela regra, a compra exige P/L aprovado, então não há sinal de compra; a venda também não se aplica porque a estabilidade de lucros passa. O critério de crescimento do LPA ficou como insufficient_data (apenas 6 anos de LPA) e não conta como reprovação. Para o objetivo equilibrado, o dividend yield de 12 meses de 5,59% sustenta a tese de renda, mas o lucro líquido caiu 34,5% em 2022 e a liquidez corrente de 0,78 e a dívida de longo prazo acima do limite de capital de giro enfraquecem o balanço; por isso a posição é manter, sem comprar.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-06-30",
+      "content": "P/L sobre média de LPA de 3 anos = 14,46 contra limite 9,09 (Selic 13,75%, percentil 87 da década): reprovado, valuation caro frente à taxa de juros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-06-30",
+      "content": "P/VP = 1,05 (limite 2,0), P/L x P/VP = 15,2 contra limite 18,2: aprovado, preço próximo do valor patrimonial."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente = 0,78 contra mínimo 1,75: reprovado, capital circulante negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-12-31",
+      "content": "Dívida de longo prazo de R$ 13.281,9 milhões contra limite de -5.131,2 pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34,5% no ano; receita cresceu 9,1%; margem líquida 8,5% e ROE 5,9%, indicando queda de rentabilidade."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-06-30",
+      "content": "Dividend yield de 12 meses de 5,59% e geração de caixa operacional de R$ 18.941,9 milhões no exercício 2022, com FCF de R$ 9.047,8 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001422,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1327
+   },
+   "latency_s": 8.74
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted foi 0,0 e há apenas 1 notícia relevante (de ontem, neutra, sobre análise técnica da Vivo sem fato novo); hoje não há notícia relevante. Com menos de 2 notícias relevantes e nenhuma notícia corporativa séria, a regra indica hold com confiança baixa. Não há virada de sentimento entre hoje e os dias anteriores, pois net_today é nulo e net_previous é 0,0. O fluxo de notícias não sustenta compra nem venda no curto prazo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-06-29",
+      "content": "Vivo (VIVT3): Com desempenho acima do Ibovespa em 2023, o que esperar das ações da tele pela análise técnica? - neutral, company, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-06-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; n_news = 2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000182,
+       "calls": 1,
+       "input_tokens": 1001,
+       "output_tokens": 164
+      },
+      "decision": {
+       "usd": 0.000783,
+       "calls": 2,
+       "input_tokens": 5437,
+       "output_tokens": 479
+      },
+      "total": {
+       "usd": 0.000965,
+       "calls": 3,
+       "input_tokens": 6438,
+       "output_tokens": 643
+      }
+     },
+     "news_cutoff": "2023-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-06-30T04:00-03:00",
+       "source": "UOL Economia",
+       "title": "Mercado Livre, Itaú e Vivo são marcas mais valiosas do Brasil, diz estudo",
+       "sentiment": "positive",
+       "relevance": "irrelevant",
+       "note": "Vivo aparece apenas em lista de marcas mais valiosas, sem relação direta com o desempenho da empresa ou da ação; o menor sentimento é neutro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVUxCaFVSSlp1d1lsN0thbnAwYm9rWXA5dnd0N3REd1hfTC1PbmlnUGk2ZnNNZ3pyS01IYXdMZzZsSFBxV1N2R09ZZE95NHE3MmJiZlRBVFhZd09uR0E4MkJQQldhRHlCTFVSOVlKN2pmVi1ORExfcUM4VVFMMUJPR2tuVHZ1MF9OX1dMRXBLV2VJUHpDaWJMNEtEQ3BUbFRmbUNVSWtvckI4WG5jYk13eFBUeVRaVGtIWUFVa1ZWTURfZ1Y0YXNYREltTQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-06-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vivo (VIVT3): Com desempenho acima do Ibovespa em 2023, o que esperar das ações da tele pela análise técnica?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise técnica da ação da Vivo sem fato novo sobre a empresa; o tom é neutro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQSk5NVlozc3FUdGJqeXpndUtqSl82bGpFRlhLMmRkZmtQVnZacF9RR2MzSl9yazgyblZBVlZiVUF2dGFyaEh6M3V0WDRrSDcwb29WY1ByWmNPS1VZTERoeHZaNmtjSUR6QTlFUFZ1dGlEQnNjaXVCT196T19XdVpIWE1xRUd1VzVZRy1XcGRBQ05MQmFWZTRUU2J5MUlVVFR1QTFaamI3NWFYZ19JQTR5dEVLcy1IYVd2X25QRjZKLVdMT3FBWGN5SUpBVGYzeTZocXJxVW1yLXhOdEdwZWhTVzFsaXFEUdIB6wFBVV95cUxOcmhKdjhWN3pOU3RyVkRyMjJGTVQ2Zm5IRXBMUjdOdld1Z25qTDZUZGllVGl6czQ4VDcwSmZtbTl1SFI2M0JKQ0lQb3lBRHpaVWRnMS1oM1BiWEI5TWlfZ051a3UxTGtMbmp4eVAtNVM2TlRLUkVoZHN2a2xNZzdCQ050MmFNaWYxdVVwT0l3N2JNaEp0R2pncUFfVHRveWd2VUhVbjlEWlprX3AxZGZ2cEtuN1EwOGxIX0ViaklMdFpKR0dHQlNXZS1xU29qY0phUEE3eWdiTW5iekUxMEtqdHpYSEFNQ21OZVQ4?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000965,
+    "calls": 3,
+    "input_tokens": 6438,
+    "output_tokens": 643
+   },
+   "latency_s": 15.84
+  }
+ }
+}

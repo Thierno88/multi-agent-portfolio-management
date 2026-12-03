@@ -1,0 +1,208 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (41,04) está ligeiramente abaixo da SMA 20 (41,50) mas acima das SMA 50 (40,48) e SMA 200 (40,15), o que mantém a estrutura de tendência de médio e longo prazo positiva. O MACD está abaixo da linha de sinal com histograma negativo e ampliando a queda (-0,0843 vs. -0,0294 há 5 pregões), e o RSI de 47,58 é neutro, sem sinal de sobrevenda ou sobrecompra. A força relativa é negativa no último mês (-4,54% vs. Ibovespa) e o preço está 21,15% abaixo da máxima de 52 semanas, o que enfraquece o caso para compra. Com sinais mistos, a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-05-30",
+      "content": "Preço de 41,04 está 1,11% abaixo da SMA 20 (41,50), mas 1,38% acima da SMA 50 (40,48) e 2,21% acima da SMA 200 (40,15): tendência de médio e longo prazo ainda positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-05-30",
+      "content": "MACD 0,2846 abaixo da linha de sinal 0,369; histograma -0,0843, mais negativo que -0,0294 de 5 pregões atrás, indicando momentum de baixa em aceleração, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-05-30",
+      "content": "RSI(14) de 47,58: zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-05-30",
+      "content": "Retorno de 21 dias 4,54 pontos percentuais abaixo do Ibovespa (-4,54%); em 63 dias, +1,00% vs. Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-05-30",
+      "content": "Fechamento 41,04 com queda de 1,82% no dia e volume 30,46% acima da média de 20 pregões; 21,15% abaixo da máxima de 52 semanas (52,05)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000873,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 919
+   },
+   "latency_s": 6.87
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para um perfil moderado com objetivo equilibrado, o checklist de Graham dá hold. Grupos: qualidade 2/2 (lucro positivo em 7 anos e dividendos em 5 anos; eps_growth sem dados suficientes), balanço 0/2 (liquidez corrente de 0.78 e dívida de longo prazo acima do limite do capital de giro), preço 1/2 (P/VP de 0.9973 passa; P/L de 13.68 reprova frente ao limite de 9.09, com a Selic no percentil 87 da década). Como o P/L não passa, a regra de compra não é atendida. A venda também não se aplica, pois há um critério de preço aprovado e a estabilidade de lucros passa. O ponto de atenção é o lucro de 2022, que caiu 34,5%, e o retorno sobre o PL de 5.9%. O dividend yield de 5.44% sustenta o lado de renda, mas não é suficiente para mudar a decisão. Confiança moderada, pois há sinais mistos e o critério de crescimento do LPA não pôde ser avaliado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-05-31",
+      "content": "P/L sobre média de 3 anos do LPA = 13.68 contra limite de 9.09 (1.25 / Selic de 13.75%); reprovado, com a Selic no percentil 87 dos últimos 10 anos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-15",
+      "content": "Dívida de longo prazo de R$ 13,281.9 milhões contra limite de -R$ 5,131.2 milhões pelo capital de giro; reprovado, com liquidez corrente de 0.7796 (mínimo 1.75)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-05-31",
+      "content": "P/VP = 0.9973 (limite 2.0); aprovado. P/L x P/VP = 13.6 contra limite de 18.2."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34.5% no último ano, enquanto a receita cresceu 9.1%; CAGR de receita em 3 anos de 2.76%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-05-31",
+      "content": "Dividend yield de 12 meses de 5.44%; ROE de 5.9%; dívida líquida / EBITDA de 0.88, sinal de alavancagem controlada apesar da liquidez corrente fraca."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2023-02-15",
+      "content": "Crescimento do LPA com dados insuficientes (apenas 6 anos de LPA), não avaliado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001444,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1371
+   },
+   "latency_s": 7.78
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-05-31",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00018,
+       "calls": 1,
+       "input_tokens": 982,
+       "output_tokens": 163
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.00018,
+       "calls": 1,
+       "input_tokens": 982,
+       "output_tokens": 163
+      }
+     },
+     "news_cutoff": "2023-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vivo Ventures: fundo faz investimento milionário em empresa de tecnologia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vivo Ventures é um fundo de investimento que usa o nome Vivo, sem relação direta com a operadora VIVT3.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYVgwWUx5TlpDd1JJdEtTM0xmNEFIZG9vazlXaXl6dDcyVGVpNWJ2MW9PN0xmWnp0R2VZMUE1dTVDSURzc3h4X3pDYnpwaWRuTU9NRnJwMkZ6b1NyRWQ1Vk5NMzVHVk5kVEZnOEl5dkdJWVM1V1dQVXJkZGdJc1F2U2tQTGZCOHJmenFTQ2JZc2J0NkltMzNYTWszRjHSAaIBQVVfeXFMTy1sMng0S3NIN3NVSVp1cTZYdXNuOWFvbEd5R1pUVHZpU2tWNGpOVFF1UEprdGlER3diSHFqMkwwSE1uQXhDZkpQV2g4S19INWtDWEJYVUg1QUV6Wi1EOFc4RzhtUzkxWXVLVGllSHdsQXUtUk5iakxNZ29LRFdZeGNUV0hkRnN2aDZjRzEySlgtRmFtZWtEQWY0U3gzamdfMWZ3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-05-31T04:00-03:00",
+       "source": "Guia Folha",
+       "title": "Petra Belas Artes exibe 'Donnie Darko' com trilha sonora ao vivo; veja ingressos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'ao vivo' não se refere à empresa Vivo; é uma notícia de cinema sem relação com a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTkNablJPZXVnSnp0SnFtMWxqeTJjc29DNjR6TFU0NVFUazNLM2xMMGpONmVkTFcyZ21kRngzZVRMdVRzRVd6S1lYcnJ6NTkxNHFrTUExX2RkS2c0U3YzX1hCUC04Nk5QVHRhV19qbG84aGVaNlNNa0FjWG1zZ1kzYkxFTkVDUEYzNzJTZjEzdlhYTDdhMFd5M29OUVp5Z1RHaWpuUUhyOWNOYTRpbFhYcER5T1lLVkxiaXUybWpiQ3FxLVVHenBZ0gHMAUFVX3lxTFBQSzJHQ0c5TlVuMk5OSFdRbkZSeHAwYzNRb1A1a2c2R3RjWlUxUjhscmg0d0dBeWlyTTlFZjcwM0RSWGlKbWo4QkFNbktQbjE1SXJlaWVGNEpGam9uM3pOaVF5TmpTNGVsMlNkdzRPb2x3QU14dnFyQm5ldzJxSE8tUjcyV1F3MkdDUU56Z3dXRnFHbktvQXZtR2RrZGkyNHllRzl2bmtzRG5aeXZjQnoxdldlMGFzRGxTUUFybUlpa1hBLVh0UkNYd2NISg?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00018,
+    "calls": 1,
+    "input_tokens": 982,
+    "output_tokens": 163
+   },
+   "latency_s": 10.56
+  }
+ }
+}

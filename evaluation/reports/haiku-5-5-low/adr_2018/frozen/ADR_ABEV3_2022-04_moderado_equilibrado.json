@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2022-04-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O quadro técnico da ABEV3 é misto. O preço (14,71) está acima da SMA 50 (14,56), mas abaixo da SMA 20 (14,95) e da SMA 200 (15,73), o que indica tendência de curto prazo fraca e de longo prazo negativa. O MACD (0,0472) segue abaixo da linha de sinal (0,0927), com histograma negativo, porém menos intenso que cinco pregões atrás, sugerindo perda de força vendedora. O RSI em 49,08 é neutro, sem sobrecompra nem sobrevenda. A força relativa é positiva em 21 dias (7,22%) e negativa em 63 e 126 dias, e o volume está em linha com a média de 20 pregões, sem confirmar movimento direcional. Sem um viés claro, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-04-28",
+      "content": "Close 14,71 está 1,62% abaixo da SMA 20 (14,95), 1,00% acima da SMA 50 (14,56) e 6,48% abaixo da SMA 200 (15,73): trend misto, curto prazo fraco e longo prazo negativo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-04-28",
+      "content": "MACD 0,0472 abaixo da linha de sinal 0,0927; histograma -0,0455 ante -0,0569 cinco pregões atrás, com viés negativo mas perdendo intensidade; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-04-28",
+      "content": "RSI(14) em 49,08, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-04-28",
+      "content": "Retorno relativo ao Ibovespa de +7,22% em 21 dias, mas -2,46% em 63 dias e -5,34% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-04-28",
+      "content": "Volume de 24.849.700 é 5,19% acima da média de 20 pregões (23.623.435); preço 25,93% abaixo da máxima de 52 semanas (19,86), 12,63% acima da mínima (13,06)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 926
+   },
+   "latency_s": 5.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados. Qualidade está em 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos, mas crescimento do LPA de -3,87% reprova). Balanço está em 0/2: liquidez corrente de 0,99 e dívida de longo prazo acima do limite do capital de giro. Preço está em 0/2: P/L de 19,56 contra limite de 10,64 com Selic de 11,75% (percentil 78% da década, limite apertado), e P/VP de 2,78 contra limite de 2,0. A regra exige P/L aprovado para compra, então não há compra; a venda não se aplica porque a qualidade tem 2 aprovações e a estabilidade de lucros passa. O balanço é forte em caixa (dívida líquida negativa e geração de caixa livre de R$ 15.223,8 milhões), mas o preço já desconta isso, por isso a recomendação é manter. O objetivo equilibrado não altera o resultado, já que o rendimento de dividendos de 4,06% é atraente, mas não compensa o preço caro.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-04-29",
+      "content": "P/L sobre média de LPA de 3 anos = 19,56 contra limite de 10,64 (1,25/Selic com Selic de 11,75%); reprovado. Selic no percentil 78% da faixa de 10 anos torna o limite de P/L mais apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-04-29",
+      "content": "P/VP = 2,78 contra limite de 2,0; P/L x P/VP = 54,4 contra limite de 21,3; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Liquidez corrente = 0,99 contra mínimo de 1,75; reprovado (demonstrações publicadas em 2022-02-24)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2022-02-24",
+      "content": "Média do LPA 2020-2021 = 0,76 contra 0,80 em 2015-2016 (variação de -3,87%); reprovado frente ao mínimo de +20%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Fluxo de caixa livre de R$ 15.223,8 milhões; conversão de caixa de 1,81; dívida líquida de R$ -15.441,8 milhões (caixa líquido), indicando forte geração de caixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-04-29",
+      "content": "Dividend yield 12 meses de 4,06%; ROE de 15,92%; margem EBIT de 23,29%; receita com crescimento de 24,8% no ano."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001449,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1378
+   },
+   "latency_s": 7.65
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas ele se apoia em uma única notícia relevante, publicada ontem (28/04) e ponderada em 0.5. Hoje não há nenhuma notícia relevante (relevant_today = 0, net_today nulo), então não há sinal de virada de direção. Pelo critério, com menos de 2 notícias relevantes e sem notícia corporativa grave, a recomendação é manter, com confiança baixa. A única notícia é positiva: a fábrica da Ambev no interior de SP com emissão zero, de cobertura única (n_sources = 1).",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-04-29",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-04-28",
+      "content": "Fábrica da Ambev no interior de SP tem emissão zero (VEJA) - positive, company, days_ago 1, weight 0.5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 904,
+       "output_tokens": 89
+      },
+      "decision": {
+       "usd": 0.000828,
+       "calls": 2,
+       "input_tokens": 5423,
+       "output_tokens": 571
+      },
+      "total": {
+       "usd": 0.000963,
+       "calls": 3,
+       "input_tokens": 6327,
+       "output_tokens": 660
+      }
+     },
+     "news_cutoff": "2022-04-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-04-28T04:00-03:00",
+       "source": "VEJA",
+       "title": "Fábrica da Ambev no interior de SP tem emissão zero",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Notícia sobre uma fábrica da Ambev com emissão zero, o que é uma iniciativa de sustentabilidade positiva para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQREF2RFQ3LUpxTzlBTjhrajBfeVVrNFVfZ2Mta0hjalVaTnpVRXF5UGJaa0t3R1RfZXl5N1ZLMmZkZmpCRlVNNEFpQ1RnOXI2eGtRUlBGOVE0SHlDSTZqcWVfZ2d0UnpOaWMwT2o5eUVxUkFxU0J0MXpmMkw1eXAwYXhsaWNURTZ5VXVDenRBWVhfZGxFX2c?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2022-04-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000963,
+    "calls": 3,
+    "input_tokens": 6327,
+    "output_tokens": 660
+   },
+   "latency_s": 16.12
+  }
+ }
+}

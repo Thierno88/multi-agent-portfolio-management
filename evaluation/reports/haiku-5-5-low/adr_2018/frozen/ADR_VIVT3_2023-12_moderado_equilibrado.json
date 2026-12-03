@@ -1,0 +1,197 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A VIVT3 está em tendência de alta de médio e longo prazo, com o preço acima das médias de 20, 50 e 200 dias (SMA 200 a 21,37% de distância) e RSI em 59,26, ainda sem sinal de sobrecompra. Porém, o MACD segue abaixo da linha de sinal, com histograma negativo (-0,226) e sem cruzamento recente, o que indica perda de momentum de curto prazo. No último mês a ação ficou 3,41% atrás do Ibovespa e está 2,37% abaixo da máxima de 52 semanas, com volume 30,61% abaixo da média de 20 dias. Esse conjunto de sinais mistos sugere manutenção da posição, sem convicção para compra ou venda nas próximas quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-12-28",
+      "content": "Preço de fechamento 21,37% acima da SMA 200 (SMA 200 em 44,03), indicando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) em 59,26, em zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 0,8251 abaixo da linha de sinal 1,051; histograma negativo de -0,226 (era -0,1935 cinco pregões antes) e sem cruzamento nos últimos 5 dias."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo ao Ibovespa de -3,41% em 21 dias, mas +4,2% em 63 dias, sinal de desempenho misto no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Fechamento em 53,44, 2,37% abaixo da máxima de 52 semanas (54,74); volume 30,61% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000837,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 848
+   },
+   "latency_s": 5.41
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Perfil moderado e objetivo equilibrado. Pelo regramento, o sinal é hold: o P/L sobre a média de 3 anos (17,81 contra limite de 10,64 com Selic a 11,75%) reprova, e por isso não há compra. Não há venda, pois o critério de P/VP passa (1,30) e a estabilidade de lucros passa em 7/7 anos. Scores: qualidade 2/2 (lucro e dividendos aprovados, crescimento de LPA sem dados suficientes), balanço 0/2 (capital de giro 0,78 e dívida LP acima do limite), preço 1/2 (P/VP aprovado, P/L reprovado). O dividend yield de 5,78% favorece o objetivo de renda, mas não basta para superar a reprovação do P/L e do balanço. O lucro do último exercício caiu 34,5%, o que pesa contra. O último balanço publicado tem 317 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-12-28",
+      "content": "P/L sobre média de LPA de 3 anos = 17,81 contra limite de 10,64 (Selic 11,75%, percentil 62% em 10 anos). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-15",
+      "content": "Qualidade 2/2 (estabilidade de lucros e dividendos aprovados; crescimento de LPA insufficient_data); balanço 0/2 (capital de giro 0,78 vs. mínimo 1,75; dívida LP 13.281,9 vs. limite 5.131,2 em R$ milhões); preço 1/2 (P/VP 1,30 aprovado; P/L reprovado)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-15",
+      "content": "Dividend yield 12 meses de 0,0578; P/VP 1,3; LPA 2020-2022 de 2,83, 3,72 e 2,46."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Crescimento de receita no ano de 0,091, mas lucro líquido caiu 0,3453 no ano e CAGR de receita de 3 anos de 0,0276."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-02-15",
+      "content": "Dívida líquida / EBITDA 0,88 e dívida líquida / patrimônio 0,25; ROE 0,059. Alavancagem moderada, mas rentabilidade baixa."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-15",
+      "content": "Demonstrações do exercício 2022 publicadas em 2023-02-15, há 317 dias da data de análise; dados possivelmente defasados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001464,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1409
+   },
+   "latency_s": 9.56
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-12-29",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 921,
+       "output_tokens": 92
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 921,
+       "output_tokens": 92
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-29T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Um ano após morte, Pelé segue vivo na memória dos brasileiros",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra \"vivo\" aparece no sentido de \"vivo na memória\", sem relação com a Vivo/Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWjNGOGNVeTFxZTRzbXVvMTFtbGRxZXhobkFVNDg4VWFKWWRYOXBuT0IwYW91dmI3cHVoWGhwM3V4U3kzU3V4Zk8wcTZ1bDlFQ2oycU1DU3FHSl8zRGtCN1c0Y2QtZXBsYkROV3o4WWRDLVQzMmNOVFFCTmQwQkNHYmtUWlYycjFBb29MSXJzVlFWZENaZWdEM2tXZUdzQVpQTF9DTVE0VnJISzlQY0gxcjhhc0V6TUdZOHc?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000138,
+    "calls": 1,
+    "input_tokens": 921,
+    "output_tokens": 92
+   },
+   "latency_s": 11.24
+  }
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-04-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (41,25) está acima das médias móveis de 20, 50 e 200 dias (distâncias de 3,05%, 4,23% e 1,42%), o que sugere tendência de alta de curto e médio prazo. O RSI de 62,2 indica momentum positivo sem sobrecompra, e a força relativa frente ao Ibovespa é positiva nos horizontes de 21, 63 e 126 dias. Por outro lado, o histograma do MACD caiu de 0,1668 para 0,0571 em 5 pregões, sinalizando perda de força, e o preço ainda está 22,45% abaixo da máxima de 52 semanas. Com sinais positivos e um enfraquecimento do momentum, a recomendação é manter, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-04-27",
+      "content": "Preço de 41,25 está 1,42% acima da SMA 200 (40,67), indicando tendência de longo prazo ainda levemente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-04-27",
+      "content": "RSI(14) em 62,2, em zona de momentum positivo porém não sobrecomprado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-04-27",
+      "content": "MACD 0,4005 acima da linha de sinal 0,3434, mas histograma caiu de 0,1668 (5 pregões atrás) para 0,0571, indicando perda de força do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-04-27",
+      "content": "Retorno relativo ao Ibovespa de +1,64% em 21 dias, +10,54% em 63 dias e +14,93% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-04-27",
+      "content": "Fechamento de 41,25 com volume de 2.818.500, 49,27% acima da média de 20 dias; máxima de 52 semanas em 53,19 (-22,45%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000828,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 828
+   },
+   "latency_s": 5.7
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, a VIVT3 fica em HOLD. Qualidade tem 2/2 avaliados aprovados (lucro positivo em 7/7 anos e dividendos em 5/5 anos), mas o critério de crescimento do LPA não pôde ser avaliado por falta de histórico. Balanço tem 0/2 (capital de giro de 0,78 contra mínimo de 1,75 e dívida de longo prazo acima do limite), e preço tem 1/2 (P/VP de 1,00 aprova, mas P/L de 13,76 reprova contra limite de 9,09 com Selic em 13,75%, percentil 87 da década). Como o P/L falha, a regra de compra não é atendida; a venda também não se aplica, pois há critério de preço aprovado e a estabilidade de lucros é aprovada. A queda de 34,5% do lucro líquido em 2022 e o retorno sobre o patrimônio de 5,9% pesam contra, enquanto o dividend yield de 5,63% favorece o objetivo de renda, sem mudar a decisão.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-04-28",
+      "content": "P/L sobre média de LPA de 3 anos = 13,76 contra limite de 9,09 (1,25/Selic com Selic a 13,75%). Reprova; a Selic está no percentil 87 da sua faixa de 10 anos, o que torna o limite mais exigente."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente = 0,78 contra mínimo de 1,75. Reprova no critério de balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-04-28",
+      "content": "P/VP = 1,00 contra limite de 2,0. Aprova; P/L x P/VP = 13,8 contra limite de 18,2."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34,53% em relação ao ano anterior, enquanto a receita cresceu 9,1%. ROE de 5,9% e margem líquida de 8,5%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-04-28",
+      "content": "Dividend yield de 12 meses de 5,63%. Dívida líquida / EBITDA de 0,88, indicando alavancagem moderada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001361,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1206
+   },
+   "latency_s": 6.69
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-04-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-04-28",
+      "content": "4 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000255,
+       "calls": 1,
+       "input_tokens": 1121,
+       "output_tokens": 285
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000255,
+       "calls": 1,
+       "input_tokens": 1121,
+       "output_tokens": 285
+      }
+     },
+     "news_cutoff": "2023-04-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-04-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Polícia prende jovens ao vivo durante transmissão de live em que exibem armas e drogas no Paraná; vídeo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'ao vivo' se refere a transmissão ao vivo de jovens presos, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOOFZHMnNuLTE3VHZUeEhzWXYwRlp5d3laVW40SEVSMkN1NElfTUhsNnl5a3g4WDhkNjg0LVpTZVV4SWdCQjFkMkdXakNmeTF1RENXNE92eEtBTUV4cmtLRlZzbXNTMkM5REdob09yRkxnbVlCQW1qTXdJaHZadUdiMmdIc1oxSXQ5SDlBMjlFaV9ONXJEcFFJM1NQZlRwMTRWTlpwb3JPWHNtek5zRDZDdkdOc3Q0eU1TNElDb3RtZVQwWUI1UkUzNmFaM09qT2swN3RmbU5RM2JqcWRQc2wtdXhvaFpqU1Z0aXVhMtIB-wFBVV95cUxPT01OaGlhNGFjdGpTdE5jUHZqNHBfb2RaT2tHSmw1Q2ZLMXhYN2tUWTFtZXNpb3NrOGttTTZtQ2NiMXFCcUp0azUtV0ZmSmhIdDI2RTZNQ29xOWV2SWMzMGx0bE0zY0VRbE5PbVVZTEwxTGJuVFZvU3hab1J6NVh5cmJ0MDU3SW9uaFBQQWFocmt5Q1M4cnZ2ak9UcjFiTHZ2YWg2QVhuUWxWSGgzYzJKNi1MRFotX256ZE1QMFhIVjBQWk5BQW5OUnhwM2ZROXpqWHBwNVE2ajVuWnQtYU5wb2JTUl9PWWlsRndxVkZtTTZiRVlESWQybzZVaw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-04-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Rodrigo Bocardi responde xingamento ao vivo no ‘Bom Dia SP’: ‘Não temos nada a ver com isso’",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' é apenas expressão de programa de TV, sem menção à empresa Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTWpUSWpPYVhVY1VXd0VPX1RuZ3pvNUtGbW9xamVRTXd0MFdRMl9JR1FKanQzY2xoeExpRVBBMEx3RWttZTc1OU15bHp4NFlkcGt6VFpaZENtNnppRjYyc0xac09VZlJlX2N4OE5pYk1SQ3c0LWxZUzRDd3pWMENlcVNFTFE0d0dJYkRTQVRYcXljREYwMTcxb3ZTUzZpdlI5RURfamNVZGh1dThfNVhvLW9UZHo5N3JfVmtrRll5N1pHd9IBxwFBVV95cUxQRmN3RWZMRjVOa2NhNm96b2hZTnpXSHhxWC1RVVVmVEpDdEFMQVVQMXNMUS1GSDVCU2lHNU1iTTlsaWl2VVZPOXdHVmJTYW5SODR6YmVNMXRNczFmWUw0Wm1uUW9GcnRKa3hMeGRVdnJFa2JsemNIMC1mWXZZWUpzTHNxVHJrcHRwNDNXWGIwUE04M0ZzS2thV09LM2VSdjEwZmV3b1VxVXR3OFhGLUh0VG1wdjNUYUVVOFVGd3dJVGU0RnF6U2lZ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-04-27T04:00-03:00",
+       "source": "VEJA",
+       "title": "A reação inesperada de Rodrigo Bocardi a xingamento ao vivo na Globo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' refere-se a xingamento em programa da Globo, não à operadora Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ2p0YUw5VkE3a2Z4WmdDWnBzQWNUbkNZczh3ZmU1UTcxQWtTbnFOczRUdXRIVzVnZFFTc1JyVGJQZDhjRzgwNHRTallIdWNrRHFSQjROaVJOU3NLZDZtREVKcDRnMFVaSXhENTRlcGdHWUpvUzhEWTBmNlFLSnFjUk1kay04T3hsdEREbXlSck5USFdkUDFsVHU5SXZxR29GQi1JWDVxWFctRVYtWXNJN3FMTQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-04-26T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "'Quando leio este tipo de notícia eu tenho certeza de que vivo no Brasil', escreve leitor",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A frase 'vivo no Brasil' é uso do verbo viver, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVGg5R1Q5M29mYVk1Qm9ydDl2SjFpZkdWR3hYeG5xa09PanZzV3gwQUhVQXhqeEtoN3pZYm5NdVlyZnVTdmRXaUtIbkszQWhVZzNiSi14RU9OaHByX0hkTmNNUE1HdHpHNmZwY0xDWG1Va1NnQTJHcWRzY214cDE0eUJJZ1FvbHZ0eEY2U251aXVnREVxdXJETHJiWGZDcklQTkpIVm9nMmVCYUJXY2JadldWVXNxZ1NES3hsbE5KSmZmUjZzTDVXNlF6T3ZTZGVGNjRuR3Y3VlVFMXd0S0HSAeMBQVVfeXFMTnZocjhaT05ibkRCRW56T1RndzZDOHZDamI2eV9HQ2w0Q21HTTVZaG9WZ3MzeHVFOGpJNG9OOHNwam9qNk1iTUlnbmpub3ZMd0hxNGxwMmdKSEcwMURLUUdxZ2E0ZXhDUnpzSnNEcDJHTmtmRkpQck5TWmU4VnZlZlRtN2tUVnlhVnhFdXF5R1gweHhaZ1JHS2tvYU1CZDA5cUxHYUhMTTJsTEYzb1lBZ052c0NNZEZVWVVPcldHWHN3OUhzbWxGSTl2bHR0cFJWS0ExWTZ5WHd3WEFuTFcxQ3NXamM?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-04-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000255,
+    "calls": 1,
+    "input_tokens": 1121,
+    "output_tokens": 285
+   },
+   "latency_s": 10.98
+  }
+ }
+}

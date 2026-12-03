@@ -1,0 +1,190 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-12-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 32,30 está acima das médias móveis de 20, 50 e 200 dias (SMA20 em R$ 31,35, SMA50 em R$ 29,85 e SMA200 em R$ 28,47), o que indica tendência de alta de médio e longo prazo. O RSI de 66,55 mostra momentum forte, ainda abaixo da zona de sobrecompra. O histograma do MACD ficou negativo (-0,0154), mas melhorou em relação a cinco pregões atrás (-0,0582), sinalizando perda de força do movimento de alta e não uma reversão. A força relativa frente ao Ibovespa foi negativa nos últimos 21 dias (-0,31 p.p.) e nos 126 dias (-7,87 p.p.), o que enfraquece a tese de compra; o preço também está encostado na máxima de 52 semanas (R$ 32,48), o que limita o potencial de curto prazo. Em conjunto, a tendência favorece a compra, mas o sinal é moderado.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-12-28",
+      "content": "Preço 13,45% acima da SMA200 (R$ 28,47), confirmando tendência de alta de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50",
+      "date": "2023-12-28",
+      "content": "Preço 8,21% acima da SMA50 (R$ 29,85), indicando tendência de médio prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) de 66,55, momentum forte sem sobrecompra clara (acima de 70)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "Histograma em -0,0154, ante -0,0582 cinco pregões antes; MACD (0,541) abaixo da linha de sinal (0,5564), com perda de força recente mas melhora do histograma."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo de -0,31% em 21 dias e -7,87% em 126 dias frente ao Ibovespa, indicando desempenho inferior ao índice no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Fechamento de R$ 32,30, a 0,55% da máxima de 52 semanas (R$ 32,48); volume 27,82% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000914,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 1002
+   },
+   "latency_s": 7.36
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O Santander Brasil é empresa financeira, então o checklist de Graham ficou not_applicable em todos os critérios (quality 0/3, balance 0/2, price 0/2), e a decisão se baseia só em valuation por lucro, dividendos e tendência de lucros. O P/L sobre a média de 3 anos do lucro por ação é 8,53, abaixo do limite de 10,6 que o Selic atual (11,75%, percentil 62 em 10 anos) permite, e o dividend yield de 12 meses é 5,16%. Isso sustenta um viés positivo. Pesam contra a tendência recente (lucro por ação caiu de 4,40 em 2019 para 3,60 em 2020, sem dados de 2021-2022 no retorno) e o fato de o balanço mais recente ter sido publicado há 330 dias. Sem critérios avaliáveis e com dados desatualizados, mantenho 'hold' com confiança limitada; a posição fica mais atraente se o lucro recente confirmar a recuperação.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company / summary",
+      "date": "2023-12-29",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios not_applicable; nenhum critério Graham avaliável, então a decisão depende só de valuation, dividendos e tendência de lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2023-02-02",
+      "content": "P/L sobre a média de 3 anos do lucro por ação = 8,53 (earnings yield 0,1173); preço de decisão R$ 32,30 em 2023-12-28."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-12-29",
+      "content": "Selic 11,75%, percentil 0,62 na faixa de 10 anos; limite de P/L = 10,6, então o limite é relativamente rígido (juros altos) e o P/L 8,53 fica abaixo dele."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-02-02",
+      "content": "Dividend yield de 12 meses = 0,0516 (5,16%), dado de apoio para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-02",
+      "content": "LPA: 2018 = 3,37; 2019 = 4,40; 2020 = 3,60. Houve queda no último ano disponível e não há dados de 2021-2022 no retorno, o que limita a leitura de tendência."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-02",
+      "content": "Último balanço publicado: exercício 2022-12-31, publicado em 2023-02-02, 330 dias antes da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001544,
+    "calls": 2,
+    "input_tokens": 7118,
+    "output_tokens": 1664
+   },
+   "latency_s": 10.45
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-12-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 9.65
+  }
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-08-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-08-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "A tendência técnica é claramente negativa: o preço (R$ 42,22) está abaixo das médias móveis de 20, 50 e 200 dias, e as três médias estão em sequência de baixa. O MACD permanece negativo com histograma ampliado em relação a cinco pregões atrás, indicando momentum de baixa ainda ativo. A força relativa frente ao Ibovespa é fortemente negativa nos períodos de 21, 63 e 126 dias. O RSI em 23,03 indica sobrevenda, o que sugere possível alívio de curto prazo, mas não reverte o quadro de tendência; por isso o viés é de venda com confiança moderada-alta.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-08-30",
+      "content": "Fechamento de R$ 42,22 está 5,35% abaixo da SMA20 (44,61), 7,79% abaixo da SMA50 (45,78) e 13,92% abaixo da SMA200 (49,05), confirmando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-08-30",
+      "content": "MACD em -0,9922 abaixo da linha de sinal (-0,7302); histograma em -0,262 contra -0,0834 cinco pregões atrás, com aprofundamento da pressão vendedora e sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-08-30",
+      "content": "RSI(14) em 23,03, em zona de sobrevenda, indicando enfraquecimento extremo do momentum e possível rebote técnico de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-08-30",
+      "content": "Retorno relativo vs. Ibovespa de -13,38% em 21 dias, -15,51% em 63 dias e -9,98% em 126 dias, mostrando desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-08-30",
+      "content": "Preço a 23,72% abaixo da máxima de 52 semanas (55,35) e 3,53% acima da mínima de 52 semanas (40,78); volume 7,61% abaixo da média de 20 pregões, sem sinal de forte volume vendedor recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 916
+   },
+   "latency_s": 5.55
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados, com 1 insufficient_data (eps_growth, só 5 anos de LPA). Grupos: qualidade 2/2 (lucro positivo em 7/7 anos e dividendos em 5/5 anos), balanço 0/2 (current ratio 0.94 e dívida LP acima do limite pelo capital de giro) e preço 1/2 (P/VP 1.02 passa, mas P/L de 12.39 fica acima do limite de 9.09 com Selic de 13.75%, no percentil 87 da década). Como o P/L reprova, a regra de compra não se cumpre; a venda também não, porque o P/VP passa e a estabilidade de lucros passa, então o sinal é manter. O objetivo balanceado pesa os dividendos: o yield de 12 meses de 8.44% é atraente, mas o balanço fraco e o preço acima do limite impedem a compra. O filing usado tem 190 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-08-31",
+      "content": "P/L sobre média de 3 anos do LPA = 12.39 contra limite de 9.09 (1.25/Selic com Selic 13.75%): reprovado; a Selic está no percentil 87 da faixa de 10 anos, o que torna o limite mais estrito."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-22",
+      "content": "Current ratio = 0.9377 contra mínimo de 1.75 (exercício 2021-12-31): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-22",
+      "content": "Dívida de longo prazo = R$ 10.027 milhões contra limite de -R$ 1.469 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-08-31",
+      "content": "P/VP = 1.0157 contra limite de 2.0: aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-08-31",
+      "content": "Dividend yield 12 meses = 0.0844; lucro líquido cresceu 0.3079 no ano; ROE = 0.0894; net debt/EBITDA = 0.55; cash conversion = 2.9."
+     },
+     {
+      "source": "get_graham_checklist.criteria.size",
+      "date": "2022-08-31",
+      "content": "Fora do universo investível (top 50 por liquidez): reprovado; eps_growth é insufficient_data por haver apenas 5 anos de LPA."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001405,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1293
+   },
+   "latency_s": 7.27
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-08-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-08-31",
+      "content": "15 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000663,
+       "calls": 1,
+       "input_tokens": 1658,
+       "output_tokens": 995
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000663,
+       "calls": 1,
+       "input_tokens": 1658,
+       "output_tokens": 995
+      }
+     },
+     "news_cutoff": "2022-08-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 15,
+      "n_classified": 15,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 6
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 9
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Família Bolsonaro compra imóvel com dinheiro vivo, mas não tem prática de guardar valores em casa",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Dinheiro vivo\" é expressão de cédulas em espécie, não tem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPTk1HZU01SW1pbkc5NnBUcEJPYUpGc1B5T3VkVFh4T09GdVBnTER5MFVaVjRfVkp6azVmWWNuMUZJaktSSVZXY0NQUjNlTTFfNFpnaTVWSkxFMW04OE9VRTVkM2lxX2pac09rbjFJNXlFb3F2bXdKaFhobC1VcXpIWlN0UFgyOXMwaWlVUHVvdnJLdFVLMHdGR3hOcUItODAyeUpGeWV2bEhqenltaXhXSUt6Z0s4cTRicGNtN0dJaDRfUHoxTG1fNGtnZ2w3UdIB0wFBVV95cUxPVFVjeVZQLUtMMVpxYnk4WW9jRHpTd01vd2piLXdhSWEyMktaVVprcHBfM3dLVElTM2ZSaFFkWTl6aXJvWC1FV2NVU0NTMWhaZ09lN0FQSk9Gd2Q2NmYyRzdSc0JadWdlZFV0bzNPalFKclhOUnNCaVRNdE5KeW9yd3BpWC0tRzZEeWlLX3hwbHNITVJNa1hiRWc5RUZ5X2N4cmRESzI4a3JwUVdRWkRnZUl3c1l1TzZTeE9Za2kydXQ1NmZMRXBHSXRxZlJjdFFJT2pv?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Metade dos imóveis de clã Bolsonaro foi adquirida com dinheiro ‘vivo’, diz site",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra \"vivo\" aparece no sentido de dinheiro em espécie, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQVRlclI3MnlON1lOeVhnS1RFSWtUM3d5MVJGdG1qOERmckxESDgyalpWZEhXNTZGbVV1OTFYZHk2QXhwam1tcUZQcHpSdERhTzdpYl9QM3J6bEZta3k3bW51cy1jVmo4aDlwcHZYRXpZbmRKdUFEMEplMmJSU21rOEJXR1JlaElsbmltM0FOcDZBR2VfNEphZm5ZaWjSAaIBQVVfeXFMUDNwcl9HbXM5NGJac3VtVXVfRlpjMm1UVnhFY2dVUHRSNzZ6VGloRVcycjBQSHl1RHRvWTBOZkhnUFgxX2o3ZW45WDdXZktVSFRmb29HQ05yaVp1SlZKNlVKNnJiLTZkTUxPZThWSVJuYWp1N2E0dEdTS25ic3FfdGZZRm16cjlPQmVaVUpLT196cEhKamhuRVZ2TWFaV2txb2R3?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Lula faz comício em Manaus (AM)",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" é apenas indicação de transmissão de comício.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVjBGTUI0S043amg0SFgzV3laZVExLS02TEg3SUZIR1J3Q3UwVWdYcHZIR21NeXI3R3RGOXVyY0d6amtOWlJqWWdPN2NrMG5NeWQtS3dpbEpXQnhJZXJyc3YtTTR4VGFvOEpHYUJ0WlpScF9IcmdEMmVEbU1qWlBrMw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "Exame",
+       "title": "Jogos de futebol hoje, quarta-feira, 31; onde assistir ao vivo e horários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a transmissão de jogos, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdEJwU2tnQ2FucW01RG5JdVlkTTRCektUSWNKd0dWbnBTcXlTQ3hlelZRSVpFa2JGcEdsWC1HT2ZxWm9SSzBxM3AxY1gycnhhT2NJdVZ2TzlXVmhhLWhlcTJtSG0wbUJqeXJFSUJPN0J2el96SnJyeEhVSkZYTGdCdlFERXMxNThrQXdLaVRSNElxOFpIckVXeQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "Estadão",
+       "title": "Quais candidatos a presidente guardam dinheiro vivo em casa?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Dinheiro vivo\" é uso coloquial de dinheiro em espécie, não a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZlNqc2ozN2hhSkJkMVNwTE4tb0ZSRXcxM3loZXpDcmpBSU9RM2VfNjRBWUMxdEl1OUp3UTNtcklJbVlpRmNNR2JBTUNadkdKN2twZi1qSXFUblkySTZMZzlzWm16amdISWNFaThFNjlzaG0xVkRWdkt5RDRHdm5tNHFPSmVVV0tzekJSeU85WlJoNjYzS2w4RVlSNzl5TUh1NDdsYmdyQmnSAa4BQVVfeXFMTTB0bVdEY0xqZjVaVFpQQjhJVlNFb2dyUWpYVDNtNWVMRi1ka2hBUjg3cjNValNId3c0Snhad0dlRDd0dHU5RTBtWkg1U056SHFkM2ppaTNsWEhuWDQtdHNadGIwM1V3b1BDQ3VINGl1U0Z6TVVmZ2xDbGVfTWtDbVdsVmxEUmV5YjNMamJNbVJMc1JEcjZtemZ2cWpUUGVoVDh3YmllTDYwLTlKdGZn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-31T04:00-03:00",
+       "source": "UOL",
+       "title": "Globo confunde Luisa Marilac com criminosa em transmissão ao vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a transmissão de TV, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPR0Z5MUVKcEVOZnpNOV9tR0NiakpkYmlxbHBkdFZRZ0VvRlQ3LWhRSHpzcFdfVXRuZTdveFZIS0tSZ3l5MHFrbVVoajhtTjJLcGZoSUwzY0J6T2Y5S1hwdGJ4NldIemhZSmdPOENuTVZONUFPTTZhLXlBY1VPQVFNc3JmY202QklUUnNlSXZHbmlRQ29UOEpORV9fWlpILS1LY1V6enlib0laREZuOHNRT24za3RXb0xW0gG-AUFVX3lxTE9hOFQ4TUI1eld3UUx2ZjFHV0tHRVBBbURjRFZJaHkyMWVmenNscWdPRkJEQUxmdE9BajJYWGVXdjRUeXM4VnZ5dW0yVXBCdTBHam5RSS1vR3MtdEFRZWdacFNxbHk3N19nbGpPYjhMT0E1RjNkTlpQNUdrV2FPM3doa0RiS1cyTU5hOWZNVUQyOXhTQy1iekdMZVpDUDBKXzhoZ1YtWlNNeVlUeXNTQ1hsU3h0ZXJQLS0yRHVFdlE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "'Qual problema comprar com dinheiro vivo imóvel?', questiona Bolsonaro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Dinheiro vivo\" refere-se a pagamento em espécie, não à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQREdIMmF1MDRUN29qb2ppRzd0VkxSd0Jmc002cGlVX0ZEMmU3bUw1dGJCOTVyalBWbzYwV3k4cFpVN0lldE1UOUVaU2dIWG91R0dpN3JPdnNVanpwTWFhUFo0UFdmdkd1REhQc0RUTTB5S0tiSmVBbE1aMklidDJhSWZHdC1fQzlpZGswTHNGNm50cFBDdFZCZXMwNzFQM3NGay1MOXp1cU04SUFUVklnMnJIS2g1UXh3Q21xZFdtWdIBzgFBVV95cUxQRmpEdHpOVXBFSDYxZjc0WmJETUlUNzg5cWdkUXkxX21xQktmUzgxV2R3ZDVsck01STV6RDdfV3dTa1U3NThxVDNBM1ZxYTQzRllpRk1UcEFHZlBmRWhpcnZKcUFRSmZMRU5jd1BFNE9oalM0OHNPdC10TjJPRFBpLUxCZjgwZnAxenBDR1h2N2dyYUQwb2c1ZHZLSkxkS2UybWR4WWo1R1Nmc1cxQ3NLM1NoaEFOc0NDOVRHcmFsbnZ4Z2ktWDBZdFhpMjVPZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Metade do patrimônio de Bolsonaro e familiares foi comprada em dinheiro vivo, diz site",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Dinheiro vivo\" refere-se a pagamento em espécie, não à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbDNTMVNjUEpXYWdxRkxFb0N6Qnp2aVRfUXlTZlc1X1k3cU85VkpRU1p4SmlEbE4tenJDWGhxX21qNnRNbFExQ3FsOGNXM2UyQUxDcktla3pkMW9sbllyRU55M0pzSlpWNFJod2IxU3hXLTBMZy1vQ3NoekQtdGR5UWE3VWdTMmx6WTdqVDRZQkRZdlhzcndQR3NHU0pBaDdoSzNiMDlubHhCanVSTjJYV2FqZ0FwWEJXX0c3WTd0dDdsSmJ2eUNPei1od2FGWDZCZXlZZkp0T090Z9IB6AFBVV95cUxOYm4xM0pvVGU3WENMQVphc0dUSDB0eEJEYVNfTjRwS2JnS01KNDRwQXBhQkIyZFNCdkFGSWtHX2J3eUNzVmYxejhSOExjM3RRZ25SRGhuaFRFd3dPTHVBWUJ4WkF6MGJoYkZOalFFZ2hndXFVMDZxWXdlelRDdWt5Q0E5TG81YVh4am51TzZMX3dDTXo1WjZ4eDFEdVJldUt4bmpZQXhvT2ZfcjB6OGhxNFJvX3cwN0R2UUlMSjZhazhyRkxMVGtnR1k3azlia0lWNDZQN3RNZnU0UWtaYl8zazJuekgwTWxD?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Bolsonaro diz não haver problema em comprar imóvel com dinheiro vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Dinheiro vivo\" refere-se a pagamento em espécie, não à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQUG9BU3kyemMxdndKbUFBQTVtZHhUblVtd3ZFb2Z4QjBxdG9lMmgyY3JqekZxb3cwM09fTDZFb0hCLUxHSXJwT2dWZDg3a1BvRHo5N0lXaE45aW9DNC15OTBSRU1LTXBwdDdoRnlVSXRGWUdUM1FUUVRUdG5oZ0RUWEZkNW9rbjVaME5zNXhBa2Y3YkxmeThUM3NtbldaNHdCYnNrWkQ2UzJpR0ctWDFLTnc2YTRNb3ktUm9BbXBrWHJWc2NoNm5uQjR3bU90SFFwU1hfTHdfZ9IB5gFBVV95cUxPUzdvVElUMkJndDVzV0w3RG9DeU10aVpkNmRvZHM2S1BVV1ZGSWRuamdxa0VtaXVMQnI1QWRUSmJhRDFxU21INUV6Q1R2d1NUUmNwdG1ZWTNkcXVpRkxxWGViejAyamtfNHdpcEM5SGw3X2dJYVFsRGt2RXhoSThJS0NLSkJfV084cVZic3pIMXgtRU5WOHF1SldRWWN6R2hubHJPTnR5UU4tS2I4QWpKTUs5SEZzeGZRcDBrbUZVYnJTWE9vaEdjQ2FsRXplY1N5T2tqYlBXb0xmb3Y1dVU1d0lSQzdXdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Cachorro brincalhão pula em repórter durante entrada ao vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a entrada de repórter, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZXNucGd1Z2FxZHNaYTY4b1I1cjRCc09jNjZJWjBqVnpVb0N1OVphY2V2OUxLaUNWM25VVUg5Z2xWS213cGVkZXlQQzJpR1lhUVJvbzdtTW9rTjREeHd3aTFGYnZpVW8weWxYZGRhb1FVaHJoTk4xVDhNamZHQnRsaFVhMkVWX2k1WnUtS0VVejBCVEs0SkZXY0luTDUzN1ZUNGfSAacBQVVfeXFMTWNUVk1DQThGWGdHci1aMDdwaElMeGdJVTlWdlRaZnNGc1VVcDVFTDJWRTBZRTBHS3Y3UUhsbUNTU0RUaFZzVWNaQmlBS2NXTkdxc1FsTENqajJoTEx4WlFqckViRExfZ1hiXzZteFJST2laQnhJb1Y3aVJMTnNaR1FWbjNfMzZ2YnBjTmJaSE9HdFdyRGYzeE13R3ZSX0tWazA1MW9NR1k?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-30T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Bolsonaro muda discurso sobre uso de dinheiro vivo na compra de imóveis",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Dinheiro vivo\" refere-se a pagamento em espécie, não à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdjFValZRbDd1emZEeU9OWUtsTEl2UlRiS1dsNTI3dC1jTTdwVWtvb0VlT29neG1NaHZNUlpCUExvUkg2anlVV2txVG5LMDE5YkdBVmUtLXlCSUk3S0pxVmxVMlBQaXJHeUh2N2ZMTTZ4MjBzMWVjb3hFbmRRem5NYmM5OWNYVEY1ZUdDcHljZ21TYk1JNDdJcmtrX0lKQ0xvUVF6eV9Wd3MzYk5TdVMxU2NzVXdHY3ZzMUpBTFp30gHDAUFVX3lxTE9WX0x3ajN0dGdmNDc2MFNYVktQVFRITzdtLU1DX3Ria2dId3JYX29lZk5GV1pjM1FVZHlkOW5Vbld3alNodVhqYjBxcGh3cE9LazUxR2g4dTJmdVh0R3BkZzlPY0xkckhaN0NZa0NybzBBSVdUT05LOVFaUWFHQzJ0MUFNajRqQWNKU25CTzdOUTJrQ2JybTE2cjB5RlRLRVNncjdYYmd5Wm9ReDBHcDVsamc3bEprQkx4cFJEUk9lcXlkSQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-08-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "'Estadão' faz entrevista ao vivo com Horácio Lafer Piva, acionista da Klabin, nesta quarta, às 14h",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a entrevista, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcXp6ay1vdVpjVzlyR25ISi1xcnlXVW1CRXVJeXk3bWNUaVNCbnlpcEEzeE4yRll2U01LRV90R0k5V0FTQ2ZwLUdYMjkwZDJ2V01hUmxHMTNydHZxWVR4YkM5Ym1yQ3NaX21DYU50Z2tSV2ZtVlZCNll0VkR6MW80UmlsXzhiYXZqNDVSRDlISUozZ2h2dTNCbEh1eXZWTXJoR3ktaDZpT3VLNDdLYzlDWmRhcVBLYmfSAbwBQVVfeXFMT3RFeTNiTmN1QThLUGxJckQ2ckpkNERMSDhaTnNzUFNfakdKQVhUUFlvc1RNRzJiSXI3M0JfaXVLNy1sSUI3RG5hS3NFVWx2MlRSWHVPVHBCWU01UW5BM0VScWtjUVRfeF9waWlaR2p1WjEwZWx4M25nX3ZGT0JSbzVDbFdwbWRWWUlNUkd2TXE3bHlodHNBMlRnb25GdzlUa2RhZi1vS2V5cUdZN19LU01UbWdTNXhINDFfcU8?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-08-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Saiba como assistir ao vivo o debate presidencial de hoje na Band",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a debate presidencial, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWnM0TFNGOEROU2NfNVFOc2NVdE1XTXdpY0NRTXV2cWlZd05raHhMQUwzOWF5UEEtX2RWSEdTN2ZYRmZ3UExMQ3RSSnFfaDBja3BjNGxyTDk5M0Y4dVpaRk9mdXd1Z29CNFhhaVJDM0VYdDdhOXBGNzhDWUx5Y0ZBa0ZSMG5Pa2M0LXRQTktVbG1Ma1VURlE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-08-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: \"Band\" realiza 1º debate presidencial de 2022",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a debate presidencial, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdHRGdlI5SlRaTndObjRzV0JEVHl4OHI1Nmk3T21JUVQ4RXNCdGo5NUxzN2F0SkpCQ0Q0OXNpcjFZWktiQjBTZHBUdWM5ejFLeWR2NnNkeFdPQjRmUkZNenhvalh0MmNEWnZhejBKX3lqb24tTHFBeFdCTVdlY0EyTXdIMFZ5eXhZcGJPYTdrZGc4WHM?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-08-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Onde assistir ao vivo o jogo do Atlético MG hoje, domingo, 28; veja horário",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "\"Ao vivo\" refere-se a transmissão de jogo, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQd3k3MDdKNVpKOGU3V0F2ZC16RTVqeEVrS1hlRFpTdXBuVGFrSmVScHZwcGpveEJnYXMzWVhfYzVFbGhqR24wUnlBdVZieE9QQllEUFJzSXlBYUdqS2xUdnlGWkdqQUVSYk9Nd2hYdHRZWUdvdWJxbVBWQmVzdUhGeUNWSV9saV93bGZyVk5tcERnR0g0dnV1SGtCNA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-08-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000663,
+    "calls": 1,
+    "input_tokens": 1658,
+    "output_tokens": 995
+   },
+   "latency_s": 14.78
+  }
+ }
+}

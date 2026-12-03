@@ -1,0 +1,190 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-04-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (52,39) está acima das médias de 50 e 200 dias (sma_50 51,78 e sma_200 47,31), o que mantém a tendência de médio e longo prazo positiva, mas está abaixo da SMA de 20 dias (53,51), indicando perda de curto prazo. O RSI de 46,63 é neutro e o MACD segue abaixo da linha de sinal, com histograma negativo (-0,2807) e sem cruzamento recente, sinalizando momentum fraco. A força relativa frente ao Ibovespa é positiva nos prazos de 21, 63 e 126 dias, mas o volume de hoje ficou 10,6% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2022-04-28",
+      "content": "Preço 52,39 está 2,1% abaixo da SMA de 20 dias (53,51): curto prazo enfraquecido."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-04-28",
+      "content": "Preço 10,74% acima da SMA de 200 dias (47,31): tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-04-28",
+      "content": "RSI(14) de 46,63: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-04-28",
+      "content": "MACD 0,1506 abaixo da linha de sinal 0,4312; histograma -0,2807 e sem cruzamento nos últimos 5 dias: momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-04-28",
+      "content": "Retorno relativo ao Ibovespa de +5,81% em 21 dias e +8,06% em 63 dias: desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2022-04-28",
+      "content": "Volume de 2,02 mi, 10,64% abaixo da média de 20 dias: sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00086,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 894
+   },
+   "latency_s": 5.14
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, a VIVT3 fica em HOLD. Os grupos somam qualidade 2/2 (lucro positivo em 7/7 anos e dividendos em 5/5 anos), balanço 0/2 (liquidez corrente 0.9377 abaixo de 1.75 e dívida LP acima do limite do capital de giro) e preço 1/2 (P/VP 1.2586 aprova, mas P/L de 15.355 reprova frente ao limite de 10.6383 com Selic em 11.75%, percentil 78%). A regra de compra exige aprovação no P/L, que falhou, e a regra de venda não se aplica porque há aprovação de preço e a estabilidade de lucros passou. O objetivo balanceado favorece a forte rentabilidade de dividendos (yield 7.12%), mas isso não basta para contornar o P/L elevado e a fragilidade de liquidez. O critério de crescimento de LPA não pôde ser avaliado (apenas 5 anos de LPA), o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-04-29",
+      "content": "P/L sobre média de LPA de 3 anos = 15.355 contra limite de 10.6383 (1.25/Selic com Selic de 11.75%): reprovado; a Selic está no percentil 78% da sua faixa de 10 anos, o que torna o limite mais rígido."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-04-29",
+      "content": "P/VP = 1.2586 (limite 2.0) e P/L x P/VP = 19.3 (limite 21.3): aprovado, o único critério de preço que passa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Liquidez corrente = 0.9377 contra mínimo de 1.75: reprovado; o balanço de curto prazo é apertado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-02-22",
+      "content": "Dividend yield 12 meses = 0.0712 (7.12%), com histórico de dividendos em 5/5 anos, dando suporte ao objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-02-22",
+      "content": "Dívida líquida/EBITDA = 0.55 e dívida líquida/patrimônio = 0.15, com fluxo de caixa livre de 8777.1 milhões e conversão de caixa de 2.9; a alavancagem é moderada, mas a liquidez corrente é fraca."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2022-02-22",
+      "content": "Crescimento da receita 2.1% no ano e CAGR de 3 anos de 0.44%; o lucro líquido cresceu 30.79%, mas a base de crescimento de receita é fraca."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001473,
+    "calls": 2,
+    "input_tokens": 7587,
+    "output_tokens": 1428
+   },
+   "latency_s": 9.82
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-04-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-04-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-04-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-04-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.98
+  }
+ }
+}

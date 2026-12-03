@@ -1,0 +1,228 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das SMAs 20, 50 e 200 e o MACD segue acima da linha de sinal, com histograma positivo. Porém, o RSI em 68,67 está próximo de sobrecompra, o histograma perdeu força em relação a 5 sessões atrás e o preço está a apenas 1,84% da máxima de 52 semanas, sem confirmação de volume (volume 44% abaixo da média de 20 sessões). A força relativa vs. Ibovespa é forte nos últimos 21 dias, mas a alta recente já é relevante, o que sugere manutenção da posição em vez de novas compras agressivas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-04-29",
+      "content": "Fechamento de 42,15 está 5,71% acima da SMA20 (39,87), 7,52% acima da SMA50 (39,20) e 17,2% acima da SMA200 (35,96), indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI(14) em 68,67, próximo da zona de sobrecompra (70), indicando momentum forte mas com risco de correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD 0,9766 acima da linha de sinal 0,6838; histograma positivo em 0,2927, porém abaixo de 0,3529 de 5 sessões atrás, sinal de perda gradual de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-04-29",
+      "content": "Fechamento 42,15 a 1,84% da máxima de 52 semanas (42,94); volume de 27,9 mi, 44% abaixo da média de 20 sessões (50,0 mi), sem confirmação de volume na alta."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Força relativa vs. Ibovespa de +13,41% em 21 dias e +6,73% em 63 dias, mostrando desempenho superior ao índice no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2024-04-29",
+      "content": "Volatilidade anualizada de 19,21% em 21 dias contra 30,96% em 63 dias, indicando calmaria recente após período mais volátil."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 970
+   },
+   "latency_s": 5.56
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-04-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil de risco moderado e objetivo equilibrado. No checklist de Graham, o grupo preço fica 2/2 (P/L de 3,91 contra limite de 11,63 com Selic de 10,75%, e P/VP de 1,42), mas o grupo balanço fica 0/2 (liquidez corrente de 0,96 e dívida de longo prazo de 247.281 acima do limite de capital de giro de -7.191) e a qualidade fica 2/3, porque a estabilidade de lucros falhou (6 de 7 anos com lucro, com prejuízo em 2017). Como não há nenhum critério de balanço aprovado e a estabilidade de lucros falhou, a regra aponta venda. O preço barato e o dividend yield de 13,25% são atraentes, mas o lucro líquido caiu 33,8% e a receita caiu 20,2% no último exercício, o que reforça a cautela; não há razão forte para desviar da regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-04-30",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2; critérios aprovados: 5 de 8 avaliados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-03-08",
+      "content": "Dívida de longo prazo de 247.281 (R$ milhões) acima do limite de 105% do capital de giro (-7.191): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-03-08",
+      "content": "Liquidez corrente de 0,9582 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-03-08",
+      "content": "Lucro positivo em 6 de 7 exercícios; prejuízo em 2017: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-04-30",
+      "content": "P/L sobre média de 3 anos de 3,91; P/VP de 1,42; dividend yield 12 meses de 0,1325."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-03-08",
+      "content": "Lucro líquido caiu 0,3384 e receita caiu 0,2016 no último exercício; CAGR de receita de 3 anos de 0,2346."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001443,
+    "calls": 2,
+    "input_tokens": 7631,
+    "output_tokens": 1359
+   },
+   "latency_s": 7.53
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,286, mas ele vem inteiramente de notícias de dias anteriores (net_previous 0,286; net_today nulo), pois não há nenhuma notícia relevante hoje até o corte das 10h. As duas notícias relevantes são de empresa: uma neutra sobre uma corretora envolvida em operações milionárias com a Petrobras (ontem) e uma positiva sobre a recuperação do valor de mercado após a crise dos dividendos (há 3 dias). Não há notícia negativa de empresa hoje, então a regra de compra (net >= 0,25) seria atendida, mas a base são apenas duas notícias antigas e de peso baixo, com a positiva já pesando 0,2; por isso fico com hold e confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_weighted = 0.286; net_today = null; net_previous = 0.286; relevant_news = 2; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-04-29",
+      "content": "Conheça a corretora envolvida em operações milionárias com Petrobras (PETR4) - neutral, company, weight 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-04-27",
+      "content": "Petrobras recupera valor de mercado após crise dos dividendos - positive, company, weight 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "company_negative_today = 0; counts_today: positive 0, neutral 0, negative 0, irrelevant 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000171,
+       "calls": 1,
+       "input_tokens": 954,
+       "output_tokens": 152
+      },
+      "decision": {
+       "usd": 0.000907,
+       "calls": 2,
+       "input_tokens": 5587,
+       "output_tokens": 697
+      },
+      "total": {
+       "usd": 0.001079,
+       "calls": 3,
+       "input_tokens": 6541,
+       "output_tokens": 849
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.286,
+      "net_today": null,
+      "net_previous": 0.286,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-04-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Conheça a corretora envolvida em operações milionárias com Petrobras (PETR4)",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Manchete sobre uma corretora envolvida em operações com a Petrobras, sem efeito claro no negócio da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPR0ZVR2MwQnZpQ3drUzFUanpLT0VtUGJuZW9CcG5ya0I4X3VQcDE4RmNOczdTc1d3WXRnTHBfdzdjVFVuNEc1QjZpeVd6MHoyYUxYWWtFREtLQ3hMeV9iQTZmX2hnZXpQX2N3TGlTUExFMm1FdFNaX29FX2IwMkxqUXNLSVNRRUV3bWdiMG9scTNPRlBLSUhTRnNJbzdpak92T1JjVC1IOGl1MU1oZzNneHBn0gG3AUFVX3lxTE1DcDVranZHMVhWV19BLUZUbERxaFpib09rU3UyRHFndjV0cWF0SGNhR0IyaFRVWlZOX0Z5RHEwcHFmdmllcm1UeG12aVpHaExTVWp0ZVFzVDN4U3BLYmhnLUJuem1oSFdBZVk5c1hMSUFKVkRlcmgtUlBjOS1pU1kzc3QzX1EyVVRQWFF5dUN2RmstdFkyZkQtYU9wY3VadENZYXBzMDNzUlljU3RoVEJ6UDF2WkVlbw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-04-27T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras recupera valor de mercado após crise dos dividendos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recuperação de valor de mercado da Petrobras após crise de dividendos sinaliza melhora na percepção dos investidores.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUzhPU05BdUo0Vjc3YUpfQzEyNXNnRi1NRmh4dlZPVnpnSVBDRFdtOENZTXBzelBzUmlONDN3ZFZOUmhmNUxtZE1vTjNBeVliZm95Z1VuSDJMMTZOcW9JcFN3aEE0enZvYV9qZjctOWZ2RlhKNE1EVFlnUHpfRENoc0s4cm1EbTB2SWdJSTlkQUIycGNheVdTYVRWYjFxNUQ3?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001079,
+    "calls": 3,
+    "input_tokens": 6541,
+    "output_tokens": 849
+   },
+   "latency_s": 20.56
+  }
+ }
+}

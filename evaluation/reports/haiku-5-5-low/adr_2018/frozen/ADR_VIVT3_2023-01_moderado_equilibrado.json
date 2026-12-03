@@ -1,0 +1,213 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (R$ 40,58) está acima das médias de 20 e 50 dias (SMA20 em R$ 39,01; SMA50 em R$ 38,41), o que indica recuperação de curto e médio prazo, e o RSI em 59,96 mostra momentum positivo sem sobrecompra. Porém, o preço continua 7% abaixo da SMA200 (R$ 43,63) e 26,7% abaixo da máxima de 52 semanas, com retorno de 252 dias de -16,67%. O MACD segue acima da linha de sinal, mas o histograma caiu de 0,3654 para 0,168 em 5 dias, sinal de perda de força, e o volume de hoje ficou 30% abaixo da média de 20 dias. Sinais mistos, com viés levemente positivo de curto prazo, justificam manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-01-30",
+      "content": "Fechamento 7% abaixo da SMA200 (R$ 43,63), indicando tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / sma_20",
+      "date": "2023-01-30",
+      "content": "Preço 5,64% acima da SMA50 (R$ 38,41) e 4,03% acima da SMA20 (R$ 39,01), sinal de recuperação de curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-01-30",
+      "content": "RSI de 59,96, em zona de momentum positivo mas ainda longe da sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-01-30",
+      "content": "MACD 0,6772 acima da linha de sinal 0,5092, porém histograma caiu de 0,3654 (5 dias atrás) para 0,168, perdendo força."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-01-30",
+      "content": "Fechamento R$ 40,58 com 26,68% de queda frente à máxima de 52 semanas (R$ 55,35); volume 30% abaixo da média de 20 dias."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-01-30",
+      "content": "Retorno relativo ao Ibovespa de +4,13% em 21 dias e +1,03% em 63 dias, mas -17,47% em 126 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000889,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 952
+   },
+   "latency_s": 7.04
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados. Qualidade 2/2 (lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos), balanço 0/2 (liquidez corrente de 0,94 contra mínimo de 1,75 e dívida de longo prazo acima do limite do capital de giro) e preço 1/2 (P/VP de 0,98 passa, mas P/L de 11,9 falha frente ao limite de 9,1 com Selic de 13,75%). Como o P/L não passa, a regra de compra não é atingida; a regra de venda também não, pois há earnings_stability aprovado e um critério de preço aprovado. Resultado: manter. O dividend yield de 7,5% e o desconto sobre o valor patrimonial favorecem o objetivo de renda, mas o balanço fraco e o P/L acima do limite impedem a compra. O EPS de 2022 não foi avaliado, pois o balanço usado é de 2021 e tem 343 dias de publicação, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-01-31",
+      "content": "P/L sobre média de LPA de 3 anos = 11,91 contra limite de 9,09 (1,25 / Selic de 13,75%, percentil 87% da faixa de 10 anos). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-22",
+      "content": "Liquidez corrente = 0,94 contra mínimo de 1,75 (exercício 2021). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-22",
+      "content": "Dívida de longo prazo de R$ 10.027 milhões contra limite de -1.469 milhões pelo capital de giro negativo. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-01-31",
+      "content": "P/VP = 0,98 contra limite de 2,0; P/L x P/VP = 11,6 contra limite de 18,2. Critério aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-01-31",
+      "content": "Dividend yield de 12 meses = 7,5%; ROE = 8,94%; dívida líquida / EBITDA = 0,55; geração de caixa operacional de R$ 18.073 milhões e FCF de R$ 8.777 milhões. Sinais mistos: bom retorno em caixa, mas ROE baixo."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-22",
+      "content": "Último balanço publicado refere-se ao exercício 2021 (343 dias antes da data de análise), o que torna a avaliação defasada. O critério de crescimento de LPA ficou como insufficient_data (apenas 5 anos de LPA)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001472,
+    "calls": 2,
+    "input_tokens": 7586,
+    "output_tokens": 1427
+   },
+   "latency_s": 8.37
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-01-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-01-31",
+      "content": "2 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000182,
+       "calls": 1,
+       "input_tokens": 982,
+       "output_tokens": 167
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000182,
+       "calls": 1,
+       "input_tokens": 982,
+       "output_tokens": 167
+      }
+     },
+     "news_cutoff": "2023-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-01-29T06:02-03:00",
+       "source": "Exame",
+       "title": "Onde assistir ao vivo e online o jogo São Paulo x Corinthians hoje, domingo, 29; veja horário",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'ao vivo' se refere a transmissão de futebol, sem relação com a Vivo ou a Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOUpWRDlDMkFscHQ5eFkyZlI2WmJUU25pSkduU3JUTzAxMnVfR2h0UlZlN1pUMmFBdmt3WlEwRDc0NXVIM2V2NUpuc2FBQ2tQb3pkekxUX2twbUVkQVZqdVM3TVZObGFPX0NNYjVqT19oSklmZzBEZ0phVW5yRVluc3VMTjBDT3FzUnpqczBRRzkyWlA1R1NHRmF1TDQtelpYekFlS2dDQkd2c3g5ZTd1YWxURUp1Y0g0?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-01-29T06:01-03:00",
+       "source": "Exame",
+       "title": "Jogos de futebol hoje, domingo, 29; onde assistir ao vivo e horários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Agenda de jogos de futebol que não menciona a empresa e apenas usa 'ao vivo' no sentido de transmissão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOakNhS05PM2xFb0ZPV0M2NkJ4XzJVOU1Qa0xFbGh0M1pNdEdOQjJzUGF6TnhSV05ZNFgxRWxhcFpSazN5TlRLMmlIa1gzV0tLLWFEZExNOGZ6VTRjc25yM3VvTVFFeXk0Sk0zbzZuWWxDX3hBaU9GTjdPekNmTGN1MXNrR0c5V214cl8wYXdJZEs0N1RjcDBYYjh3?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000182,
+    "calls": 1,
+    "input_tokens": 982,
+    "output_tokens": 167
+   },
+   "latency_s": 10.89
+  }
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-12-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço (37,24) está acima das médias móveis de 20, 50 e 200 dias, e a SMA 200 (30,72) segue em alta. O MACD (0,5263) está acima da linha de sinal (0,2509) com histograma crescente (0,2754 vs. 0,2109 cinco dias atrás), e o RSI em 64,82 indica momentum forte sem sobrecompra extrema. Como contraponto, a ação está 4,17% abaixo da máxima de 52 semanas e teve desempenho inferior ao Ibovespa nos últimos 21 e 63 pregões, com volume 47% abaixo da média de 20 dias na última sessão. O quadro é favorável, mas com sinais de fraqueza relativa, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-12-28",
+      "content": "Preço de 37,24 está 21,23% acima da SMA 200 (30,72), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 0,5263 acima da linha de sinal 0,2509; histograma 0,2754 ante 0,2109 cinco dias atrás, indicando momentum positivo e crescente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) de 64,82: momentum firme, perto mas abaixo de território de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo ao Ibovespa de -1,44% em 21 dias e -6,21% em 63 dias, indicando underperformance recente apesar da alta absoluta."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Fechamento 37,24, 4,17% abaixo da máxima de 52 semanas (38,86); volume 47,27% abaixo da média de 20 dias na última sessão."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000836,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 846
+   },
+   "latency_s": 6.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-12-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil moderado e objetivo equilibrado. Pelo checklist, o preço passa com folga (P/L sobre LPA de 3 anos de 4,82 contra limite de 10,6 com Selic a 11,75%, P/VP de 1,33), então o grupo de preço fica 2/2. A qualidade fica em 1/3: a estabilidade de lucros falha (5/7 anos com lucro, prejuízos em 2016 e 2017) e o crescimento do LPA é inavaliável por LPA inicial negativo, restando só o histórico de dividendos (5/5). O balanço fica em 0/2 (liquidez corrente 0,9959 e dívida LP acima do limite do capital de giro). Como não há critério de balanço aprovado e a estabilidade de lucros falha, a regra aponta venda. A forte geração de caixa e o dividend yield de 19,7% são atrativos para o objetivo de renda, mas não superam a regra; a confiança é moderada porque a demonstração mais recente (FY2022, publicada há 302 dias) reflete um pico cíclico de preços de petróleo.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "5/7 anos com lucro (prejuízos em 2016 e 2017), critério 7/7 não atendido; indica histórico de lucros instável."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0,9959 contra mínimo de 1,75; falha no critério de balanço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de R$ 233.053 milhões contra limite de R$ -713 milhões pelo capital de giro; falha no critério de dívida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-12-28",
+      "content": "P/L sobre média de LPA de 3 anos de 4,82 contra limite de 10,64 (Selic em 11,75%, percentil 62% da faixa de 10 anos); passa com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-03-02",
+      "content": "Dividend yield de 12 meses de 19,72%, ROE de 49,96% e cash conversion de 1,36; forte geração de caixa, porém em ano de preços elevados do petróleo."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-03-02",
+      "content": "Dívida líquida / EBITDA de 0,61 e dívida líquida / patrimônio de 0,62; alavancagem moderada, embora a liquidez corrente siga abaixo do mínimo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001464,
+    "calls": 2,
+    "input_tokens": 7625,
+    "output_tokens": 1403
+   },
+   "latency_s": 9.48
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-12-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em 0.688, acima do limiar de 0.25, e não há notícia corporativa negativa hoje, o que enquadra a regra de compra. Hoje há 1 notícia relevante, positiva (contratos com a Equinor para escoamento de gás na Bacia de Campos), e net_today é 1.0, contra net_previous de 0.167, uma virada de sentimento para o lado positivo. Foram 4 notícias relevantes no total, com a compra de blocos na África como positivo recente e a reclamação sobre a parcela não paga do Polo Carmópolis como único negativo corporativo, de três dias atrás. Como a base é pequena (apenas uma notícia de hoje) e há um negativo anterior, a confiança fica moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_weighted = 0.688"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_today = 1.0; net_previous = 0.167; shift_today_vs_previous = 0.833; relevant_news = 4; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-12-29",
+      "content": "Petrobras assina contratos com Equinor para escoamento de gás natural na Bacia de Campos (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-12-27",
+      "content": "Petrobras compra participação em 3 blocos de petróleo na África (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-12-26",
+      "content": "Petrobras (PETR4) reclama falta de pagamento de parcela bilionária de venda do Polo Carmópolis (negative, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000391,
+       "calls": 1,
+       "input_tokens": 1302,
+       "output_tokens": 521
+      },
+      "decision": {
+       "usd": 0.00097,
+       "calls": 2,
+       "input_tokens": 5949,
+       "output_tokens": 750
+      },
+      "total": {
+       "usd": 0.001361,
+       "calls": 3,
+       "input_tokens": 7251,
+       "output_tokens": 1271
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 8,
+      "n_classified": 8,
+      "truncated": false,
+      "net_weighted": 0.688,
+      "net_today": 1.0,
+      "net_previous": 0.167,
+      "shift_today_vs_previous": 0.833,
+      "relevant_news": 4,
+      "relevant_today": 1,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-29T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "Petrobras assina contratos com Equinor para escoamento de gás natural na Bacia de Campos",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Contratos com a Equinor para escoamento de gás natural são negócio operacional relevante para a Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQUnFRZ1hKNFJtUFhzMXNfN1VSUkYxTTN0LUpCcXlIaVFDXzJoekR5WF9PY0tYYVVDd1VFUjRiQVUyYnZaQTlBSW43eG5lLVRZenpoWUpVSnVvYnZhTUtuVG41cjhDR2RNZnVDYXctTURiZFg0a3JZUGd2dDIyWWhWcWd4cU9vZHlwT0t5V0xRaHJlaDNhRUNSbng4VHJBbUx3Q1Q0ck11aFlzbGRBNDlqTmdkdlBuci1BSkV3T2p0MGVVRUhMTEtuUmM0ZGJWUXo5LXJPd3lJM3ZKTkpJeFd6OUZn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-12-28T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras abre hoje inscrições para concurso de nível técnico",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Abertura de concurso para nível técnico tem pouco impacto no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSTB1dlc2eWMySEhDc3d1b2ZYdmxrLXNmNTFpMDhHdjFqakczc3ZjYlRTZjFsMXFyLWM2Q3BHX0ZQMmRndXdtZzZUejlrOEVENk9MTnZwbWVKQlcwa1ZBQUsxa0RTekNWT0l6QzFKZG9UeHA1eVdHV01CcHhuWTUxMFlKeGpUck9ZaG00U0JBWU8wcVdvNUttdjNaNFRpMDlxU3lBRE04dmRMZHJnX185Q0hTZEhyNFE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Poder360",
+       "title": "Petrobras compra participação em 3 blocos de petróleo na África",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Compra de participação em blocos de petróleo na África amplia reservas e portfólio exploratório.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPeXM1QnB3SFFXV3ZwS1kyeWg0X0NSaE4zT296RE8yLVRIWnJ4czBaZzRyZDdIWVhSMWJ6QXV4SWV0bE5jbm9fU1d2Y1lRTFd2VExiLTFuZnRtMWJRN0FsUmFqeFlVcUM4MU5LeVMzOTJ5STRSa3lCdEtyVWx4OHUyc1lGLU8zVjh2LUJXeHkwMVd2dkNxeENFb29BTVM2MjRmREE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Money Times",
+       "title": "Milei oficializa plano de privatizar a YPF, a \"Petrobras argentina\", os Correios e mais 39 estatais; veja lista completa",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção à Petrobras apenas como comparação ao plano de privatização da YPF na Argentina.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxORzFqdkFid2tQQS1pbXFNb0xpUEpsVWxMV1ZwYVdma3h1LWxUYkZwVE9OVDRDR2hyNVNkSWJNZEVOZDJDZWVZQkdvV0VJbHlqOVJpYlV0ZVNJaVh0cFB0SGNiMl9UU3A1YlgxUG5PLUh5UXN4dTlsaEtza1BwZ1JHNUpvRUR1amUtX3FmZ2VrT0V5emt2cmU0d0VGZDhrRjlaWkt4OG5fbFcwYnFjT1dBOTV2Ry1mdVBvSVJVNDBxa2tRNEprSkdsX1JMZkt1UURlV3Vmc1I5amNpX2s4eXRv?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras faz concurso para nível técnico com salário de R$ 5,8 mil",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Concurso para nível técnico com divulgação de salário, sem efeito relevante sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcTd0SE0xN3l6Z0Q4ZzZBdkt3eW5FcDFFcXlrSVFCZVcwU0xjc2NMUmJJYkVCdUlKcm13TF9TZ1RySGpIbGxTWVZvTEQ0dGd3bFlJVHEyanZyclhhMmxRUkhZLXpkc2wzTlFic1g3RTVuZHFzSTUtMWl2ZlM1clJsZHJGd1ZoRlk0U25rM21GQU9YS0tkeWhPYnItTFljaUgxTzdUY2FsUVpSWG5rZnZCN0RSVU8tem5PZW9wVVV3WU4?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras (PETR4) reclama falta de pagamento de parcela bilionária de venda do Polo Carmópolis",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Falta de pagamento de parcela bilionária da venda de polo gera risco de recebíveis e disputa com comprador.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQWmV4UDlaLUM3YnhKMnFrY19WNEhIRnRteVotYnROTkJmS3FqaWw1YlEwMFFSWVRnMURyaEI5c3YzNGxCQ2daYUM3MUhGNHNHRS16LTRqVTFIbnVyejV5bURKaWNMN1JGLTU0MDhDbUNERV9vN0RuV1pNVEY5N2JsMGp3UVBRZVp5SlBkZzBwQjdHWEY1RWtpRzkzZ2pBSFBCMTEyTTEtOWs2THdFUXhVQUs4S25BdHJNdWJlNEg2YTRQbkpabHlUeGNpa9IB0AFBVV95cUxPN2huTzhFMlU1WUtIQk0tbTV5WDV3NVFYVTdwZEZhenhQZUNTRmEtYWNDeV9uNHlPMnF1YmpDTlBwRVRvZ1VxQ2N3WExpZUxQU1BwbVp2ZHB4NzNKUElfTERZbGFhb19rbnRyblhEUUluWDMxbGhWamczNU5HV282YzNGMkVBWm1kTDRoUjdqeXFaQldxWXNQMUVkYWk0MVpvSE52RzloS2FqeG95cllOZ1FPeXNyTGxTNS1QU1VvS2t4YndVMDV1bFdfM0F4RXE1?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa hoje: índice sobe com ganhos de Vale (VALE3) e Petrobras (PETR4)",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Resumo do Ibovespa citando alta de Vale e Petrobras, sem motivo específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc1BOZVNwQzNCc1V3bFdkNVppUEVFUlJWLUtqcEt0YlAtUnVrQUJsWVF5Q0tsZ3p6RWg3QU05ZHVLUU01U1A4OGNoaVlFcm42Mkp5dUZnZGprVVp0UDNCRHplanFDSFlsMUwyaU9NY2RNY3pZWWdyR3FhamlYOEp3YkpYYWY1eHlQNm9la21LU3I0TTRfdzkyVmFnVEI0akxQOGVtSTFRcGdVaVZmUHhpeUZ3SWpNWWhX0gG-AUFVX3lxTE43NVR1dk1LV3J3OTlUS2hHSTdVSG9HT0FiaGcyTUU3LVQ3ajBuZHdfLXEzTjdQalFhQmFaOTRYQU5qRUxfR3pvcS0tMUVwUDVyNWxvekRyRUgwaGFJaEpyTV9IWnM5YUhETVJrR2d3NEloQzF6czFIVmN4STZGaXFwVUlmbldBMGNWWXNkWFRfQkYtbGhZeXd0N1FGVlFKUkxhTWpGSk1OdnUxVWw0a2VFQTlzRWtrd0NRZVd5WWc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "Valor Investe",
+       "title": "Inscrições para concurso da Petrobras com salários de R$ 5,8 mil começam quinta (28)",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Anúncio de inscrições para concurso, sem impacto relevante na ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNWGd4NXdZNE94SDhmODRWQ1MyelNxRHhYc1hOQW1HS3FNekFpajlVeXVnX2tfb3A0bHozTW16RjVrSGFRcmJjQlN3bWR4V0lFWVV3TkhxTnFUa1ZoeHlaakxVWjlMZmREM0dYOE5tRFhHQk9kZE9TdWRBcmhVd2MzTkppTGVxZ18zTTBCdUhtVW0wbVptVmRORHpHVnVzMmM4OUF6WkZGMk02MU1tT2VRazA2OG02MFZwekE0S0V0UEtLLWdGdUlXM2tHQ090ZTBHNXk2bEt5bmtJZlpvcjdTcm5iWUVGOHFGTmZwczhXRmNReTltZlFlLVdXX0pxQdIBjAJBVV95cUxQQS1UMWp5S1hhZ3FGQ040el9hODRLVmhPREpUa1JvbnBZWW9VM0NVTlZ5Z2VzaHR1ZzY5RkxJREk0M0ZqakJsdURmdFgxSi1mTlpyZWhXOE0xRHpvVjd2SG1mc2ZvUW84WHBEUktZUV9FcXJJMVJxUFZoLUdUZ2xiRHNUSXZvOUVuN1lkX3hlOU8wVFN5bmtEbHdQWHJQcGxlSEttS3hUMzVYNHRjQUpLNkhvblNxRXU3THBLMFoyTXZ2blpENDN3YVBEWTRNQ0FqVHotOFVWaExGUTdsMlJTMDk4TVlXT19fXzFhRzJrWVoyc0ZoMVlWdTdXZk0xb1FrMzJsQWdHTjVtN1FV?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001361,
+    "calls": 3,
+    "input_tokens": 7251,
+    "output_tokens": 1271
+   },
+   "latency_s": 18.88
+  }
+ }
+}

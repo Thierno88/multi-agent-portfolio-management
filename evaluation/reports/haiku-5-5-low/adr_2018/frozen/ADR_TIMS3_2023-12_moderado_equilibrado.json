@@ -1,0 +1,224 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo continua positiva: o preço está acima das médias de 20, 50 e 200 sessões e o RSI em 58,5 indica momentum saudável sem sobrecompra. Porém, o MACD perdeu força, com o histograma negativo e ampliando-se (de -0,0085 para -0,0854) e a linha MACD abaixo da linha de sinal, o que sugere perda de impulso de curto prazo. O preço está a apenas 3,5% da máxima de 52 semanas, região de possível resistência, e o volume do último pregão ficou 39% abaixo da média de 20 dias. Na janela de 21 dias a ação teve desempenho inferior ao Ibovespa (-0,88%), o que enfraquece a leitura técnica. Os sinais estão mistos, por isso recomendo manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-12-28",
+      "content": "Preço 20,54% acima da SMA 200 (14,87), confirmando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) em 58,5, zona de força moderada sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 0,3112 abaixo da linha de sinal 0,3966; histograma em -0,0854, ante -0,0085 cinco sessões antes, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Fechamento de 17,93, a 3,5% da máxima de 52 semanas (18,58); volume 39,2% abaixo da média de 20 dias."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo de -0,88% em 21 dias frente ao Ibovespa, mas +1,55% em 63 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000827,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 827
+   },
+   "latency_s": 5.12
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-12-29",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, o checklist de Graham dá sinal de venda. O P/L sobre a média de 3 anos é 26,9, acima do limite de 10,6 com Selic em 11,75% (percentil 62 da década), então o critério de preço falha; o P/VP não pôde ser avaliado. O grupo de preço tem 0 de 1 avaliados, o de qualidade tem 1 aprovação (dividendos 5/5 anos), e o de balanço tem 0 de 2 (liquidez corrente 0,79 e dívida LP acima do limite de capital de giro). A regra de venda é atendida: nenhum critério de preço passa e a qualidade tem no máximo 1 aprovação. O dividend yield de 9,68% e a dívida líquida baixa (0,02x EBITDA) são pontos positivos para o objetivo de renda, mas não compensam a falha de preço e de balanço. A confiança é reduzida porque três critérios estão sem dados suficientes e o balanço publicado tem 323 dias, com ROE e margem líquida zerados no snapshot.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-12-28",
+      "content": "P/L sobre média de 3 anos de LPA = 26,9 contra limite de 10,64 (Selic 11,75%, percentil 62 em 10 anos): reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-09",
+      "content": "Liquidez corrente = 0,79 contra mínimo de 1,75 no exercício 2022: reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-09",
+      "content": "Dívida de longo prazo de R$ 3.704,9 milhões contra limite de -2.891,3 pelo capital de giro: reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2023-02-09",
+      "content": "Dividendos pagos em 5 de 5 anos: aprova, sustentando a parte de renda do objetivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-09",
+      "content": "Dividend yield 12 meses = 9,68%, mas ROE = 0 e margem líquida = 0,0 no snapshot, com LPA 2022 de 0,70 contra 1,22 em 2021; o balanço usado tem 323 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001392,
+    "calls": 2,
+    "input_tokens": 7536,
+    "output_tokens": 1277
+   },
+   "latency_s": 8.72
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted da TIMS3 é 0.0 e há apenas 1 notícia relevante nos últimos dias, o que é pouco para ler um sentimento consistente. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e a única notícia relevante de ontem é um perfil neutro do executivo Alberto Griselli, sem impacto direto esperado no preço. Não há notícia corporativa negativa grave, então a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "relevant_news = 1; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-12-28",
+      "content": "Do piano à liderança na TIM Brasil: a jornada inusitada de Alberto Griselli (Forbes Brasil) - sentiment neutral, relevance company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00021,
+       "calls": 1,
+       "input_tokens": 1027,
+       "output_tokens": 214
+      },
+      "decision": {
+       "usd": 0.00079,
+       "calls": 2,
+       "input_tokens": 5421,
+       "output_tokens": 495
+      },
+      "total": {
+       "usd": 0.000999,
+       "calls": 3,
+       "input_tokens": 6448,
+       "output_tokens": 709
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-29T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Tim Burton queria fazer filme em preto e branco da Mulher-Gato",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'Tim' é o nome do diretor Tim Burton, sem relação com a TIM Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdkFScW1mbW02RS1NUmd1SVlxa01hLWZqTVRBWTBsSGNRV09iNGw4bnVUS2tRTzlhZ0N3ajRPWEJvMmxFWnZ2bE05c0kydXdNYjVqYk1GSExUU1ZxV0hKcWlZSW9VbDRac3AyUmxwWkZveFJ5a1FpNUZsYXYxMW43eFQwdFVKZnNGandIeVIwVWVEZVlZR3VJNHNjT29DbE1SWDF3bFBjMDdXQ2c?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-12-28T05:00-03:00",
+       "source": "Forbes Brasil",
+       "title": "Do piano à liderança na TIM Brasil: a jornada inusitada de Alberto Griselli",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Perfil de executivo da TIM Brasil, sem impacto direto esperado no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQlo5MzdhYU56Y1paVEZjVnlob1d0b0gtbURFZTlXOVhxbDVmbGNkeTloTmk1RWpKOUM3dEpPUmZRWjQ1REtoNXpmTEFPaW5ESkc4Mm1JeUdmUWxHR0pHdGp6MlNtWENVbDE5eTc4d0hkX2Z1bHFyX3dkQm5PaUxXUDEyXzNEcl9IcTdTeXB0ZkdjM3RDMnY4RVlsXzhFZm9kT0V1TWtwbUM2VFMxTXR2SWpoeV9hNGloRkE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Como um e-mail para Tim Cook deu início à batalha legal sobre o Apple Watch",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'Tim' refere-se a Tim Cook, CEO da Apple, não à operadora TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ3B5Ul9GTzFoNWt1cFRSQ1JuYmJNN0FwcEdkZjU2ZTBVdVotVUxsVmRCQTBwWVVmLV82V3N2RDlNNmthalVZRWV5NlFqUHM4RHFScHlkZklFMXdoNFZKTjRHZmtXUFV0b2laTURBREIwY24wajM3dkgyZ0ZWMkd2WDVkTDVyR285ZENCTmE3M09OV1EzaVpjc2ZPYWcxc1NselBkRDh0Z2pvWVhxOEM5eFc3VjR4MG4zNjloN0VqdWx4TGoyaXfSAdoBQVVfeXFMT3AxaFYyUkd4MUR3M3piSFJXQkdpSW1tOVJjQjRJQ0hKZnNQa2k5WWRRdVlVTjRvYzlJMDhDOVNHWWp3MWFUYWNGMjU5emdCMi14bkFVY3RiNzEta0h3MDlfNmxtRU5NV2dFWE53YTB6UUVHSFE5dG0wTF93clY4SU1SX05IY09YbmJRelRsdExFTGthel91bERuUHBNR2pnYl9MdURKRnBWNW82SjltaDZEOTBlSXRRWmx2UUkwN0ZkUW0tSFRwSHJLLXktSWQ1bUNndkNuODFVV0E?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000999,
+    "calls": 3,
+    "input_tokens": 6448,
+    "output_tokens": 709
+   },
+   "latency_s": 15.76
+  }
+ }
+}

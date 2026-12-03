@@ -1,0 +1,252 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento (R$ 17,94) está acima das médias móveis de 20, 50 e 200 dias, o que sustenta uma tendência de alta de curto e médio prazo. O RSI de 56,34 está em zona neutra-positiva, sem sinal de sobrecompra. Por outro lado, o MACD apresentou cruzamento de baixa nos últimos 5 pregões e o histograma está negativo, sinalizando perda de momentum. O desempenho relativo vs. Ibovespa é negativo nos 21 dias (-4,00%) e nos 126 dias (-7,86%), e o volume do último pregão ficou abaixo da média de 20 dias, o que enfraquece a convicção para uma compra. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-08-29",
+      "content": "Preço 5,88% acima da SMA 50 (16,94) e 3,43% acima da SMA 200 (17,35), indicando tendência de alta de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) em 56,34, zona neutra-positiva, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD 0,3108 abaixo da linha de sinal 0,3651; histograma -0,0542 (era 0,0217 cinco pregões atrás) com cruzamento bearish recente, sinalizando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Retorno relativo vs. Ibovespa de -4,00% em 21 dias e -7,86% em 126 dias, mas +1,85% em 63 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-08-29",
+      "content": "Volume de 8,52 milhões no último pregão, 46,59% da média de 20 dias (5,81 milhões), sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000846,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 864
+   },
+   "latency_s": 6.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-08-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham avalia 3 de 7 critérios (3 aprovados, 4 reprovados, 1 sem dados suficientes). Qualidade ficou em 2/3 (dividendos 5/5 anos e crescimento do LPA aprovados; estabilidade de lucros reprovada com lucro em apenas 3 dos últimos 7 exercícios). Balanço ficou em 0/2, com capital de giro insuficiente (índice de liquidez corrente 0,89) e dívida de longo prazo acima do limite. Preço ficou em 0/1 avaliado: o P/L sobre a média de 3 anos de 17,19 está acima do limite de 11,90 imposto pela Selic de 10,50%, e o P/VP não pôde ser avaliado. Como não há critério de preço aprovado e não há critério de balanço aprovado com falha de estabilidade de lucros, a regra leva a venda. O dividend yield de 6,74% e o crescimento recente do LPA favorecem o objetivo equilibrado, mas não são suficientes para contrariar a regra. A confiança é moderada porque o lucro recente de 2023 é positivo e o P/VP está sem dados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-08-30",
+      "content": "P/L sobre média de LPA de 3 anos de 17,19 contra limite de 11,90 (Selic 10,50%, percentil 50% na série de 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-06",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios, com prejuízos em 2019, 2021, 2022 e 2023: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-06",
+      "content": "Índice de liquidez corrente de 0,8852 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-06",
+      "content": "Dívida de longo prazo de R$ 2.503,7 milhões acima do limite de R$ -1.552,6 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-06",
+      "content": "Dividend yield de 12 meses de 0,0674 e LPA dos últimos 3 anos de 1,22 (2021), 0,70 (2022) e 1,17 (2023); P/VP indisponível."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-06",
+      "content": "Fluxo de caixa operacional de R$ 12.420,7 milhões e fluxo de caixa livre de R$ 7.916,3 milhões, com margem EBIT de 0,1979 e receita crescendo 0,107 no ano."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001481,
+    "calls": 2,
+    "input_tokens": 7566,
+    "output_tokens": 1448
+   },
+   "latency_s": 7.69
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre TIMS3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-08-30",
+      "content": "6 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000307,
+       "calls": 1,
+       "input_tokens": 1201,
+       "output_tokens": 374
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000307,
+       "calls": 1,
+       "input_tokens": 1201,
+       "output_tokens": 374
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 5
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-30T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Tim Burton nega \"Beetlejuice 3\": \"Vou ter uns 100 anos\"",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao diretor Tim Burton, não à operadora TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObVZub0FpY1piNmNjWk9YdGd2R0NZUXJfYlNFazBYVWluTHp5UGFHS2U2UjRCeHl4aXB0S3VDZ2RUd2tWYW1vWFNJT0dsTlFkZ0N4UUhnMTA2Uk8xYlI3eG5tZlpnMnc1XzJyY2g4aTluQ3BkU2pJcWRtNWw3ZTNoNHBGX2EzY21OQm14UUtoTk92Y1UwLXp1N1BJaw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Tim Burton explica ausência de Alec Baldwin em \"Os Fantasmas Ainda Se Divertem\"",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome Tim Burton é homônimo; nada a ver com a TIM Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZFZXeTF0d1ZyMVFESnFwbHAtS3lPRmRETFpTT1hUdGNGb0tVaFk4UDc4TzhWVW1FV2dmVmt4NzN3VHJGay1uc05saXRxUXVkVWVveVB4RjMxU3ZhLW1INkw2OXdZanJPcHNlU09ZWXo1VGpwcllGMkM4UlN0cGxqOEFjalFvNVpFODdzU3A2T2xtcTU0a1V3TVVPTXV1X21qLU1fYk1OWTBMUFJpZ05QWQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Kamala Harris e Tim Walz apostam em eventos de campanha na Georgia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Tim Walz é político norte-americano, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVjRsQ0pxZXVsWnZicllNRTdTUnpMelRKcUFzNDRMZERaV0Fqc21nelJtUDhLWWlTRXFJSGRvTWdHUXFEeTNfRTJMdk1HZ25BbUFzbDRncUhtajFpRnZ4V20zWHJxb0syaGVVLUhrbjNNdEM3eVYwWXNmN0QtM1VYWmZxYXpJSHFNcDg0b3lWbGwzdFd3SDZYSTRyWEtudUlFSmItQ3VDTzR0Y2dpYjRNZ0loak5ZZE9wS1h5amJXVU1iSnMyV3lBSENFN3E?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Tim Burton admite que estava 'decepcionado' com o cinema antes de 'Beetlejuice'; entenda",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao cineasta Tim Burton, homônimo sem relação com a TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWHpzcllNeU9GeTF6SzRTdmNpeE5XM2d2TWJZbGRJS2tUUXNzYVZiRlV3ck1KX3NxcHc1Vk5WNTk2Y2p5M1BORmhpQTRkUUo3ckdKU2tvS25uY0JTa1BRcjFIZmhOSXVKbnpaZlAxN0JMVXVuZ1ZhZ3BRMEk4RmpyVkgzTF8td3BQWktfbGVkeVY5SWR0NUlDLWptQm5UZU1zRDBJeWd5QmZpNXBCcnBzbkk1V3IzcEJpVTdjQ1RGbTNXdjVVcTd3UDVOOE9vblJaZDEwSTIyeVXSAecBQVVfeXFMUFdsaEN2ejczc1FHc2JGMEZyUVk4VHRHWDkwN0x6UTlRcGJvWktscGZ3YXU1M25RWnBLQ0I0UG1oaklXSEZzc0tGUEhYci02TkpBekxKR05WcFdyRFdCbC1JbkltcjNKbVhBWEpQcnhmSXVjM05rVERXVnJmSV9fRnRFcG9fak1oVUFhNzdQSzBCcTZJTVNFRnVnYUJQR2xDaHJwdjloYlBpOG1xd1h0UzYzbXRxZHJxZy11Sm52bWVGMnJJai1NTl9zM3ZRYnl0eFNEYUlZNHpGdTBLUnJpLVM5XzFTTkRV?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Tim Burton reencontra paixão pelo cinema em “Os Fantasmas Ainda Se Divertem”",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao cineasta Tim Burton, homônimo sem relação com a TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeVBBWlFwMkZTQnNpWEhCV0RhcHU5b2hGdjB6NElkTDhUcnNsSGl2V2V1cXh2bUdYOGlMMmRONk04MERLbnVnck1GaTBtdWVLZTltNVJmMl9Jb2FBc3h3NGlGakxiUXp2NWQwMXVtVF9NMUVyUDF4eVd6UHpsMV93TFhNZ0NBNk9sdzQwOE9yelNhcDZSZ1VwcGNESWNuaGw3ZWEzUjk3VDM3M0l0Zk5nSmVpeVkwUGdYRlNr?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Como saber meu número de celular em 2025? [Claro, Oi, Tim e Vivo]",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria de utilidade pública listando várias operadoras, sem impacto específico na TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMU1YOHBacy0wRjhTYzh6WDhJOGJPbElNQmtYelBrSVFtSXh3dHdmMUo0V2dBOGRaNElPZlBjNDhZQmdzNDBpWEd0WTRXOWxQTUtTNWowMkVEaWhyUVpSdzJyVDc0YzQ0RnhLWktVblFKODVOdVRzVlk2M1Y1UHlfc1RmQnZXbU1ac3FJYW9ZeWIwZw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000307,
+    "calls": 1,
+    "input_tokens": 1201,
+    "output_tokens": 374
+   },
+   "latency_s": 12.17
+  }
+ }
+}

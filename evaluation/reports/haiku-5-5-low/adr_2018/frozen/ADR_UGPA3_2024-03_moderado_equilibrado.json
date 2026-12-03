@@ -1,0 +1,207 @@
+{
+ "ticker": "UGPA3",
+ "as_of_date": "2024-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de longo prazo permanece positiva, com o preço 23,94% acima da SMA 200 (22,97) e retorno de 252 dias de 116,34%. No curto prazo, porém, o papel está preso em torno das médias de 20 e 50 sessões (preço 0,2% abaixo da SMA 20 e 1,17% abaixo da SMA 50), com MACD ainda abaixo da linha de sinal e histograma negativo, embora em recuperação (-0,0714 contra -0,1436 cinco sessões atrás). O RSI em 48,64 é neutro, sem sobrecompra nem sobrevenda. A força relativa frente ao Ibovespa caiu para -5,2% em 21 dias, apesar de ainda positiva em 63 e 126 dias, e o volume do último pregão ficou 27,7% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-03-28",
+      "content": "Preço de fechamento 28,47, 23,94% acima da SMA 200 (22,97) e 1,17% abaixo da SMA 50 (28,81); tendência de longo prazo positiva com curto prazo neutro."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-03-28",
+      "content": "MACD -0,2833 abaixo da linha de sinal -0,2119, histograma -0,0714 ante -0,1436 cinco sessões atrás; momentum ainda negativo, mas em melhora, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-03-28",
+      "content": "RSI(14) de 48,64, na zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-03-28",
+      "content": "Força relativa de -5,2% em 21 dias contra o Ibovespa, mas +12,03% em 63 dias e +42,39% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-03-28",
+      "content": "Volume de 3.752.700 no pregão, 27,7% abaixo da média de 20 dias (5.191.525); preço 8,98% abaixo da máxima de 52 semanas (31,28)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000885,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 943
+   },
+   "latency_s": 5.76
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados: qualidade 3/3 (7 anos de lucro positivo, 5 anos de dividendos e crescimento de LPA de 54%), balanço 0/2 (liquidez corrente de 1.66 abaixo de 1.75 e dívida de longo prazo de R$ 10.987 mi acima do limite de R$ 7.790 mi) e preço 0/2 (P/L sobre média de 3 anos de 18.34 contra limite de 11.63 com Selic a 10,75%, e P/VP de 2.23 acima de 2.0). A regra exige pelo menos um critério de preço aprovado para compra, e o preço está 0/2, então a recomendação é manter, não comprar. O P/L atual está bem acima do limite, mesmo com Selic em patamar intermediário (percentil 48%). A tendência de lucros e dividendos é sólida, mas a margem líquida de 1.94% e a queda de receita de 12.2% no ano pedem cautela; o rendimento de dividendos de 2.28% é modesto para o objetivo de renda.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-03-28",
+      "content": "P/L sobre média de 3 anos do LPA = 18.34 contra limite de 11.63 (Selic 10,75%). Reprovado; preço está caro em relação ao lucro médio recente."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-03-28",
+      "content": "P/VP = 2.23 contra limite de 2.0; P/L x P/VP = 40.9 contra limite de 23.3. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-28",
+      "content": "Dívida de longo prazo de R$ 10.987 mi contra limite de R$ 7.790 mi pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-02-28",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; 4 de 8 critérios aprovados."
+     },
+     {
+      "source": "get_fundamental_snapshot.profitability",
+      "date": "2024-02-28",
+      "content": "Margem líquida de 0.0194 e ROE de 0.1862; receita caiu 0.1224 no ano, enquanto lucro líquido subiu 0.3548."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-03-28",
+      "content": "Rendimento de dividendos 12 meses de 0.0228; LPA 2023 de 2.23 e lucro por ação em alta frente a 2021 (0.78)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001324,
+    "calls": 2,
+    "input_tokens": 7650,
+    "output_tokens": 1117
+   },
+   "latency_s": 6.07
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2024-03-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de dois dias atrás (27/03), classificada como neutra: uma manchete em forma de pergunta sobre investir após um negócio, sem direção clara para a Ultrapar. Não há notícias relevantes hoje (net_today nulo), portanto não há mudança de direção entre hoje e os dias anteriores. Não há notícia negativa de empresa hoje, mas o volume de notícias é insuficiente para leitura de sentimento; a regra de poucas notícias limita a confiança. Recomendação: manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-03-27",
+      "content": "Ultrapar (UGPA3) e Hidrovias do Brasil (HBSA3): após negócio milionário, é hora de investir nas ações? — neutral, company, weight 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-03-29",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-03-29",
+      "content": "relevant_news = 1, relevant_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000239,
+       "calls": 1,
+       "input_tokens": 938,
+       "output_tokens": 290
+      },
+      "decision": {
+       "usd": 0.000808,
+       "calls": 2,
+       "input_tokens": 5466,
+       "output_tokens": 522
+      },
+      "total": {
+       "usd": 0.001046,
+       "calls": 3,
+       "input_tokens": 6404,
+       "output_tokens": 812
+      }
+     },
+     "news_cutoff": "2024-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-03-27T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Ultrapar (UGPA3) e Hidrovias do Brasil (HBSA3): após negócio milionário, é hora de investir nas ações?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Manchete em forma de pergunta sobre investir após um negócio, sem indicar direção clara para a Ultrapar; o foco é a empresa, mas o efeito é incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOM2ViSTNYenlfcG5ZSU9kU3JqMUdZT3FmVGJSZjJWN1drTlpZLVg3eTBxTjJiaUhVdGFhMmhXd29JbmhyLXBiLTJidmpxdlJTZ0NYajBEajdkOERIWldDb2t1cHk2Umk3MXl0SHhJTW9kWWpfbFpEZ0R4VE1sMTlUYUkySEY0bFdrdXJuaHR5Wk9QN0Njbmp6ejJMUExCTjlwbEhNWGFQWnB3YmRPeC1VSGhPc0tqS2Zxb3RBTGdPLVZKTnBpYkNSVUI0TmJFZ084Y1pvYm1MNkk1MTVLa0E4SlJ4YnE2clVKRERSUVlxYk90Sms?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\UGPA3\\2024-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001046,
+    "calls": 3,
+    "input_tokens": 6404,
+    "output_tokens": 812
+   },
+   "latency_s": 15.09
+  }
+ }
+}

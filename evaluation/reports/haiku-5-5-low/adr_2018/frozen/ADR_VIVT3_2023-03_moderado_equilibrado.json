@@ -1,0 +1,202 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 40,07 está acima das médias de 20 e 50 sessões (SMA20 R$ 39,17 e SMA50 R$ 39,50), o que sugere recuperação de curto prazo, e o MACD teve cruzamento altista nos últimos 5 pregões com histograma positivo e RSI em 57,77, sem sinal de sobrecompra. Porém, o preço continua 2,9% abaixo da SMA200 (R$ 41,27) e 27,6% abaixo da máxima de 52 semanas, com retorno de 252 dias de -24,4%, o que mantém a tendência de longo prazo fraca. A força relativa frente ao Ibovespa é positiva nos períodos de 21 e 63 dias, mas o volume do dia ficou 10,7% abaixo da média de 20 sessões. Os sinais estão mistos, por isso a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-03-30",
+      "content": "Fechamento de R$ 40,07 está 2,9% abaixo da SMA200 de R$ 41,27, indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-03-30",
+      "content": "Preço acima da SMA20 (R$ 39,17, +2,31%) e da SMA50 (R$ 39,50, +1,46%), sinal de recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-03-30",
+      "content": "MACD 0,0909 acima da linha de sinal -0,0236, histograma 0,1145 (era -0,092 há 5 dias), com cruzamento altista recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-03-30",
+      "content": "RSI(14) em 57,77, zona neutra-altista, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-03-30",
+      "content": "Preço 27,6% abaixo da máxima de 52 semanas (R$ 55,35) e retorno de 252 dias de -24,4%; volume 10,7% abaixo da média de 20 sessões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-03-30",
+      "content": "Força relativa vs. Ibovespa de +3,81% em 21 dias e +11,73% em 63 dias, porém +3,34% em 126 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000909,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 990
+   },
+   "latency_s": 5.35
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados, com 1 insufficient_data (eps_growth, por ter apenas 6 anos de LPA). Grupos: qualidade 2/2 (lucro positivo em 7/7 anos e dividendos em 5/5 anos), equilíbrio 0/2 (current ratio 0.7796 e dívida LP acima do limite pelo capital de giro) e preço 1/2 (P/VP 0.9737 passa, mas P/L 13.35 supera o limite de 9.09 com a Selic em 13.75%, no percentil 87 da década). O P/L reprovado impede a compra pela regra, e a sell não se aplica porque há critério de preço aprovado e o lucro é estável. Como o objetivo é equilibrado, o dividend yield de 7.52% sustenta a tese de renda, mas o lucro líquido caiu 34.53% no último exercício e o ROE é 0.059, o que pesa contra crescimento. Recomendo manter a posição sem novas compras até que o lucro se recupere ou a Selic recue.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-03-31",
+      "content": "P/L sobre média de LPA de 3 anos = 13.3535 contra limite de 9.0909 (1.25 / Selic de 13.75%); reprovado. Com a Selic no percentil 87 da década, o limite está apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-03-31",
+      "content": "P/VP = 0.9737 (limite 2.0) e P/L x P/VP = 13.0 (limite 18.2); aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Current ratio = 0.7796 contra mínimo de 1.75; reprovado. Liquidez de curto prazo fraca."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-12-31",
+      "content": "Dívida LP de R$ 13,281.9 milhões contra limite de R$ -5,131.2 milhões pelo capital de giro negativo; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34.53% no ano (net_income_growth_yoy = -0.3453), com receita em alta de 9.1%; ROE = 0.059 e margem líquida = 0.085. Lucro pressionado apesar da receita crescente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-03-31",
+      "content": "Dividend yield 12 meses = 0.0752 com preço de decisão de R$ 40.07; geração de caixa forte (FCF R$ 9,047.8 milhões, conversão de caixa 4.64) e dívida líquida/EBITDA de 0.88."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001452,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1387
+   },
+   "latency_s": 7.24
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-03-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-03-31",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 94
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000138,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 94
+      }
+     },
+     "news_cutoff": "2023-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-03-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: André de Paula participa de comissão no Senado",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão \"ao vivo\" é apenas um rótulo de transmissão; o título não menciona a Vivo nem a Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc1dhVENmTUNaVEJqQUphTGJjZGMxVUdxTHA2dGhIQjNUdWM0N213Z3NWMzRKWEUzd1plS1dOLWZFSk9WWjd2ekxwNGZLSkEzZ1dZLVM1QlpnbHk0X2ZnckNwcEl5MmQwRm41VWFCUzFHVHg5eXJkb0RSM1FSLXR6V2ZRZ0hFQ2RCeFNfSlJxeUJMckNPamZnaQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000138,
+    "calls": 1,
+    "input_tokens": 914,
+    "output_tokens": 94
+   },
+   "latency_s": 11.0
+  }
+ }
+}

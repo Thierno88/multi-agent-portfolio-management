@@ -1,0 +1,185 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2023-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço está acima das médias móveis de 20, 50 e 200 dias (distâncias de 0,58%, 4,71% e 6,71%), com tendência de alta de médio prazo intacta e RSI em 55,78, zona neutra-positiva. Porém, o MACD cruzou para baixo nos últimos 5 pregões e o histograma caiu de 0,0196 para -0,0968, sinalizando perda de momentum de curto prazo. A força relativa frente ao Ibovespa é negativa em 21 dias (-2,58%) e o volume da última sessão ficou 43,16% abaixo da média de 20 dias, o que reduz a convicção em rompimentos. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa; a máxima de 52 semanas (32,52) está 5,84% acima, como resistência relevante.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-06-29",
+      "content": "Fechamento de 30,62 acima da SMA 20 (30,44), SMA 50 (29,24) e SMA 200 (28,69); distâncias de 0,58%, 4,71% e 6,71%, indicando tendência de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-06-29",
+      "content": "MACD 0,3772 abaixo da linha de sinal 0,474, histograma -0,0968 (era 0,0196 há 5 pregões) com cruzamento baixista recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-06-29",
+      "content": "RSI(14) em 55,78, zona neutra com viés levemente positivo, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-06-29",
+      "content": "Retorno de 21 dias 2,58 pontos percentuais abaixo do Ibovespa (-0,0258); em 63 dias, +0,86 p.p. (0,0086), força relativa neutra no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-06-29",
+      "content": "Volume de 927.400 vs média de 20 dias de 1.631.670 (-43,16%); máxima 52 semanas de 32,52 está 5,84% acima do fechamento, como resistência."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000876,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 926
+   },
+   "latency_s": 6.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O Santander Brasil é empresa financeira, então o checklist de Graham retorna not_applicable em todos os critérios (qualidade, balanço e preço sem pontuação), e a regra de decisão não pode ser aplicada de forma estrita. A avaliação se apoia apenas em P/L sobre o lucro médio de 3 anos (8,12), que está abaixo do limite de P/L ligado à Selic (9,1), e em dividend yield de 12 meses de 5,77%. Em contraponto, a Selic está no percentil 87 da sua faixa de 10 anos (13,75%), o que torna o limite de P/L mais rígido; o rendimento de lucros (12,31%) fica abaixo da Selic, e a série de LPA disponível no snapshot (2018 a 2020: 3,37, 4,40, 3,60) não mostra crescimento consistente e não traz dados de 2021 e 2022. Como o balanço e o histórico de crescimento não puderam ser avaliados pelos critérios, prefiro manter a posição a comprar, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary",
+      "date": "2023-06-30",
+      "content": "8 critérios not_applicable (empresa financeira); grupos quality, balance e price sem critérios avaliáveis; regra de decisão não aplicável."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2023-06-30",
+      "content": "Selic de 13,75%, percentil 87 da faixa de 10 anos (mín 2%, máx 14,25%); limite de P/L de 9,1 e limite P/L x P/VP de 18,2, ou seja, limite de valuation mais rígido em juros altos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-02",
+      "content": "P/L sobre LPA médio de 3 anos de 8,12 no preço de decisão de 30,77 (abertura de 2023-06-30); rendimento de lucros de 12,31%, abaixo da Selic de 13,75%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2023-02-02",
+      "content": "Dividend yield de 12 meses de 5,77%, sinal de remuneração relevante ao acionista."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2023-02-02",
+      "content": "LPA de 3,37 (2018), 4,40 (2019) e 3,60 (2020): lucro oscilou para baixo após 2019; o snapshot não traz 2021 e 2022 para confirmar a tendência recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-02-02",
+      "content": "Último balanço publicado para o exercício de 2022-12-31, há 148 dias da data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001525,
+    "calls": 2,
+    "input_tokens": 7112,
+    "output_tokens": 1628
+   },
+   "latency_s": 10.04
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-06-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2023-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2023-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 14.28
+  }
+ }
+}

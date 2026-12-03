@@ -1,0 +1,245 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço (12,93) está praticamente em cima das médias móveis de 20 e 50 dias (-0,25% e -0,33%) e apenas 4,19% acima da SMA de 200 dias, sinalizando trava de tendência sem direção clara. O RSI de 50,28 é neutro, e o MACD segue abaixo da linha de sinal (-0,026 vs -0,019), com histograma negativo mas se contraindo frente a 5 pregões atrás (-0,0492 para -0,007), o que sugere perda de força vendedora. A força relativa vs. Ibovespa é negativa no último mês (-3,53%) e positiva em 63 dias (+5,13%), e o volume do último pregão ficou 20,27% abaixo da média de 20 dias. Sinais mistos levam a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-10-30",
+      "content": "Close 12.93 vs SMA20 12.96 (-0.25%) e SMA50 12.97 (-0.33%); acima da SMA200 em 4.19%. Preço preso nas médias de curto e médio prazo, indicando indefinição."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI(14) = 50.28, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD -0.026 abaixo da linha de sinal -0.019; histograma -0.007, ante -0.0492 cinco pregões antes. Pressão vendedora diminuindo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Retorno relativo de -3.53% em 21 dias e +5.13% em 63 dias: desempenho recente abaixo do Ibovespa, médio prazo acima."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-10-30",
+      "content": "Volume de 21,18 milhões, 20,27% abaixo da média de 20 dias (26,56 milhões); preço 13.05% abaixo... 13,05 de abertura e fechamento em 12,93 (-0.39% no dia), 13,05% abaixo da máxima de 52 semanas de 14,87 (-13.05%)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000888,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 949
+   },
+   "latency_s": 7.22
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham resulta em hold: a qualidade está forte (3/3 aprovados em estabilidade de lucros, histórico de dividendos e crescimento do LPA), mas o balanço (0/2) e o preço (0/2) falham. O P/L sobre a média de 3 anos (14,29) ficou acima do limite de 11,63 imposto pela Selic de 10,75%, e o P/VP de 2,48 também excede 2,0; o produto P/L x P/VP (35,4) está acima do limite de 23,3. O índice de liquidez corrente (0,89) está muito abaixo de 1,75, embora a dívida de longo prazo esteja bem coberta por caixa líquido, o que sugere risco de liquidez de curto prazo mais do que de solvência. Como o objetivo é equilibrado, o dividend yield de 5,8% sustenta a tese de renda, mas o crescimento recente é praticamente nulo (receita +0,04% a/a), o que limita o componente de crescimento e impede compra pelo critério de preço. Não há colapso de lucros que justifique desvio da regra; a ausência de sell decorre de a qualidade passar em 3 critérios. A última demonstração publicada tem 245 dias, o que reduz a atualidade da análise.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-10-31",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2. Regra: pe_ratio falha, então não há compra; a qualidade passa em 3 critérios, então não há venda; resultado hold."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-10-31",
+      "content": "P/L sobre média de 3 anos de 14,29 contra limite de 11,63 (Selic 10,75%, percentil 54% da faixa de 10 anos): falha por valuation esticado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-10-31",
+      "content": "P/VP de 2,48 contra limite de 2,0; P/L x P/VP de 35,4 contra limite de 23,3: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Índice de liquidez corrente de 0,89 contra mínimo de 1,75 (publicado em 2024-02-29): falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-29",
+      "content": "Dividend yield 12 meses de 5,8%; LPA 2021 a 2023 de 0,81, 0,92 e 0,92; ROE de 17,7%; margem líquida de 18,2%; FCF de R$ 18.707 milhões; caixa líquido de R$ 12.835 milhões. Demonstração publicada há 245 dias."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-29",
+      "content": "Crescimento de receita no ano de 0,04% e de lucro líquido de 0,3%; CAGR de receita de 3 anos de 10,95%: crescimento recente estagnado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001498,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1478
+   },
+   "latency_s": 10.46
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O net_weighted ficou em -0.333, abaixo do limiar de -0.25 para venda. Todas as três notícias relevantes são de hoje (net_today -0.333), não há notícias relevantes de dias anteriores e, por isso, não há virada de sentido. Pesam mais os dois sinais negativos da empresa: o lucro líquido do 3º trimestre caiu 11%, apesar da resiliência operacional, e o CEO e a imprensa citam desafios tributários como pressão sobre as margens. A notícia positiva de reajuste de preços para ampliar lucro compensa só em parte. A confiança é moderada porque a base é pequena (3 notícias, todas de fonte única) e a decisão depende de um único dia de cobertura.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-10-31",
+      "content": "net_weighted = -0.333; net_today = -0.333; relevant_news = 3; company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-10-31",
+      "content": "Ambev mostra resiliência operacional, mas lucro líquido cai 11% no 3° tri (Exame) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-10-31",
+      "content": "Na Ambev, os já conhecidos desafios tributários brasileiros são a água no chope (NeoFeed) - negative, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-10-31",
+      "content": "Ambev reajusta preços para expandir lucro, antecipando alta de custos, diz CEO (InvestNews) - positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000243,
+       "calls": 1,
+       "input_tokens": 1074,
+       "output_tokens": 272
+      },
+      "decision": {
+       "usd": 0.001001,
+       "calls": 2,
+       "input_tokens": 5768,
+       "output_tokens": 849
+      },
+      "total": {
+       "usd": 0.001245,
+       "calls": 3,
+       "input_tokens": 6842,
+       "output_tokens": 1121
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -0.333,
+      "net_today": -0.333,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Na Ambev, os “já conhecidos desafios tributários brasileiros” são a água no chope",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Cita desafios tributários brasileiros como obstáculo para a Ambev, sinal de pressão sobre margens.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPT2VkWDV1QTRMUk5rVTg2WGQ5NEx4Y2pYWGtpQ0tpS2NVejBNbTBsVC11QjgzbkJIV2FpZzdhSXNyTGt3VW9IcjV2ZUxMcmg2WHo2R3dzMXl1VEdYTHZnWWhDS015TDJCVnFUV19oQ0RDVFhaemdrNlBlWjkyYlJ5UGN0Z1UzYkJPQ1otUVZ3elFhQ3ByVTBSRjVnNlJqOXdaZXV4YjFTdEd5Nk14YnlIdQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Ambev reajusta preços para expandir lucro, antecipando alta de custos, diz CEO - InvestNews",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "CEO anuncia reajuste de preços para ampliar lucro, o que tende a agradar investidores.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQVS1yck5fbWZlempLeHlRb3RNNnVFT2NWeWpBWXlsaVNJVm8zbG83SkVCcGI4Y194azgtelVCeWZxS2FwT3ZqeXRLQTFDQ2dXVmlEWjJxTXlnX2d1UVlrUG9fYXlaQVJBdFdEeXFYN3AwM2gtanMtUzN5QlR6WmpXTnh4QmZTT210dFRIc1R2Ui00TnlEenBvUGlGWG9lMjhPOUZJeThvdkVudjJYSHZQRVM3MWZ2N2ZLd2RObWtNWkpCRWtl0gHKAUFVX3lxTE83VVVocEtPdWtMcURBM3lCVXRZWVVNRWNTU1ZXZTBjVEY3Zll1RnE4amh0c0o1X3VSTUk0UkxtTVllNWhKeG1WaGtJYWVDUzZqdTVyS1JnWGNGcDVSUll1RVhCTEpfeEZ1cTdqRjdZT3FkeUNld0ZqM0xWWERmM3lxNVc2OXVqUXo1X0kxU3V0cC1faEdkMmllX3RBTEphQmxjRDRpOVYyaWpfVTZEZ1Rmb0p0dENNZk1PVWMtTzVHb2Z2TFQyN19wRXc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-31T04:00-03:00",
+       "source": "Exame",
+       "title": "Ambev mostra resiliência operacional, mas lucro líquido cai 11% no 3° tri",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Lucro líquido caiu 11% no terceiro trimestre, apesar da resiliência operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRkFpMnVWakhVbkItMkhfNGhNYW9EbkVyZ2RqZGFiT2lmM09qR0hjcUpQd0Y2VlNIb2FFVDFQcUF0RUhUaV9pck9BMy1CX0ZFMzNlQmhfSHUzTVVJMGRvN2htT2dJd2ZZWHFIMUlpYTktQnQwbGFFRHF1ck5hbFk4b2hjam5CXzlhNUFldnNtYUlHWVQxb3lLRWxMUDJHeWJEUU5YN0Vua0M?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Sequoia traz ex-Ambev e Unidas como CEO para organizar operação",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Ex-executivo da Ambev é contratado por outra empresa; não há efeito direto sobre a Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQlF3QzBNbjQzdFdBdmpDamdUOUFRRERXUTY5TWRJNmY5OUdqVVJJdGlIMGR1OEsyOFJkZ0pjTkszRTNyOENTSFVnbkVIUTlmR09OMXQ3dDl4T25nZWNRZjY3WG1td0MtMWROSHhTTUp2bjVrQWhkQUY1Q2I5OENLT3REZ0R6aTlJeGYyS1BHdTVwNjdXMWJQT2hZdU0?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001245,
+    "calls": 3,
+    "input_tokens": 6842,
+    "output_tokens": 1121
+   },
+   "latency_s": 22.48
+  }
+ }
+}

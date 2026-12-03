@@ -1,0 +1,223 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-02-26",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-02-26",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço está abaixo das médias de 20 e 50 dias (-5,9% e -8,6%) e o MACD segue negativo, com histograma ampliando-se em relação a cinco pregões atrás, indicando momentum de baixa. O RSI em 35,07 está próximo da zona de sobrevenda, mas ainda não sinaliza reversão. A ação segue acima da SMA de 200 dias (+1,6%), o que sustenta uma tendência de longo prazo ainda positiva, e a força relativa vs. Ibovespa é negativa em 21 e 63 dias. O volume do último pregão ficou abaixo da média de 20 dias, sem sinal de capitulação. Por isso a visão técnica é de venda com confiança moderada, sem tendência de reversão clara no horizonte de quatro semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-02-25",
+      "content": "Fechamento de 14,20 está 8,58% abaixo da SMA de 50 dias (15,53), indicando tendência de curto/médio prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-02-25",
+      "content": "MACD -0,2864 abaixo da linha de sinal -0,2081; histograma -0,0783 ante -0,0692 cinco pregões atrás, pressão vendedora ampliando-se sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-02-25",
+      "content": "RSI(14) em 35,07, próximo da sobrevenda, mas sem sinal de reversão confirmado."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-02-25",
+      "content": "Fechamento 1,56% acima da SMA de 200 dias (13,98), a tendência de longo prazo permanece positiva."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-02-25",
+      "content": "Retorno relativo vs. Ibovespa de -2,08% em 21 dias e -9,73% em 63 dias, underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2021-02-25",
+      "content": "Volume do último pregão 36% da média de 20 dias, sem confirmação de volume vendedor extremo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000879,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 932
+   },
+   "latency_s": 5.22
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-02-26",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 5 de 8 critérios aprovados, com scores de qualidade 2/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (19,62 contra limite de 62,5, com Selic em 2%) e o P/VP de 2,98 contra limite de 2,0 são critérios de preço, e o P/L passa com folga. A regra de compra exige pelo menos 1 critério de balanço aprovado, e ABEV3 falha em circulante (1,06 contra 1,75) e em dívida de longo prazo versus capital de giro (2.053,5 contra 1.957,9), então não há sinal de compra. A regra de venda também não se aplica, porque a estabilidade de lucros passa (7/7 anos) e há preço aprovado. Para o objetivo equilibrado, o dividend yield de 3,45% e a trajetória de receita (+10,99% no ano) são pontos positivos, mas o LPA caiu (crescimento de -5,62% na janela de 7 anos) e o lucro líquido recuou 3,4%, o que mantém a recomendação em manter. Os dados são de hoje, com o balanço publicado no dia anterior.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-02-26",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. A regra de compra exige pelo menos 1 aprovação de balanço, então não atinge o critério de compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-12-31",
+      "content": "Índice de liquidez corrente de 1,0557 contra mínimo de 1,75: reprovado, indica folga de curto prazo limitada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-12-31",
+      "content": "Dívida de longo prazo de R$ 2.053,5 milhões contra limite de R$ 1.957,9 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-12-31",
+      "content": "Crescimento do LPA de -0,0562 (média 2014-2015 de 0,78 contra 0,74 em 2019-2020) contra exigência de +20%: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-02-26",
+      "content": "P/L sobre média de 3 anos de 19,62 contra limite de 62,5 (Selic 2%, percentil 6% em 10 anos): aprovado, mas o limite é frouxo pela Selic baixa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-02-25",
+      "content": "Dividend yield de 12 meses de 3,45%, ROE de 16,53%, dívida líquida negativa (caixa líquido de R$ 13.998,1 milhões) e geração de caixa livre de R$ 14.163,1 milhões, com conversão de caixa de 1,66."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001459,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1400
+   },
+   "latency_s": 9.47
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-02-26",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "O net_weighted é -1.0, bem abaixo do limiar de -0.25, o que pela regra leva a venda. Não há notícias relevantes hoje (relevant_today = 0), e as duas notícias relevantes são de ontem (25/02), ambas negativas e de empresa, sem nenhuma positiva no período. A primeira reporta queda do lucro da Ambev em 2020, apesar do bom desempenho do Zé Delivery; a segunda, previsão de alta de 20% no custo da cerveja no Brasil em 2021, que pressiona as margens. Como o volume é baixo (duas notícias, ambas de fonte única) e os fatos já são de ontem, a confiança fica moderada, e a venda depende só da leitura de net, sem notícia negativa grave hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-02-26",
+      "content": "net_weighted = -1.0; relevant_news = 2; relevant_today = 0; relevant_previous = 2; company_negative_previous = 2; counts_today: sem notícias"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-02-25",
+      "content": "Em 2020, lucro da Ambev cai, mas Zé Delivery bate as 27 milhões de entregas (negative, company, n_sources=1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-02-25",
+      "content": "Ambev (ABEV3) prevê alta de 20% no custo da cerveja no Brasil em 2021 (negative, company, n_sources=1)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00017,
+       "calls": 1,
+       "input_tokens": 985,
+       "output_tokens": 143
+      },
+      "decision": {
+       "usd": 0.000973,
+       "calls": 2,
+       "input_tokens": 5614,
+       "output_tokens": 823
+      },
+      "total": {
+       "usd": 0.001143,
+       "calls": 3,
+       "input_tokens": 6599,
+       "output_tokens": 966
+      }
+     },
+     "news_cutoff": "2021-02-26T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-02-25T05:00-03:00",
+       "source": "Exame",
+       "title": "Em 2020, lucro da Ambev cai, mas Zé Delivery bate as 27 milhões de entregas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Lucro da Ambev caiu em 2020, embora o Zé Delivery tenha tido bom desempenho operacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNWdNY1pmb2tYVUtrZ0VJZmNNNFkyQTBFWGhRSXhJajZYQng5WmtCcUxjMENJU2tOalRyTnpiaFZBVHZSYjVHZjlJTTFBYzdOM041M1Z6RWZLc1BVbWt4OGM5OGdzMXdURlZERmFieUdha2FURDRBSUV1eWNSeGk1TWNpaFhlejItQXhWVlZsZEphcl9yRU92TEY2ZjVsbVJsbmgw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-02-25T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Ambev (ABEV3) prevê alta de 20% no custo da cerveja no Brasil em 2021",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Previsão de alta de 20% no custo da cerveja no Brasil pressiona as margens da Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE02UmhtRG1QY3diMTJpQ2s0OXdOUzB4eEgyZkc3UVo0RTdHUkY3Tk5PLU94cjU2VXM0bGlqX0pYRHdvb0pDM1Z6VjFXSGlqSXpVV29rdWtBczFMeHJBODR1OEVHN0JrVzEtVlpyTXc0ejdTbURTRVJQaFV30gF_QVVfeXFMTnNkZG9EdlRXNGUtQlAyeG9ObDlYZktNTzc1c24ydnhJQnh4WTVuOElHWGZOTUwxSWlwQ0hlaktHNllRb0tpMXZOaXdXa2hDNlhTWF92VmRuZDdlb1htaVVHcDlsLW1iS2Y3WmQzdWh4N2hjdTBZR1hIblFNd3NPWQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-02-26_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001143,
+    "calls": 3,
+    "input_tokens": 6599,
+    "output_tokens": 966
+   },
+   "latency_s": 14.87
+  }
+ }
+}

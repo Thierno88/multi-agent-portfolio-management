@@ -1,0 +1,262 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-09-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço de fechamento de 66,70 está abaixo da SMA 20 (67,82) e da SMA 200 (75,76), mas acima da SMA 50 (66,56), o que indica tendência de médio prazo neutra e de longo prazo negativa. O MACD (0,1967) está abaixo da linha de sinal (0,529) após cruzamento de baixa nos últimos 5 pregões, com histograma negativo (-0,3324), sinalizando perda de momentum de curto prazo. O RSI de 49,05 é neutro, sem sobrevenda ou sobrecompra. A força relativa vs. Ibovespa é positiva em 21 e 63 dias, mas muito negativa em 126 dias, e o preço está 32,14% abaixo da máxima de 52 semanas; sinais conflitantes levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-09-28",
+      "content": "Close 66,70 está 1,65% abaixo da SMA 20 (67,82), 0,21% acima da SMA 50 (66,56) e 11,96% abaixo da SMA 200 (75,76): tendência de curto prazo fraca e de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-09-28",
+      "content": "MACD 0,1967 abaixo da linha de sinal 0,529, histograma -0,3324 (vs. 0,129 há 5 pregões) com cruzamento de baixa recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-09-28",
+      "content": "RSI(14) de 49,05: zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-09-28",
+      "content": "Retorno relativo vs. Ibovespa de +4,92% em 21 dias e +5,86% em 63 dias, mas -30,85% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-09-28",
+      "content": "Preço 66,70 está 32,14% abaixo da máxima de 52 semanas (98,29) e 9,34% acima da mínima (61,00); volume 3,7% abaixo da média de 20 dias ao corte, sem confirmação de alta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 937
+   },
+   "latency_s": 5.39
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-09-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá sinal de venda pela regra: o grupo de preço está forte (2/2, com P/L de 4,03 contra limite de 9,80 e P/VP de 1,55 contra limite de 2,0), mas o grupo de balanço tem 0/2 e a estabilidade de lucros falha (6/7 anos com lucro, com prejuízo em 2019). Qualidade ficou em 2/3 (dividendos e crescimento do LPA passam). O balanço reprova em liquidez corrente (1,12 contra 1,75) e dívida de longo prazo de 63.778 contra limite de 8.957,5 pelo capital de giro. O lucro líquido caiu 20,9% no ano e a receita caiu 22,8%, o que pesa contra a compra apesar do ROE de 48,95% e do dividend yield de 6%. Não há queda que justifique desviar da regra, pois a margem líquida segue em 42,35%. A confiança é moderada porque o snapshot é misto e o balanço publicado tem 225 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-09-29",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Pela regra, a venda é disparada porque balanço sem aprovação e earnings_stability reprovada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de 63.778 contra limite de 8.957,5 pelo capital de giro (exercício 2022); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Liquidez corrente de 1,1177 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-09-29",
+      "content": "P/L sobre média de 3 anos de 4,03 contra limite de 9,80 (Selic 12,75%, percentil 69% da faixa de 10 anos); aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no ano; CAGR de receita de 3 anos de 15,08%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-09-29",
+      "content": "Dividend yield 12 meses de 6%, ROE de 48,95%, dívida líquida/EBITDA de 0,39 e conversão de caixa de 0,61."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00149,
+    "calls": 2,
+    "input_tokens": 7590,
+    "output_tokens": 1462
+   },
+   "latency_s": 7.98
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-09-29",
+    "signal": "buy",
+    "confidence": 0.55,
+    "rationale": "O net_weighted ficou em 1.0, acima do limiar de 0.25, e não há notícia corporativa negativa hoje, o que segue a regra de compra. Porém, não há nenhuma notícia relevante hoje (net_today é nulo) e as duas notícias relevantes são de dias anteriores, então o sinal depende de contexto antigo que pode já estar precificado. Como não há virada de direção entre hoje e os dias anteriores (shift_today_vs_previous é nulo), nada indica mudança no tom. A notícia corporativa é a do mega hub de baixo carbono (positiva, 3 dias atrás), e a de maior peso de mercado é a promessa de estímulos da China (positiva, 2 dias atrás, relevância de mercado). Confiança moderada por haver apenas duas notícias relevantes e nenhuma de hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-09-29",
+      "content": "net_weighted = 1.0; net_today = null; net_previous = 1.0; relevant_news = 2; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2023-09-26",
+      "content": "Vale avalia mega hub no Brasil para acelerar pegada de baixo carbono - positive, company, 1 fonte"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-09-27",
+      "content": "Vale (VALE3): ações operam em alta com promessas de estímulos da China - positive, market, 1 fonte"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000318,
+       "calls": 1,
+       "input_tokens": 1179,
+       "output_tokens": 401
+      },
+      "decision": {
+       "usd": 0.001037,
+       "calls": 2,
+       "input_tokens": 5585,
+       "output_tokens": 957
+      },
+      "total": {
+       "usd": 0.001355,
+       "calls": 3,
+       "input_tokens": 6764,
+       "output_tokens": 1358
+      }
+     },
+     "news_cutoff": "2023-09-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-09-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale a pena investir em CDB agora? Títulos atrelados à inflação têm alta nas taxas, que chegam a 6,45% ao ano",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título trata de CDBs e títulos de inflação; 'vale a pena' não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbmNxc0NjcUNoM0dXUl9tX0M1aUdtSVpPWElEX0tqSmhmQVh1M3ItaDB6bUpyUUV2QXpwaThydlpTNUplUU5tQ1ZxY1pZWGRMdmg4VWFDbDFFVHVNTG9iQnZzMjA1WHJjZ1hVQ2I1TXN4M2lQb1d1QnBPREVyb1lRc0JiV2h4aUFCdnVCV1JqNEh5MkHSAZgBQVVfeXFMTkJ2d3h4TE5PeUtIR1U4REJ5dERZck9abGpoakg0bUQwWWhIX0JZcnNJSGtPVkx5N29Sa0lvY0tEQzBYTWNEcEdKMGE3U0Q4WDcxYU1GYy1yc2tRNjdBODZTOWd4TGdPT3QyMjI1bGhyWkJXRTh1YVBLQjF4SkEzZ2s0R1dnNFdBMVBmUXp2d3dLMmF2YmR5ZVg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-09-28T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Bolsa da Argentina sobe mais de 175% no ano. Vale a pena investir lá?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria sobre a Bolsa argentina; a expressão 'vale a pena' não cita a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZUNTd0hrRm9Ka1V4Z0ZIMkVYZmFlUTQ4M0ZyOWZINDFadjlBLXdHWjhZd3NhblB6YlhTVzF6bnd0QWZIbW5KaXc4aGpPSFVnQVoyeXBSS1VmaUVzUDZUSUVsU1YzSnJ0Ymk3bi1tMl9mdzdBeXJsSzFYT0Nva1Q1eXRUVzJqX2owbmlqN3FCc2VKWFFjS0Y3NnktbWJWTWVGUmstVnFLQ0xPTXJYaVZDNndzOTNQYU8yVGFQWXlOWlpIa1RFYU53LTZBazNXSEJOeHpmQmdRRUtnNVJjRDYwUU4tdTI1TktkM2RvUXlSaFNHZFNUaEHSAYQCQVVfeXFMTlRmM25lUFBDX2NZd2dYa2hZMW4wZjBZNXdEbjZjbURMZVlfVTc1dE4tWGpGYlFRVk81UHZuWlV6VDBydVNpT2hocklYZ0ZMdkstanN6S0czYWtxcEFZRWYxdndvOTdLZTJ4QnQweXRRYXhIWElRXzh3TDFfTGVkN0hIR01zRExSaXJKRW1LR0JkbUJ4bjY4T2NHNlFSdlpMY3pudFd3UGR4aXpiQ0poYXNTRG8yWG94YTA2VlFTUWV0U0VxOGttYlZlaDc4dURFNWlVdlI1N1J0R2FnaDhnTmpjXzZGaXptbEVMWnRqUTBjVGMxRDAydHVRcnJENFZaX0p0OS0?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale (VALE3): ações operam em alta com promessas de estímulos da China",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Ações da Vale sobem com promessas de estímulos chineses, fator setorial relevante para a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaUN4aU5nNFdkOEV4TjJNM0FBdHFjdHctMG1reUdVRVpybTVQY3VrUDdPNHdIa1hSMW1CYks3enktejI3QlJSYi1abXVpOHhHNXoxS1Y3QlNCbFVoTDMzV1JTZjVXd2tIRXNfSjdReFdGaTZyZjgzNFZHa3dVWlNXeG1fdXlMb0R2NV9sNWhnZm51UU45WGV6Y0U0N0JhX0xwaTRTOG5MQ0FfZ9IBrwFBVV95cUxPdmwtUGZTYVhlampYcUtvS1RjbTg4VmhCT3dUUGdKeVoydmYxZUtTWHljbWVrM2RyQXRxSk8zU3hTdTF2RWViR2NOTWdFRS14WmVrYkZaREgtYkg0aU5WeDNsMDRoRVBBVzQzZFJ6QTc4ektOdjhySFQydW90ak84ZFVaQ2RfbDhzWGgyX01YOGZLSURnS0syVEJCRlp6cmRXdmtBR3BUdnlGZkRuLW5n?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-09-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Vale do Taquari: Número de mortes por enchentes após ciclone no RS sobe para 50",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Taquari' é uma região gaúcha, não a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdWZtZk1SMlpydDVpZFZTWlFFOHlkZ3NnakRqRU9GQUoyS205aXE2N2duVjRFeE9ZbXJ3N0JiNG1VYlN2VFVydG5DWVc4M3JoRzEwMjBQVThNQjdLeHkwZ0Znd2EtNUZrZ3dEaXhUZVRrUG5IclBXaDBTcm1ZWENGMU9UNHAza2lRQ3VPUUlzQ1RIZF9DRUZFMmNuUm53dVNKT3gwN3E4dkVwUVgzNGZQbmFDLUhFalZjOVF6U3BZRS1mc0xtUXFF?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena esperar a Black Friday para comprar um iPhone?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale a pena' é expressão sobre iPhone, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSk5sMWd4clM1UU9xMk90WmZWOUFVVFVoRXRiNGdON0UwS0tJRE1sVmx3Tmdxc0pEcm9wcXNIZWRjWkNzVnRLWEEySWhiRERLb1N1VGtGWFU5aDRpQkNXbzVTaWRtTDUtX05zdjNzSElYUkpFUjJ2RFltLTEzUDVMQ013Y3VfcWF0U1RGNURhR0xyVl90a3pnWGdqZVpsVmU0NHZFNDlzVldad9IBrwFBVV95cUxOdy1xd0FQSFhna2xJRmVIY2F1X1RjVWU1M2d3MHJxZ1ZNdVkwWEJqWDMwQ0JxekJZX09CVkRLd0RpdnFaZ0xqV0xzSUxlM3JkN193dmhIdHc2cVZaMkNkY0hJQm9LbklPclY4ZXhyVzNEMkx2cHJjVE16NGhyWjRpNVlvQmVpZ3J6bThnQjBZbDVPenY4alNGX0pfZWt2NHAwMEdsZVAzR3JpcG5JRHIw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-09-26T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Vale avalia mega hub no Brasil para acelerar pegada de baixo carbono",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Vale avalia mega hub de baixo carbono no Brasil, iniciativa estratégica de expansão da própria companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSlpmb21UNExZdmJxREY2TnAwSjAyYUx3ZW1vNmVDNk5WaS0tak5ycXVoSTc1emZOd2tvQVlPajhpUDg3b0lCNXdHSURxYkJaNldBb0NVMXltLUJicllCMXdNdmlVV3dOUWx3QzJqbFE4RnUtSWJyV1FCU09RZWpkQTBBWElWaFRkeWxfT0ZGWWFEcV9hTndpanQtWVF0eUozSTZv?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-09-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001355,
+    "calls": 3,
+    "input_tokens": 6764,
+    "output_tokens": 1358
+   },
+   "latency_s": 19.64
+  }
+ }
+}

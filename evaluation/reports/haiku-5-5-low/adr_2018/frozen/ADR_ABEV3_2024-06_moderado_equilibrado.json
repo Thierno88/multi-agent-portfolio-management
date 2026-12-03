@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (11,46) está acima da SMA 20 (11,40) e recuperou com um cruzamento altista recente do MACD, com histograma positivo e em alta. No entanto, o preço continua abaixo das SMAs 50 (11,80) e 200 (12,83), a tendência de médio e longo prazo é de queda, e a força relativa contra o Ibovespa é negativa em todos os horizontes. O RSI neutro em 46,81 não indica sobrevenda nem sobrecompra. Sinais mistos, com viés neutro para as próximas quatro semanas, sugerindo manutenção até que o preço supere a SMA 50.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-06-27",
+      "content": "Close 11,46 está 0,5% acima da SMA 20 (11,40), mas 2,9% abaixo da SMA 50 (11,80) e 10,7% abaixo da SMA 200 (12,83), indicando tendência de curto prazo positiva dentro de uma tendência de médio/longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD -0,1361 acima da linha de sinal -0,1792, com histograma 0,0431 (era -0,0095 há 5 sessões) e cruzamento altista recente; momentum de curto prazo melhorando, porém ainda abaixo de zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI(14) em 46,81, zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Retorno relativo ao Ibovespa negativo: -1,55% em 21 dias, -5,30% em 63 dias e -10,05% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-06-27",
+      "content": "Preço de 11,46 a 27,4% abaixo da máxima de 52 semanas (15,78) e 4,4% acima da mínima de 52 semanas (10,98); volume 34% abaixo da média de 20 sessões, sem confirmação de compra."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00086,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 892
+   },
+   "latency_s": 6.9
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, a AMBEV passa nos três critérios de qualidade (lucro positivo em 7/7 anos, dividendos em 5/5 anos e crescimento do LPA de 0.5722), mas falha nos dois de balanço (0/2) e nos dois de preço (0/2). Como o P/L não passa, a regra de compra não se aplica. A regra de venda também não se aplica, porque a qualidade tem 3 aprovações e a estabilidade de lucros passa. O resultado é manutenção. O P/L sobre a média de 3 anos está em 12.97 contra limite de 11.90, e o P/VP em 2.25 contra limite de 2.0, ambos próximos do corte. O dividend yield de 6.39% reforça o lado de renda do objetivo equilibrado, mas o índice de liquidez corrente de 0.89 e a dívida de longo prazo acima do limite pelo capital de giro pesam contra uma compra agora. A Selic está em 10.50%, no percentil 48 da sua faixa de 10 anos, então o limite de P/L não está nem especialmente frouxo nem especialmente apertado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-06-28",
+      "content": "P/L sobre média de 3 anos de LPA = 12.97 contra limite de 11.90 (Selic 10.50%): falha, mas próximo do corte."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-06-28",
+      "content": "P/VP = 2.25 contra limite de 2.0; P/L x P/VP = 29.1 contra limite de 23.8: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Índice de liquidez corrente = 0.89 contra mínimo de 1.75: falha, com capital de giro negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-12-31",
+      "content": "Dívida de longo prazo = R$ 2.203 milhões contra limite de -R$ 4.664 milhões pelo capital de giro: falha."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-02-29",
+      "content": "Dividend yield de 12 meses = 0.0639, com dividendos pagos em 5 anos seguidos; sustenta o lado de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-29",
+      "content": "Free cash flow = R$ 18.707 milhões sobre lucro líquido de R$ 14.502 milhões (conversão de caixa 1.7); geração de caixa forte, com ROE de 0.1774."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00145,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1381
+   },
+   "latency_s": 8.1
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 1.0, mas ele se baseia em uma única notícia relevante, publicada há 3 dias (peso 0,2), o que é pouco para uma leitura de sentimento. Não há notícias relevantes hoje (net_today nulo, relevant_today = 0) e também não há notícia corporativa negativa grave. Pela regra, com menos de 2 notícias relevantes, a recomendação é manter, com confiança baixa. A única notícia é positiva: a Ambev antecipou uma meta de sustentabilidade e passou a operar com energia elétrica limpa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-06-25",
+      "content": "Ambev antecipa meta e opera com energia elétrica limpa no Brasil (Exame), sentiment: positive, relevance: company, peso 0.2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000126,
+       "calls": 1,
+       "input_tokens": 908,
+       "output_tokens": 70
+      },
+      "decision": {
+       "usd": 0.000837,
+       "calls": 2,
+       "input_tokens": 5408,
+       "output_tokens": 592
+      },
+      "total": {
+       "usd": 0.000963,
+       "calls": 3,
+       "input_tokens": 6316,
+       "output_tokens": 662
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-25T04:00-03:00",
+       "source": "Exame",
+       "title": "Ambev antecipa meta e opera com energia elétrica limpa no Brasil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Ambev anticipating a sustainability target and operating on clean energy is a favorable company-specific development.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWVA3YjdkZ3ZaME1VQk1GRUZOMEJBVEl3WS02U05VY3ZhaWJmOFJVN2ZWR3BSU3ZHMXFtUWhPelhnRGdlb3NHMlhRNURPNXZxbFdXWnluMEgyTHRwN0VlWkRySk5xSmh3OFdnaE92ZTludVFoOFNvVWQ2aUpnczN3U3NUUnR6cmd5azBuV0wzRGs?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000963,
+    "calls": 3,
+    "input_tokens": 6316,
+    "output_tokens": 662
+   },
+   "latency_s": 13.37
+  }
+ }
+}

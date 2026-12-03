@@ -1,0 +1,202 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "O preço de fechamento de R$ 16,28 está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -4,55%, -6,92% e -3,29%), o que caracteriza tendência de curto e médio prazo de baixa, com a média de 200 dias ainda servindo de suporte próximo. O RSI de 36,35 está abaixo de 50 e sem sinais de sobrevenda extrema, e o MACD (-0,3302) permanece abaixo da linha de sinal (-0,275) com histograma negativo e ampliado em relação a 5 pregões atrás, sem cruzamento recente de alta. A força relativa contra o Ibovespa é negativa em todos os horizontes (21d -3,85%, 63d -7,91%, 126d -1,86%), e o volume de 20 dias está levemente abaixo da média. O cenário é de viés negativo com confiança moderada, pois o ativo ainda está 19,18% acima da mínima de 52 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Preço 16,28 abaixo da SMA20 (17,06, -4,55%), SMA50 (17,49, -6,92%) e SMA200 (16,83, -3,29%): tendência de baixa de curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 36,35, abaixo de 50, indicando momentum fraco sem sobrevenda extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,3302 abaixo da linha de sinal -0,275; histograma -0,0553 ante -0,0461 há 5 pregões, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo ao Ibovespa de -3,85% em 21 dias, -7,91% em 63 dias e -1,86% em 126 dias: desempenho consistentemente inferior."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-05-29",
+      "content": "Volume de 7.406.900 contra média de 20 dias de 8.017.740 (-7,62%): sem confirmação de volume na queda recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000885,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 943
+   },
+   "latency_s": 5.46
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham reprova a TIMS3: o P/L sobre a média de 3 anos (15,63) está acima do limite de 11,9 com Selic em 10,50%, então o critério de preço não passa e o P/VP ficou sem dados suficientes. O grupo de balanço está em 0/2 (liquidez corrente de 0,89 e dívida de longo prazo acima do limite pelo capital de giro) e o grupo de preço em 0/1. Qualidade está em 2/3, com dividendos em 5/5 anos e crescimento do LPA aprovado, mas a estabilidade de lucros falha (3 de 7 anos com lucro, com prejuízos em 2021, 2022 e 2023). Como não há critério de preço aprovado e a estabilidade de lucros falha junto com zero aprovações no balanço, a regra indica venda. O objetivo balanceado valoriza o dividend yield de 7,39% e o FCF de R$ 7.916 milhões, mas isso não basta para contrariar a regra; a confiança é moderada porque o snapshot é misto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-05-31",
+      "content": "P/L sobre média de 3 anos de 15,63 contra limite de 11,90 (Selic 10,50%, percentil 47% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-06",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios, com prejuízos em 2019, 2021, 2022 e 2023: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-06",
+      "content": "Liquidez corrente de 0,885 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-06",
+      "content": "Dívida de longo prazo de R$ 2.503,7 milhões contra limite de -1.552,6 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-05-31",
+      "content": "Dividend yield em 12 meses de 7,39%, com dividendos pagos em 5 anos seguidos, favorecendo o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-06",
+      "content": "Fluxo de caixa livre de R$ 7.916,3 milhões sobre receita de R$ 23.833,9 milhões e dívida líquida negativa de R$ 1.265,5 milhões, indicando boa geração de caixa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001435,
+    "calls": 2,
+    "input_tokens": 7565,
+    "output_tokens": 1356
+   },
+   "latency_s": 7.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.15,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante no período, de hoje, classificada como neutra. Não há notícias relevantes dos dias anteriores, portanto não há comparação entre hoje e os dias anteriores (net_previous é nulo). A única notícia é uma declaração institucional da diretora da TIM sobre valores e missão, sem efeito claro no preço da ação. Sem notícia negativa séria da empresa hoje, o cenário é de pouca informação e sem sinal direcional.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 1; relevant_previous = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-05-31T04:00-03:00",
+      "content": "‘Nossa missão é abolir qualquer forma de racismo’, diz diretora da Tim — neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000128,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 73
+      },
+      "decision": {
+       "usd": 0.00077,
+       "calls": 2,
+       "input_tokens": 5417,
+       "output_tokens": 457
+      },
+      "total": {
+       "usd": 0.000898,
+       "calls": 3,
+       "input_tokens": 6331,
+       "output_tokens": 530
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-31T04:00-03:00",
+       "source": "VEJA",
+       "title": "‘Nossa missão é abolir qualquer forma de racismo’, diz diretora da Tim",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração de executiva da TIM sobre valores e missão, sem efeito claro no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONS1JQ0pPTmVHSGFOWk52NENjYmZnZmQ3S0pSdVZFdEVHa0tpNlJvT2ZJcS1icFh5T21xMU53ckRiZGZhYXhuVHNibWtDdDFPUTI2UlNsTk9fMFBMYXp5bm9mTG5tWldtZmQxVTNkaWsyQU4wXzZUNmpNUFc2bkxKdm1xYUFqeXlVQU84Y242M1M3TThpelRSQ24xdTlHOFRuZXhmZVhUdjM4WDFJdFdBRm9B?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 3,
+    "input_tokens": 6331,
+    "output_tokens": 530
+   },
+   "latency_s": 12.2
+  }
+ }
+}

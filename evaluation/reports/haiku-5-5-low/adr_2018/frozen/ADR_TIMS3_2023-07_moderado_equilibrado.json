@@ -1,0 +1,234 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2023-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva, com o preço acima das médias móveis de 20, 50 e 200 dias e um MACD com cruzamento de alta recente, mas o sinal é fraco. O RSI em 54,95 está em zona neutra, sem sobrecompra, e o preço está apenas 0,85% acima da SMA 50, próximo de uma região de suporte técnico. O desempenho relativo ao Ibovespa é negativo nos últimos 21 e 63 dias, e o volume do último pregão ficou 39% abaixo da média de 20 dias, o que enfraquece a convicção de rompimento. Diante desses sinais mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-07-28",
+      "content": "Fechamento de 14,46 está 1,99% acima da SMA 20 (14,18), 0,85% acima da SMA 50 (14,34) e 10,73% acima da SMA 200 (13,06), indicando tendência de alta de médio e longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-07-28",
+      "content": "MACD em 0,0094 acima da linha de sinal (-0,046), histograma em 0,0555 contra -0,0243 cinco pregões antes, com cruzamento de alta nos últimos 5 dias."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-07-28",
+      "content": "RSI(14) em 54,95, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-07-28",
+      "content": "Retorno relativo ao Ibovespa de -1,94% em 21 dias e -11,8% em 63 dias, mas +21,15% em 126 dias, mostrando fraqueza recente frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-07-28",
+      "content": "Volume de 3,59 milhões no pregão, 39% abaixo da média de 20 dias (5,89 milhões); preço 5,18% abaixo da máxima de 52 semanas (15,25)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000856,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 884
+   },
+   "latency_s": 6.64
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-07-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham reprova a ação: 1 de 5 critérios avaliados passa. Qualidade 1/1 avaliado (só o histórico de dividendos passa; estabilidade de lucros e crescimento do LPA estão como insufficient_data), balanço 0/2 (liquidez corrente de 0,79 contra mínimo de 1,75 e dívida LP acima do limite do capital de giro) e preço 0/1 (P/L sobre média de 3 anos de 21,95 contra limite de 9,09, com Selic a 13,75%, no percentil 87 da década). P/VP é insufficient_data por falta de valor patrimonial. Pela regra, nenhum critério de preço passa e a qualidade tem no máximo 1 aprovação, o que leva a venda. O dividend yield de 11,45% e o objetivo balanceado pesam a favor da ação, mas não alteram o veredito pela regra. A confiança é moderada porque há três critérios sem dados e o snapshot mostra margens líquidas e ROE zerados, o que sugere inconsistência nos dados.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-07-31",
+      "content": "P/L sobre média de LPA de 3 anos = 21,945 contra limite de 9,0909 (Selic 13,75%, percentil 87 da década); reprovado. Valuation caro em relação ao juro vigente."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-07-31",
+      "content": "Qualidade 1/1 avaliado (de 3), balanço 0/2, preço 0/1. Pontuação geral 1 de 5 avaliados, com 4 reprovações e 3 insufficient_data."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente = 0,7901 contra mínimo de 1,75; reprovado, com passivo circulante maior que ativo circulante."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-12-31",
+      "content": "Dívida de longo prazo = R$ 3.704,9 milhões contra limite de -R$ 2.891,3 milhões pelo capital de giro; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2023-02-09",
+      "content": "Dividendos pagos em 5 de 5 anos; único critério de qualidade aprovado e ponto favorável ao objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-02-09",
+      "content": "Dividend yield 12 meses = 0,1145; LPA 2020 0,08, 2021 1,22, 2022 0,70 (queda em 2022); preço de 14,63 em 2023-07-31. Demonstrações publicadas em 2023-02-09, há 172 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001502,
+    "calls": 2,
+    "input_tokens": 7530,
+    "output_tokens": 1498
+   },
+   "latency_s": 16.93
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 0.667, acima do limiar de compra de 0.25, mas todo o sentimento vem de notícias de 3 dias atrás (peso 0.2), sem nenhuma notícia relevante hoje (relevant_today = 0, net_today nulo). Como o net_weighted se apoia só em notícias antigas, que podem já estar precificadas, e não há notícia de hoje para confirmar, a regra de compra não é plenamente atendida e a recomendação é manter. Há 3 notícias relevantes, todas de empresa, sobre a parceria da TIM com a Apple e o preço promocional do iPhone, sem negativos hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-07-31",
+      "content": "net_weighted = 0.667; relevant_news = 3; relevant_today = 0; net_today = null; net_previous = 0.667"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-07-28",
+      "content": "TIM firma parceria com Apple e reduz preço do iPhone em quase 50% (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-07-28",
+      "content": "TIM faz acordo com a Apple e vende iPhone até 50% mais barato (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-07-28",
+      "content": "iPhone já é vendido mais barato em site da TIM; saiba por quanto (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000194,
+       "calls": 1,
+       "input_tokens": 1002,
+       "output_tokens": 188
+      },
+      "decision": {
+       "usd": 0.000897,
+       "calls": 2,
+       "input_tokens": 5731,
+       "output_tokens": 647
+      },
+      "total": {
+       "usd": 0.001091,
+       "calls": 3,
+       "input_tokens": 6733,
+       "output_tokens": 835
+      }
+     },
+     "news_cutoff": "2023-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.667,
+      "net_today": null,
+      "net_previous": 0.667,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 0,
+      "relevant_previous": 3,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 2,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "TIM firma parceria com Apple e reduz preço do iPhone em quase 50%",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Parceria com a Apple pode impulsionar vendas e a base de clientes da TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORzI5cjVhVHlOM1NpLUxQZDZxTzNCOUFITXREaHpIZFY4eHdEU19tOE8xa3JfY2VJY21tSDlySTJYdlBjSnVxVUxkdElzeEJybUJJbHU2QTYzT1ZrcW1rSmtyOGlaX1B3LWIxT1Rfc3htRjNDaHlxb2xYbWxzUzdOTjBvcG5hcVZVNEVfQ2lqZFJzaU5zYnJ6ZzlsaUNPQUlhendV0gGoAUFVX3lxTFBIODk0QjY1VnZoc3BvX08zdV9yV19KT0Nqci1YQ3VjbkZ2Y084SEJXa0l2ZW9sWHhmSmJTY3dYN3F6T2pUNlpGc0dpbUI0Umo3NGxNQ1JNRURvOE1tbF9yWG1GUWZIbTBwaEE2RjFmcmZibk9CRDJja2Y3cFowbmF3ekdKSlA4UXBWbFlVeHY1dGFObTB5ZlFBcWN5U2J5ZWFsbHlHZUdYQw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "iPhone já é vendido mais barato em site da TIM; saiba por quanto",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Apenas informa preço promocional do iPhone no site da TIM, sem efeito claro relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaEVjZlkyR2REMkJMZmRvWkN1SWJ6NmEyNkZDWXBPUzBfdFcxaUhuQ042bFcxcVhld1pCRkhjZ1FWVS03SElkREZtRjBLRTdWWDJqTnpubFhSNEtNOWtPeHFkR0hRVFRlaktmc0ZDMXJXallpVGRNMzhGNmtTaXN5M0hDREk3aDhPeGZEVzRmaExUNXV6cnQyUWN0bmpxTVdrckwwRjF3?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-07-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "TIM faz acordo com a Apple e vende iPhone até 50% mais barato",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Acordo com a Apple tende a atrair clientes e aumentar vendas da TIM.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUXV1c25OcEFJRUx1b09pN1VXd1RJalNzMFVJMjlPM2JELWJJVWV6V2dpbjF1X3k5T1VnMk12bUdma1JqOGVaclJHamN6UFBONHV1VGRhbGVCZUV3dzdVXzZnMTBvZE50UzJwVXA0MTNSeXBJd1JkbWppdTlxaTFJMDRFUElrQW0xYVAyREptRll0NW52TXJ5QVdOLVU3aGNE?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2023-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001091,
+    "calls": 3,
+    "input_tokens": 6733,
+    "output_tokens": 835
+   },
+   "latency_s": 22.9
+  }
+ }
+}

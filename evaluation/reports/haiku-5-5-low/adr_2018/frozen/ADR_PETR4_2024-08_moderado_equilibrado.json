@@ -1,0 +1,261 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-08-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 39,33 está acima das médias móveis de 20, 50 e 200 sessões (distâncias de 4,49%, 4,24% e 3,16%), o que indica tendência de alta de curto e médio prazo. O RSI de 59,73 está em zona de força sem sobrecompra, e o MACD (0,4537) segue acima da linha de sinal (0,2252), com histograma em expansão (de 0,1075 para 0,2285 em 5 sessões). O ponto de atenção é a força relativa: nos últimos 63 e 126 dias a ação ficou atrás do Ibovespa (-9,54% e -7,43%), e o volume do último pregão ficou 34% abaixo da média de 20 dias. Como os sinais de tendência e momentum são consistentes, mas a força relativa é fraca, a recomendação é de compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-08-29",
+      "content": "Fechamento de 39,33 acima da SMA 20 (37,64, +4,49%), SMA 50 (37,73, +4,24%) e SMA 200 (38,13, +3,16%): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) em 59,73: momentum positivo, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD 0,4537 acima da linha de sinal 0,2252; histograma 0,2285 ante 0,1075 cinco sessões antes: momentum de alta acelerando, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Retorno relativo ao Ibovespa de -9,54% (63d) e -7,43% (126d): desempenho inferior ao índice no médio prazo, apesar da alta de 21d (-1,44% vs. índice)."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-08-29",
+      "content": "Volume de 25,36 milhões, 34% abaixo da média de 20 dias (38,44 milhões); fechamento 8,41% abaixo da máxima de 52 semanas (42,94)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000873,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 919
+   },
+   "latency_s": 7.08
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-08-30",
+    "signal": "sell",
+    "confidence": 0.62,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá sinal de venda pela regra do próprio modelo, não por falta de preço. Os critérios de preço estão aprovados (P/L sobre LPA de 3 anos de 3,66 contra limite de 11,9 com Selic de 10,50%, e P/VP de 1,33), e a qualidade tem 2 de 3 aprovações (dividendos em 5 de 5 anos e crescimento do LPA de 11,31), o que sozinho não bastaria para venda. O grupo de balanço tem 0 de 2: liquidez corrente de 0,96 (mínimo 1,75) e dívida de longo prazo de 247.281 acima do limite de capital de giro de -7.191. Como nenhum critério de balanço passa e a estabilidade de lucros falha (prejuízo em 2017, 6 de 7 anos com lucro), a segunda condição de venda é atendida. A queda recente de lucro (-33,8% no lucro líquido e -20,2% na receita) e o pagamento de dividendos de 16,3% reforçam o contraste entre retorno ao acionista e fragilidade do balanço. Para o objetivo equilibrado, o rendimento de dividendos é atraente, mas a regra não permite compensar o balanço fraco; a confiança fica moderada porque a geração de caixa é forte (conversão de 1,73 e FCF de 155.381) e o último balanço tem 175 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-03-08",
+      "content": "Liquidez corrente de 0,9582 contra mínimo de 1,75 (exercício 2023-12-31): reprovado, indica pouca folga de curto prazo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-03-08",
+      "content": "Dívida de longo prazo de 247.281 R$ milhões contra limite pelo capital de giro de -7.191 R$ milhões: reprovado, capital de giro negativo não cobre a dívida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-03-08",
+      "content": "6 de 7 exercícios com lucro, com prejuízo em 2017: reprovado pelo critério de 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-08-30",
+      "content": "P/L sobre média de LPA de 3 anos de 3,6552 contra limite de 11,9048 (Selic 10,50%, percentil 0,5 da década): aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-03-08",
+      "content": "Receita com variação anual de -0,2016 e lucro líquido com variação de -0,3384; CAGR de receita em 3 anos de 0,2346: desaceleração recente relevante."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-03-08",
+      "content": "Fluxo de caixa livre de 155.381 R$ milhões, conversão de caixa de 1,73 e dívida líquida/EBITDA de 0,86: geração de caixa forte que atenua o risco do balanço."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001535,
+    "calls": 2,
+    "input_tokens": 7629,
+    "output_tokens": 1545
+   },
+   "latency_s": 8.35
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-08-30",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,278, acima do limiar de 0,25 para compra, e não há notícia negativa relevante da empresa hoje. Não há notícias relevantes de hoje (relevant_today = 0), então o sinal vem inteiramente de notícias de ontem e anteontem, e não há virada de direção entre hoje e os dias anteriores. São 4 notícias relevantes, quase todas neutras (conteúdo educativo sobre dividendos e um investimento operacional); a única positiva é a matéria da InvestNews sobre a chance de a Petrobras virar a 2ª maior petroleira do mundo. Como o net está perto do limiar e a sustentação é fraca, a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-08-30",
+      "content": "net_weighted = 0.278; relevant_news = 4; relevant_today = 0; relevant_previous = 4; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-08-29",
+      "content": "Petrobras tem chances reais de se tornar a 2ª maior petroleira do mundo - InvestNews (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-08-29",
+      "content": "Petrobras compra 5 supercomputadores por R$ 500 mi para poder explorar águas ultraprofundas; veja (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-08-29",
+      "content": "Afinal, Petrobras (PETR4) é uma boa escolha para dividendos? (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2024-08-28",
+      "content": "Petrobras (PETR4): Como conseguir R$ 10 mil em dividendos (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000292,
+       "calls": 1,
+       "input_tokens": 1153,
+       "output_tokens": 354
+      },
+      "decision": {
+       "usd": 0.00107,
+       "calls": 2,
+       "input_tokens": 5971,
+       "output_tokens": 946
+      },
+      "total": {
+       "usd": 0.001362,
+       "calls": 3,
+       "input_tokens": 7124,
+       "output_tokens": 1300
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.278,
+      "net_today": null,
+      "net_previous": 0.278,
+      "shift_today_vs_previous": null,
+      "relevant_news": 4,
+      "relevant_today": 0,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 3,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Afinal, Petrobras (PETR4) é uma boa escolha para dividendos?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Pergunta analítica sobre dividendos da Petrobras, sem fato novo que mude a visão sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSjhhUkIwWFRaR0x2aUlIdHhmQVhrVHBZMUJvcEdBT01PbVFZNXFIUnhlMHFxRnVmZVo4X0JFZEZVRThRYWl2d09IU1ZOWnEwbDFLVGpqejNyUThfSndoVVNmUkM1a0w2UmhaZHVlRGcxU3JQdWdOU2NNX29xd0NlVmgxbWZDbi1yNHVYTXpwUmtNWVXSAZgBQVVfeXFMUE4tSDFxZmJXVFhEVWgxUFpXWkJfdnVOa3g1YnRuMVJGZlFhY0syZ0U4eFRreHhwblk3eXM0VVJDRm9CX1FrRmF0ZmhIRmhMalJ3YzVhV1hnYVVOYVRXN3d5TFM3SFV5bHVzTlFjUjNrVEFaZEdMMWlTdHpxdzZxOElsSGxfUUdCNFY4RG15VktNNXlmamtmQ2o?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Petrobras tem chances reais de se tornar a 2ª maior petroleira do mundo - InvestNews",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Sugere chance de a Petrobras ganhar posição de destaque no setor, o que tende a ser visto como favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOWNzYURrZExNZkFicUFMTmRxOElGMVJqU25Vc0M2LVVPbkM5b0pNZHdUUmc3TzV6Nkt1S0JrMVcyWWdydXhKcFV0Y1poZm90V0tYMGFHMzNObUVVRXltNjFMb0RlSzg1bmxLZDNDNEk5RTBsWnJRTFhqXy12YTRFOE5uU0dNaHlfVzNPU1FjRUJqbGxBcUtjaU15VWVvM2NwSmpMSE1NVGtJQ2PSAbABQVVfeXFMTkNucU9WUF9PNDBDWk93UjNfZ2xJR2dpaGM3bmNjaUZwY2daQ3pMbXQ1MXlBeU14N3ZpZ0RXeHd3YTBJdmhCNHAwdHVRQjNKYU1kMF9GV054SzNrQTU1LUlzcExJcXYybmZudU82OEdtYkp1VXNNZldMZF9LRlBKa2dJclQyeDlTWElFN3h5S0p1cndGVVF2aE1tZG9ITXVUcFdyTUFqRjFkNlcxdEljZ0M?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Petrobras compra 5 supercomputadores por R$ 500 mi para poder explorar águas ultraprofundas; veja",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Investimento em supercomputadores para exploração em águas ultraprofundas é operacional, com impacto ambíguo no preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNjVFb0M3cnFfQlE1Y3J3cndtdU1WREhlQ2l0UVgycjc2M0MwaVRTamNPaTV1TlNiU1hnRmM5UTlYX0d4cVFRQzY3eVBoUWJSS2V4WDZCYTdXR2pfUmtxOUVtQ0M4SG52Q2ZHTjNSRFF5ZEJqRzNrSmVWSjh2cXczRTFyMNIBiAFBVV95cUxNYTdxWlZjeVplTTgzVXVlMHJkcS14X1ZxVXNsMjRud2NXYTdPS0lLSWs1TjJucHVnVFBaYkxVZ3piNVdKRklaX29JcU8yaXotVGpIVWdPUzd6Y1E4Qm9DV0tGOHNJaTdfeHJwX0pBZ1lSeFBvQUhqdUtjSzhvdDBtM0hVQVkyTVN1?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vibra tem como prioridade renovar a marca Petrobras, diz presidente da rede de postos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre a Vibra e a marca Petrobras nos postos, sem efeito relevante para a ação PETR4.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQdkp3LUxvTGpuVjhTY25xQjZSeUE0WXpaOWVFMTk5aTFYRFJCRGVmVnRCZVhMaXJPQ1Y4SURZY1FWRFBaMGJuVHNkODlQQ0tQeHpyQzZ0QzhHc1dSYlVxMDZ3LXFLMDVIc1RLV1JXbUVyYUc5QXBIZUNpdnZlSmROY2wwRG1ObTdRemVwY183WEItMnE2TnBoMzdOZ0tUZWlGS043d29YQUlxU1g3ODhCMEF2NW1YUVFwWmJrSks1YWJzeTdyT0dqQ2FLbmFfZzZMT3R6Tkl2MnRPd9IB6AFBVV95cUxNVEQ2N3M2X1lJdnJlYnZ3RGtzbkNpbXBPWUZEOVlmUlRlY3ZxMUM0cFRISFdVMzNIMWNwakJiX3FxQm9NSUw4UWdDNHQ4c2NuUDlxZ21uWnRHV0g2WVc1N3U2N2w0MnVoZW5KZTdyay1uSnlwb3hmRHBOenc4N2lYUDhCSHF1aDR2d0RKeTBUZ3BVVFk5MkU5dmRYUGdKQlRZb1AwV1NVT2NKOWgtLUxqTTlGeG5FQ0RiX2FscmRyTW1xVkpqdjlQU0VPZkE5c3pqdkhDMTlncXdOZHZ5VGVBckRTQUlmcldL?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4): Como conseguir R$ 10 mil em dividendos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Conteúdo educativo sobre dividendos da Petrobras, sem fato novo relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZkxMdmE1RUlTNE5ibThuVldfUzJIeU9JTVliWG1uVmEyUUk5dENFVmZrSVpGVFJZei1qRzlGRGVGd1ctQnZ2Y0gtRFZ2MjhIbmU1ODZ4amx1c3lOTjI3bTdkNjQzdFhmeVVfVG1yS2VNYmFOQUZWa2hndVdXYU01VHRR0gGHAUFVX3lxTE9RWUkwU01reDVYRjY5UHgxaDRKeW54WFdDY0VDWXhwVmg0aTRPWHBRWTA5eHNIVzJEeko4WElQSmFWSmR5NDc2cWFCMWdTVTdPRjhEUV82NTFRTkxZMXlpXzV6TkZxbFllZzByMEM4bGgtVTJ3WGxLTlJUOTNXYVRkSW91bzVaTQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001362,
+    "calls": 3,
+    "input_tokens": 7124,
+    "output_tokens": 1300
+   },
+   "latency_s": 16.07
+  }
+ }
+}

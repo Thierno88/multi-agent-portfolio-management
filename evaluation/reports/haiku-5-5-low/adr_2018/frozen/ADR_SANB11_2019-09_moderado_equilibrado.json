@@ -1,0 +1,185 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2019-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2019-09-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 44,00 está acima das médias móveis de 20, 50 e 200 dias (distâncias de 3,97%, 5,32% e 1,68%), o que sinaliza tendência de alta de curto e médio prazo. O RSI de 63,44 indica momentum positivo sem entrar em sobrecompra, e o MACD permanece acima da linha de sinal, embora o histograma tenha recuado de 0,159 para 0,118 nos últimos cinco pregões. A força relativa de 21 dias contra o Ibovespa é de 3,38%, mas em 63 dias é negativa (-3,45%), e a ação está 9,57% abaixo da máxima de 52 semanas, o que limita a convicção. Sinal de compra com confiança moderada, dado que a tendência é positiva, mas a performance de médio prazo ainda fica atrás do índice.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2019-09-27",
+      "content": "Fechamento de R$ 44,00 está 1,68% acima da SMA de 200 dias (R$ 43,27), sinalizando tendência de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-09-27",
+      "content": "RSI(14) em 63,44, momentum positivo sem sobrecompra clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-09-27",
+      "content": "MACD 0,4768 acima da linha de sinal 0,3589; histograma em 0,1179, abaixo dos 0,159 de cinco pregões atrás, indicando perda de força do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-09-27",
+      "content": "Força relativa de 21 dias de +3,38%, mas de 63 dias de -3,45% e de 126 dias de -5,28% frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2019-09-27",
+      "content": "Preço 9,57% abaixo da máxima de 52 semanas (R$ 48,66); volume do dia 59,6% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000855,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 883
+   },
+   "latency_s": 6.55
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os critérios retornaram not_applicable, então os escores de qualidade, balanço e preço não foram avaliados (0 de 3, 0 de 2 e 0 de 2). A análise se baseia apenas em valuation por LPA, dividendos e tendência de lucros. O P/L sobre o LPA médio de 3 anos é 17,2, abaixo do limite de P/L de 22,7 ligado à Selic (que está na mínima de 10 anos, o que torna o limite mais frouxo). O LPA cresceu de 1,95 (2016) para 3,37 (2018), e o dividend yield de 12 meses é 4,49%, o que sustenta o lado de dividendos e crescimento do objetivo. Como o balanço mais recente tem 243 dias (publicado em 30/01/2019) e a empresa é financeira, falta de dados para uma regra de compra completa; por isso a recomendação é manter, não comprar, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2019-09-30",
+      "content": "Setor Bancos, is_financial = true; todos os 8 critérios com status not_applicable, portanto o checklist não pode gerar sinal de compra ou venda."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2019-09-30",
+      "content": "Selic 0,055 (5,5%), percentil 0,0 da faixa de 10 anos; pe_limit 22,7 (limite frouxo por juros baixos)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2019-09-30",
+      "content": "P/L sobre LPA médio de 3 anos = 17,2 no preço de decisão de 44,16; earnings_yield_3y = 0,0581."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2019-01-30",
+      "content": "LPA: 2016 = 1,95; 2017 = 2,38; 2018 = 3,37, com crescimento consistente na média de 3 anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2019-09-30",
+      "content": "Dividend yield de 12 meses = 0,0449 (4,49%)."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2019-01-30",
+      "content": "Demonstrações do exercício de 2018 publicadas em 30/01/2019, 243 dias antes da data de análise; dados possivelmente defasados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001417,
+    "calls": 2,
+    "input_tokens": 7111,
+    "output_tokens": 1412
+   },
+   "latency_s": 9.24
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2019-09-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-09-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2019-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.62
+  }
+ }
+}

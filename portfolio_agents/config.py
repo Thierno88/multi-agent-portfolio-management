@@ -165,47 +165,55 @@ RECOMMENDATIONS_DIR = ROOT_DIR / "outputs" / "recommendations"
 # conservador = investidor DEFENSIVO do livro (cap. 14), com P/L adaptado à Selic.
 # arrojado    = critérios de balanço/histórico do investidor EMPREENDEDOR (cap. 15:
 #               liquidez 1,5; dívida <= 110% do capital de giro; lucro em 5 anos;
-#               algum dividendo atual; lucro maior que 5 anos antes) + valuation
+#               lucro maior que 5 anos antes) + valuation
 #               mais tolerante (adaptação do projeto).
 # moderado    = meio-termo entre os dois (adaptação do projeto).
-# Limites de preço: P/L <= pe_multiplier / Selic; P/L x P/VP <= pb_combined / Selic.
+# Limites de preço: P/L <= max(pe_multiplier / Selic, pe_floor); P/L x P/VP <= pb_combined / Selic.
+#
+# Adaptação ao mercado brasileiro (03/12/2026, docs/fundamental_agent.md):
+# - liquidez e dívida afrouxadas: os limites do livro (indústria americana com pouca dívida)
+#   reprovavam ~75% das grandes da B3 (elétricas, telecom, saneamento, commodities);
+# - piso no P/L (pe_floor): com a Selic em 10-15% (taxa de curto prazo), 1,25/Selic dava P/L
+#   de 8 a 12 e reprovava quase o mercado todo; Graham usava juros de longo prazo;
+# - critério de dividendos removido: a Lei das S.A. obriga a pagar dividendo mínimo quando há
+#   lucro, então ele passava em ~94% dos casos e não mudava nenhuma decisão.
 GRAHAM_PROFILES = {
     "conservador": {
-        "current_ratio_min": 2.0,   # ativo circulante / passivo circulante
-        "debt_to_wc_max": 1.0,      # dívida LP / capital de giro
+        "current_ratio_min": 1.25,  # ativo circulante / passivo circulante (livro: 2,0)
+        "debt_to_wc_max": 1.25,     # dívida LP / capital de giro (livro: 100%)
         "earnings_years": 10,       # anos seguidos com lucro
-        "dividend_years": 10,       # anos seguidos com dividendos
         "growth_years": 10,         # janela do crescimento do LPA
         "growth_avg_years": 3,      # anos na média do início e do fim da janela
         "growth_min": 1 / 3,        # crescimento mínimo do LPA na janela
         "pe_avg_years": 3,          # anos na média do LPA do P/L
-        "pe_multiplier": 1.0,       # P/L <= 1,0 / Selic
+        "pe_multiplier": 1.0,       # P/L <= 1,0 / Selic ...
+        "pe_floor": 10.0,           # ... mas o limite nunca fica abaixo de 10
         "pb_max": 1.5,
         "pb_combined": 1.5,         # P/L x P/VP <= 1,5 / Selic (original: 22,5 = 1,5 x 15)
     },
     "moderado": {
-        "current_ratio_min": 1.75,
-        "debt_to_wc_max": 1.05,
+        "current_ratio_min": 1.0,   # antes 1,75
+        "debt_to_wc_max": 1.5,      # antes 105%
         "earnings_years": 7,
-        "dividend_years": 5,
         "growth_years": 7,
         "growth_avg_years": 2,
         "growth_min": 0.2,
         "pe_avg_years": 3,
         "pe_multiplier": 1.25,
+        "pe_floor": 12.0,
         "pb_max": 2.0,
         "pb_combined": 2.5,
     },
     "arrojado": {
-        "current_ratio_min": 1.5,
-        "debt_to_wc_max": 1.1,
+        "current_ratio_min": 0.8,   # antes 1,5
+        "debt_to_wc_max": 2.0,      # antes 110%
         "earnings_years": 5,
-        "dividend_years": 1,        # "algum dividendo atual": pagou no último ano
         "growth_years": 6,          # LPA do último ano vs. 5 anos antes
         "growth_avg_years": 1,
         "growth_min": 0.0,          # basta ter crescido
         "pe_avg_years": 3,
         "pe_multiplier": 1.5,
+        "pe_floor": 15.0,
         "pb_max": 2.5,
         "pb_combined": 3.75,
     },

@@ -1,0 +1,207 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2022-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-10-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "A leitura técnica é majoritariamente positiva: o preço (15,77) está acima das médias móveis de 20, 50 e 200 sessões, e o MACD cruzou para cima nos últimos 5 pregões com histograma virando positivo (0,0511 contra -0,0546 cinco sessões antes). O RSI em 58,54 indica momentum построительный sem sobrecompra. O ponto de atenção é a força relativa: a ação está abaixo do Ibovespa em 21 e 63 dias (-5,3% e -5,4%), e o preço ainda está 12,97% abaixo da máxima de 52 semanas, o que limita o potencial de alta no curto prazo. Com sinais de tendência e momentum alinhados, mas com fraqueza relativa recente, a recomendação é compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-10-28",
+      "content": "Preço de 15,77 está 7,49% acima da SMA 200 (14,67), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-10-28",
+      "content": "MACD (-0,0363) acima da linha de sinal (-0,0874), histograma em 0,0511 após -0,0546 cinco sessões atrás, com cruzamento altista recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-10-28",
+      "content": "RSI(14) em 58,54, em zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-10-28",
+      "content": "Retorno relativo ao Ibovespa de -5,3% em 21 dias e -5,4% em 63 dias, indicando underperformance recente."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2022-10-28",
+      "content": "Preço 12,97% abaixo da máxima de 52 semanas (18,12), com volume atual em linha com a média de 20 dias (0,0238 acima)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000831,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 835
+   },
+   "latency_s": 5.37
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham marca 3 de 8 critérios: qualidade 2/3 (lucro positivo em 7 anos e dividendos em 5 anos passam, crescimento do LPA falha com -3,87%), balanço 0/2 (índice de liquidez corrente 0,99 e dívida LP acima do limite de capital de giro) e preço 0/2 (P/L de 20,77 contra limite de 9,09 com Selic de 13,75%, e P/VP de 2,95). A regra não permite compra, pois P/L falha e nenhum critério de preço passa. Também não há venda, porque a qualidade tem 2 aprovações e a estabilidade de lucros passa. Os fundamentos operacionais são fortes (margem EBIT de 23,3%, geração de caixa de R$ 15.224 milhões e dividend yield de 3,83%), mas o preço já desconta bastante, e o último balanço publicado tem 249 dias. Por isso a recomendação é manter, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-10-31",
+      "content": "P/L sobre média de 3 anos de LPA = 20,77 contra limite de 9,09 (Selic 13,75%, percentil 0,87 da faixa de 10 anos): reprovado, preço caro frente aos juros altos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-10-31",
+      "content": "P/VP = 2,95 (limite 2,0) e P/L x P/VP = 61,4 (limite 18,2): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-24",
+      "content": "Liquidez corrente = 0,9938 contra mínimo de 1,75 no exercício 2021: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2022-02-24",
+      "content": "LPA médio 2020-2021 = 0,76 contra 0,80 em 2015-2016 (variação de -3,87%): reprovado, sem crescimento que sustente o preço."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2022-02-24",
+      "content": "Dividendos pagos em 5 de 5 anos: aprovado, relevante para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Fluxo de caixa livre de R$ 15.223,8 milhões, conversão de caixa 1,81, margem EBIT 0,2329 e dividend yield 12 meses 0,0383: forte geração de caixa, mas o balanço usado tem 249 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001418,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1316
+   },
+   "latency_s": 8.44
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante, de hoje, sem notícias relevantes dos dias anteriores. A única notícia é a parceria da Ambev com uma startup de energia solar para bares e restaurantes, classificada como neutra e de impacto pequeno. Não há notícia negativa de empresa hoje nem sinal positivo que justifique compra. Com pouquíssimas notícias relevantes, a leitura de sentimento é fraca, então a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-10-31",
+      "content": "Startup faz parceria com a Ambev e expande oferta de energia solar a bares e restaurantes (neutral, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-10-31",
+      "content": "net_weighted = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-10-31",
+      "content": "relevant_news = 1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000134,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 85
+      },
+      "decision": {
+       "usd": 0.000778,
+       "calls": 2,
+       "input_tokens": 5429,
+       "output_tokens": 470
+      },
+      "total": {
+       "usd": 0.000912,
+       "calls": 3,
+       "input_tokens": 6343,
+       "output_tokens": 555
+      }
+     },
+     "news_cutoff": "2022-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 1,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-10-31T06:01-03:00",
+       "source": "Exame",
+       "title": "Startup faz parceria com a Ambev e expande oferta de energia solar a bares e restaurantes",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Parceria da Ambev com startup de energia solar é um fato corporativo, mas de impacto pequeno e incerto no preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPLVdmcEdzMTJOYlJrSkhJTmJDM1RNa1hrRDJ2SmlzRjFvbWwtMjZ6OTYtV29nMzJ6TkhUNXNiMVllYzZLZVhMQnBETDdOZzA5alY0UXNVOXIyVmFneVRLaDQ5V1hXZFN0SHNWN3ZTMkFQV25VQmY0bGZ6MFBsbVFYdEpibE82X0lHdDBLdFpCam5pb1hLeENsODh2ZFBrclloWlk1clRxOTd2WTg?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2022-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000912,
+    "calls": 3,
+    "input_tokens": 6343,
+    "output_tokens": 555
+   },
+   "latency_s": 15.3
+  }
+ }
+}

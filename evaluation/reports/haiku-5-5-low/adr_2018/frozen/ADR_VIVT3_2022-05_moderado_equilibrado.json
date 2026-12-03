@@ -1,0 +1,235 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento (R$ 51,53) está acima das médias de 20 e 200 dias, mas ligeiramente abaixo da SMA de 50 dias, o que indica tendência de alta de longo prazo com perda de força no curto/médio prazo. O MACD está acima da linha de sinal, com histograma em expansão (0,2557 contra 0,058 cinco pregões antes), o que sugere melhora de momentum, porém o MACD continua negativo e o RSI em 51,35 é neutro. O retorno de 21 dias é negativo (-3,12%) e a força relativa frente ao Ibovespa nesse período é fraca (-6,05%), enquanto o volume recente está 58,84% abaixo da média de 20 dias, reduzindo a convicção em qualquer rompimento. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-05-30",
+      "content": "Fechamento 1,57% abaixo da SMA de 50 dias (52,35): perda de tendência de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-05-30",
+      "content": "Fechamento 6,57% acima da SMA de 200 dias (48,36): tendência de longo prazo ainda positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-05-30",
+      "content": "MACD -0,1049 abaixo da linha de sinal -0,3606; histograma 0,2557 ante 0,058 cinco pregões atrás, indicando melhora de momentum, ainda em terreno negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-05-30",
+      "content": "RSI(14) em 51,35: zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-05-30",
+      "content": "Retorno de 21 dias 6,05 pontos abaixo do Ibovespa (-3,12% vs. índice) e 63 dias +3,91%: fraqueza recente frente ao mercado."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-05-30",
+      "content": "Volume de 734.100 contra média de 20 dias de 1.783.350 (-58,84%); preço 6,9% abaixo da máxima de 52 semanas (55,35)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000897,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 967
+   },
+   "latency_s": 7.16
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra do checklist de Graham resulta em manter (hold). O critério de P/L falhou (15,13 contra limite de 9,80 com Selic em 12,75%, percentil 82 da década), o que impede a compra. O grupo de preço ficou em 1/2, pois P/VP (1,24) passou, e o grupo de qualidade em 2/2, com lucro positivo em 7 exercícios e dividendos em 5 de 5 anos. O grupo de balanço ficou em 0/2: liquidez corrente de 0,94 e dívida de longo prazo acima do limite pelo capital de giro, que é negativo. O crescimento de LPA não pôde ser avaliado por falta de histórico. Como a venda exige ausência de critério de preço aprovado ou falha de estabilidade de lucros, nenhuma delas se aplica. O dividend yield de 7,08% e o FCF de R$ 8.777 milhões sustentam o lado de renda, mas o crescimento de receita quase nulo (CAGR 3 anos de 0,44%) e o ROE de 8,94% limitam o lado de crescimento. Compra exigiria P/L mais baixo ou Selic menor.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-05-31",
+      "content": "P/L sobre média de 3 anos do LPA = 15,13 contra limite de 9,80 (1,25/Selic com Selic de 12,75%, percentil 82 da década). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-05-31",
+      "content": "Qualidade 2/2 (lucros e dividendos), balanço 0/2, preço 1/2 (P/VP 1,24 contra limite 2,0 aprovado). Regra de hold."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-22",
+      "content": "Liquidez corrente = 0,94 contra mínimo de 1,75 no exercício 2021 (publicado em 22/02/2022). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-22",
+      "content": "Dívida de longo prazo de R$ 10.027 milhões contra limite de -R$ 1.469 milhões pelo capital de giro negativo. Critério reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-05-31",
+      "content": "Dividend yield de 12 meses de 7,08%, forte para o objetivo de renda. Histórico de dividendos em 5 de 5 anos."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2022-02-22",
+      "content": "Crescimento de receita de 2,1% no ano e CAGR de 3 anos de 0,44%; lucro líquido cresceu 30,8% no ano. ROE de 8,94%. Crescimento fraco de receita limita o componente de crescimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001527,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1536
+   },
+   "latency_s": 9.64
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-05-31",
+      "content": "4 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000252,
+       "calls": 1,
+       "input_tokens": 1088,
+       "output_tokens": 287
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000252,
+       "calls": 1,
+       "input_tokens": 1088,
+       "output_tokens": 287
+      }
+     },
+     "news_cutoff": "2022-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-05-30T04:00-03:00",
+       "source": "UOL",
+       "title": "Pai de Meghan Markle deixa hospital após derrame: 'Sortudo por estar vivo'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'vivo' aparece como adjetivo em notícia sobre família real, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWnRnem12Y01Bbm5LeDl1Z3g0bUFTVUFRZldxNU9CLXNYRmhzWUtwV29CbG51dUZqbXpaaWc0T3hPNFRUTGlyRHlnZzRldldFTUktWXVGdHMyNlZyVlFxN2hUaGhaUVcyV0VGTTlROEJVWWdGaDJXUmttTHgxakg1NE1xYkhranZPVmEtVU95Z1ktNW5nMzhKNm96UzhLR0xzS2lqSmJuaTBLQW5MaWNqbG5zajZyamtNMHBHNFlpM1FENVUt0gHKAUFVX3lxTE5yWlpzSVVPajlLa2ZQc3M4WVdDbFF3RFVfOEFYUkV0RGtScWhxeEFsZVhFT3QweVpZZTNQWTgwQjBSWTV3YXZSaTVWdUZGdEZhT0FYOWJHVU1zbGlxemp2THY4SnA1TmhxQy1fWVVhTXFhNEhfVUdCeGs3aHRCODQzS2lxWkFNbXM2TWdkSFRER1pzZ2h5cllYN3JhWG9vTXFXdlFFakM5MEdQTEh6TXZSSF9vNDVmWEZiQ08tbDUxaGZRdUJWbWVUWEE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-05-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Fluminense x Flamengo: onde assistir ao vivo, horário e escalações pelo Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'ao vivo' é expressão de transmissão de jogo de futebol, sem menção à empresa Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNWFLYXZlaFFlVEw3YndSTHEyRTFzaVlUOFFZLWFoUHdBNWxCcGtIVno3OWZ6VDNOZHlTc2J0ZEJ4NUdoWE1IQnJ4eDBBdTJESjBHT1JuaVdOZV91UlY0cGhrQlgzVmRQbUtIT283X18tYmtWNzNhUVN6dVJzcXB1WFlKWVRGRk5GUDA2dkxaNmwxN2VKRGc2MDRLbHZNOGV0NmxpcGdJQS1mT0swN3V0TWtxdHJZMm5GLUQ3ZtIBywFBVV95cUxNUmY1VC1NRnlzMzI4WkxFNTk3Nk5kaFVydUxvT201d1NvNVhOakNXVmpMOVJnQUJRSU1HekhxUmFIOHYzWG9DOGNsSEZhZjcxUG8ybDdveWNkYXJwa2V5Qks1enQ1MDFXZWpQdWx4VkhKS1Qtc1Q3RklKRDhXVVNPbmdDUmlYVkVwbE5kZjBQUXY3RU41SnRWdHZiS0lmV3JLT0RxY3FVU0ZCM1BkT250akkwRXBaZnRZNzJJdVVGN0UwaEprU2NzR0QwTQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2022-05-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Jerry Lee Lewis: o único dos pioneiros do rock vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'vivo' significa 'vivo' no sentido de estar vivo, referindo-se a músico, não à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSUhkUERzYWlub0dXZW5sc1BFZjNsem5kT2FWSVdyY2ZacE5TZDBQN3gxdHU2QThLQzVoMWVvYWxRMG9qN0w4eVM5Vkxhd1EtYzdOUjBlempLNzRfUVFzcThlSkwtV2xaSzJuc1c0R1pLbkdYWWV6bFd1emF4X3FlY1BrZ05rQi1SY29kMw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2022-05-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Real Madrid x Liverpool: onde assistir ao vivo, horário e escalações da final da Champions League",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'ao vivo' indica transmissão de partida de futebol, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNalJncE5jLTR3X1ZFaHRMOHZ1TVBNZUpHbU90R3NwRVc0NVhaV2VSNWhFNm5nOVpYaXloTFlnOExMSnBsN2tOODhHT3J4Smt0Vm9QeG1xWkRvYXp6VUtvZU5YSDJwZXUwazZweVJMankza09oZ0xuUnN6Qnlacmduc2huMk0wT2MwdGFSWUZZWEd1U2hzQ29NVUxIdTZ4eUVVdExFQl82U09BcjdUMXg1RHFZQm42QWlXOHJhaXg1WmlkRnhQVnBkREpIaTROMTR5dW5hUGMyaVBCeTh3dkdFbVV2Q2pQd9IB9AFBVV95cUxOTWlHOGF1MXZtTmxLelg2NlZ4R1d5MWZ5OThTRnlWVlc1Y0s3Z2ZZUkdYTXF0QzJTNUZ6Wkl2dnFTUzJDZUUwT1UxNlFKeWdPT2JzZ3gyXy1nelRra0JTWnhQenZBXzBTa0NWUkZfV0l1Sm9sbDFwcVBSX1BXYmllMXQ1VnZfTjdFMXczSGtHY1pGUmNpMXVjVUtpVGczeEY4NjNOZ0M3Y05VbnpnNWh0cUpWcWZ5NGpZLXl2TlplQnRvcmpkRFBENG1BZUE3amNYMWx6ZzNhVXNnNHA2YXBzTVRNYmtyQlpsTzBtSEhwZC1taUtS?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000252,
+    "calls": 1,
+    "input_tokens": 1088,
+    "output_tokens": 287
+   },
+   "latency_s": 10.88
+  }
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2022-07-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-07-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de 15,10 está acima das médias móveis de 20, 50 e 200 dias (SMA20 14,41; SMA50 13,99; SMA200 14,91), sinalizando tendência de alta de curto e médio prazo. O RSI de 66,85 mostra momentum forte, ainda abaixo da zona de sobrecompra, e o MACD (0,2837) está acima da linha de sinal (0,2194) com histograma em expansão (0,0643 contra 0,0507 há 5 dias). A força relativa frente ao Ibovespa é positiva em 21, 63 e 126 dias, e o volume de 1,45 vez a média de 20 dias confirma o movimento recente. Como ponto de atenção, o preço está 16,67% abaixo da máxima de 52 semanas e a volatilidade de 21 dias é de 29,22%, o que pede gestão de risco; a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-07-28",
+      "content": "Preço 0,0127 (1,27%) acima da SMA200 de 14,91, indicando tendência de longo prazo ainda positiva, apenas marginalmente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-07-28",
+      "content": "RSI(14) de 66,85: momentum de alta forte, mas ainda abaixo de 70 (sem sobrecompra clara)."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-07-28",
+      "content": "MACD 0,2837 acima da linha de sinal 0,2194; histograma 0,0643 ante 0,0507 há 5 sessões, em expansão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-07-28",
+      "content": "Retorno relativo ao Ibovespa de +8,96% em 63 dias e +7,96% em 21 dias, indicando desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2022-07-28",
+      "content": "Volume de 70.122.600 contra média de 20 dias de 28.599.655 (1,45x), confirmando interesse no movimento."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2022-07-28",
+      "content": "Preço 16,67% abaixo da máxima de 52 semanas (18,12); volatilidade anualizada de 21 dias em 29,22%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000903,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 979
+   },
+   "latency_s": 5.59
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-07-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados: qualidade 2/3, balanço 0/2 e preço 0/2. O P/L sobre a média de 3 anos (19,93) está muito acima do limite de 9,43 com Selic em 13,25%, e o P/VP (2,83) também reprova. Pela regra, não há compra, porque o P/L falha e nenhum critério de preço passa. Não há venda, porque a estabilidade de lucros (7/7 anos) e os dividendos (5/5 anos) passam e a qualidade tem 2 aprovações. A política de dividendos (dividend yield de 3,99%) e a geração de caixa (fluxo de caixa livre de R$ 15.224 milhões, dívida líquida negativa) são pontos positivos, mas o crescimento do LPA (-3,87%) e o índice de liquidez corrente (0,99) pesam contra. Para o objetivo equilibrado, esses fatores não bastam para mudar a decisão. A análise usa o relatório de 2021, publicado há 155 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-07-29",
+      "content": "P/L sobre média de LPA de 3 anos = 19,93 contra limite de 9,43 (Selic 13,25%, percentil 84% da década): reprovado, muito caro para os juros atuais."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-07-29",
+      "content": "P/VP = 2,83 (limite 2,0); P/L x P/VP = 56,5 contra limite 18,9: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2022-07-29",
+      "content": "Qualidade 2/3 (estabilidade de lucros e dividendos aprovados; crescimento do LPA reprovado), balanço 0/2 (liquidez corrente 0,9938 < 1,75; dívida LP 2.253,4 acima do limite de capital de giro), preço 0/2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-02-24",
+      "content": "Dividend yield de 12 meses de 3,99%; LPA 2019-2021 de 0,75, 0,72 e 0,81; valor patrimonial por ação de 5,34."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Fluxo de caixa operacional de R$ 22.901 milhões, FCF de R$ 15.224 milhões e conversão de caixa de 1,81; dívida líquida de -R$ 15.442 milhões (caixa líquido)."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2022-02-24",
+      "content": "Crescimento da receita de 24,8% no ano e de 13,2% em CAGR de 3 anos, mas lucro líquido com crescimento de só 11,4%; margem EBIT de 23,3% e ROE de 15,9%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001489,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1459
+   },
+   "latency_s": 7.87
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-07-29",
+    "signal": "buy",
+    "confidence": 0.8,
+    "rationale": "O net_weighted é 0,875, bem acima do limiar de 0,25, e não há notícia corporativa negativa hoje (company_negative_today = 0). Foram 6 notícias relevantes, todas da própria empresa: 2 hoje e 4 nos dias anteriores. O sentimento de hoje (net_today 1,0) é mais forte que o dos dias anteriores (net_previous 0,75), com alta de 0,25 no deslocamento. As notícias de hoje falam de lucro de R$ 3 bilhões com expectativa de dividendos e de aumento de preço com volume 6% maior. O sinal é de compra, com confiança alta pelo número de notícias favoráveis da própria empresa, inclusive hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-07-29",
+      "content": "net_weighted = 0.875; net_today = 1.0; net_previous = 0.75; shift_today_vs_previous = 0.25; relevant_news = 6; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2022-07-29",
+      "content": "Ambev eleva preço, mas vende 6% mais (Valor Econômico) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-07-29",
+      "content": "Ambev (ABEV3) deu motivos para brindar? Empresa registrou lucro líquido de R$ 3 bilhões e analista espera por 'gordos' dividendos; é hora de comprar? (Seu Dinheiro) - positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2022-07-28",
+      "content": "Ambev (ABEV3): Chopp Brahma bate recorde de vendas em 12 anos e impulsiona balanço do 2º tri (Exame) - positive, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000337,
+       "calls": 1,
+       "input_tokens": 1237,
+       "output_tokens": 426
+      },
+      "decision": {
+       "usd": 0.001022,
+       "calls": 2,
+       "input_tokens": 6379,
+       "output_tokens": 768
+      },
+      "total": {
+       "usd": 0.001359,
+       "calls": 3,
+       "input_tokens": 7616,
+       "output_tokens": 1194
+      }
+     },
+     "news_cutoff": "2022-07-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.875,
+      "net_today": 1.0,
+      "net_previous": 0.75,
+      "shift_today_vs_previous": 0.25,
+      "relevant_news": 6,
+      "relevant_today": 2,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 2,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 3,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Ambev (ABEV3) deu motivos para brindar? Empresa registrou lucro líquido de R$ 3 bilhões e analista espera por ‘gordos’ dividendos; é hora de comprar?",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro de R$ 3 bilhões e expectativa de dividendos fortes são notícias favoráveis sobre a própria Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNenJIWmZtMmVQQThxV3VCQXdCcUZuR0ZheVdibExsazVqeUtSTTM1NHNKUnVGZlBtVTJ4T1lDbHNha1ctMEkzbVk3ZDdENXZ5NVVHTWp3VlplQVdQUTF4c0lMWEJVM3dtVHNkTjVjb1ZIbUdIT21nZ2NSYVJmWm5KZkJoamItYVJpUUU3V1c5OFU3dG8ySDFid0Z3TERJUnYxRGFTSjhuQXl1TWhTSXQ4OHdFa0I5V3Yta1RFbnpydHVZbzctQnBhclZuVG0xUVVFV2xNdVI2X2ttSm51SnJZVFRuSUxUU3FjRjBxc2xVX2tULWRHOG5OcXhUcGo4Qms0U3lmVnBHR2lESEpnUTVTd2FPd2hoNnJiYlNKRXVvSUZ5UEJRbFVPZUF2aVFMWnJB?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Ambev eleva preço, mas vende 6% mais",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aumento de preço com volume 6% maior indica boa demanda e poder de precificação da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbk9EUTI1d0VPZVhoODFJc2JZQUQ5TUFxYjlZTEEzZElOSFVtZnpPTU1iZFhmNlZjMDBKNlp5RFRjSHBQNmxqaXZnWVB0S05RLUJ5Q1RkcG1oYmlBZnZhOU5BWXRoRjBqNGlzWDdtWE1tMjVFNmd2Uk9pYVMtazJWNS1fYmtrNFl2bDdCejBlZ251Nlc0UVAw0gGmAUFVX3lxTE96VGUwQUdGT2VRTG16ZF9UczUtY3llX0dVdHFzY0NDNUw4YTF0Vkd1ZnlEdmswbDNPUmNQXzllSkQxamZDZmJ2T1RBLVNPZ0lSRnNyb0lSZkw4MXoxQWRNb3JsZDJ4THQ3RzNIOS02VkpRUTBuRlNSQXIwMlBEcEc5aDhZUElwNWNpWHpIS2x3Z2xaRGNxdGdvYUh1dlFqX3E0bER5UHc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Exame",
+       "title": "O plano da Ambev (ABEV3) para lucrar com a 1ª Copa do Mundo no verão",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Plano de marketing para a Copa do Mundo é uma iniciativa operacional sem efeito claro e mensurável no resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRzlKNENkV01pZW5mbXNtUjdmMW13TVZLdGFLVG5TVzBnbG9aYVoxa3lQRXJZckxES0x3RE9pd1F6bWNESXVzQThEUUR3aGNWV1dtYUxxaFNkd3ZpZVFKelU2NGlrWTcwUkozUlJzeEpydWdOQ3A4OFFvTHVMblJnSFowRTY0RkNndnoyMW5IT3NoQjZBb21Fbkk2RERxNWRPWnFj?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Seu Dinheiro",
+       "title": "Ambev (ABEV3) vende mais cerveja e tem lucro de R$ 3 bilhões, alta de 4,2%",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Crescimento de vendas e lucro de R$ 3 bilhões com alta de 4,2% é resultado favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVjNwazZTSmV0UkhrN0l1WFFLc0N1SzhTbG1BQ1BjSFJYSUk1Tk9KWW1VVzFPQy12eTlaSV8xbmtCV21TSmRtQ2hyd3hOM1Q1b3RnTlJSSElOVEoydzZaNHJReW9sYWkxRDBscEozb013LW0ydWNsT3hSVnNxZjdmZThkZDlUZUREMEg3QWpaYTZkYXBGZkxVTHpfdm9oMFhQZktxREFEVjZ3cmMyZnlyTVBZNC1JZWNtS053?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Ambev avança no plano de turbinar venda de cerveja em garrafas retornáveis",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Avanço no plano de ampliar vendas em garrafas retornáveis é estratégia que pode melhorar o volume e a margem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORkY5QmZoaE9PQWwtRHBmVWhsMzZfWDBZTmwwR283cjZiOGJMbGFFbGVyVHBJVnZNQlUyek5PNXBHUmx0WmR1eVFqdE02SjR6ZHYtRk5OS2U4alktVmo3eVhHTW1XZTVDN2RQdVpMelZNVGpGTXhHQ2tPUGVRejVob2VMamcySnRGT2xFSDk2MlNzRHc3UkJndUxUQmJhUWR2bURYZWhScEo4M056eU9kRGM0THZEcm5aeTQyZmtXNGZ2MVpSa3dQN2JUbnHSAdsBQVVfeXFMUE02WjdxNnlzX0x5R0o3ZVJCMVUybG5kQmdTTEN4ZTRHSUxkdUh5eWthRkVnX21nNTU1UjBZa2FWVkJ1dXhkWWt4UkNuNlBWM0VJQV9CaUxxWHQ0WGU5SVpJX2EtbFZjNW1TT05WT1ZIYnVYOXBra1ktSVJQRERXSmYxM0pTN1lpRzhiN0JORHRkUVl5ZTVYM3U1M2laM1phX01ZYnZiWE9SUUhPemRFbER2aUVuUDBuT05rWFVTdUtieG9xUjJjM0hrRkJ2VXozUG0xbThLZFBzTE1z?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-07-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Ambev (ABEV3): Chopp Brahma bate recorde de vendas em 12 anos e impulsiona balanço do 2º tri",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Recorde de vendas do chopp Brahma em 12 anos impulsionou o balanço do segundo trimestre.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMXBlaUpZa0tWLXJuR3k0b1BPbDNKeElPY0p0Q3hMY1pDS2VtNmJjTFhjQTdCb0lUVXlrZ09pS1Y5eTFWbU5TbGhTLU9odllTRFk0R2RlT0xVT1FHRHpqdUlFWDhFbVpKRlF0TnduU25VUzh6Vkw2U1B2LTRZX0JPLXRPLXlfbkJEVllaU3c4MWVCdkF5VXpFV3FybkhiY2ZzTXhGY3FlLUc3V1gxeWE3WjY5alNBaVhWeG1CdEZmX3VKQQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2022-07-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001359,
+    "calls": 3,
+    "input_tokens": 7616,
+    "output_tokens": 1194
+   },
+   "latency_s": 15.61
+  }
+ }
+}

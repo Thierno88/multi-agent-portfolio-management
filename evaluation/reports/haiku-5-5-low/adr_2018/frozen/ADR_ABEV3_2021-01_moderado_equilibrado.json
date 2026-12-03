@@ -1,0 +1,223 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-01-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-01-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (15,54) está acima das médias de 50 e 200 dias (SMA50 15,43; SMA200 13,69), o que mantém a tendência de longo prazo positiva, mas está abaixo da SMA20 (15,92), indicando perda de curto prazo. O MACD segue abaixo da linha de sinal, com histograma negativo e ampliando a queda (de -0,0509 para -0,1386), enquanto o RSI em 47,94 é neutro. A força relativa frente ao Ibovespa é negativa em 21 e 126 dias, e a volatilidade anualizada de 21 dias (34,5%) é moderada. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-01-28",
+      "content": "Fechamento de 15,54 está 2,41% abaixo da SMA20 (15,92), mas 0,71% acima da SMA50 (15,43) e 13,53% acima da SMA200 (13,69): tendência de longo prazo positiva e curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-01-28",
+      "content": "MACD 0,0252 abaixo da linha de sinal 0,1639; histograma em -0,1386 contra -0,0509 cinco pregões atrás, sem cruzamento recente: momentum de baixa se aprofundando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-01-28",
+      "content": "RSI(14) em 47,94, zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-01-28",
+      "content": "Retorno relativo ao Ibovespa de -0,98% em 21 dias, -2,55% em 63 dias e -8,72% em 126 dias: desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2021-01-28",
+      "content": "Volatilidade anualizada de 34,53% em 21 dias e 40,78% em 63 dias; volume 20,3% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000852,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 878
+   },
+   "latency_s": 6.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-01-29",
+    "signal": "buy",
+    "confidence": 0.62,
+    "rationale": "Para o perfil moderado, a regra de compra é atendida: o P/L sobre a média de 3 anos (24,07) passa com folga no limite de 62,5, dado que a Selic está em 2,00%, no piso de 10 anos (percentil 0,05), o que afrouxa o limite de preço. O grupo de preço fica em 2/2 e o de qualidade em 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos passam; o crescimento do LPA de -4,04% falha). O grupo de balanço fica em 1/2: a dívida de longo prazo (2.409,7) está abaixo do limite pelo capital de giro, mas o índice de liquidez corrente (1,10) fica abaixo de 1,75. O P/VP de 3,87 falha, e a análise depende de o P/L x P/VP (93,2) ficar abaixo do limite de 125. O snapshot é sólido, com margem EBIT de 30,5%, ROE de 19,6%, dívida líquida negativa e conversão de caixa de 1,56, mas o último balanço publicado tem 337 dias, e a confiança é reduzida por critérios limítrofes e pela estagnação do LPA. O objetivo equilibrado favorece a compra pelo dividend yield de 3,18% combinado com receita em crescimento de 4,71%.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-01-29",
+      "content": "P/L sobre média de 3 anos do LPA = 24,07 contra limite de 62,5 (Selic 2,00%, percentil 0,05 da década): passa com folga, preço barato em juros baixos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-02-27",
+      "content": "Crescimento do LPA de 2 anos = -0,0404 (LPA 2013-2014 de 0,76 para 2018-2019 de 0,72) contra exigência de +20%: falha, lucro estagnado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-27",
+      "content": "Liquidez corrente = 1,1044 contra mínimo de 1,75 (exercício 2019): falha, capital de giro apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2020-02-27",
+      "content": "Dívida de longo prazo 2.409,7 contra limite de 2.740,6 pelo capital de giro (R$ milhões): passa."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-01-29",
+      "content": "Dividend yield 12 meses = 0,0318; P/VP = 3,87; ROE = 0,1962; margem EBIT = 0,3052; conversão de caixa = 1,56; dívida líquida/EBITDA = -0,43."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2020-02-27",
+      "content": "Último exercício publicado é 2019-12-31, publicado há 337 dias: dados defasados, o que limita a confiança."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001449,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1379
+   },
+   "latency_s": 7.74
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-01-29",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,769, bem acima do limiar de compra, mas há apenas 2 notícias relevantes, o que enfraquece a leitura. A notícia de hoje é positiva (relatório da Credit apontando volume de cerveja favorável em janeiro), enquanto a de dois dias atrás é neutra, e net_today (1,0) contrasta com net_previous (0,0) em direção positiva. Não há notícia negativa de empresa hoje. Pela regra, o sinal seria compra, mas a base de apenas duas notícias, com uma delas de cunho neutro e sem impacto financeiro direto, leva a manter a recomendação como hold com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-01-29",
+      "content": "Ambev (ABEV3): Em janeiro, volume de cerveja segue favorável, diz Credit - positive, company, weight 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-01-27",
+      "content": "Na Ambev, uma transformação cultural para ganhar um “jeitão” de startup - neutral, company, weight 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-01-29",
+      "content": "net_weighted = 0.769"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-01-29",
+      "content": "relevant_news = 2; net_today = 1.0; net_previous = 0.0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000167,
+       "calls": 1,
+       "input_tokens": 978,
+       "output_tokens": 139
+      },
+      "decision": {
+       "usd": 0.000878,
+       "calls": 2,
+       "input_tokens": 5609,
+       "output_tokens": 635
+      },
+      "total": {
+       "usd": 0.001046,
+       "calls": 3,
+       "input_tokens": 6587,
+       "output_tokens": 774
+      }
+     },
+     "news_cutoff": "2021-01-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.769,
+      "net_today": 1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-01-29T05:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Ambev (ABEV3): Em janeiro, volume de cerveja segue favorável, diz Credit",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Relatório de corretora aponta volume de cerveja favorável para a Ambev, sinal positivo para a receita.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qUWxsVy1Ic2hKd0hLNmVLTVdKa2VuUUdLdHV5UWFYSDVhWVhROTluamZya1Y2M2V5REFncllMeFY0M2lrMUpPUmFoMWRvVHFZSFR6R0pKb0FpY09OWE83YlZEUHdNWnpjN0JKQVprMlNrYlkyQ0RrdnNMZjRxbnfSAYQBQVVfeXFMUDFTTmVhc0hqWGFwTE9ENTBOeTMwOXlsVk96UnB4dlVEVmhiQmQ1dXlGdFJKX2QxR29DMU4yS0hkQ0FXOXVkNi1NanFEX0pzRkhKekJxZy03bkhPN0ZpV0NyNXVlT0dvTmVIcGxTSVpRbDlWMUxJOVRsbDhnU01NVnBVQ3l4?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2021-01-27T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Na Ambev, uma transformação cultural para ganhar um “jeitão” de startup",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre mudança cultural interna na Ambev, sem impacto financeiro direto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTTl3MHR3cFJtWktTWlZDNVNNYkdJaXB0U1VBOVhkYjY4a01xZTdibVdOdmZkeEZuVXMwM0laS3hyNC1maDZOS1c5bVJPenB0X19XRWQ5aHpFWWNVYi0xTEdodE4tS2NXQl93UW1md3JmcWt1UVVjamhhR25tNUdnQmxxcWxoUlEyRld3QTk0MWJFRVZ1YmRMbWlNalRnc0c3X3hkenZBdzRCTzlNRi1LaGdzNWw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-01-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001046,
+    "calls": 3,
+    "input_tokens": 6587,
+    "output_tokens": 774
+   },
+   "latency_s": 15.29
+  }
+ }
+}

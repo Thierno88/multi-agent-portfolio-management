@@ -11,7 +11,7 @@ main.py ── user_profile.json (risco + objetivo)
   └─► agents/fundamental.py   prompt + rubrica; analyze() / analyze_many()
         └─► agents/base.py     loop: API -> ferramentas -> API -> JSON do contrato   (LLM)
               └─► tools/fundamental.py   3 ferramentas; as_of e perfil injetados    ─┐
-                    ├─► graham.py        8 critérios por perfil + placar por grupo   │ Python
+                    ├─► graham.py        7 critérios por perfil + placar por grupo   │ Python
                     ├─► fundamentals.py  tabela anual + indicadores (matemática pura)│ determinístico
                     ├─► data/store.py    consultas point-in-time à base SQLite       │
                     └─► data/quotes.py   preço de decisão (abertura / live)         ─┘
@@ -33,17 +33,16 @@ O LLM só aparece no topo. Tudo abaixo de `tools/` é determinístico e testáve
 
 O mesmo perfil vai ser usado pelo agente master (ver `docs/migracao_assistente.md`).
 
-## Os 8 critérios por perfil (`graham.py`, `config.GRAHAM_PROFILES`)
+## Os 7 critérios por perfil (`graham.py`, `config.GRAHAM_PROFILES`)
 
 | Critério | Conservador | Moderado | Arrojado |
 |---|---|---|---|
 | size | no universo top 50 | idem | idem |
-| current_ratio (AC/PC) | ≥ 2,0 | ≥ 1,75 | ≥ 1,5 |
-| debt (dívida LP vs. capital de giro) | ≤ 100% | ≤ 105% | ≤ 110% |
+| current_ratio (AC/PC) | ≥ 1,25 | ≥ 1,0 | ≥ 0,8 |
+| debt (dívida LP vs. capital de giro) | ≤ 125% | ≤ 150% | ≤ 200% |
 | earnings_stability | lucro em 10 anos | lucro em 7 anos | lucro em 5 anos |
-| dividend_record | 10 anos seguidos | 5 anos seguidos | pagou no último ano |
 | eps_growth | média 3 anos: +1/3 em 10 anos | média 2 anos: +20% em 7 anos | LPA do último ano > LPA de 5 anos antes |
-| pe_ratio (P/L sobre LPA médio de 3 anos) | ≤ 1,0 / Selic | ≤ 1,25 / Selic | ≤ 1,5 / Selic |
+| pe_ratio (P/L sobre LPA médio de 3 anos) | ≤ máx(1,0 / Selic; 10) | ≤ máx(1,25 / Selic; 12) | ≤ máx(1,5 / Selic; 15) |
 | pb_ratio | P/VP ≤ 1,5 ou P/L×P/VP ≤ 1,5/Selic | P/VP ≤ 2,0 ou ≤ 2,5/Selic | P/VP ≤ 2,5 ou ≤ 3,75/Selic |
 
 **De onde vêm os limites:**
@@ -56,6 +55,24 @@ O mesmo perfil vai ser usado pelo agente master (ver `docs/migracao_assistente.m
   "pechinchas", não para apetite a risco.
 - **Moderado** = meio-termo entre os dois (adaptação do projeto).
 
+**Adaptação ao mercado brasileiro (03/12/2026).** Os limites acima já não são os do livro:
+- **Liquidez e dívida afrouxadas** (livro: 2,0 / 1,75 / 1,5 e 100% / 105% / 110%). Os limites
+  de Graham foram pensados para a indústria americana, com pouca dívida; nos cenários de
+  avaliação (gabarito ADR) reprovavam ~75% das grandes da B3, que são de capital intensivo
+  (elétricas, telecom, saneamento, commodities), onde liquidez < 1,5 e dívida longa são normais.
+- **Piso no limite de P/L** (`pe_floor`, `graham.pe_limit`). Graham ligava o P/L aos juros de
+  **longo prazo**; a Selic é taxa de curto prazo e passou longos períodos em 10–15%, o que dava
+  limites de P/L de 8 a 12 e reprovava quase o mercado todo nos ciclos de juros altos. Com
+  Selic baixa, o limite continua seguindo os juros.
+- **Critério de dividendos (`dividend_record`) removido.** A Lei das S.A. obriga a distribuir
+  um dividendo mínimo quando há lucro: o critério passava em ~94% dos cenários e não mudava
+  nenhuma decisão (simulação de 26/11/2026). Quem não paga já reprova em `earnings_stability`.
+  O objetivo "renda" passa a olhar o `dividend_yield` do snapshot.
+- A rubrica foi ajustada para manter o comportamento: com dividendos quase sempre passando,
+  "quality ≥ 2 de 3" equivalia a "≥ 1 dos outros 2".
+- Avaliação da mudança: comparar com a régua antiga em cenários não usados para escolhê-la
+  (ver `docs/avaliacao.md`). A calibração abaixo é da régua antiga.
+
 Status de cada critério: `pass`, `fail`, `insufficient_data` (falta dado — nunca
 reprova) ou `not_applicable` (financeiras). LPA ajustado por desdobramentos.
 
@@ -65,17 +82,17 @@ O checklist agrupa os critérios (`summary.groups`):
 
 | Grupo | Critérios |
 |---|---|
-| quality | earnings_stability, dividend_record, eps_growth |
+| quality | earnings_stability, eps_growth |
 | balance | current_ratio, debt |
 | price | pe_ratio, pb_ratio |
 
 Rubrica do prompt (o LLM segue; pode desviar só com motivo explícito nos dados):
-- **buy:** pe_ratio passa E ≥ 1 critério de price passa E quality ≥ 2 E balance ≥ 1;
-- **sell:** (nenhum de price passa E quality ≤ 1) OU (nenhum de balance passa E
+- **buy:** pe_ratio passa E ≥ 1 critério de price passa E quality ≥ 1 E balance ≥ 1;
+- **sell:** (nenhum de price passa E nenhum de quality passa) OU (nenhum de balance passa E
   earnings_stability falha);
 - **hold:** o resto.
 
-**Calibração** (rubrica aplicada em Python a todo o universo elegível, sem LLM):
+**Calibração da régua antiga** (antes de 03/12/2026; rubrica aplicada em Python a todo o universo elegível, sem LLM):
 
 | Data | Conservador (buy/hold/sell) | Moderado | Arrojado |
 |---|---|---|---|
@@ -103,7 +120,7 @@ pouco dado ou financeira), para evitar que o modelo responda sempre o mesmo valo
    que era público antes da data: balanços (até o DFP 2023), LPA da classe do ticker
    ajustado por splits, dividendos, Selic e faixa de 10 anos, preço de decisão (abertura
    do dia) e patrimônio por ação.
-4. `graham.evaluate(inputs, perfil)` aplica os 8 critérios; `fundamentals.indicators()`
+4. `graham.evaluate(inputs, perfil)` aplica os 7 critérios; `fundamentals.indicators()`
    calcula o resto.
 5. **Chamada 2:** o LLM aplica a rubrica e responde o contrato (formato forçado pelo schema).
 6. `AgentOutput` valida; ticker e data são sobrescritos pelo código.
@@ -112,7 +129,7 @@ pouco dado ou financeira), para evitar que o modelo responda sempre o mesmo valo
 
 | Ferramenta | Conteúdo |
 |---|---|
-| `get_graham_checklist` | perfil, empresa, preço de decisão, último balanço, contexto da Selic (taxa, percentil em 10 anos, limites do perfil), 8 critérios, placar geral e por grupo |
+| `get_graham_checklist` | perfil, empresa, preço de decisão, último balanço, contexto da Selic (taxa, percentil em 10 anos, limites do perfil), 7 critérios, placar geral e por grupo |
 | `get_fundamental_snapshot` | valuation, rentabilidade, crescimento, balanço, caixa. Financeiras: só LPA, P/L e dividendos |
 | `get_financial_history` | até 10 exercícios das linhas principais |
 

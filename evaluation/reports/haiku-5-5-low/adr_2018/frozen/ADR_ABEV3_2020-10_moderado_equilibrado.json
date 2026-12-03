@@ -1,0 +1,218 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2020-10-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-10-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço está abaixo das médias móveis de 20, 200 dias e também levemente abaixo da de 50 dias, com um cruzamento baixista recente do MACD e histograma negativo e ampliando-se, o que indica perda de momentum de curto prazo. O RSI em 44 está neutro para levemente fraco, sem sinal de sobrevenda. A força relativa contra o Ibovespa é negativa nos horizontes de 63 e 126 dias, embora positiva em 21 dias. A sessão de 29/10 teve queda de 3,59% com volume 1,72 vez a média de 20 dias, reforçando a pressão vendedora. Os sinais são predominantemente negativos, mas a proximidade da média de 50 dias e a faixa de 52 semanas deixam o quadro com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-10-29",
+      "content": "Fechamento de 12,89 está 3,79% abaixo da SMA20 (13,40), 0,42% abaixo da SMA50 (12,94) e 6,09% abaixo da SMA200 (13,73), indicando tendência de curto e longo prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-10-29",
+      "content": "MACD 0,1439 abaixo da linha de sinal 0,1865, histograma negativo em -0,0426 (era 0,0214 há 5 dias) com cruzamento baixista nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-10-29",
+      "content": "RSI(14) de 44,03, zona neutra a levemente fraca, sem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-10-29",
+      "content": "Retorno relativo ao Ibovespa de +1,16% em 21 dias, mas -3,38% em 63 dias e -6,30% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-10-29",
+      "content": "Queda de 3,59% no dia com volume de 79,9 milhões, 1,72 vez a média de 20 dias; preço 34,17% abaixo da máxima de 52 semanas (19,58)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000863,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 899
+   },
+   "latency_s": 6.55
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-10-30",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham aprova ABEV3 pela regra de compra: P/L de 19,84 abaixo do limite de 62,5 (Selic em 2%, no mínimo de 10 anos) e P/VP acima de 2,0, mas aprovado pelo critério combinado P/L x P/VP = 63,3 ante limite de 125,0. O grupo de preço ficou em 2/2 e o de qualidade em 2/3, com estabilidade de lucros (7/7 anos) e dividendos (5/5 anos) aprovados, mas com falha no crescimento do LPA (-4,04%). O grupo de balanço ficou em 1/2: o índice de liquidez corrente de 1,10 falha, enquanto a dívida de longo prazo (2.409,7) fica abaixo do limite de 2.740,6. Para o objetivo equilibrado, o rendimento de dividendos de 3,87% e a geração de caixa (conversão de 1,56) pesam a favor, mas o crescimento fraco e o último balanço publicado há 246 dias limitam a confiança, que fica em 0,6 por se tratar de caso limítrofe.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-10-30",
+      "content": "P/L sobre média de 3 anos do LPA = 19,84 contra limite de 62,5 (Selic 2%, mínimo de 10 anos): aprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2020-10-30",
+      "content": "P/VP = 3,19 acima de 2,0 (falha isolada), mas P/L x P/VP = 63,3 abaixo do limite de 125,0: aprovado pelo critério combinado, o que torna o caso limítrofe."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-02-27",
+      "content": "Média do LPA de 2 anos caiu de 0,76 (2013-2014) para 0,72 (2018-2019), variação de -4,04% contra exigência de +20%: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-02-27",
+      "content": "Liquidez corrente de 1,10 contra mínimo de 1,75: falha; dívida de longo prazo (2.409,7) abaixo do limite de capital de giro (2.740,6): aprovada."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-10-30",
+      "content": "Dividend yield de 12 meses de 3,87%, com dividendos pagos nos últimos 5 anos; ROE de 19,62% e margem líquida de 22,4%."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-02-27",
+      "content": "Fluxo de caixa livre de R$ 13.311,9 milhões sobre lucro líquido de R$ 11.780,0 milhões (conversão de caixa 1,56) e caixa líquido (dívida líquida -8.852,4); último balanço anual publicado há 246 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001506,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1492
+   },
+   "latency_s": 9.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-10-30",
+    "signal": "sell",
+    "confidence": 0.5,
+    "rationale": "O net_weighted ficou em -0.714, abaixo do limiar de -0.25, o que pela regra leva a venda. Não há notícias de hoje (net_today nulo), então a leitura vem só de notícias anteriores: o balanço do 3º trimestre com lucro caindo 9,4% (ontem, peso 0,5) e uma análise neutra sobre o avanço da Império no Nordeste (há 3 dias, peso 0,2). São apenas 2 notícias relevantes, e o resultado negativo de ontem pode já estar parcialmente precificado, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-10-30",
+      "content": "net_weighted = -0.714; net_today = null; net_previous = -0.714; relevant_news = 2; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-10-29",
+      "content": "Lucro da Ambev cai 9,4% no 3º tri, mas receita cresce (negative, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2020-10-27",
+      "content": "Avanço da produção da Império no Nordeste pode respingar na Ambev, afirma Ágora (neutral, company, peso 0.2)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 966,
+       "output_tokens": 157
+      },
+      "decision": {
+       "usd": 0.000914,
+       "calls": 2,
+       "input_tokens": 5609,
+       "output_tokens": 706
+      },
+      "total": {
+       "usd": 0.001089,
+       "calls": 3,
+       "input_tokens": 6575,
+       "output_tokens": 863
+      }
+     },
+     "news_cutoff": "2020-10-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -0.714,
+      "net_today": null,
+      "net_previous": -0.714,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-10-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Lucro da Ambev cai 9,4% no 3º tri, mas receita cresce",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Lucro da Ambev caiu 9,4% no terceiro trimestre, um resultado negativo para a empresa, mesmo com a receita crescendo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVktlQjZFdk93M2FRYkpKS1hGd1lMV2hLS0I5bmpCbEl1Yl8weDBkRHBGdlM1LU16cG5qMmhvcHBYM3h5VGhXWmJFTWpYeGpiMHRyUWszZXgzNnRjT3ZaalUyMDR6ams0dExsc3NaS2VJOHBpTWl1X3dxY2JHUWRDZVh2RWhlVjYtRUVwWlVaOFB6RHN1WVQxNFZ1UGZJQWJGRkpVMkFB?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-10-27T04:00-03:00",
+       "source": "Money Times",
+       "title": "Avanço da produção da Império no Nordeste pode respingar na Ambev, afirma Ágora",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise sobre o avanço de um concorrente que pode afetar a Ambev, sem impacto claro e definido.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMjNLbVVQalNILXpmc1JjU0VZOEFYTDgzNklWdWFaSDBlbE9CR1pTcHcwZUIxenNfeDc5MmNCWkgxTkV1dUVNdEJSSERGdUNLN0k5MkdjUW9UM1pjdFRzOGNiZUgzR0hRcEtPTC1ITVNpNUc5Z2RDUjJ5LVprdnFyNmxGSTVwZHdzVjNocG1rM3JGcS15Y2ZYTENJX1J4NTVUeHd2YWlVMnIxSXZ0aVE?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2020-10-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001089,
+    "calls": 3,
+    "input_tokens": 6575,
+    "output_tokens": 863
+   },
+   "latency_s": 15.36
+  }
+ }
+}

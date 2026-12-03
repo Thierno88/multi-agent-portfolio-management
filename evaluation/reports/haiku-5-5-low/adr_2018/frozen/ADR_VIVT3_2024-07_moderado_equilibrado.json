@@ -1,0 +1,202 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O quadro técnico da VIVT3 é misto: o preço está acima da SMA 50 (2,11%) mas abaixo da SMA 20 (-1,87%) e da SMA 200 (-4,55%), indicando tendência de médio prazo ainda fraca. O MACD sofreu cruzamento de baixa nos últimos 5 pregões, com histograma caindo de 0,1442 para -0,2035, e o RSI em 46,64 é neutro, sem sinal de sobrevenda. A força relativa frente ao Ibovespa é positiva em 21 dias (1,91%) mas negativa em 63 e 126 dias, e o volume do último pregão ficou 27,89% acima da média de 20 dias, com queda de 1,99% no dia. Com sinais conflitantes, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-07-30",
+      "content": "Fechamento de 47,29, 4,55% abaixo da SMA 200 (49,54), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-07-30",
+      "content": "Fechamento 2,11% acima da SMA 50 (46,31), sustentando o suporte de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD 0,5985 abaixo da linha de sinal 0,802, histograma -0,2035 (era 0,1442 há 5 dias), com cruzamento de baixa recente, sinal de perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI de 46,64, zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Retorno relativo de 1,91% em 21 dias, mas -0,28% em 63 dias e -5,40% em 126 dias, desempenho recente melhor que o índice porém mais fraco no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-07-30",
+      "content": "Queda de 1,99% no dia com volume 27,89% acima da média de 20 dias; preço 16,46% abaixo da máxima de 52 semanas (56,61)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000891,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 954
+   },
+   "latency_s": 5.7
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham marca 3 de 8 critérios aprovados. Grupos: qualidade 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos aprovados; crescimento do LPA reprovado, com queda de -37,85%), balanço 0/2 (liquidez corrente 0,9582 e dívida de longo prazo acima do limite pelo capital de giro) e preço 1/2 (P/VP 1,12 aprovado; P/L sobre a média de 3 anos de 15,36 reprovado frente ao limite de 11,90 com Selic a 10,50%). Como o P/L falha, a regra de compra não se cumpre; a regra de venda também não, pois há critério de preço aprovado e a estabilidade de lucros passa. Portanto, manutenção. O objetivo balanceado pesa os 6,25% de dividend yield a favor da ação, mas isso não basta para superar a reprovação do P/L e do balanço. Os dados são de 20/02/2024, com 162 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-07-31",
+      "content": "P/L sobre a média de 3 anos do LPA = 15,36 contra limite de 11,90 (Selic 10,50%, percentil 49% em 10 anos); reprovado, o que impede a compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-07-31",
+      "content": "P/VP = 1,12 (limite 2,0) e P/L x P/VP = 17,2 (limite 23,8); aprovado, o único critério de preço que passa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente = 0,9582 contra mínimo de 1,75; reprovado, com capital de giro negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-02-20",
+      "content": "Média do LPA 2022-2023 = 2,75 frente a 4,42 em 2010-2011, variação de -37,85%; reprovado no critério de crescimento."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-07-31",
+      "content": "Dividend yield 12 meses = 6,25%; ROE = 7,28%; dívida líquida/EBITDA = 0,67; geração de caixa livre de R$ 9.974,6 milhões. Dados do balanço de 2023 publicados em 20/02/2024."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001359,
+    "calls": 2,
+    "input_tokens": 7604,
+    "output_tokens": 1198
+   },
+   "latency_s": 7.37
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted é 0.0 e há apenas 1 notícia relevante nos últimos dias, o que é insuficiente para leitura de sentimento. Não há notícias relevantes hoje (relevant_today = 0). A única notícia é de 2024-07-29, neutra: anúncio de recálculo do valor por ação de JCP, um ajuste técnico sem sinal claro de melhora ou piora. Sem notícia negativa grave da empresa hoje, a recomendação é manter, com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-07-29",
+      "content": "Telefônica Brasil (VIVT3) anuncia recálculo de valor por ação de JCP - neutral, company, peso 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00014,
+       "calls": 1,
+       "input_tokens": 924,
+       "output_tokens": 95
+      },
+      "decision": {
+       "usd": 0.000776,
+       "calls": 2,
+       "input_tokens": 5439,
+       "output_tokens": 464
+      },
+      "total": {
+       "usd": 0.000916,
+       "calls": 3,
+       "input_tokens": 6363,
+       "output_tokens": 559
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Telefônica Brasil (VIVT3) anuncia recálculo de valor por ação de JCP",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de recálculo do valor por ação de juros sobre capital próprio é um ajuste técnico de proventos, sem sinal claro de melhora ou piora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWElDNWgwUmdtWVhWeWVtS1JTZUtrV0daNU5ra24zMy1yNGpHNzdpOWxSMHdyaUpoRG85M1UzcUdKeGFLNWdMSHh1clZqcXNWVkVnU1BaSWlXb21VZW1UWTcwbWJxSTlwOHJySWwtWlJnbTE0NEdvd3RaVE53OTJ2d2Z4WUFpcFd3WXJ4bzIzRWJESW5nWThLeEZaVWd6M2hkVUhKdk5tdUR3Zw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000916,
+    "calls": 3,
+    "input_tokens": 6363,
+    "output_tokens": 559
+   },
+   "latency_s": 27.37
+  }
+ }
+}

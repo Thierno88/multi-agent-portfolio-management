@@ -1,0 +1,256 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A VIVT3 está acima da SMA 200 (45,26; distância de 0,1243) e da SMA 20 (50,78; distância de 0,0019), mas abaixo da SMA 50 (52,02; distância de -0,0219), o que indica tendência de longo prazo positiva com curto prazo neutro. O MACD (-0,2685) segue abaixo da linha de sinal (-0,3146), porém houve cruzamento de alta nos últimos 5 pregões e o histograma subiu de -0,0582 para 0,0461, sinal de melhora de momentum. O RSI de 45,38 está neutro, sem sobrecompra nem sobrevenda. A ação está 0,0705 abaixo da máxima de 52 semanas (54,74) e o retorno de 21 dias é negativo (-0,0479), enquanto a força relativa frente ao Ibovespa em 21 dias é praticamente nula (0,0026). Como os sinais estão mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-01-30",
+      "content": "Fechamento de 50,88 está 12,43% acima da SMA 200 (45,26), indicando tendência de longo prazo positiva, mas 2,19% abaixo da SMA 50 (52,02), indicando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD de -0,2685 abaixo da linha de sinal de -0,3146; histograma subiu de -0,0582 (5 pregões atrás) para 0,0461, com cruzamento de alta recente, sinal de melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) em 45,38, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-01-30",
+      "content": "Fechamento de 50,88 está 7,05% abaixo da máxima de 52 semanas (54,74) e 36,77% acima da mínima (37,20); volume 5,98% acima da média de 20 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Retorno de 21 dias de -4,79%, com força relativa vs. Ibovespa de 0,26% no período; em 126 dias a força relativa é de 14,36%, mostrando desempenho superior no semestre."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000912,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 997
+   },
+   "latency_s": 12.63
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados, com 1 insufficient_data (crescimento do LPA, só 6 anos de histórico). Os grupos ficam em qualidade 2/2, balanço 0/2 e preço 1/2. O P/L sobre a média de 3 anos (16,99) está acima do limite de 10,64 com a Selic em 11,75%, então o critério de preço principal reprova e impede a compra. O P/VP de 1,24 passa e a estabilidade de lucros (7/7 anos) e os dividendos (5/5 anos) também passam. A regra de venda não se aplica, porque há lucro estável e um critério de preço aprovado. No balanço, o índice de liquidez corrente (0,78) e a dívida de longo prazo frente ao capital de giro reprovam. O último balanço publicado tem 350 dias, e o lucro líquido caiu 34,5% no ano, o que reforça a cautela. Para o objetivo balanceado, o dividend yield de 4,04% sustenta a tese de renda, mas não basta para compra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-01-31",
+      "content": "P/L sobre média de 3 anos de LPA = 16,99 contra limite de 10,64 (Selic 11,75%, percentil 62% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-01-31",
+      "content": "Qualidade 2/2 (estabilidade de lucros e dividendos aprovados); balanço 0/2 (liquidez corrente 0,78 e dívida LP reprovadas); preço 1/2 (P/VP 1,24 aprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-15",
+      "content": "Liquidez corrente de 0,78 contra mínimo de 1,75 no exercício 2022: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34,53% no ano; crescimento de receita de 9,1% e CAGR de receita de 3 anos de 2,76%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-01-31",
+      "content": "Dividend yield 12 meses de 4,04%; ROE de 5,9%; dívida líquida / EBITDA de 0,88; FCF de R$ 9.047,8 milhões."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2023-02-15",
+      "content": "Crescimento do LPA insufficient_data: apenas 6 anos de LPA disponíveis."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001408,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1298
+   },
+   "latency_s": 8.97
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "O net_weighted está em -0.8, com três notícias relevantes, todas de hoje, e nenhuma dos dias anteriores, então não há contexto prévio. Há duas notícias negativas de empresa hoje (Folha e Estadão) sobre a acusação de que Vivo, Tim e Claro sabiam de ataques de software espião e não alertaram a Anatel, o que configura risco regulatório e reputacional e aciona a condição de venda por notícia séria negativa hoje, mesmo com uma única fonte por matéria. A notícia de mercado sobre Powell e Ibovespa é neutra e não cita a VIVT3. Não há virada de tendência, pois net_today e net_previous divergem apenas pela ausência de notícias anteriores relevantes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "net_weighted = -0.8; relevant_news = 3; company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-01-31",
+      "content": "Tim, Vivo e Claro sabiam de ataques por software espião, mas não alertaram Anatel (negative, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-01-31",
+      "content": "Tim, Vivo e Claro não alertaram Anatel mesmo sabendo de possível ataque espião, diz jornal (negative, company, peso 1.0)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-01-31",
+      "content": "Ibovespa Ao Vivo: Bolsas perdem força com Powell descartando corte de juros em março; VALE3 cai (neutral, market, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000298,
+       "calls": 1,
+       "input_tokens": 1180,
+       "output_tokens": 360
+      },
+      "decision": {
+       "usd": 0.000948,
+       "calls": 2,
+       "input_tokens": 5822,
+       "output_tokens": 731
+      },
+      "total": {
+       "usd": 0.001246,
+       "calls": 3,
+       "input_tokens": 7002,
+       "output_tokens": 1091
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": -0.8,
+      "net_today": -0.8,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 2,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Ibovespa Ao Vivo: Bolsas perdem força com Powell descartando corte de juros em março; PETR4 avança e VALE3 cai",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Resumo de mercado com Ibovespa; VIVT3 não é citada, apenas afetada pelo cenário de juros.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNUxVb2VuSl9KZmx3YTlsN2tmYkNEZFJJeWctdnduM3dRVThDdklqNzRvVERhSEtOYnR5TE5xaGtIMVJLa0txNTloLVFmbnVaUXh3QlFQUlBBNUN3eWpvalFBOGk4N0Z3MFhxdXFBRmhpdVZTOVFWRmFiRXNoUkJIZTNENFlicDBmYy12dTRVZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Tim, Vivo e Claro sabiam de ataques por software espião, mas não alertaram Anatel",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Denúncia de que Vivo sabia de ataques de software espião e não alertou a Anatel gera risco regulatório e reputacional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNnhhbWoxMVk1dTRCUmhnSlBtNFBWOUcyVDFwNjFiSDFnS2d6NnNZM1luZklpTWlwb0RJSGVhYXhueVJNaUZsOGJCeDJtVllDSkZvWU5NaVJvNWVkNzFqeHF4Y0VLaWd3RG9nN2VxbHBoWTNOam9USkNTRGN0bGZpeUJ0eHZhWm45UHp4TGw4X0VWLXF0MHppLUNYUWh5aXRRamxURU85bG9rMXN4RnZOaUhCTFFYZWZyWDIzQUU4RHhmNlJDckRvNdIBzgFBVV95cUxPNmZJTng2ME1YQUNVekNGZEg3TTBJSnpDdmprdWIwNHJnOXRWNGJ2YzZ3WC1XQmo4dXVvYlVRenlqb3oySldqYkJ6SjhJanAxTzl2dVp6YWU5UmlxVjlSb0lNZzA5N2hjSW1fcFkzdHBlbjZyeElhb0dzd2ZydkVTdjFSZUZ3ak1jbG5XbnVNVlV5NDEwRS0ySXQ2d3dJT01qTEdhTHdjdGFESGt0Y0hRZFlYekhKMy1mckxncUFBRUpkQ1M2ZWRURmRDTVhMQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "Estadão",
+       "title": "Tim, Vivo e Claro não alertaram Anatel mesmo sabendo de possível ataque espião, diz jornal",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Mesma acusação de omissão à Anatel envolvendo a Vivo, com risco de sanções e dano à imagem.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcDZ5MU43MkpKVkttYjRvN3N3TkpYSDJxYXVaZTVDN1plMHYwWFF6c1lRNEpRbFpvVS15MnVzTk0zUXNmWEViTXlxZUIwZ3lqdldJVEU0OVM1TG50VXkxNUVoTmpJR1habmlORXgzcUZMS2xhVUVacENaTjZqWEFicjNuSS1JSUcwNlpHazQzMVlvQWwzblpiY1ZLV1diX3NKWU83SnRaYzBDMHozTWtWTGZ1dEc0Y2swYmlIUGdud3dVV3pmT1VOVzZDMnFsN2VNZ2VmT0Y3dWlMUdIB3wFBVV95cUxNM3p0RlVvcEVBQVhOOHdMYlJEanZkOEhkQWtid3BqcHNOcVVLUVlGSzQyc1ZOXzhfN241MndfY0I0aUF6OVlKaDdnNjJNMFpPNV9TTEZOX2RrT0s5QXFmckw5QUJYQy1oVjNRSUJKRUgwLTRDbjJORXBoWFpEX1pSd0Fmb1ZjZTk3OUllOWt2a2tBUy1vblFzZU5EbFJLNC12LWNtdGN1T05QNkFKVG53X25QNXdyVk5Bb2xBM2JISHdrcDVRa1dYbFdScm5CdW95LWQyYmVnVDZETFdxRnln?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-31T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Sampaio Corrêa x Flamengo: onde assistir ao vivo ao jogo do Carioca",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome Vivo aparece apenas no sentido de 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNd3NTTUNtUXVOREQ5T3JTR0tRWDJua2JKWFZFZVRtdWdwMXFqU1NveFB3X3ViSmVka3pQTWNDWjB5M1FBYmNTOXBpZEZSWUdXdFRHY1VxUk5TWExvUGEtUWU0UV92aGFkSy1uRXFZNU9LbFBPNUZESUNpRm0wZVB6bHh6NmJHNC1EaUhBMEZPN0lHVDZ3ZUwxRy1xNEEyZ2lTNmtNQURUcHFDdWNhaXVBR0FjN0V1NV9iVjVlVjlRRmRFa1nSAdIBQVVfeXFMT0tnMG81X25zcTZmbjNWVS0wWWtVV3pIR1BYZ1plMHpFQnI4UFBPYUtiRC1NVEVnVnZHNEdvUHYxQS1yOW4yR0xQLVgtRk9hZzJzYzJNNEJ3Q3RrWmhlLTNPNlB3eHdCWlFaRHV5ZTZtZC01SjNFaU9TM2N5ajd3SUxCN19qSXprbmhRR3JhcWhiVVd2bmx4cVdEWjJublF1NVh2bVc1cE9PNXhtT3R0SjIxbGFzaE1BVE51eDhRTVhtbElhY2JXWmFvbklWd1B0Q3RR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-01-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Fluminense x Nova Iguaçu: onde assistir ao vivo ao jogo do Carioca",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'ao vivo' em transmissão de jogo de futebol, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdGxwRlZrSzlWdm9tYWFTMjBYT2MtbTM0Zy1aQVh6M3hGWkFQZ2hFaXdrT0ZLLWJ2VjMycEtHUkVkenp3THQ3XzdMUWFyS2ZudEtZR2JmTTQxNE1XUTNvZXBGcjBCQkhIOUprOEJhSTFuWXFTdjh0RDNPVXlkQ2ROUjUxOFlpOXVWbkotUGhpUXZOWXp0WTV5cFd1WjFGS2tadG1ldlFNZ2hKUWlqb0pyNVlxX2FtczY5djc4bjM5dmpxQdIB0AFBVV95cUxOQnhRZjdCd2R1aE1vN3RGRGRwSGpxSmJJN2k5MkVxSnF2X3A3RkR5TExxSHlyU1pFdnQ1enVpdW5UODhHQk1DcWwxelNsQ19rcVVfREl2VjhXNTdRY1JzY056MXBWTFRnYzhVTXJyUUgwQUpQdzJsV0U2bGdWenpGSWFqQThmRWVyeTFaN2JTZ1lLYWFQTzk5a1NVOVBTWml2T21YdXlvYjZkcGRTclBVUjdxZ0JRRHNEaENZX0h6REpTTnl6eVpzQ3R0dEhOekhL?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001246,
+    "calls": 3,
+    "input_tokens": 7002,
+    "output_tokens": 1091
+   },
+   "latency_s": 15.59
+  }
+ }
+}

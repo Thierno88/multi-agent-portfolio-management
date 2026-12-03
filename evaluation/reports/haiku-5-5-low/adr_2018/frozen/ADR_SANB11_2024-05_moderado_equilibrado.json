@@ -1,0 +1,180 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (27,71) está abaixo das médias de 20, 50 e 200 dias (-2,65%, -1,11% e -2,92%), o que indica tendência de curto e longo prazo ainda fraca, mas o fechamento ainda está próximo da SMA 50. O MACD (-0,0847) segue abaixo da linha de sinal, com histograma negativo porém menos intenso que cinco pregões atrás, sugerindo perda de força vendedora. O RSI de 44,14 é neutro, sem sobrevenda. A força relativa frente ao Ibovespa é positiva em 21 dias (+2,15%) e 63 dias (+1,27%), mas negativa em 126 dias (-7,48%). Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Fechamento 27,71 está 2,65% abaixo da SMA 20 (28,46), 1,11% abaixo da SMA 50 (28,02) e 2,92% abaixo da SMA 200 (28,54): tendência ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,0847 abaixo da linha de sinal 0,0016; histograma -0,0863 vs -0,0941 cinco pregões atrás: pressão vendedora diminuindo, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) de 44,14: zona neutra, sem sinal de sobrevenda ou sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo ao Ibovespa de +2,15% em 21 dias e +1,27% em 63 dias, mas -7,48% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-05-29",
+      "content": "Preço 27,71 a 14,69% abaixo da máxima de 52 semanas (32,48) e 8,41% acima da mínima (25,56); volume 0,38 acima... volume 37,81% acima da média de 20 pregões? No: volume de 4.886.300 está 37,81% acima da média de 20 dias (3.545.720)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 937
+   },
+   "latency_s": 6.88
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos: todos os critérios vieram como not_applicable, então os grupos qualidade, balanço e preço têm 0 critérios avaliáveis e a regra de decisão não pode ser acionada para compra ou venda. Pela parte de valuation e dividendos, o P/L sobre lucro médio de 3 anos (7,28) está bem abaixo do limite de P/L do Selic (11,9), e o dividend yield de 12 meses de 5,84% é atrativo. Porém, o histórico de LPA disponível vai só até 2020 e o balanço publicado tem 121 dias, então faltam dados recentes de tendência de lucros. Sem critérios avaliáveis e com dados defasados, mantenho hold com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2024-05-31",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios vieram como not_applicable; grupos qualidade, balanço e preço sem avaliação, o que impede aplicar a regra de compra ou venda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2024-05-31",
+      "content": "P/L sobre LPA médio de 3 anos de 7,28 (earnings yield 0,1373), abaixo do limite de P/L de 11,9 indicado pelo Selic de 10,5% (percentil 47% da faixa de 10 anos)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-05-31",
+      "content": "Dividend yield de 12 meses de 0,0584 (5,84%), atrativo para o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2024-01-31",
+      "content": "LPA disponível: 2018 = 3,37; 2019 = 4,40; 2020 = 3,60. Não há dados de LPA mais recentes no retorno, então a tendência recente de lucros não pôde ser verificada."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2024-01-31",
+      "content": "Último balanço publicado em 2024-01-31 (exercício 2023-12-31), há 121 dias na data da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001317,
+    "calls": 2,
+    "input_tokens": 7111,
+    "output_tokens": 1212
+   },
+   "latency_s": 7.37
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-05-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 15.24
+  }
+ }
+}

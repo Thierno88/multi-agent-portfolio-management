@@ -1,0 +1,218 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (16,37) está praticamente sobre a SMA 50 (16,18) e logo abaixo da SMA 20 (16,41) e da SMA 200 (17,11), o que indica tendência de curto prazo neutra e tendência de longo prazo ainda fraca. O RSI de 49,86 está em zona neutra, sem sinal de sobrecompra ou sobrevenda. O MACD teve cruzamento de baixa nos últimos 5 pregões e o histograma caiu de 0,0739 para -0,0464, sinalizando perda de momentum. A força relativa frente ao Ibovespa é positiva no mês (0,0085), mas negativa em 63 e 126 dias, e o volume do último pregão ficou abaixo da média de 20 dias, o que reforça a falta de convicção. Sinais mistos levam a recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-07-30",
+      "content": "Fechamento 16,37 contra SMA 20 de 16,41 (-0,24%), SMA 50 de 16,18 (+1,15%) e SMA 200 de 17,11 (-4,32%): preço neutro no curto prazo e abaixo da média de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI(14) em 49,86, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD 0,0641 abaixo da linha de sinal 0,1105, histograma -0,0464 (era 0,0739 cinco pregões antes) com cruzamento de baixa recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Retorno relativo ao Ibovespa de +0,85% em 21 dias, mas -7,21% em 63 dias e -4,40% em 126 dias."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2024-07-30",
+      "content": "Volume de 10,648 milhões no último pregão, 0,61 vezes a média de 20 dias (6,61 milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00087,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 912
+   },
+   "latency_s": 6.48
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-07-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova a TIM. O grupo de qualidade tem 2/3 aprovações (histórico de dividendos e crescimento do LPA passam, mas a estabilidade de lucros falha com prejuízos em 2019, 2021, 2022 e 2023). O grupo de balanço tem 0/2 (índice de liquidez corrente 0,89 e dívida de longo prazo acima do limite pelo capital de giro). O grupo de preço tem 0/1 avaliado: o P/L sobre a média de 3 anos é 16,3 contra o limite de 11,9 dado a Selic de 10,5%, e o P/VP ficou sem dados. Como não há critério de preço aprovado e a estabilidade de lucros falha junto com o balanço reprovado, a regra aponta venda. O rendimento de dividendos de 7,1% e o crescimento de receita de 10,7% ajudam o objetivo equilibrado, mas não mudam a regra. Não há colapso recente dos lucros que justifique desvio, pois o LPA de 2023 (1,17) subiu frente a 2022 (0,70). Há uma inconsistência nos dados: o checklist marca prejuízo em 2023, enquanto o snapshot mostra LPA positivo nesse ano, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-07-31",
+      "content": "P/L sobre média de 3 anos de 16,3 contra limite de 11,9 (Selic 10,5%, percentil 49% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-06",
+      "content": "Lucro positivo em apenas 3 de 7 exercícios; prejuízos em 2019, 2021, 2022 e 2023: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-06",
+      "content": "Liquidez corrente de 0,885 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-06",
+      "content": "Dívida de longo prazo de R$ 2.503,7 milhões acima do limite pelo capital de giro (-1.552,6): reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-06",
+      "content": "Dividend yield de 12 meses de 0,0711 e LPA dos últimos 3 anos de 1,22 (2021), 0,70 (2022) e 1,17 (2023); P/VP sem dado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-06",
+      "content": "Fluxo de caixa operacional de R$ 12.420,7 milhões e fluxo de caixa livre de R$ 7.916,3 milhões, com dívida líquida negativa (caixa líquido de R$ 1.265,5 milhões)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001532,
+    "calls": 2,
+    "input_tokens": 7565,
+    "output_tokens": 1551
+   },
+   "latency_s": 9.51
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O net_weighted é 0,5, acima do limiar de compra de 0,25, mas só há duas notícias relevantes, ambas de hoje, e nenhuma dos dias anteriores para comparação (net_previous nulo, sem virada de sentido). A notícia positiva é o aumento de 6,8% na receita média por usuário (ARPU) no 2º trimestre, com R$ 31,2 na telefonia móvel; a outra é neutra, sobre a reformulação da política de zero rating em planos controle, sem impacto claro. Não há notícia negativa da empresa hoje. Pela regra, o net acima de 0,25 permitiria compra, mas a base é muito estreita (duas notícias, uma só de fonte única e neutra), por isso mantenho hold com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-07-31",
+      "content": "TIM Brasil amplia receita média por usuário em 6,8% na telefonia móvel, para R$ 31,2, no 2º tri (positive, company, n_sources=1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-07-31",
+      "content": "TIM Brasil vai reformular política de ‘zero rating’ para planos controle (neutral, company, n_sources=1)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 0.5; net_today = 0.5; net_previous = null; relevant_news = 2"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 979,
+       "output_tokens": 154
+      },
+      "decision": {
+       "usd": 0.000883,
+       "calls": 2,
+       "input_tokens": 5620,
+       "output_tokens": 641
+      },
+      "total": {
+       "usd": 0.001057,
+       "calls": 3,
+       "input_tokens": 6599,
+       "output_tokens": 795
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": 0.5,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 2,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "TIM Brasil amplia receita média por usuário em 6,8% na telefonia móvel, para R$ 31,2, no 2º tri",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Alta de 6,8% na receita média por usuário no 2º trimestre indica crescimento de receita da TIM Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPUnVGMjd1R29mY1VaTFpmZlZkT1BRMU10S2tDdTNabjN4ZXJfeHplWEsxVEVSbHAyN0RYTEo1aGxiZzBiZV9OV1ZyYl8wNzctWnBUekQyNDB3dzNkM1k3SUFwWjJuVHE0dVNMS2owSVN0VFNjOFFUY0Y0R3hOWkVybkVpSUtJTEcyMzAxekc2QmtXNV9kRnVZcVNOR0dqWjdUWXpzUjFUM0RpZUlMSU5CYVd4ZFFtSzR1VWN3b0p1ZkVMZHJzME5UVU02ZVltWjlGQW00SmFZYlExa0puMFlKX0RmUlR3UWM2dVhsN0J4RjVOTExR0gGDAkFVX3lxTE1kRC10bkJId3lKaU1udTVMdU5mQ3UxTmpCMFhMLXJCbDVic3ZLdU00MnJ1c0E0YmxCVTY0YVR1T2pHNkNvZFc5eEJMTlJZMXRnVWhsZmgwc2ZMU250YXBVVlRPaThaRjlod3BublA5SnFULXE2a3pCOENxaEdwZE5sSzY3MnA5MENCRTRHU2l4ODlma0NqdjNrOWMxV0lhMUdXY2EwcTJsNENHQ1NHMGJvM0Q1Z1VKdkFQTEZEQjZiODlSQ0tZeXFCdWQzemk5MGo5Ry1tRWxZVzF3QW96TkhMT1FtSmNTYjNBYmJnYW1GUmVIcDJvMTQzSW1xZkpad0xuM0k?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "TIM Brasil vai reformular política de ‘zero rating’ para planos controle",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Reformulação de política comercial de zero rating para planos controle é uma mudança operacional sem impacto claro e imediato nos resultados.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWjNPOFpSZ1pDcENqOGR2QUVRVFAyZmo4MXRoRDk3aEdUb1dYVkZodW5XSEF0MFBMUDFrdVZRTkNBNS1WVVJmOUNnRVJoNkxGU0Z0d0pQMjktMDB2LXRXTmZQUXZGVzVFVmdTTF9aVlFRb2RFbnFYZmsxeHdOdXZwcDd2YzU4TGxLNmU0RS0tQ3VjaUZyT1c4R2xiU3VGRkRJRG5sMW1YeUdpdlhfQVJHN3FEYllzcnk0cnZMcXNya1RiMjNVQnfSAdQBQVVfeXFMTU5fWmRXSDByRlltYVJhTVlsSThncVNyZlZta1pjSGhNUV90Q0hoSnlEOVB5X0x1NFlQUHB4NHA0cXRPck53TC1Cb1ZMNmZNRWZhUFF1VzVlcTR0bzRXcG9qTmdzRkZNTm1tMERkbVVYbkx6aGd2c3Z2VFpJeFdoQXB4MVpIWXZIbGprRG4yWHBrREFUc0hrTzRKR2VMN2pyckI4T2czSEwzT1E4SG13Tk1kaGhqc0JaaDRFc1g0dU0wTGVRTDE0Y2xWUmFwaGFlZFhaak0?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001057,
+    "calls": 3,
+    "input_tokens": 6599,
+    "output_tokens": 795
+   },
+   "latency_s": 14.95
+  }
+ }
+}

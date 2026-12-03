@@ -1,0 +1,190 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2022-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2022-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço está abaixo das médias móveis de 20, 50 e 200 dias (-3,8%, -7,6% e -11,2%), com as médias em sequência descendente, o que configura tendência de baixa. O MACD permanece abaixo da linha de sinal, embora o histograma tenha se contraído de -0,158 para -0,056, indicando perda de força vendedora. O RSI de 39,9 está em território fraco, mas ainda não sobrevendido, e a força relativa contra o Ibovespa é negativa em todos os horizontes (21d -1,5%, 63d -7,0%). O preço está a 3,9% da mínima de 52 semanas, o que torna níveis de suporte próximos relevantes; a volatilidade de 21d (35,9%) reforça o risco de curto prazo. Sinais majoritariamente negativos sustentam a visão de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-11-29",
+      "content": "Preço de 27,60 está 11,2% abaixo da SMA 200 (31,09), confirmando tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50 / close_vs_sma_50",
+      "date": "2022-11-29",
+      "content": "Preço 7,6% abaixo da SMA 50 (29,87); média de médio prazo ainda inclinada para baixo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-11-29",
+      "content": "MACD -0,638 abaixo da linha de sinal -0,582; histograma -0,056, ainda negativo mas abaixo dos -0,158 de 5 sessões atrás, indicando desaceleração da queda."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-11-29",
+      "content": "RSI(14) de 39,9, em zona de fraqueza sem atingir sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-11-29",
+      "content": "Retorno relativo negativo: -1,5% em 21 dias, -7,0% em 63 dias e -17,5% em 126 dias frente ao Ibovespa."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-11-29",
+      "content": "Volume de 1,75 milhão, 20% abaixo da média de 20 dias; preço a 3,9% acima da mínima de 52 semanas (26,56) e 26,1% abaixo da máxima (37,36)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000902,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 978
+   },
+   "latency_s": 10.68
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham não se aplica a SANB11, pois é uma empresa financeira (banco) e todos os 8 critérios voltaram como não aplicáveis; por isso os grupos qualidade, balanço e preço ficam sem pontuação (0 de 3, 0 de 2 e 0 de 2 avaliados). A análise se apoia apenas na valoração por lucro e nos dividendos. O P/L sobre o lucro médio de 3 anos é 7,28, abaixo do limite de 9,1 imposto pela Selic, que está no percentil 87 da sua faixa de 10 anos, e o dividend yield de 12 meses é 8,13%, o que favorece o objetivo de renda. Porém o lucro por ação oscilou (3,37 em 2018, 4,40 em 2019, 3,60 em 2020) e o último balanço publicado tem 300 dias, sem dados de 2021 no snapshot para confirmar a tendência. Sem critérios de preço avaliados pela regra, o sinal fica em manutenção, com confiança baixa por se tratar de empresa financeira.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company / criteria",
+      "date": "2022-11-30",
+      "content": "Empresa financeira (setor Bancos): todos os 8 critérios com status not_applicable; resumo sem critérios avaliáveis, então a regra de compra não é atendida e a de venda também não."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2022-11-30",
+      "content": "Selic em 13,75%, percentil 87 da faixa de 10 anos; limite de P/L de 9,1 (estrito em juros altos)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2022-02-03",
+      "content": "P/L sobre lucro médio de 3 anos de 7,28 (rendimento do lucro 13,74%), abaixo do limite de 9,1 da Selic, mas sem avaliação formal pelo checklist."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-11-30",
+      "content": "Dividend yield de 12 meses de 8,13% sobre o preço de decisão de 27,56, que favorece o objetivo de renda."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2022-02-03",
+      "content": "LPA de 3,37 (2018), 4,40 (2019) e 3,60 (2020): lucro oscilou, com queda em 2020, sem dados de 2021 no snapshot."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2022-02-03",
+      "content": "Último balanço publicado referente ao exercício de 2021, há 300 dias da data de análise; a informação pode estar defasada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001453,
+    "calls": 2,
+    "input_tokens": 7112,
+    "output_tokens": 1483
+   },
+   "latency_s": 8.5
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2022-11-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre SANB11 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-11-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2022-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2022-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.77
+  }
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-03-31",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "ABEV3 está acima das médias móveis de 20, 50 e 200 sessões (sinais de tendência de alta), com RSI em 57,52, em zona de momentum positivo sem sobrecompra. O MACD segue acima da linha de sinal, mas o histograma recuou em relação a cinco sessões atrás (0,0393 vs. 0,078), indicando perda de força gradual. A força relativa frente ao Ibovespa é positiva no prazo de 21 dias (0,0731), porém neutra em 63 dias (0,0008), e o volume do último pregão ficou 38,7% abaixo da média de 20 dias, o que pede cautela. No conjunto, o quadro técnico favorece compra com confiança moderada, sem confirmação forte de volume.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2021-03-30",
+      "content": "Fechamento de 15,59 está 3,11% acima da SMA20 (15,12), 3,03% acima da SMA50 (15,13) e 9,12% acima da SMA200 (14,29): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-03-30",
+      "content": "RSI(14) em 57,52, zona de momentum positivo sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-03-30",
+      "content": "MACD 0,0915 acima da linha de sinal 0,0522; histograma 0,0393 ante 0,078 cinco sessões atrás, sinal de perda gradual de força."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-03-30",
+      "content": "Retorno de 21 dias superior ao Ibovespa em 7,31%, mas diferença de 63 dias praticamente nula (0,08%)."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2021-03-30",
+      "content": "Volume de 15,33 milhões ficou 38,7% abaixo da média de 20 dias (25,01 milhões); preço a 7,81% da máxima de 52 semanas (16,91)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000837,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 847
+   },
+   "latency_s": 5.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-03-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 5 de 8 critérios aprovados. Qualidade está em 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos, mas crescimento do LPA falhou com -5,62%). Balanço está em 0/2: o índice de liquidez corrente (1,06 contra mínimo de 1,75) e a dívida de longo prazo acima do limite do capital de giro falharam. Preço está em 2/2 (P/L sobre média de 3 anos de 21,5 contra limite de 45,5 com Selic em 2,75%, e P/VP de 3,27 pela soma P/L x P/VP de 70,4 contra limite de 90,9). A regra de compra exige ao menos 1 critério de balanço aprovado, então não há compra; também não há venda, pois o lucro é estável e há aprovação de preço. A Selic está no percentil 8% da sua faixa de 10 anos, o que torna o limite de P/L bastante generoso e pede cautela na leitura do preço. O caixa líquido e o FCF fortes sustentam a qualidade do negócio, mas não bastam para contornar a regra do balanço.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,0557 contra mínimo de 1,75 (exercício 2020-12-31): reprovado, indicando capital de giro apertado para os padrões do critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-02-25",
+      "content": "Dívida de longo prazo de R$ 2.053,5 milhões contra limite de R$ 1.957,9 milhões pelo capital de giro: reprovado por pequena margem."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2021-02-25",
+      "content": "Média de LPA caiu de 0,78 (2014-2015) para 0,74 (2019-2020), variação de -5,62% contra exigência de +20%: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-03-31",
+      "content": "P/L sobre média de 3 anos de 21,54 contra limite de 45,45 com Selic de 2,75%: aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-02-25",
+      "content": "Geração de caixa forte: FCF de R$ 14.163,1 milhões, conversão de caixa de 1,66 e dívida líquida negativa (-R$ 13.998,1 milhões, -0,67x EBITDA)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-03-31",
+      "content": "Dividend yield de 12 meses de 3,14% e ROE de 16,53%; P/VP de 3,27 sobre preço de abertura de R$ 15,60."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001451,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1382
+   },
+   "latency_s": 7.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-03-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre ABEV3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2021-03-31",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2021-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 8.67
+  }
+ }
+}

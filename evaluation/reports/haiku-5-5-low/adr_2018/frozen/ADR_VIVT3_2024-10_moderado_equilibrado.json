@@ -1,0 +1,241 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento de R$ 52,68 está acima da SMA 200 (R$ 50,52), o que sustenta a tendência de longo prazo, mas abaixo das SMAs 20 (R$ 53,75) e 50 (R$ 54,09), indicando fraqueza de curto e médio prazo. O MACD segue abaixo da linha de sinal com histograma negativo e ampliando-se em relação a cinco pregões atrás, e o RSI de 42,17 é neutro-fraco, sem sobrevenda. A força relativa contra o Ibovespa é negativa em 21 dias (-3,8%) e positiva em 63 dias (+1,4%), e o volume do último pregão ficou 29% acima da média de 20 dias, sem confirmar alta. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-10-30",
+      "content": "Fechamento 52,68 está 4,27% acima da SMA 200 (50,52), mas 1,99% abaixo da SMA 20 (53,75) e 2,6% abaixo da SMA 50 (54,09): tendência de longo prazo positiva, curto e médio prazo fracos."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD -0,3235 abaixo da linha de sinal -0,1286; histograma -0,1948, mais negativo que -0,1002 de cinco pregões atrás, sem cruzamento recente: momentum de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI(14) de 42,17: zona neutra-fraca, sem sinal de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Retorno relativo ao Ibovespa de -3,8% em 21 dias e +1,39% em 63 dias: desempenho recente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-10-30",
+      "content": "Fechamento 52,68 a 7,45% da máxima de 52 semanas (56,92); volume 28,96% acima da média de 20 dias, alta de 1,48% no dia."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000873,
+    "calls": 2,
+    "input_tokens": 4131,
+    "output_tokens": 919
+   },
+   "latency_s": 5.28
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá HOLD: o P/L sobre a média de 3 anos (17,04) está acima do limite pela Selic (11,6), então o critério de preço principal falha e não há compra. Qualidade 2/3 (lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos, mas crescimento do LPA de -37,9% falhou), balanço 0/2 (liquidez corrente 0,96 e dívida LP acima do limite do capital de giro) e preço 1/2 (P/VP 1,24 passa). A regra de venda não se aplica, porque há ao menos um critério de preço aprovado e a estabilidade de lucros passa. Pelo objetivo equilibrado, o dividend yield de 4,93% e o lucro líquido em alta de 23,1% sustentam a tese, mas não bastam para compra sem passar no P/L. O balanço de 2023 tem 254 dias de defasagem e a alavancagem (dívida líquida/EBITDA de 0,67) é moderada, o que limita a convicção.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-10-31",
+      "content": "P/L sobre média de LPA de 3 anos = 17,04 contra limite de 11,63 (Selic 10,75%, percentil 54% da faixa de 10 anos); critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-10-31",
+      "content": "Grupos: qualidade 2/3, balanço 0/2, preço 1/2; 3 de 8 critérios aprovados e nenhum insufficient_data."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-10-31",
+      "content": "Crescimento do LPA de 2 anos em janela de 7 anos = -37,85% (LPA 2010-2011 média 4,42 vs 2022-2023 média 2,75); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-10-31",
+      "content": "P/VP = 1,24 (limite 2,0) e P/L x P/VP = 21,2 (limite 23,3); aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-20",
+      "content": "Dividend yield 12 meses = 4,93%; LPA 2021 3,72, 2022 2,46, 2023 3,04; ROE 7,28%; balanço publicado há 254 dias (exercício 2023-12-31)."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2024-02-20",
+      "content": "Liquidez corrente 0,96; dívida líquida/EBITDA 0,67; dívida líquida/patrimônio 0,21; geração de caixa livre R$ 9.974,6 milhões sobre lucro líquido de R$ 5.029,4 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001436,
+    "calls": 2,
+    "input_tokens": 7605,
+    "output_tokens": 1352
+   },
+   "latency_s": 7.42
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-10-31",
+      "content": "5 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000287,
+       "calls": 1,
+       "input_tokens": 1151,
+       "output_tokens": 343
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000287,
+       "calls": 1,
+       "input_tokens": 1151,
+       "output_tokens": 343
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 5
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Jogos de hoje, quarta-feira, 30 de outubro: onde assistir ao vivo e horários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título trata de jogos e transmissões ao vivo; 'vivo' não se refere à empresa Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOX0xfOGF0UlZ4aHNDalBMWE5KWUhmcEoyeEp3cW5sMEFTWXRVVldIeUlWeEVjeFpRZTZFcU90UEJVaVhoWXFuTkRvVmF6OEl2d2tYbE5DZEdlMWcxekZzNW04eVM5QTFDVlBERDBRVVJobXNFRVFnOFhDekhDSjlKNmJqeC1wMzV4eTc3OUFIZm9NSzd6ZWxULXlUbklXcFZHMFE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "The Cure vai exibir ao vivo no YouTube show intimista com músicas de novo álbum",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Show da banda The Cure no YouTube; a palavra 'ao vivo' não tem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUXh4RE95TWs2VWRQUVNZenVKZnFHeFZoYW1NaTgwbkNWUjhIYm9vSVBPZkp5dGxJb1ZrSTRwZmNwMmdJUjVCSGtkUTVFcVRWSWVpNDhCN2ZRYVNhVnVMTWh1RTB3dUhteWY1N2N6ZVpLWHJhN3ZIYmtCajRfWUdraFVpRlJiUngwMzdRNEZvV0t4aEJ2ckg0Zl90YTNyQWdid2FDdE85dzdSQ0NUTnpyYWZkYkxWM0E5OFRTcnFfSENrbk9RbnphbHkzMXpqZ9IB0wFBVV95cUxOdFBWbHRVbWRVMlhUS0hHV05Ub3BGS1lrQktxYUp2MXNPZU42eW5WQXZldUdONXNKWHZVRW5xZ1FybTRYV29LUVU1MXNDNFc5VGVFR1ByQmYwcExGbTV3RXBhYzhTcU9INkwyN0VVRmRKRjZWUjZiVTB3c2JLUkdjXzY3eEp5bHl5bHB0MmFfRENmbTZaVXFWbFhXNHZuOWJoRHFCZ05mTU15dXBzYjdUdWpCRno0ejljN1VTNDhZS25hTXJ2SkJqNGNWVVJlak1USWJ3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "River Plate x Atlético-MG: horário e onde assistir ao vivo ao jogo de volta da semifinal da Libertadores",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Partida de futebol entre River Plate e Atlético-MG; sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxORVNnRy1pd2IzcC1VRWcwMUhWTnZLQUtkUGdrWm1laU9WcGFFNFUwQWJjS0NLcVJsS285VG5SOWVPWnlEcVZGQXJFM1lwQk94NHczZW9YRWwyLVpCcElYOUVBTTBqYmU3MnhTVXFrdzFGMEN2dDVzY3lSbFQzQVpfQXhLWjQ3b1BzMGFjci15VDY0ZG83V3pnaXdJSS00a29zaElFUVBlTWhYZ2V3QURYcGpKNExBdVo2V3A5cmp6QzhvN2hSVGVaeHhOOE1MbnlNNWJPTkNMbWxRTlpvd3ZwdVExaGRDTTYxdkVjNF9SVlM2b2Vn0gGDAkFVX3lxTE1SQUJROU90UGNTZHV5SVhhY3pXUjhFMG5NTjNjVG9IaHZZTlBhdEg1NzNyZ09PdDFuaDRyUUYzZXY0cWpycXNDZTVXQ0dQY09pLU9WcnUyVk1GWDdSYVAtdjBBR0xvcGoyaXpyRXBxX3RTV2ItaXpjd1pTWVZ3RGJ6WlVsSUd6ZjMyU295UDJDdXlYd0U2TGRObXVMZGFjSHFicWlZMWNtRkNTSlFCbU1PZG42VXoySkpBVkFseDdlSi1kQlMxaFFNaGluN3c0MkRYWk4tMXdoTk5hSWxoVDR2SzVQbXdneW80cl8ya3RFUTdGMXZRblBBNkxySjdzQjdwOTQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "O PSDB está vivo, pelo bem da democracia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Usa 'vivo' como verbo sobre o PSDB, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbWFhck1pLXdtNFlnSV94U1pSYTNyRlJNZmRISURfOTFlTUs0LXFaeUVuWW9MUWtGSS02dXNHX24taHNjN0V0VWc0Xy1EMjlpNGJhUElla2l5MjhLcEtkTlhzVm9YUTlTOG4yOWFiVHlXb25DM1NiX2UyVF82eGN4MjZ4Y25XOWhoa29Qajh6bTNsUUHSAZgBQVVfeXFMT2xmSE00Q1hfTlo1VVRBVGNXTUhHWmxrQlJ5eWdnRzE4M3JQR1ZNaWFqcHVyYWNIUXBZSF9xcDNldVktNVdURTVtTXZ2T183d0hjeEd1X2t0VXI0a2tCSW5xakZxejVnRm9qN3FiY0lLNkxpeFJzRE9PZklxY3NfRFNocWpQenpRenh6VGpfTVFNdlZRclFxNlA?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-10-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração do segundo turno das Eleições 2024 ao vivo, acompanhe os resultados para prefeito",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Cobertura de apuração eleitoral ao vivo; o termo não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPYXhPeTlkZDV4ZkM1cmVwZlVkd0pmeGJ0UERGMUh1S3F3VFpGSENtaFZxNlFLN3QwOF9NU294ZF92eUlkRnNEV3d5c05XVldtZU9GV2Ztc2tHZS1lZDJ1a1BnMVNESnNVOVlKMGZsUTVodU1FcC10VF9NN0dmYklmUjZlVTJVZ0hzWlc4eFJQbEVrZ1lTejZaOFhTQy1CaDl5TllSalFra3J5NTR3RE56a29YOU5sV0hmODNaajNHcG5EWHhuUzN4UUp3TkRXUXlQejFlLXdvLVE2SWFxSUxjekR30gHwAUFVX3lxTE5RLU13cnU4bE5CaWNmM29ONWY3VTZzcnlqcjR6Z1hpVG1PbmgxVWJmX1IyMkQwSmVydGlFRTJZSktQZWlONkdra0dsWmtTcDFDdy10dEU3VGx3ZWlvQ1ExLWxsNHpLbEp6R0xsQjhZRThSSnh1cExSZGpRVnNrQ0JZYXdBSEdzSGpsb1UxYW1Zbi1nbkZ5dTdlTUhlY0ZOeUYzOHIwZjZfZlVqMHVhaW5NM3FSN2NnOU5qNzN2d0dCZUt5WUg2YVJCR1p2dGxhZkM4amtLNUd5QzNIdFRGV0RWX2ZUckZZeExOLXV3dG50Uw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000287,
+    "calls": 1,
+    "input_tokens": 1151,
+    "output_tokens": 343
+   },
+   "latency_s": 11.94
+  }
+ }
+}

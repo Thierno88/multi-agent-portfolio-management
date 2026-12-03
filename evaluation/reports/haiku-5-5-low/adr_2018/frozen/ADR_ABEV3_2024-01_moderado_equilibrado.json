@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-01-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-01-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de 13,04 está abaixo das médias móveis de 20, 50 e 200 dias (13,44, 13,73 e 14,07), o que configura tendência de baixa de médio prazo. O RSI de 32,42 está próximo da zona de sobrevenda, mas sem sinal de reversão, e o MACD permanece abaixo da linha de sinal com histograma negativo (-0,0312). A força relativa contra o Ibovespa é negativa em 63 dias (-0,0775) e 126 dias (-0,1747), reforçando a fraqueza. O volume do último pregão ficou abaixo da média de 20 dias, sem indicar pressão compradora relevante, por isso a visão é de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-01-30",
+      "content": "Fechamento de 13,04 está 2,99% abaixo da SMA20 (13,44), 5,05% abaixo da SMA50 (13,73) e 7,35% abaixo da SMA200 (14,07): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-01-30",
+      "content": "MACD (-0,1681) abaixo da linha de sinal (-0,1369), histograma em -0,0312 e sem cruzamento nos últimos 5 pregões: momentum negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-01-30",
+      "content": "RSI(14) em 32,42: próximo da sobrevenda, indica enfraquecimento, mas sem reversão confirmada."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-01-30",
+      "content": "Retorno relativo ao Ibovespa de -7,75% em 63 dias e -17,47% em 126 dias: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-01-30",
+      "content": "Fechamento 13,04 (-1,58% no dia), 17,36% abaixo da máxima de 52 semanas (15,78) e 6,19% acima da mínima (12,28); volume 35,36% acima? não: volume de 22,5 mi vs média 20d de 16,6 mi, ou 0,3536 acima da média."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000872,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 917
+   },
+   "latency_s": 5.22
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado (limites intermediários) e objetivo equilibrado, o ABEV3 passa nos critérios de qualidade (3/3: lucro positivo em 7 exercícios, dividendos em 5 anos e crescimento do LPA de 35,7%), mas falha em balanço (0/2: current ratio de 0,93 contra mínimo de 1,75 e dívida LP acima do limite de capital de giro) e em preço (0/2: P/L sobre média de 3 anos de 16,04 contra limite de 10,64 com Selic de 11,75%, e P/VP de 2,47 contra máximo de 2,0). Pela regra, a ação não atende ao critério de compra, pois exige ao menos um critério de preço aprovado e um de balanço; também não é venda, já que a qualidade tem 3 aprovações e a estabilidade de lucros passa. A forte geração de caixa (conversão de 1,43, caixa líquido) e o dividend yield de 5,58% sustentam a tese de renda, mas o preço atual está caro pelo critério de Graham; o último balanço publicado tem 335 dias, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-01-31",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; score 4 de 8 avaliados. Sem critério de preço ou balanço aprovado, o que impede compra pela regra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-03-02",
+      "content": "P/L sobre média de 3 anos de 16,04 vs limite de 10,64 (Selic 11,75%, percentil 62% em 10 anos): preço caro para a Selic atual."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-03-02",
+      "content": "P/VP de 2,47 vs máximo de 2,0; P/L x P/VP de 39,6 vs limite de 21,3, reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0,93 vs mínimo de 1,75; balanço de curto prazo fraco segundo a regra."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2023-03-02",
+      "content": "Geração de caixa forte: FCO de 20.642,2 e FCF de 14.109,1 (R$ milhões), conversão de caixa de 1,43; caixa líquido de 11.610,2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-01-31",
+      "content": "Dividend yield 12m de 5,58% e ROE de 17,28%; demonstrações de 2022 publicadas há 335 dias, dados possivelmente defasados."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001331,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1142
+   },
+   "latency_s": 6.43
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-01-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted foi 0.0 e há apenas 1 notícia relevante no período, insuficiente para leitura de sentimento. Não há notícias relevantes hoje (net_today nulo), e a única notícia, de 30/01, é uma promoção pontual do app de delivery da Ambev para o Carnaval, classificada como neutra e sem efeito claro sobre o resultado. Nenhum gatilho de compra ou venda foi acionado, então a recomendação é manter, com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-01-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-01-30",
+      "content": "'3 por 10': app de delivery da Ambev faz promoção de olho no Carnaval (sentiment: neutral, relevance: company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 914,
+       "output_tokens": 87
+      },
+      "decision": {
+       "usd": 0.000771,
+       "calls": 2,
+       "input_tokens": 5431,
+       "output_tokens": 456
+      },
+      "total": {
+       "usd": 0.000906,
+       "calls": 3,
+       "input_tokens": 6345,
+       "output_tokens": 543
+      }
+     },
+     "news_cutoff": "2024-01-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-01-30T05:00-03:00",
+       "source": "UOL Economia",
+       "title": "'3 por 10': app de delivery da Ambev faz promoção de olho no Carnaval",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Promoção de app de delivery da Ambev para o Carnaval é uma ação comercial pontual, sem efeito claro sobre o resultado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSmY3Q0ltdWNmVmpxQjU1ZVhxdzcwNVVMMDZyVzl4dmc5azZDSm1zamtzSVkxTmg0LWZlUlFwdVRmNkNaNklEcDRnbFJRR2pYMGZHajRuWkpKRkRDZ2N3UTdPREVnLW93eWFWQUJsUUJ6UWtKckRMVkFxUGR2bjB1RGZFNzBHRXJSdE94c0hFY2owWnVRTldFWkc4QWItclpfUTU0clhvMDlBWVNITTJUWTFsQkNIdFItSDZaaXZ3R2htVmpu?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-01-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000906,
+    "calls": 3,
+    "input_tokens": 6345,
+    "output_tokens": 543
+   },
+   "latency_s": 12.89
+  }
+ }
+}

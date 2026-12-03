@@ -1,0 +1,273 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "VALE3 está abaixo das médias móveis de 20, 50 e 200 dias (fechamento 2,87%, 2,96% e 9,16% abaixo, respectivamente), indicando tendência de baixa de médio prazo. O MACD permanece abaixo da linha de sinal, embora o histograma esteja se contraindo (de -0,2536 para -0,1297), o que sugere perda gradual de força vendedora. O RSI de 39,02 está em zona neutra-fraca, sem sinal de sobrevenda. A ação também underperforma o Ibovespa em 21, 63 e 126 dias, e está a apenas 1,45% da mínima de 52 semanas, com preço em 59,36 como suporte relevante. Sinais majoritariamente negativos, com alguma melhora de momentum, justificam viés de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-07-30",
+      "content": "Fechamento de 60,22 está 9,16% abaixo da SMA 200 (66,30), confirmando tendência de baixa de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD de -0,4122 abaixo da linha de sinal -0,2825; histograma em -0,1297 ante -0,2536 cinco pregões antes, indicando pressão vendedora em desaceleração, porém ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI(14) de 39,02, abaixo de 50 e sem sobrevenda, indicando momentum fraco sem sinal de reversão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Retorno relativo de -5,76% em 21 dias, -5,02% em 63 dias e -11,10% em 126 dias frente ao Ibovespa, underperformance consistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-07-30",
+      "content": "Fechamento de 60,22 a 1,45% da mínima de 52 semanas (59,36) e 23,34% abaixo da máxima de 78,55; queda de 2,21% no dia com volume 35,7% acima da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 916
+   },
+   "latency_s": 6.85
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham de VALE3 marca 5 de 8 critérios aprovados. Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 2/2. O P/L sobre a média de 3 anos (3,38 contra limite de 11,9 com Selic em 10,5%, percentil 49% da década) e o P/VP (1,32) são favoráveis, mas o grupo de balanço falha: o índice de liquidez corrente (1,276 contra mínimo de 1,75) e a dívida de longo prazo (62.464 contra limite de 20.560) reprovam. Como não há nenhum critério de balanço aprovado e a estabilidade de lucros também falha (prejuízo em 2019), a regra indica venda. O dividend yield de 11,47% e o FCF de 36.459 sustentam o objetivo de renda, mas o lucro líquido caiu 58,36% no último exercício, o que reforça a cautela e impede compra; a confiança é moderada pela tensão entre o preço barato e o balanço fraco.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-07-31",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. A regra de venda é acionada porque nenhum critério de balanço passa e a estabilidade de lucros (6/7 anos) falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de 62.464 contra limite de 20.560 pelo capital de giro (exercício 2023-12-31): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Liquidez corrente de 1,276 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-07-31",
+      "content": "P/L sobre média de 3 anos de 3,38 contra limite de 11,9 (Selic 10,5%, percentil 49% em 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,36% no último ano e receita caiu 8,14%; LPA 2023 de 9,15 contra 24,18 em 2021, sinalizando queda forte de resultados."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-07-31",
+      "content": "Dividend yield 12 meses de 11,47% e FCF de 36.459 (conversão de caixa 1,65), mas dívida líquida/EBITDA de 0,62 indica alavancagem controlada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001441,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1364
+   },
+   "latency_s": 7.97
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted de VALE3 é 0,5, mas ele vem inteiramente de notícias de dois dias atrás (net_previous 0,5), e não há nenhuma notícia relevante hoje (relevant_today 0, net_today nulo). Foram apenas 2 notícias relevantes no total: uma positiva, em que um analista diz que a desconfiança com a Vale pode ter acabado após os resultados do 2T24, e uma neutra sobre possível fusão de subsidiária com empresa canadense, sem detalhes. Como o sinal positivo é antigo, já pode estar precificado, e não há gatilho de compra ou venda no noticiário de hoje. Recomendo manter, com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 0.5; net_previous = 0.5; net_today = null; relevant_news = 2; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2024-07-29",
+      "content": "Acabou a desconfiança com a Vale (VALE3)? Veja a opinião deste analista após a divulgação dos resultados do 2T24 da mineradora — positive, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2024-07-29",
+      "content": "Subsidiária da Vale (VALE3) vai se fundir com empressa canadense? Entenda — neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000345,
+       "calls": 1,
+       "input_tokens": 1258,
+       "output_tokens": 438
+      },
+      "decision": {
+       "usd": 0.000872,
+       "calls": 2,
+       "input_tokens": 5611,
+       "output_tokens": 622
+      },
+      "total": {
+       "usd": 0.001217,
+       "calls": 3,
+       "input_tokens": 6869,
+       "output_tokens": 1060
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 7,
+      "n_classified": 7,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": null,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-31T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Credit Score: Nos EUA, a reputação financeira vale dinheiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Usa a expressão 'vale dinheiro' sem relação com a mineradora Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTFRUTlB0c2RuM2psUkg5Q193eWhrQlZEOHh2cVdPOHM5cG1xTGpWVTlNMmJhSlQ3NXNDZ3FSNnc0WHY3QkFFUnZ5a0RpQTN2cmlTOEVqUW53QVh0Mm14T293M2pwUG5mZGNtNGpJbHM3VXpYeTJkelRCRUIyM01nWXdtWE0tczVmRjVMODlURHVwalVBYXZfUdIBngFBVV95cUxPZ1drcHI5U3FHNGduazF4UTBqU0pVeHdDdzVLN1FycTVQQzA1dndrcndXeDY1czloRWhMTHNaVlV0al9IRDQ1RFdjVGRaNG81elZIVU9BcHZLbGRhSGl3enhJYjVLYzU0R2xBQ3VoT2lKSVpua0pxaDJYcXhiaDBkb3ZjbjN2Z2JrRHl0emdqOXJ6NHk3VTR6X3JwdmQwdw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-07-30T21:52-03:00",
+       "source": "Estadão",
+       "title": "Conheça projeto de ‘mini Vale do Silício’ ao lado da USP",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Silício' é uma referência geográfica, não a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdk5QLW1IdDJzY3JPZ1BRNmN6eV9sVG9HVUpOZ3hGNFJ5NjFWVjRYVFprUU1iQ2xmTm5ZWmw3NXpaOV9WNTA0aW11Q3pORmVSUXl6MFNySDQzaWprQUpIMlZBTTBqZ2wwVXVFRV9nd0IzVDJFZEppYWIzYlVVODlMclBXOWFzQy1TbUNtMFlQOVpsWHRvWURHMXJsSmI3c05lVjhxQVBGSdIBpwFBVV95cUxNdk5QLW1IdDJzY3JPZ1BRNmN6eV9sVG9HVUpOZ3hGNFJ5NjFWVjRYVFprUU1iQ2xmTm5ZWmw3NXpaOV9WNTA0aW11Q3pORmVSUXl6MFNySDQzaWprQUpIMlZBTTBqZ2wwVXVFRV9nd0IzVDJFZEppYWIzYlVVODlMclBXOWFzQy1TbUNtMFlQOVpsWHRvWURHMXJsSmI3c05lVjhxQVBGSQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "Bora Investir",
+       "title": "Agenda de dividendos e JCP: VALE3, CXSE3, PETR4 e mais destaques de agosto para quem busca pagamento de proventos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Agenda de proventos com muitos tickers; a Vale é citada apenas em lista.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxOdzQ0VFBUQXotTk9KeFpsNG1mOVROSkpmM2JKaW5HY3dxNUFTXzRDQlZtOHN3cFhGMmg2QzlXd1MzVjl2X1N3dDFuYlQzWkxWR1dFbXlBeXIxOFkzRjMyWE1fQXNKQUN3UVhjSUp2c3FvN1VTNUtGNXZ1cHA3RmlCUGhaeGxVRnM4U3VJeE5qTU5lcDZOdHVUbWh3UklpVkZEMmxCeDlJMkJHLU1rZHZEX0xyMVFsbFZGTFpSRnZWUDM2TmdGbkZnZDNPZThraXVtVG1sME9JWDVnYjBPQjBMWW9RY3hXd2VDelR0WDBqWjlCUjBuV3h2aUlxdG5ITU93N2xtUWlDNmtvdXhCWTB5S1AwX1Q?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Relógio esportivo vale mais a pena que um smartwatch comum? - Estadão Recomenda",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale mais a pena' sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOX2JJYnkxMmpIeG10TlYyWlRVREJTTVI2RUx3X04xRUgxZ2NRckw0SVYxd3RSVHZIajlIamhtSDB4bGg5N2h2cGRZNkxfOTZ1NldvaVQ4SE5KaUdWU2ZvdWd3cmNwOG9ZajRXVklhT2hmYWhZNVJqVmNXZS1yZDk3cE9BdkdfN2xpamZqYzNGRmhTVjVIOEpPZDJFa0FGR1dEa282NDN0ZEhoV3UyMjU0OC10R0bSAboBQVVfeXFMUGlTbWZCV3RITWdkeDNhNnFRUmIxT0JDOUE5QkxKVW9IQXRjbDFUakVhWkp5Q2JXUmRMUkJkLXpkOGtxd0EtSDlpcjNhd0lqZ0FCc2dnVi1MbVFaVWZDaVpoaG43bHRSbktCV3F1NlBKa1g2VVR4akNCUTR1bnFvTEFodFVDMmN4T2dudG13NUlpZTdsWG9rOTV2aE1Kc1p5VHdWWHhDWEI5TkpxVWVMb3prRzNTQlJMMGdR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-07-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Acabou a desconfiança com a Vale (VALE3)? Veja a opinião deste analista após a divulgação dos resultados do 2T24 da mineradora",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Analista sinaliza que a desconfiança com a Vale pode ter acabado após resultados do 2T24.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVHZlY3JGVEU0YkxoVi1jNU1DcjN5dl93N2FESENkSXY1dVlJNDNlSzNsTmxXZFFxZHpwQnBTc0tyRHNZY3BzNE9xY1lEWlR1YmtXdXpPQlNwQkdqN25JVHpwNFp6NXJ2ZEk0TEJVa3JuTWt5WGR1Qkh6bFlmdjlndkNXZ3pGRWxuV3NSSGNJVEFjX254Y3c?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-07-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Subsidiária da Vale (VALE3) vai se fundir com empressa canadense? Entenda",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre possível fusão de subsidiária com empresa canadense; efeito incerto sem detalhes.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNaVZDZmppVVo4V2hUYUJnVFNUc204VVA2VmZjbE5GYVI0NER1eC1za0hKaFVjTG00NXZYVzZGcFF5elZGYnB4ZjZlMzZWU2l4dVpIUTB4d1piQXVkdWJTakhqNUhFTFh5Wm56ZUQ0Ykp3d3Nxajl0UkNFV24zN0FHLWpHcU1WZi1XNjdPakoxMUZJTTlyanNqQjduNzFDV1FHa2FBVGpSaDVZQ0p5ekJzQlcxVFIzTGFsM2ZiLVlkUVBvdDNtb2dTRHhNcTBVN1pScVd3Um5n0gHbAUFVX3lxTE9xTmZUQWw3Q3cxdE5aRl9vbWgwUmVvakpNWkxEVVlkdjVsWWoxZjhBRE56bUl2UWxLTWZZQl9pcW9FdmZKVDduMlkzVjlIYjZQZ2NPY2czdEpPeURrUTZCQ1Zob2NwZDl5cjBvT19qVU5PNVZ6RFpaUkVKQzZTVlpJSWsydXpRMTVPcWVKYW8tRVFjZkw0dEwtNWJtbmVaNy1haVZrYkd1SXlkYVZVYy1zSnZvOWVfU0M2OWx1X1o1c2ZKdU1OaFU2Sll2NDh5WWdmc0c0bzdTQm1rVQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-07-28T04:00-03:00",
+       "source": "Exame",
+       "title": "A nova cidade no Vale Silício – e os bilionários de tech por trás dela",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Silício' é referência geográfica, não a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWGlVSHVxN3RMWEVWcF9RMVk1bkFabnEwaGZNQ0VnRHRRRUp3eGNubzNXb3BRWDZ6eW1VbGlYR3pka2x6S2UtZjRtYkhEZ2tQTVpMNlZTYUZET0VkODV1TWh3MDlUcXJ5bThOWnJwLXEtMUFMendRMGRtdC0xMEU2ZWVWV1RRRkVVcnBXTU96SG9OX1ZueFBLVGRyQmw?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001217,
+    "calls": 3,
+    "input_tokens": 6869,
+    "output_tokens": 1060
+   },
+   "latency_s": 17.1
+  }
+ }
+}

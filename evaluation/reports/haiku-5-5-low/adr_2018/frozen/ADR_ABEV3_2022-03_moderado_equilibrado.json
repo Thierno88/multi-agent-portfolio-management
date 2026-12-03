@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2022-03-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (15,17) está acima das médias de 20 e 50 dias (SMA20 14,03; SMA50 14,47), o que indica recuperação de curto e médio prazo, e o RSI de 63,07 mostra momentum positivo sem sobrecompra extrema. O MACD está acima da linha de sinal com histograma crescente (0,1871 contra 0,0977 cinco dias antes), reforçando o viés altista. Porém, o preço continua abaixo da SMA200 (16,03), o retorno de 63 dias é negativo e a força relativa frente ao Ibovespa é fraca em todos os horizontes (21d -6,49%, 63d -16,94%, 126d -10,39%). O volume do último pregão ficou 39,1% abaixo da média de 20 dias, sem confirmação de compra forte. Sinais mistos levam a manter a posição com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-03-30",
+      "content": "Close 15,17 está 8,11% acima da SMA20 (14,03) e 4,83% acima da SMA50 (14,47), mas 5,36% abaixo da SMA200 (16,03): tendência de curto/médio prazo positiva, longo prazo ainda negativo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-03-30",
+      "content": "RSI(14) em 63,07: momentum positivo, ainda abaixo de zona de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-03-30",
+      "content": "MACD 0,1144 acima da linha de sinal -0,0727; histograma 0,1871 ante 0,0977 cinco pregões antes: viés altista em aceleração."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-03-30",
+      "content": "Retorno relativo ao Ibovespa: 21d -6,49%, 63d -16,94%, 126d -10,39%: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2022-03-30",
+      "content": "Volume de 17.703.300 é 39,1% abaixo da média de 20 dias (29.070.740); preço 23,62% abaixo da máxima de 52 semanas (19,86)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00087,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 914
+   },
+   "latency_s": 5.47
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham avalia ABEV3 com 3 de 8 critérios aprovados. Grupos: qualidade 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos aprovados; crescimento do LPA reprovado com -3,87%), balanço 0/2 (índice de liquidez corrente 0,99 e dívida LP de R$ 2.253,4 milhões acima do limite pelo capital de giro) e preço 0/2 (P/L sobre média de 3 anos de 20,06 contra limite de 10,64 com Selic a 11,75%, e P/VP de 2,85 contra limite de 2,0). A regra de compra exige pelo menos um critério de preço aprovado e o P/L falha, então o sinal não é compra; como o critério de lucro permanece positivo e a dívida líquida é negativa (caixa líquido), não há gatilho de venda pela regra, e o resultado é manter. A Selic em 78º percentil de 10 anos torna o limite de P/L mais rígido, reforçando a cautela com o preço. O dividend yield de 3,96% e o crescimento da receita de 24,8% sustentam o interesse pelo lado do objetivo equilibrado, mas não superam a falha de preço.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-03-31",
+      "content": "P/L sobre média de 3 anos de 20,06 contra limite de 10,64 (Selic 11,75%, percentil 78% em 10 anos): reprovado, preço caro para o patamar de juros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-03-31",
+      "content": "P/VP de 2,85 contra limite de 2,0; P/L x P/VP de 57,2 contra limite de 21,3: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Liquidez corrente de 0,9938 contra mínimo de 1,75: reprovado (balanço com passivo circulante superior ao ativo circulante)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de R$ 2.253,4 milhões contra limite de -251,2 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2022-02-24",
+      "content": "Dividendos pagos em 5/5 anos; dividend yield de 12 meses de 3,96% (get_fundamental_snapshot.valuation)."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-02-24",
+      "content": "Geração de caixa forte: fluxo de caixa livre de R$ 15.223,8 milhões, conversão de caixa de 1,81 e dívida líquida negativa (-0,7x EBITDA)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001364,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1209
+   },
+   "latency_s": 8.23
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2022-03-31",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "Há apenas 1 notícia relevante no período, o que é insuficiente para ler uma tendência de sentimento; por isso a regra indica hold com confiança baixa. O net_weighted é 1.0, mas ele vem de uma única notícia de ontem (peso 0.5), sem nada hoje (net_today nulo, relevant_today = 0). A notícia é positiva e trata de iniciativa de sustentabilidade da própria Ambev (zerar emissões de fornecedores até 2040), sem impacto financeiro direto. Não há notícia corporativa negativa grave hoje, então não há gatilho de venda; também não há notícias de hoje para justificar compra.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2022-03-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2022-03-30",
+      "content": "Como a Ambev vai zerar as emissões de carbono de fornecedores até 2040 (Exame) - sentiment: positive, relevance: company, peso 0.5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000142,
+       "calls": 1,
+       "input_tokens": 910,
+       "output_tokens": 101
+      },
+      "decision": {
+       "usd": 0.000854,
+       "calls": 2,
+       "input_tokens": 5441,
+       "output_tokens": 619
+      },
+      "total": {
+       "usd": 0.000995,
+       "calls": 3,
+       "input_tokens": 6351,
+       "output_tokens": 720
+      }
+     },
+     "news_cutoff": "2022-03-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-03-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Como a Ambev vai zerar as emissões de carbono de fornecedores até 2040",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Plano da Ambev para zerar emissões de fornecedores é uma iniciativa de sustentabilidade da própria empresa, vista como positiva para a reputação e gestão de riscos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM0dnRzVONnUxZ3ZzaXNlZ3NFaDZ0NDM0bUNaelRxWmtJekNacmJVMXJCOUtNM1kzejFveENrd2gybFJXNER6R3h6NzBBSXA0eGZGcFRmdVgxTXY4eVJnUVdvNUFZd3ZSRkhicGRRcGF0cHd1Zkw1OTBPRUp6MDkzR05HOURUb040NXZvb1ZXT1duMGllNkNlLUpR?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2022-03-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000995,
+    "calls": 3,
+    "input_tokens": 6351,
+    "output_tokens": 720
+   },
+   "latency_s": 21.49
+  }
+ }
+}

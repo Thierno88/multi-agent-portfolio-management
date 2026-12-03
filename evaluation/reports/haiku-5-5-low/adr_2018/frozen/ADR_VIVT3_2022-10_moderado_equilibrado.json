@@ -1,0 +1,318 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço (R$ 41,11) está 2,3% acima da SMA 20 e praticamente em linha com a SMA 50 (-0,4%), mas 13,1% abaixo da SMA 200, o que mantém a tendência de médio/longo prazo fraca. O MACD está abaixo da linha de sinal, porém o histograma é positivo e crescente (0,217 contra 0,1037 cinco pregões antes), sugerindo melhora de momentum de curto prazo. O RSI em 54,52 é neutro, sem sobrecompra ou sobrevenda. A força relativa contra o Ibovespa é negativa em todos os horizontes (-18,85% em 63 dias), e o preço está 25,7% abaixo da máxima de 52 semanas, o que indica sinais mistos e favorece manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2022-10-28",
+      "content": "Fechamento 2,31% acima da SMA 20 (40,18), -0,42% abaixo da SMA 50 (41,28) e 13,13% abaixo da SMA 200 (47,32): preço neutro no curto prazo e tendência de longo prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-10-28",
+      "content": "MACD -0,2774 abaixo da linha de sinal -0,4944, histograma positivo de 0,217 e crescente frente a 0,1037 há 5 pregões; sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-10-28",
+      "content": "RSI(14) em 54,52, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-10-28",
+      "content": "Retorno relativo ao Ibovespa de -4,73% em 21 dias, -18,85% em 63 dias e -28,55% em 126 dias: desempenho persistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2022-10-28",
+      "content": "Volatilidade anualizada de 25,42% (21d) contra 20,81% (63d), com volume 2,21% abaixo da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000869,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 911
+   },
+   "latency_s": 5.86
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, a regra do checklist de Graham leva a manter (hold), não a comprar. O P/L sobre a média de 3 anos (12,01) está acima do limite de 9,09, que é apertado porque a Selic (13,75%) está no percentil 87 da faixa de 10 anos; isso reprova o critério principal de preço. O P/VP (0,98) passa, então o grupo preço fica em 1/2. Qualidade está em 2/2, com lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos. O grupo balanço está em 0/2: o índice de liquidez corrente (0,94) e a dívida de longo prazo acima de 105% do capital de giro reprovam. O crescimento do LPA não pôde ser avaliado (apenas 5 anos de dados), e o critério de tamanho também falhou. Para o objetivo equilibrado, o dividend yield de 8,27% e o lucro líquido com crescimento de 30,8% são pontos a favor, mas não bastam para contrariar a regra. A confiança é moderada porque há sinais mistos e o balanço é fraco. Atenção: o balanço usado é de 2021 (publicado em 22/02/2022, há 251 dias), o que é defasado para a data da análise.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-10-31",
+      "content": "P/L sobre média de 3 anos de 12,01 contra limite de 9,09 (Selic 13,75%, percentil 87 da faixa de 10 anos); critério reprovado, limite apertado pela Selic alta."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-10-31",
+      "content": "P/VP de 0,98 contra limite de 2,0; critério aprovado, preço abaixo do valor patrimonial."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-12-31",
+      "content": "Índice de liquidez corrente de 0,94 contra mínimo de 1,75; reprovado, liquidez de curto prazo fraca."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2021-12-31",
+      "content": "Dívida de longo prazo de R$ 10.027,1 milhões contra limite de R$ -1.469,2 milhões pelo capital de giro negativo; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2022-10-31",
+      "content": "Dividend yield de 12 meses de 0,0827 e ROE de 0,0894; o dividendo é atrativo, mas o retorno sobre o patrimônio é baixo."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2021-12-31",
+      "content": "Fluxo de caixa operacional de R$ 18.072,6 milhões e fluxo de caixa livre de R$ 8.777,1 milhões; geração de caixa forte, com conversão de caixa de 2,9 vezes sobre o lucro."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001509,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1500
+   },
+   "latency_s": 8.72
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-10-31",
+      "content": "12 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000525,
+       "calls": 1,
+       "input_tokens": 1533,
+       "output_tokens": 744
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000525,
+       "calls": 1,
+       "input_tokens": 1533,
+       "output_tokens": 744
+      }
+     },
+     "news_cutoff": "2022-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 12,
+      "n_classified": 12,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 10
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "Exame",
+       "title": "Jogos de futebol hoje, segunda-feira, 31; onde assistir ao vivo e horários",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Lista de jogos de futebol; 'ao vivo' se refere a transmissões, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWTgxOU1LNGpSbHk0Nk1xWjR5MklzYnB4SjFqYV9MbUpTc3l3VFNmM1BFcmxYTjB5SkxLRXpVamJPcXp6eXZzczNpMnBacnNwN0I4UGx6cExBY1hXZDNzQmxsdEpILThtZEV0dmRZV0RGamgwUEQ4NVRWczVUVGNTS2N3dmYzSGdwOFliM2tuRjhZTVBYVHBLSUEtZXRYNFk?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-10-31T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Erasmo Carlos apresenta melhora e posta foto em hospital: 'estou muito vivo'",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'estou muito vivo' não se refere à empresa Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVndLU3VEaUxPa1lndEtCaFNTcHN5VGVOa2pwOW5sZU9YMXhKbTByeEtkT2kzME5wV1puVG5vM21oeWw5ZENGZ1BkMWVIaHI5Y1g3SVR1Zkd3ZzZ5NVFSY004MUlpM3ZpWldRcHpkNDB6c1JkSlo1dFNtRW5NYjItVDY4YmJpbzFrNzNZajNwYjRGdWFWaHZTYUdlUWp3ajJvYldWLUpMLUdoQzk1SkVwMElfYnZmRW5sckRXWG1wb1E1WkJyWlZxX1FzXzM0MmdjY2doMdIB4wFBVV95cUxPcEVuWFBvRWF3UThDMjJfRVFrRThMZU10S1hwMWZKWmNEYXNIYUk5cEwtY0dNb3BsUVk1Wk1ZdXFDUUxza2l3MkN2M3N4VUQ5VUtoLTN2eldNazBRcHh5dXFLc0tnM1lYejFEajlRM0xQSEpNR0dNeFJkVnd1dHVoN2V6VkdzZ0dyUUlqbGhjTG1IQUdjYjE2dlRRR3NFZmZoLU9ndE9rRzh3cnNBenRXTm03R2NMenJEeHF2NkZXM2hSU2R2dXJ5SklXOG9TdWVGbjJQeEhKUWloT21jenBiZU13UQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao Vivo: Alexandre de Moraes fala a jornalistas no TSE",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao Vivo' é formato de transmissão; a notícia trata do TSE.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNU1BoYkF3cW5XMXJvNTBQcllGLW9DM3ZBSzV6dVp3bzJxckpSbFA3SkJHb0RZVWI0SFkzMkw5TTk0b3Y0ckMxVlNNd0s2UEEycEJENzZjTEowaTVnM2txM2Iyd3hTdnNISm1ub2J5S0gxb1A4cVgtUU5YaU54MXRqWEx5eDd1cjBuSjlQRWwydGxObmNDTGc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração ao vivo do segundo turno das Eleições 2022 para presidente, siga os resultados",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Cobertura de eleições; 'ao vivo' não tem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZGg0SjViV0JjSm9hcjhBaFczczNJM0hGczc4dFhCTW9ZNGRDOUxhZ1JGZFhxVEFuZ3BzV1ZRdjNpNXpGNUIybVVpcjlBLUZwMkNwNFBHcjhjb2dDNEE3NDhtcDVRUlVzU3VZX0ZRd2ZJdDh3YklzVmc1bEJaaUhHSHZYZkQ3c2hzWWR1eTZqOVlISGJYMlFYYk4xdTZVMjFVWlYxS1IwdUtSSUFDek5ReUNKV0dSV2RXYTNfeGZtR2QyU3dGcC1hYUNOTDY3MUdBQWdDNDNYTkQtd0NCUS0xRkdUa3BZYWZidVJSONIB-wFBVV95cUxOeGUxTTNpQmw1Qzk2VU5NeUMxdGIzM3hNVzlPSWJ0T21CQ1BOYzcyQXpNZ21feGRCdEdSMzIxRGUyNVNsQzRjUHYyYTVDbV9zbjRMdlFINXE1SzBKckNLNEtmQ1BWVjZOV3lTZll0azdxbXg0cDdMbkY5aTNTNE1qOGJ2Y3U2N05ENjdPZkRXRkpRa3NxUTNIdzFmb1pxZVZ5T0MyLUJvcjZuM2o0eFdYZ05sNThuRW0xUmFCSVhiVVozcjFGMWNJbFRyUm5SUHJUS00zbVM5M1l2T09MTHcwNm5Cbm5JcDJaTmlnUkF4cWlvUzNmaE5QLXRCYw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Acompanhe o pronunciamento de Lula em São Paulo, ao vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Pronunciamento de Lula ao vivo; o termo não se refere à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQekE5YjZiNVdFTDRISU9ZeTFmcDEtbWlndmJjZWk0T1daNGtKblVpY3hNNHVTZ1dCRzc2WW9IVTlKVFAtdU8xVmtaVkRUZU9zQmNFcU1weG1BeElDbmZnSzFJVHJGUkpxWE8tQzFWT2ZueWNHekVSa0NrM3I5Njc4bEtvNzBhRmhXbDR1OUZLVldCQQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração dos votos do segundo turno das Eleições 2022 ao vivo, siga os resultados",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apuração eleitoral ao vivo, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMlVKYTNWYVkyMXBIdzViSHpJSy1kLWJSbWI3WFdIRGZIR3BDZ1JrWkxvMnBCeVhiaVJCakNCM3RFSHB5RUNtV1JFUEd4QnJfUk9XNHc4aWxPVElzQUluYzhLODU2ODVqOU1pZUtXUEhWVmdYVGZESTFRc0l1ZW9FanVWZkViNzI0LXVnQUtIV01GYjF2dE5Sb0NSYjd5UHZWRUU3SENOR3BzWnBPbnBoMXlzUkNCOTFDTWUtc05fYmtYWG03dzFlaVZNZWQ5YlZZdnFOdzdtd1RPeXFCdmfSAewBQVVfeXFMTno4ZHRZTEZMeUR0d1VfbUozc001czdZWEljREdaZnJEQWhzVVJZTlFMNlBTRFNCeWxnQ2JRNHZpU0YxekRObnpfRXgzZ1QxaVlrTVM5VUROYmdwQWpKMWFSTlNkdTZxYUdPWml1eHZydDdJZk1EYnVZbU1KS3QyMXF6eERSaTJXN0pjUncwc1c2SmtHdFF4ellwcWJkX1ZsRjFoNDV6VVF2SG5VQjJHSFdWYWtNbS1PUWVCX1ZuOWFiVHpQVWhqS2FrVkx1OWd6dFM1RUI1bmFsLTJ5WnozR25hVGZhYy1hU2U2SHM?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Poder360 faz live com apuração e análises do 2º turno",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Live do Poder360 sobre eleições; sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRDFROWJkcnhFWExqcnphSGNnSFdTdHFkMkpQNllQemdBcHBabmhMb3laU2hMenJLNzBVWmlUZFVVYnVvYXNSZkVyRlNuNkh0dDh5dG9URFcteW5oUzhFNkprdVh0amptV1B0MjAzVzNxQkVkYzN1R2QzQ2REMVFQbS0zc252TEV0ZGVRRllCeGhjUXdDOUh3WDlCdkdNWURm?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração do segundo turno das Eleições 2022 ao vivo para governador de Alagoas; acompanhe os resultados",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apuração eleitoral para governador de Alagoas; sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPSWI2R19nMTBCMGM1ZjZJRWhXR0tmR3c4clQ4Xzlpd2dDSmRuNjZRcVlaa0xkb2FNV3VaTUw3RnJ6ZU8xZmk3Qi16WEwxcFNPSGhzRDgwbl9sOTlzY2VJVDJHUDdncmxYaGtQNUpKVFoyT09GX3VMblRjTGExWFBUR19nTWVyTjNyYlgxemY5R25nYnB1dTcySTdHem1VeEFwTTAycHRDNWx4cnJUdHlha21FTjFBdzdvOUhyeUFWVUtIbl9uRUM0ajd2X2liczJZeURrdkdvZ2kzSV9YX2JhdXBBakxOaV95WFVqQmNIQ0lqTVFBQy1TbElaM0Q2VTRLMEHSAZACQVVfeXFMT0k4Z1czNU5tZDZ5Skx5U2RIZUd5ZjhOc3k2RHU0a3YwQWtSUU5xUjhHcHRqbGRuNVdTMWJpYURQZV8xY0JTczhiWjlOOTNySHBVMjVpdjhybmMydGRKa3QxMjl6d1pROGtoTG9xV3NDdkUxQjNqblRKb213ZGhINnZEX3JaZkRWQ01mVGs1RTc0U3E4eTVRQ25abnVKUmY0RS16bU8tcTZSeWhXZ0VXNEd0c3c5R2p5TFQxeENMNnQyeDlMYjZON1VlRGJDQ2ZXek5YU0N1YWc2VE4tMVZJOUJmUmpETXFnSXBRMTJkVTFOZnpXRnR4VC15NVV6UDJGNVRSZ3NQWFdDVWJhWU5qSUU?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração ao vivo para governador de Pernambuco; siga os resultados do segundo turno das Eleições 2022",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apuração eleitoral para governador de Pernambuco; sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPbGxGVFJMeHVLTGNtSW0tQVJxRmtpR3FpUFRtSTRxVml1WDdqN3dhYkV4QzNJX3ZQYlNxOGU0ZERhVlVUZV9HeWt1UkNCdTBrVXFvQ2w2TTFJcTNLejFteEZzTWQ5UV80QWRMTzhxeVk0MC1lWWFIQzFmZVdHQ2pWVnJzeUYxME9CMnBiN2o0enlremJXU1p4VGgtdFpRZzRkZUJyU2lsU0ZDTE5JblhzWHhjeER1VGNianZUUUN3ZnV1Ri0yMFliSXFDbHBOZWhmaFIwei05c1VUNnk0Zl9iUFVTc2pyOUdYamkxV2JNdnlBMEdXOGtNcE5uZHFyYm_SAY4CQVVfeXFMTmJtakx0eWtxd0tTRVBNNG95Q2JCWFhqU0VTYTBYMVo3NVZQODFuUGR4bmgwMHBoN2N2WjZmSlhoY25wRW9abmZZODJ0Vml2SWpPWVRFUUtQcENYY3VnSHFPd2d4V0czdE1QbEJ1YlBJRlA3NXdFemUwZWNMRUlfZnpDZE9GM3hqYWtuQ1JmaUpGNnUydWJIZjM2MUNzZjM3MkdyQnY0eXMxOFVudUZqQVliekMzdjBKVVdMZFF5Qy1HQUJ5UThrVVE3V3BDTXl4ZzlTSkxoMlFpY1NNZ1ZTU3dPNnhhOE9XVWpjVGp5RlR4SkRSbFRHOVA0M0xfcjUxRS05bzlFcW4xUkpMYjBn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Eleições 2022: apuração do segundo turno ao vivo para governador de São Paulo; siga os resultados",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apuração eleitoral para governador de São Paulo; sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNd0ZVOTBoZGgwbnQtdFVSNldOdU1TSnBic0g3RTNoVTdUdmFPcTJ2VFc0czhEQUFMV3dEMXJlVGhtZ3l1M0VzODFmUEFreDM4Mk5Jc290RzVvOFVVSS1hWEtkUFZtWEgxS05HdEVxd3gwVHVfdXFweExZUExUYmdPekc2OE5YNWYtVmlFT0V2S1JUQXJsaF9ONnZNbXJSQzFqZVhKN3RxZW9JZnBYQlFwZGRrc3ZsbVFpZzhKVDFlWnJGczI4VXoxM285bUlxR29Xck1EMVMxM0RQOXd0a0ZVUk1lOXc3VUpCZnpIakVWZzFKY1R4dUtoVdIBhwJBVV95cUxNRkdWM1p1RU1jdUFUVEZhRk5CYTkwZXNwQVBSaW1xQ3Y4U21rYlpMYTBVWWJ1U3N3SnFUbDBfa0pkRl9Kb1RVc2lENENvZWROOURKZzJpVXppMThNZlE1d2EwUk1yQVJuZGE5dVV4SlpIbDRaNUhrOXVNdkNLcDRCcXA4RW5YRUJlYUJfem1WM3ItNHVNS1dmNmhMVXNweDBONWxzUFo3OW5La0FXNExFMjlFTkhhN1ZUcndCWTdoUnRvOFVSNzJ3ckg5TDNiQTBoSWttVWhLVEZCRlE1cXp2ZHd3RVRaODZlWTNnNHh3RFg2WWRzcURrYWRmVGk5c21XZ1FvRllNZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-30T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração do segundo turno das Eleições 2022 ao vivo para governador da Paraíba; acompanhe os resultados",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apuração eleitoral para governador da Paraíba; sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxON2NzNW80TGxaWFM1ZzdDX2VaUmNJSm85Y3pOdkZqUTdFdnl2OVd5c2JUd3BUeW52ZUhjT3dMeTVpcUkzSEtYWjVqX1gxcFNNQjFFa3FvV25TNDRrMzJ3SU1BWWkzVlgwam5ESG43X0FkN1ZzU1NMdjlndURpc0o0b0QwX3o3YlFzeHNmRm1jeEZXNWV5QkpYN1Jtc0ZRU1pISV9IX3RPMzZFNHNuOHBoXzhWWTVhY0ZrcXdIb2w5c1JCc2xaRm5USG9KVUo0dW5JMlFleTdLQ1pLWkg0WUxfWmtQYkg2Z0RZUWhoNmEzMm51ZjhOdURMYUNkOXhhVXc2MUHSAZACQVVfeXFMUEJHVkVuYjNGSGRsQzlFLUlWU1BiVXdlN2lmVENYc1U3bHB4VDYzclQ3VGdzVWsyNWJMRUdudnM2V0NvR0tKaUROaG5oOExlajU3b0FSbG9Ib0ZxR01mRVQ4T29HZjE2S1BKbG1nRFcyQ09DcmdGS05wTkJ4WDM4SUFzMnJZNURydHAwUTBiVzBXbjluZTZzRUZuVTdKR3JtQ0lSU0pVNzBHZmxrZXk5MDI0Rkg5SlJHRnNtemRpbnc0b01tRjhrQVBqeDNGNXdleS12el9FYWRHbDgtbDlPMmhyUGdybHFfUHBsRFJhN1R0VmxnRDN5RWFZRmZfSnVzcUROdHdwMkNxLUwwWXQ3VlA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-10-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Apuração dos votos ao vivo para governador da Bahia; siga os resultados das Eleições 2022",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Apuração eleitoral para governador da Bahia; sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeUZ6MkpqdV9BVVNoTllFM3RyQlV4XzJrV24ycklhcDRmT3NLNjEtakUzR29wVE43cWR3dlpJa1ZTcGQ1LXJHNDhNRlRZTUowSFFzYXBCODVLbWotMHZmRlNxRmJ5T0tXQnhxeHQzek91LWtCT3VRTWdYbWg2dkNITkVHZlJJTmozd3FoOENPM2dmdWpEei01dG9tUThZZXVMSC1aZWtKTXRuZjRSNlRnbDdULUhqcy1JTFpwN1I5MHFYSkY0S1dsVWN5eUl3MlhqcU9sTkZfY2FsQ1NFNHNJ0gHuAUFVX3lxTE5ydmFkVTZxU3dMWDhxQ1NBMXBEMzFfMk5Ta3RLaGoyVjJPMnJiQVlpSUxvb3JNN21seVlHT20wSmdaR0ZyY1VBTHVWNjBjSTF4dldMdEotLXRMenZfZy1kbmRxbDRpdG0tbFFXeVBUX0kxblZaZ3BTdUl6dWFnVjVmYTZtaWZyX3FPYVVRSlZZNWs1MFc5RzVpUHlvc1o4SlFtT1VROHVENW11aUEyeEtvS2lYQXppdXktSldlRlBaSVNqeDdBUTZ2ZjBqRXFlbUExZktpRDJIb1pVOEktb0ZMWjlEZjZZYWsyRXdWbmc?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000525,
+    "calls": 1,
+    "input_tokens": 1533,
+    "output_tokens": 744
+   },
+   "latency_s": 13.07
+  }
+ }
+}

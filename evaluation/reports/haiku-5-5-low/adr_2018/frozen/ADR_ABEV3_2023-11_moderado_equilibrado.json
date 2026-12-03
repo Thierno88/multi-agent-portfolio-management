@@ -1,0 +1,207 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O quadro técnico da ABEV3 é misto: o preço está ligeiramente abaixo da SMA 20 (13,45) e da SMA 200 (14,07), o que pesa contra a tendência de médio/longo prazo, mas segue acima da SMA 50 (13,14), sinal de suporte de curto/médio prazo. O MACD mostrou cruzamento de baixa nos últimos 5 pregões, com histograma negativo (-0,0098) e queda em relação aos 0,0465 de cinco dias atrás, indicando perda de momentum. O RSI de 48,62 é neutro, sem sinal de sobrevenda ou sobrecompra. A força relativa frente ao Ibovespa é negativa em todos os horizontes (63d: -14,07%; 126d: -23,87%), e o volume do dia ficou 26,96% abaixo da média de 20 pregões. Diante desses sinais conflitantes, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-11-29",
+      "content": "Fechamento de 13,30, 5,49% abaixo da SMA 200 (14,07): tendência de longo prazo ainda negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-11-29",
+      "content": "Fechamento 1,19% acima da SMA 50 (13,14): suporte de médio prazo preservado."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 0,1123 abaixo da linha de sinal 0,1221, histograma -0,0098 (era 0,0465 há 5 dias), cruzamento de baixa recente: momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) de 48,62: zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-11-29",
+      "content": "Retorno relativo ao Ibovespa de -14,07% em 63 pregões e -23,87% em 126 pregões: desempenho consistentemente inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-11-29",
+      "content": "Volume de 19,36 milhões, 26,96% abaixo da média de 20 pregões (26,51 milhões); queda de 2,56% no dia, com preço 19,64% abaixo da máxima de 52 semanas (16,55)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000919,
+    "calls": 2,
+    "input_tokens": 4139,
+    "output_tokens": 1011
+   },
+   "latency_s": 7.08
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados, com a qualidade em 3/3 (lucro em 7 de 7 anos, dividendos em 5 de 5 anos e crescimento do LPA de 0.3572), o balanço em 0/2 (liquidez corrente de 0.9328 contra mínimo de 1.75 e dívida de longo prazo acima do limite do capital de giro) e o preço em 0/2 (P/L de 16.31 contra limite de 10.20 com Selic de 12.25%, e P/VP de 2.51 contra limite de 2.0). Como o P/L falha, a regra de compra não é atendida; a venda também não se aplica, porque a qualidade tem 3 aprovações e a estabilidade de lucros passa. Portanto a recomendação é manter. O dividend yield de 5.73% e a geração de caixa (FCF de 14109.1 e conversão de 1.43) sustentam o lado do rendimento, mas o preço não oferece margem de segurança pelo critério de Graham. A demonstração usada é de 2022-12-31, publicada há 273 dias, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-11-30",
+      "content": "P/L sobre média de LPA de 3 anos de 16.31 contra limite de 10.20 (Selic 12.25%, percentil 0.65 em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-11-30",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2; score geral 4 de 8 avaliados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente de 0.9328 contra mínimo de 1.75: reprovado (demonstração publicada em 2023-03-02)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-11-30",
+      "content": "P/VP de 2.51 (limite 2.0) e P/L x P/VP de 41.0 (limite 20.4): reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-11-30",
+      "content": "Dividend yield 12 meses de 0.0573; ROE de 0.1728; crescimento da receita de 0.0941 no ano e CAGR de 3 anos de 0.1486."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-12-31",
+      "content": "Fluxo de caixa livre de 14109.1 milhões, conversão de caixa de 1.43 e dívida líquida negativa (-0.5 x EBITDA): balanço forte em caixa apesar da liquidez corrente baixa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001425,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1331
+   },
+   "latency_s": 7.38
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante (relevant_news = 1) e nenhuma hoje (relevant_today = 0, net_today = null), então não há volume suficiente para ler um sentimento confiável. A única notícia é de 29/11, positiva e sobre a Ambev: recordes de vendas do Zé Delivery na Black Friday, com uma fonte. Não há notícia corporativa negativa hoje nem antes. A regra de poucas notícias relevantes leva a manter, com confiança baixa. Não há virada de direção entre hoje e os dias anteriores, pois não há notícias de hoje para comparar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-11-30",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-11-29",
+      "content": "Na Ambev, a Black Friday também foi de recordes de vendas para o Zé Delivery (sentiment: positive, relevance: company, n_sources: 1)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000136,
+       "calls": 1,
+       "input_tokens": 923,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.000869,
+       "calls": 2,
+       "input_tokens": 5441,
+       "output_tokens": 650
+      },
+      "total": {
+       "usd": 0.001005,
+       "calls": 3,
+       "input_tokens": 6364,
+       "output_tokens": 738
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Na Ambev, a Black Friday também foi de recordes de vendas para o Zé Delivery",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Notícia sobre recordes de vendas da Ambev via Zé Delivery durante a Black Friday, o que sugere bom desempenho comercial.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV2s0Vld3dHBSWU1DWUZQVHlXV1BONVN4UW44Q2FleENLSW1kamdjdVFYaV8zc3UxOHNHYWtqTEdmX0g1Y0pmak9BX1Y0Mm1ZcVBRLUk1RUpUUWNmSVBJVk9lbGUzWXlUUmFCc2ZoVWFBOGVVZWRqbTI0WXRYOWxhR2hSZ3BaOGZvVURPRFU4NUI3ejhRZjR0ZGNXNkJKWTkyQV9uWVdOMTctV0hiWVktaWpQS2tTRVNnTDZv0gHPAUFVX3lxTE4wazktS1h4YUdiMlV0QWlnd2U1eGRKNnhqaTk2cjdiVDk5U1lTMVBTeVVIYnpoNzZsNWtwMVNac25iQVJhM2g5WDlBdGoyTHdHRDdwS0NodlI5cHpiRTJFY2k2YzRTMERvT3lmb1dtaEZuc1M5WVlFNVBVMWpBSFl4WDc0SVRacS15azczUGNFRjFrdHpSU2czTGE5Rm1QMmhybFFJVUh3eUVVUmFXYUJSd3dEZEhLMzVkTVZ5dFJkZkxvNXIyRnM2cGhzYjg4TQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001005,
+    "calls": 3,
+    "input_tokens": 6364,
+    "output_tokens": 738
+   },
+   "latency_s": 14.58
+  }
+ }
+}

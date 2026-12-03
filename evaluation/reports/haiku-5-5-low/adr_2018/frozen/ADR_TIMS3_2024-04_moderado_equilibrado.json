@@ -1,0 +1,190 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento (R$ 17,60) está praticamente em cima da média de 20 dias (-0,37%) e levemente abaixo da de 50 dias (-2,35%), mas acima da de 200 dias (+6,44%), o que mostra tendência de longo prazo ainda positiva e curto prazo neutro. O MACD cruzou para cima nos últimos 5 pregões e o histograma virou positivo, sinal de melhora de momentum, porém o RSI em 48,27 é neutro e o retorno de 21 dias é negativo (-1,12%), com desempenho relativo ao Ibovespa também negativo no mês (-0,54%). A volatilidade anualizada de cerca de 25,6% e o volume 13,3% abaixo da média de 20 dias não indicam pressão compradora forte. Os sinais estão mistos, então a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-04-29",
+      "content": "Fechamento de R$ 17,60 está 2,35% abaixo da SMA 50 (R$ 18,02), indicando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-04-29",
+      "content": "Fechamento 6,44% acima da SMA 200 (R$ 16,53), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD -0,1997 acima da linha de sinal -0,2145 com histograma em 0,0149 (era -0,079 cinco pregões atrás) e cruzamento altista recente, indicando melhora de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI(14) em 48,27, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Desempenho relativo de -0,54% em 21 dias e +1,71% em 63 dias frente ao Ibovespa, perda recente de força no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2024-04-29",
+      "content": "Volume de 5,09 milhões, 13,3% abaixo da média de 20 dias, sem confirmação de volume no movimento."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000898,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 969
+   },
+   "latency_s": 10.98
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-04-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova a TIM (3 de 7 critérios avaliados, com 1 sem dados suficientes). Os grupos ficaram em qualidade 2/3, balanço 0/2 e preço 0/1. Pela regra, o sinal é venda: nenhum critério de preço passa e o balanço não passa, com a estabilidade de lucros reprovada (prejuízo em 4 dos últimos 7 exercícios). O P/L sobre a média de 3 anos é 17.09, acima do limite de 11.63 com a Selic em 10.75%, e o P/VP ficou sem dados. O caixa e o histórico de dividendos são fortes (FCF de 7916.3 e dividend yield de 6.76%), o que pesa a favor do objetivo de renda, mas a regra não permite compensar isso. A confiança é moderada porque o snapshot traz sinais mistos, com ROE e margem líquida zerados, possivelmente por dado incompleto.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-04-30",
+      "content": "P/L sobre média de LPA de 3 anos = 17.09 contra limite de 11.63 (Selic 10.75%, percentil 49% da faixa de 10 anos). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-06",
+      "content": "3/7 exercícios com lucro; prejuízos em 2019, 2021, 2022 e 2023. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-06",
+      "content": "Liquidez corrente = 0.8852 contra mínimo de 1.75. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-06",
+      "content": "Dívida de longo prazo de R$ 2503.7 milhões contra limite de -1552.6 milhões pelo capital de giro. Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-04-30",
+      "content": "Dividend yield 12 meses = 0.0676, com dividendos pagos nos últimos 5 anos; EPS 2023 = 1.17 e 2022 = 0.7."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2024-02-06",
+      "content": "Fluxo de caixa livre = 7916.3 milhões e caixa operacional = 12420.7 milhões, com dívida líquida negativa (net_debt -1265.5), o que indica geração de caixa sólida."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00143,
+    "calls": 2,
+    "input_tokens": 7567,
+    "output_tokens": 1346
+   },
+   "latency_s": 7.42
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre TIMS3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2024-04-30",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 14.5
+  }
+ }
+}

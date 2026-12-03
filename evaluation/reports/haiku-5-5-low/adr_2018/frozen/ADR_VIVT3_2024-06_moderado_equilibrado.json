@@ -1,0 +1,345 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço está levemente acima da SMA 20 (44,80) e abaixo das SMAs 50 (46,21) e 200 (49,06), indicando tendência de médio e longo prazo ainda fraca. O MACD está abaixo de zero, mas o histograma subiu de 0,1079 para 0,2858, sinalizando melhora gradual do momentum. O RSI em 53,54 é neutro, sem sobrecompra ou sobrevenda. A força relativa de 21 dias contra o Ibovespa é positiva (0,0072), mas em 63 dias é negativa (-0,0636), e o volume atual está 8,27% abaixo da média de 20 dias. Os sinais estão mistos, por isso a recomendação é manter com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-06-27",
+      "content": "Fechamento 45,85 está 2,33% acima da SMA 20 (44,80), mas 0,77% abaixo da SMA 50 (46,21) e 6,55% abaixo da SMA 200 (49,06): tendência de curto prazo positiva, mas de médio e longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD -0,1933 abaixo da linha de sinal -0,4791 e do zero; histograma subiu de 0,1079 (5 dias atrás) para 0,2858, indicando melhora gradual de momentum sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI(14) em 53,54, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Retorno relativo ao Ibovespa de +0,72% em 21 dias, mas -6,36% em 63 dias, indicando desempenho recente melhor que o índice após underperformance de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-06-27",
+      "content": "Volume de 2.527.900 está 8,27% abaixo da média de 20 dias (2.755.825); preço 19,01% abaixo da máxima de 52 semanas (56,61) e 15,03% acima da mínima (39,86)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000882,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 936
+   },
+   "latency_s": 5.3
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados: qualidade 2/3, balanço 0/2 e preço 1/2. O P/L sobre a média de 3 anos (14,9) está acima do limite de 11,9 com a Selic em 10,5%, então o critério principal de preço falha e a regra de compra não se cumpre. A venda também não se aplica, porque a estabilidade de lucros (7/7 anos) passa e o P/VP (1,09) passa. O balanço é fraco, com índice de liquidez corrente de 0,96 e dívida de longo prazo de 14.261,6 acima do limite de capital de giro. O objetivo balanceado valoriza o dividend yield de 5,58%, que é atraente, mas não basta para mudar a decisão, então mantenho posição neutra até que o preço se aproxime do limite de P/L ou o balanço melhore.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-06-28",
+      "content": "P/L sobre média de 3 anos de 14,903 contra limite de 11,9048 (Selic 10,50%, percentil 48% em 10 anos); critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-12-31",
+      "content": "Dívida de longo prazo de R$14.261,6 milhões contra limite de R$-881,2 milhões pelo capital de giro; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente de 0,9582 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-12-31",
+      "content": "Lucro positivo em 7 de 7 exercícios; critério aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-06-28",
+      "content": "Dividend yield de 12 meses de 0,0558 (5,58%); histórico de dividendos em 5/5 anos aprovado, mas crescimento do LPA caiu 37,85% (2010-11 vs 2022-23), reprovado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001303,
+    "calls": 2,
+    "input_tokens": 7602,
+    "output_tokens": 1085
+   },
+   "latency_s": 8.09
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2024-06-28",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,5, acima do limiar de 0,25 para compra, e não há notícia negativa de empresa hoje. Não há notícias relevantes hoje (net_today nulo) e as duas notícias relevantes são de ontem (27/06), por isso o sinal vem do contexto e não de fatos novos. Foram duas notícias relevantes: um aporte de R$ 55 milhões da CRMBonus com participação da Vivo (positiva) e a reorganização de agências com fim da parceria com a VML (neutra, impacto operacional pequeno). A confiança fica moderada porque a base é estreita, com apenas duas notícias e sem atualização de hoje.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = 0.5; net_previous = 0.5; net_today = null; relevant_news = 2; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-06-27",
+      "content": "CRMBonus levanta mais R$ 55 milhões com a Vivo e a Industry Ventures (positive, company, peso 0.5)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2024-06-27",
+      "content": "Marca da Telefônica, Vivo reorganiza agências e encerra parceria com VML (neutral, company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000585,
+       "calls": 1,
+       "input_tokens": 1596,
+       "output_tokens": 851
+      },
+      "decision": {
+       "usd": 0.001016,
+       "calls": 2,
+       "input_tokens": 5594,
+       "output_tokens": 913
+      },
+      "total": {
+       "usd": 0.001601,
+       "calls": 3,
+       "input_tokens": 7190,
+       "output_tokens": 1764
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 14,
+      "n_classified": 14,
+      "truncated": false,
+      "net_weighted": 0.5,
+      "net_today": null,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 10
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Guia Folha",
+       "title": "Lela Brandão e Ellora Haonne gravam podcasts ao vivo sobre experiências femininas em SP",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Usa 'ao vivo' no sentido de transmissão, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSFRVTldVb3hQcnF5bEdpUm0yVEdCU19qLVVhQ2pSemI1UnViOHRLYWZLVU5hS0VUbTlfOUg0N1Q1SUdVZDJ3YmpiYVBfRWdxUUdjNDAtNFVfRkJ5Y1VvU2lPeWd1VEk3SEQyOXlOcWM5MkJwa01lQ090M0EtbVBaUnVCZ1Q0ekNfOUpmQ1dPTWVWUldxMzVmeFhydnAxQ19RU1ZaanBkY3FkeUotMG5RTEw2N05sZmN4YXNJSDNVMnE4aXVmTW1DU1FiUlpiRUFvOWVuNkc3c9IB3AFBVV95cUxPb0ItWGVmVkYzdllrV1prRnNGY21qMWxrUkt0cGp5Y08tNUJGMktXZEJ0WEk2UGpkZUpod3MwTms3cE8xVGVCQkVHT0x6cTF1UWp5TmZhZHlHTjJXaVkwcUQzZlZRNjVuRWg4OEdrNnNtT1JyNU5OSDNFSG8xaEZKUUtwSU1Nb0o5SUdSOFNFTDNGRGExa0REdXN4SWVRUThDWjhHZ1RBVkphSjJwM0g1b21QMjRwZTFrYTFWbVZ3azktVGEzUnlKQkNmSXM3MzV1Z0JkeEh3VktDNWxj?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Quina ao vivo: veja os números sorteados pelo concurso 6466",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'ao vivo' em loteria, sem menção à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1WM3ZicklVUWZ6WVliWHNHcVd5ejNUQ1Nqb0tHNzk5WVBCREZtZV9KSF9VNG13MFkxT1Z5OE5xRkRLakxaM1doeEw4azhOTmRYNTNLd1liWVhDcnlsaFNaangtNDkyUndrREFzQ24zV2hSQdIBd0FVX3lxTE1HMC1TbXJDNWxuX056LVVCbXppdFc5ek5mcWZ4dXpCVEhvUUVhZzlFcXZTckRYNk5HczhOUk1saC1tVzBfNFZOVzI4cVRSX01wd21rcWNmOVJLMy1fM0RfM3hHd1M4eE80VEU4cVR3anFXOTRIdUlR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "CRMBonus levanta mais R$ 55 milhões com a Vivo e a Industry Ventures",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Aporte de R$ 55 milhões em startup com participação da Vivo, sinal de inovação e parceria.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdTlkSnN5U0trYVJTMF9TakVVVF9qaGNuX3hoRGxXUlRwSnVXOHpVZHk0VVRGR1V1elN4blpaRTJVdGRfZkFFSW12VHhxTlZtbWh1OXNSY1V1MmlHSzh1YzJLMGZDYTVTVmFCUTBLX1VPdUR0ZHdrU0ozc1JZc0J4SFQ4V3kzNDhtdUNNZEFrM3h0Q3VNMERDZg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Lula anuncia investimentos em infraestrutura e saúde para Contagem (MG)",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Evento de governo com 'ao vivo' sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNR3lGVFNXUUZhQkEtTXFONjdQWENVVVQtLXdVcGFsd2lPZzVDWFduUms2bWRXTlY1cUt3T21yakhzVnhqZU1sUTR5UkJUYm9tQVduVFBrYlBzeWtaMHR4Z0VTUXFEUlhvOUZKVUFEUVpGUE83TmNUdHpMbFpHZVVwbnVWY19zQmZCZ0c0ZkRHT0pIeDVDS08wTXZ4czZ4ZG8waWZGTmhYUWNheDloNXNBemIwcVE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Marca da Telefônica, Vivo reorganiza agências e encerra parceria com VML",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Reorganização de agências de marketing e fim de parceria com agência; impacto operacional pequeno.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQXhPc3JEQnZLdEZnZVc3Qmh0bXdZMXM2RU9PNnEzNEdCOWNrdXB1Q2tCbFhqX2JLM2FqVjR2TG1WNzF0X1hUaDcxSGlPSUJBU1hSVXAwd2lzaFExNFdaa2pnTG8za19YaUxPNFBqUGlxV0NIUEpyU0ozMkNEclR2ZFlmSUoya2ZxdnBvYTc2LU5uMVlad3FnMDA0WmpzcmJWczQzZkh1SlpWVElNTUVoZjV2dUpPVW5vZHpkXzZZZDl2WmRUaGhIUXE3M3Q0VVZTWDZWajVB0gHkAUFVX3lxTE9SU01HUHI1NmJ1TkJPMWRMX2xjY0FWaXg3ejJhdTdKWUJtT3l1UmYxTndzaGwxNlVBYXhFWGtHWkVIV0o1TDhpZUxvREdfTno4Q0hyOXAtZ2liSzRJQ1FhWG83VnBRbGVjOUp5RFY2QV9ibDQ5X184WGhzQllWT0hRb20xcjdxeklRLVJVSG5BU2hjdkxKcHp6M3MzQ1pSVk8wUktZWG9HY3RfUzVOeVVLV25PR0E1LVlKaWpTUjc4WDUxMlM5d2NCbzc2YnE0anNEeHFWRHFDeGhfYm5oTXFwdzRUMg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: PodSonhar entrevista administradores da Fintalk",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'ao vivo' em entrevista sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYVE0ajA5a0FodVlzejRLdG45dGZqbERlZXVZSXV5OU5fZmFhbHVVODh2ckRicS1ZSnZDUkstc25rX0JXNkMtVm1UdHlFOTlVQmgyeDcwWkZhc1JjZmNnMXo0c3NkcFZvbjh0b2Q1UTFBVzl2YlgtV0ctbnNNVGVmX2ptaG9GUnFRUzU5MG0xUWUwUjBseWVRcEdHa294TWhqNHJiNnh0TzF1NUUteHoyU2Zsdw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "UOL",
+       "title": "Veja quem se apresneta na primeira edição do Spotify Podcast Ao Vivo - 27/06/2024 - Guia",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Evento de podcast com 'ao vivo', sem menção à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdDVaQmhGWnNWdVE4VWdLZU1QcjgtU2tUdExpcDN0NGxxbkdkOHoyYmtxcXJNaWdYYzBObTQ0V1dSSDBwZ01HNnhRMWxqUUdPWFkwZEJycWk1T1R1YUNWN0xZWU9xTG4wWW9PaG5zeWpuclBwUTNUUHJpbXZqRE5sbjV3TFdpdEZKS0pPaWlnMzFHTmRjWFBqOXVhTzJJSFc0MGtQeXJ6YVhiaGFUSHRBcktQNUFCdXVUekhUSnFNeGlKbldTcHQzelNR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "Estadão",
+       "title": "República Checa x Turquia na Eurocopa: onde assistir ao vivo e escalação das seleções",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Jogo de futebol com 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeTg5SXp4ak1uME9CeGNmMHVvS1lnek9Lbi0xOUduQ29xcUlyM0kxVnRPVE1DQUdfdExEMmx3eE8ycTJpQVlubV85anBod1JINkg3MGxhSlRlNmpUdUgxWlhPVjc5ZGNlb2N3TF9VZGlia2ptemtBV25RS1lIQnRlS19kNHFlMzBqb0MtdnBPNmFESmVCajdBODhHQWtob0x3UFdzczl3bmpxbzkwM1lMbDZhbG5TSWxwa1MySjdCZ0LSAcYBQVVfeXFMT0s1UWd0by1RclZyNlJlSndVbWRMN0NCSkpiREVFQVhTWTNCTUZHT1pGQ1pxN3hCd0piblhGRmM4MTlBMkljWTY5emVKSDVxajJhRVpKRVV3ZUdtVUQ2X2ZfUkc2cU5FQjZFSWpPZmNYN0x3Smd6UlpqbEtmWFB3d3BNMF9ZS2tEUWdDN0RXUERZQ0s5WkhBd3BnUkNjblVGZ2tlUjRzRkMtMXA4WjY3cDNaN2h4SzVRd1ZlWGdWR0pMN0M3VXJR?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: STF retoma julgamento sobre porte de drogas",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Julgamento no STF com 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQN3RUSHF0Ykh3M1dkbVB0NV9oQUNzRVZ0S19icHplcXB1ekRKbnRPeWZtRlNzREhBV0ViWDA0MVhRTmhfTFBMcjRjNFlqTFQweVJ1TVdGaElQOUxWSEllazhFS083SHhwWTM1aTRlZ1g5cjA0eGpidDRrdV9aWlRsYWhxQlpqUDJKaWNSSHZVZ1YydDFZ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Lula apresenta ônibus do programa Caminho da Escola",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Evento de governo com 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcnZveVo4Qk00bGxjWUNSZjR3dG9Za2RncWRhWnltNXFWX0l4Wm1vS1l4Y1FzTGl2TFNGYTFTYVZLMG5iQmh3Mm9OQ2gyMHlkNUVYRGxsRDBRSHN0bVVrekt2QTNnTEpFdGt0dnZOOFZXTXp3VHJJYkNwU01WUy0tbU41ZVl0WU1hOExhRlpwanZhUEFpYUVGUUpJbnQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-06-25T04:00-03:00",
+       "source": "Estadão",
+       "title": "Chile x Argentina na Copa América: onde assistir ao vivo e escalação das seleções",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Jogo de futebol com 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSWoyd1l4bHkyMlhESEV4SDhuT3JTTEdrWUpHM2RHb3pqblRsbk9VYnBRMGxFREs1ZHlfN3hCRWp3QkZLR0xlV2o4MW53eXBTY0NTUFdtLU1yR0RXZkx3RlhISFdhUUNEVHpfcGppcUxuZTM3MEhFRGlxLXgwRDZMbVhqbURqN0E2MWlwaktTZ3BtcUlVeV8zQXBTT2FmbzVOUHVFcVkwZHh2NU5iZXVNV0dtY3ljSDd4RXfSAb8BQVVfeXFMT2tyWERjSEhLdk5TUml0ZDZ6Z0x1V2J2WDFzMDBNNDhIbTdQeWM5c0lISkcxMG5LMEluQmF0Qmw0UFFuOEtyaWEyNUJDajVSNEFSZGI4Zm80N1FaNVp1dmhpc2tRZnc2b2ZsOFhpMGVOMUJ3T19ld3p2cGVuSnJDMzJLQ09XYVFjVjEwRzFuOU56XzhQTF9xLXFNS3JnOEhzTmtPYk1WU19PaDhWVDR5Wm1CX3pCZVhiQ3Y4Qm1VNmM?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-06-25T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "André Mendonça toma posse como ministro do TSE; acompanhe ao vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Posse no TSE com 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdjdMcEtCaHNRVjZsbjl6dTZEUklySXV6TU1IMXcxLWI4OFNkQ1ZyMzA0ZENpOTdTZFJuWGYwWllLRG9vU1BlUHNXS3o2Zmh5YkVnTjVYTlFSNHpsSUpGRDFER0hjdXN6bzF6NTBfeDRZc1ozRVlsOGh0WFpxSHRpZUFpUHFQOTBvUUxjbE1vRXdIY2oxNVJETjF6aHVKUQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-06-25T04:00-03:00",
+       "source": "UOL",
+       "title": "Imagens do filme Ninguém Sai Vivo Daqui - 25/06/2024 - F5",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Título de filme 'Ninguém Sai Vivo Daqui', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMDFvYTRWSHFqSE15QmJ6dzVJZnRSZmJmU3FxeXZoUHNvT2Q0NjdHSHl3ZkZDTUxVMnBaaEpLbHdFZno4dGk4SkpFajAtVHhpcThaakFEOTVHd2pJaE5JRjRHSWlFS3RUbjFaM0RZMFZ0dWZVcmRRa1RuSGhmTUszTzJadVdtVzhvaE53QjVYaWNEY1g0cG1hNHRVTHlNcjFjbjc0?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-06-25T04:00-03:00",
+       "source": "Estadão",
+       "title": "Peru x Canadá na Copa América: onde assistir ao vivo e escalação das seleções",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Jogo de futebol com 'ao vivo', sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeVJCRXFJT2dSZE5pNUpaLW1mSXRvZTVFMWxEMmY4ajgxSGZLeUdCZExibllQbkJmbGlXclJRT253c1JTZHRqdURQek5kU0F1bTRqMEl0S2IzMUZkb2NJNDVuUmYxTVFPX2lBYUd5REdHbHhIdjBYSlJpRzdGTTZlWHJxdEVhdkJGR3N0UjBPMElTYVphcER2UVFkck5TcWdBc1pQalEyRHM1QUnSAbABQVVfeXFMTzF4N0NKbkU5UnNablY0d1hDdkpCS1VRbllaVm12aExFN0FHdVRtUWVLRGRCY0pPbm9va0NoejBpLTR5NUxQYUJHcWZMWE1FWGVoaTQ2MjY1TW43MnRnOU9xZWdIVWVhMzI1M3pwZnhUOUlocXg1UnNXUE9wTVFrUXBVVHc1NkVnVVM4YXRtQlZjR2tWbm93M3B6WlFvWkxoY1ZRcEJhZElmZ0pyWTdEalg?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001601,
+    "calls": 3,
+    "input_tokens": 7190,
+    "output_tokens": 1764
+   },
+   "latency_s": 19.63
+  }
+ }
+}

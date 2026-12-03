@@ -1,0 +1,202 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-11-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico de ABEV3 está misto: o preço (16,34) está abaixo da SMA 20 (17,42, distância de -0,0619) e com RSI 39,28 em zona de fraqueza, enquanto o histograma do MACD (-0,1774) está mais negativo que há 5 pregões (-0,0384) e a linha MACD (0,1494) segue abaixo da linha de sinal (0,3268), indicando perda de momentum de curto prazo. Por outro lado, o preço está praticamente sobre a SMA 50 (16,25) e acima por pouco da SMA 200 (16,46 está acima do preço, distância -0,0074), e a força relativa frente ao Ibovespa segue positiva nos horizontes de 21, 63 e 126 dias. Volatilidade anualizada de 21 dias em 0,3879 frente a 0,3191 em 63 dias sugere oscilação recente elevada. Sem confirmação de tendência de alta, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2021-11-29",
+      "content": "Fechamento de 16,34 está 6,19% abaixo da SMA 20 (17,42), sinal de enfraquecimento de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-11-29",
+      "content": "RSI(14) em 39,28, abaixo de 50, indicando momentum fraco mas não em sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-11-29",
+      "content": "MACD 0,1494 abaixo da linha de sinal 0,3268; histograma em -0,1774 vs -0,0384 há 5 pregões, com piora do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2021-11-29",
+      "content": "Preço 0,74% abaixo da SMA 200 (16,46) e praticamente na SMA 50 (16,25), suporte de médio prazo em zona de decisão."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-11-29",
+      "content": "Retorno acima do Ibovespa de 10,7% (21d), 8,9% (63d) e 9,7% (126d), força relativa positiva."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000873,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 921
+   },
+   "latency_s": 6.71
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-11-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 3 de 8 critérios aprovados, com grupos qualidade 2/3, balanço 0/2 e preço 0/2. O P/L sobre a média de 3 anos (22,57) está acima do limite de 16,13 com Selic a 7,75% (percentil 0,48 da década), e o P/VP de 3,42 também reprova. Como o P/L não passa, a regra de compra não se cumpre. A regra de venda também não se aplica, porque a qualidade tem 2 aprovações e a estabilidade de lucros passa. Os pontos fortes são 7 anos de lucro, 5 anos de dividendos, dividend yield de 3% e conversão de caixa de 1,66. Os pontos fracos são o índice de liquidez corrente de 1,06, a dívida de longo prazo acima do limite de capital de giro, o LPA em queda e o preço caro. O balanço líquido é negativo, o que ajuda. O balanço fiscal usado é de 2020, publicado há 278 dias, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-11-30",
+      "content": "Qualidade 2/3, balanço 0/2, preço 0/2; 3 de 8 critérios aprovados. Pela regra, o sinal é hold."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-11-30",
+      "content": "P/L sobre média de 3 anos de 22,57 contra limite de 16,13 (Selic 7,75%, percentil 0,48). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-11-30",
+      "content": "P/VP de 3,42 (limite 2,0); P/L x P/VP de 77,2 contra limite de 32,3. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2021-02-25",
+      "content": "Liquidez corrente de 1,0557 contra mínimo de 1,75 no exercício 2020. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2021-02-25",
+      "content": "Média de LPA 2019-2020 (0,74) abaixo de 2014-2015 (0,78), variação de -5,6% contra exigência de +20%. Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-11-30",
+      "content": "Dividend yield 12 meses de 3,0%, ROE de 16,5%, margem líquida de 19,5%, conversão de caixa de 1,66 e FCF de R$ 14.163 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00142,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1322
+   },
+   "latency_s": 7.08
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-11-30",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante nos últimos dias, abaixo do mínimo de 2 que a regra exige para leitura de sentimento, então o sinal é hold. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e a única notícia relevante é de ontem: o acordo da Ambev com a Arena MRV que dá à Brahma a exclusividade como marca oficial de chope e cerveja do estádio, classificada como positiva. Não há notícia corporativa negativa hoje nem antes. Como o sinal positivo é de um único fato de ontem, pode já estar precificado, e a confiança fica baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-11-30",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; net_today = null; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-11-29",
+      "content": "Arena MRV fecha acordo com Ambev; Brahma será marca oficial de chope e cerveja do estádio (sentiment: positive, relevance: company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000139,
+       "calls": 1,
+       "input_tokens": 924,
+       "output_tokens": 93
+      },
+      "decision": {
+       "usd": 0.00087,
+       "calls": 2,
+       "input_tokens": 5447,
+       "output_tokens": 651
+      },
+      "total": {
+       "usd": 0.001009,
+       "calls": 3,
+       "input_tokens": 6371,
+       "output_tokens": 744
+      }
+     },
+     "news_cutoff": "2021-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-11-29T05:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Arena MRV fecha acordo com Ambev; Brahma será marca oficial de chope e cerveja do estádio",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Acordo comercial da Ambev com a Arena MRV dando à Brahma exclusividade como marca oficial no estádio, o que favorece vendas da companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPVEQ3bDlLVWVja2ZpMWZjbHB2UmlQQjYyU05SaXFETGVSbFliTjNmRjBNelZuSkl3YU0wQU9WVkNXelRuQlhFb2VveEZENWZUbnQzc201WEJmeWp0S3lEaDZqWVNJUkN4YjRLNlk0QWNvSEw3UVRsSDF4a0pCc1hNSTNqdV9paFRvSWoyOGtkRVR3YnZGLVJKWHV1RGRmdFFYS2kydDVEYXF4Y1JMMFBXVW5FbEVraXU2OWVSRFVZN3hDcWFZMTRwQmVwajMyRVN1UjJBbGs5UndfUnVyUWZn0gHuAUFVX3lxTFBOSzNUeXZKNGp1M0hzajNLSmNvWDVYcGtGZGhEeVA2VWZVUEhkTkRZelg3WGZ3M3dYYVlJd3Z0cFpTUnM5aWw4ZEYzalUyUHktMUNhcDk0dFlraDJtTnZDbFd2ODY3czBsOGZKQzhSNThBQnpBamhvZE1EYjhqdVA3SWQyRGpTOTlNVVJBWTFydFVDZ3pyMnFGa3lVaEZPOWhXelhCVUNnVmtzOS1NS2pSWnhyTjBUNTVXMnNpbndheVRqZmxSbGUyRlBQZlBfcmFHRUdPNE0yWDctWFFMRmJRRmFfSndsRkg2RjNGc0E?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001009,
+    "calls": 3,
+    "input_tokens": 6371,
+    "output_tokens": 744
+   },
+   "latency_s": 14.81
+  }
+ }
+}

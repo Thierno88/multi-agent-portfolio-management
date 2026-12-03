@@ -1,0 +1,212 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "ABEV3 está em tendência de baixa clara: o preço (11,52) encontra-se abaixo das médias móveis de 20, 50 e 200 sessões (-4,9%, -5,3% e -12,2%), e a média de 200 dias segue em queda. O MACD está negativo (-0,1409 contra sinal de -0,0759) com histograma ampliando de -0,011 para -0,065, indicando pressão vendedora crescente. O RSI de 29,51 está perto da zona de sobrevenda, o que sugere possível alívio de curto prazo, mas não é suficiente para reverter a tendência. O desempenho relativo contra o Ibovespa é negativo em todos os horizontes (21d: -1,15%; 63d: -8,63%), e o volume está ligeiramente acima da média de 20 dias, sem sinal de acumulação. Recomendação: venda, com confiança moderada-alta, pelo horizonte de 4 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-05-29",
+      "content": "Close 11.52 está 4,85% abaixo da SMA20 (12,11), 5,34% abaixo da SMA50 (12,17) e 12,15% abaixo da SMA200 (13,11): tendência de baixa em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD -0,1409, sinal -0,0759, histograma -0,065 (ante -0,011 cinco sessões atrás): momentum negativo e em aprofundamento, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) de 29,51: próximo da sobrevenda, indica enfraquecimento forte, com possível rebote técnico de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo vs. Ibovespa: -1,15% em 21 dias e -8,63% em 63 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-05-29",
+      "content": "Preço de 11,52 próximo da mínima de 52 semanas (11,34, a 1,59% de distância) e 27% abaixo da máxima de 52 semanas (15,78); volume 10% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000889,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 952
+   },
+   "latency_s": 7.02
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado (limites intermediários), a AMBEV3 atende 4 de 8 critérios de Graham: qualidade 3/3, balanço 0/2 e preço 0/2. O critério de P/L (13,0 contra limite de 11,9 com Selic de 10,5%, percentil 47% da faixa de 10 anos) e o P/VP (2,25 contra limite de 2,0) falham, por pouco no P/L. O balanço também falha: liquidez corrente de 0,89 e dívida de longo prazo acima do limite do capital de giro. Pela regra, a ausência de critérios de preço e de balanço aprovados com qualidade forte gera hold, não buy. Para o objetivo equilibrado, o histórico de lucros, a média de LPA em crescimento de 57% e o dividend yield de 6,37% sustentam a tese de renda, mas o crescimento recente é praticamente nulo (receita +0,04%, lucro +0,3%), o que limita o componente de crescimento. Confiança moderada, pois o cenário é borderline no P/L.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-05-31",
+      "content": "P/L sobre média de 3 anos de LPA = 13,0 contra limite de 11,9 (1,25 / Selic de 10,5%); falha por margem pequena."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-05-31",
+      "content": "P/VP = 2,25 contra limite de 2,0; P/L x P/VP = 29,3 contra limite de 23,8. Falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-29",
+      "content": "Liquidez corrente = 0,89 contra mínimo de 1,75 (exercício 2023). Falha."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-05-31",
+      "content": "Qualidade 3/3 (lucro 7/7 anos, dividendos 5/5 anos, crescimento de LPA 57%); balanço 0/2; preço 0/2."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-05-31",
+      "content": "Dividend yield 12 meses de 6,37%; ROE de 17,74%; geração de caixa forte (FCF de R$ 18.707 milhões, conversão de caixa 1,7)."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-29",
+      "content": "Crescimento de receita no ano de 0,04% e de lucro líquido de 0,3%, com CAGR de receita de 3 anos de 10,95%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001302,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1084
+   },
+   "latency_s": 6.68
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é -1,0, mas vem de uma única notícia relevante, publicada há 2 dias, com peso 0,3; não há nenhuma notícia de hoje (net_today é nulo). A notícia é negativa para a empresa (BTG diz que o crescimento de participação de mercado da Ambev acabou), mas não é um evento sério como fraude, corte de guidance ou rebaixamento de crédito. Pela regra de poucas notícias relevantes (menos de 2) sem notícia séria da empresa, a recomendação é manter, com confiança baixa. Se a regra de venda por net <= -0,25 fosse aplicada literalmente, a leitura seria venda, mas o volume de informação é insuficiente para sustentá-la. Não há virada de sentimento no dia.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-05-29",
+      "content": "Ambev (ABEV3): 'Farra' de crescimento na participação de mercado acabou, diz BTG — negative, company, peso 0.3 (2 dias atrás)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_weighted",
+      "date": "2024-05-31",
+      "content": "-1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.relevant_news",
+      "date": "2024-05-31",
+      "content": "1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary.net_today",
+      "date": "2024-05-31",
+      "content": "null (nenhuma notícia de hoje)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 932,
+       "output_tokens": 83
+      },
+      "decision": {
+       "usd": 0.001057,
+       "calls": 2,
+       "input_tokens": 5445,
+       "output_tokens": 1024
+      },
+      "total": {
+       "usd": 0.001191,
+       "calls": 3,
+       "input_tokens": 6377,
+       "output_tokens": 1107
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Ambev (ABEV3): ‘Farra’ de crescimento na participação de mercado acabou, diz BTG",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Analista do BTG diz que o crescimento de participação de mercado da Ambev acabou, sinal negativo para a tese da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU0JFMWNLdWQ5cVlCaERRajhkX3JwUVFLS3dqblYzeGtzRVZIU1lXQm0tQkp4WXlZRU00TnVqekl2QnFKWW1jMERtNGd0TGluSm5CUFNjNkF2c3pqeE1oUGJLRG5Za3hmNTFETkxpN2RuUVVPeFFUeXlsLWFxRDlId0lqMNIBiAFBVV95cUxPNVBoWUh4V1h0SVZGclFzZWxuNVRuT3VHV1JJbkxjTHdNYnppTXhCb1RTR3I5ZzAwTjVvT2NZOGVBT0xqajFNcDVwaDFRNGlGZVJiNjRZTmZNMEsyY1ZEdUE2RFFPeDM3ak1yLU9CS2FSR0oxOThEVlZDdWh2OWVWUExMSlM3U2w2?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001191,
+    "calls": 3,
+    "input_tokens": 6377,
+    "output_tokens": 1107
+   },
+   "latency_s": 17.28
+  }
+ }
+}

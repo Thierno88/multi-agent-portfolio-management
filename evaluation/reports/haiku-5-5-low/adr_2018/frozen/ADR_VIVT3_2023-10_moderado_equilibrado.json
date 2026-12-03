@@ -1,0 +1,312 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva, com o preço acima das SMAs 50 e 200 dias, mas a curto prazo está levemente abaixo da SMA 20, o que indica pausa. O RSI em 51,77 está neutro, sem sobrecompra nem sobrevenda. O MACD permanece acima da linha de sinal, porém o histograma é negativo e piorou nos últimos 5 pregões, sugerindo perda de momentum. A força relativa frente ao Ibovespa é positiva nos últimos 21 e 63 dias, mas o preço está 3,69% abaixo da máxima de 52 semanas. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2023-10-30",
+      "content": "Fechamento de 45,10 está 0,52% abaixo da SMA 20 (45,33), indicando perda de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-10-30",
+      "content": "Preço 8,47% acima da SMA 200 (41,58), confirmando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-10-30",
+      "content": "RSI de 51,77, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-10-30",
+      "content": "MACD 0,4322 acima da linha de sinal 0,5955? Não: MACD 0,4322 abaixo da linha de sinal 0,5955, histograma -0,1632 piorando frente a -0,0791 de 5 pregões atrás, indicando momentum fraco."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-10-30",
+      "content": "Força relativa de +6,85% em 21 dias e +14,82% em 63 dias frente ao Ibovespa, mas -0,70% em 126 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000829,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 831
+   },
+   "latency_s": 6.48
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados, com o pagamento de dividendos e o lucro positivos mantidos, mas com balanço e preço fora da regra de compra. Qualidade 2/2 (lucro positivo em 7 exercícios e dividendos em 5 anos), balanço 0/2 (liquidez corrente de 0,7796 e dívida de longo prazo acima do limite do capital de giro) e preço 1/2 (P/L de 15,06 acima do limite de 9,80 dado a Selic de 12,75%, mas P/VP de 1,10 aprovado). Como o P/L falha, a regra não permite compra; a venda também não se aplica, pois o lucro se mantém positivo e há critério de preço aprovado. O crescimento do LPA ficou sem dados suficientes, e o lucro líquido caiu 34,53% no último exercício, com o balanço publicado há 258 dias. O objetivo equilibrado pesa o dividend yield de 5,7%, mas isso não basta para superar as fraquezas de preço e balanço, então mantenho neutro.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-15",
+      "content": "Qualidade 2/2 (lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos), balanço 0/2, preço 1/2; a regra de compra exige P/L aprovado e não é atendida."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-10-31",
+      "content": "P/L sobre média de 3 anos de 15,06 contra limite de 9,80 com Selic de 12,75% (percentil 0,69 em 10 anos): valuation caro pelo critério."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-15",
+      "content": "Liquidez corrente de 0,7796 contra mínimo de 1,75: reprovado, indicando pressão de caixa de curto prazo."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34,53% no último exercício, embora a receita tenha crescido 9,1%; margem líquida de 8,5% e ROE de 5,9%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-10-31",
+      "content": "Dividend yield de 12 meses de 5,7% e P/VP de 1,10; o preço de referência é 45,20 BRL, e o ponto positivo é o dividendo e o valor patrimonial."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001376,
+    "calls": 2,
+    "input_tokens": 7584,
+    "output_tokens": 1236
+   },
+   "latency_s": 8.48
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted está em 1.0, mas ele se baseia em uma única notícia relevante, a de ontem sobre o programa de estágio da Vivo com 500 vagas, classificada como positiva e com peso 0.5. Hoje não há nenhuma notícia relevante até o corte das 10h, e a própria ferramenta indica que o efeito dessa notícia sobre o preço é pequeno. Pela regra, com menos de duas notícias relevantes e sem notícia corporativa grave, o sinal é hold, com confiança baixa. Não há virada de sentimento entre hoje e os dias anteriores, pois net_today é nulo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "net_weighted = 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "relevant_news = 1; relevant_today = 0; relevant_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-10-30",
+      "content": "Programa de Estágio da Vivo abre cerca de 500 vagas e 50% delas são exclusivas para talentos negros (positive, company, peso 0.5)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000476,
+       "calls": 1,
+       "input_tokens": 1472,
+       "output_tokens": 658
+      },
+      "decision": {
+       "usd": 0.000895,
+       "calls": 2,
+       "input_tokens": 5442,
+       "output_tokens": 702
+      },
+      "total": {
+       "usd": 0.001371,
+       "calls": 3,
+       "input_tokens": 6914,
+       "output_tokens": 1360
+      }
+     },
+     "news_cutoff": "2023-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 11,
+      "n_classified": 11,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 10
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-10-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Programa de Estágio da Vivo abre cerca de 500 vagas e 50% delas são exclusivas para talentos negros",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Programa de estágio com 500 vagas da Vivo é notícia sobre a empresa, mas tem efeito pequeno sobre o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNR0dhSG1oTGdScHRGaWc4cGlCOGY0bkQ2OTZGaUZsMGMwWnBkbEJIYVA2Sk52eUhvdkRWUEVmYWhhcnludU9uSkRXN0NmRTY5Z0Z4MEl4RnBGLWVIQnNqcjg4Q0tnSXp0TmtLdEthTjdVOXpJdmZIRkFiUzY1Um9fcldaUGJaOC1tbEM3M081R0lIYkNybjY2cWRZUzMydWkxUkNnR0tWQzhCbXpUUVRNeVpOZU9UQmdNM3NzRENzanVXdVBo?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Panelaço: participante comete gafe e recebe críticas ao vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'ao vivo' se refere a transmissão de programa, não à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWmdDREZfUTlxU1ZvaFd5SlVQQW1Iak1UcnB6NDB2ek4xQnY4NGU5M2dPcXJCRXZTTS0zSnVscTRJZ1FPekpGVW5haVpYc0tqcG1JYjVkbWt3U3N1RUVfY1poWmFla3UwcWt2NnJqNjZ1TXRxMlBPVWNPQ3lyVy1TOXdGd2h3MUFfd1dmcnBDNHYtalk4MWJ3cjF2VVhIUXVVRmtLdkRhaVVWYmJENVlEZ0lKNng5M3lJVmdtSFZaZXF6MzQyZEx6aUlPbm1nNkZkWWU2Y1Bn0gHbAUFVX3lxTE5hM19jaTFmZG1nTnBWRkNDUUE1eEUxV3hwMGQ4dlJ4RU1wXzNXdjctNGc0T3lGVlZ5R2F5QmVhQllhbTh1ZWY2MVlpMzdlRFlZS1VnRUhLbmRsYm9ZREllem9SOTFQb09wSlRpMFpaZ2ZkYURHM0NNaVZHU3Z4T09UcjdrNHVwQmhsWlJkaEtEME9PQ2VncFhfdDNBOC15cWZyOTBuUVRuYkdoY3gwN2l0bXF3UmZ4QkpiQVVlNXJ3SUFnalVKbDBscU1zS3BMR2VtRDJ3UThHNE1wZw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Corinthians x Santos ao vivo: acompanhe o jogo pelo Campeonato Brasileiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' é apenas expressão de transmissão de jogo de futebol.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMzV0Vkc3d0JWTHhYVEJwbF9BX1UtSVVUSV9BYVlJZDhaRm96dHJzdTY0LUFvSUZ0U3FOYTNaeUl1VHQyUlhValRock1NZHNDbXJCNjhXbFFrV1lHbW03WlRmbEU1T1dQUlAycnl4N2ZmY0xURXdKbnJqWTBGNHp3d2hLSkxuVGVnZjVyem9jZ1I1QkJBbTl5Q1ItTFlBWnFySDVJbUk0R0h1WFFaT0RkN0UzU0VkbHN3dTVfbTV4VTFuSTlEWkstaUVuSQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Internacional x Coritiba: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNaUNBMk1aREswWWpXc2ZudUNmRXlOZ3dUZEJwQldMbkthQWJ3cU43akhsaDR0MlRpLWpLRzFTV3M2bzdId3NIUVZTMjc3bWRzVnVyaGtrdjBBQ2RlcjdUOHZZcjNLNVdwaHFSTlNjenRvZWQxem9hZ1ctdk1TcEM2YWE3Nm9oQ1ZHX20tSHlTTmN5aEJpUlJ3bnIzWk04dnhRekxTeEdsQ1l6SEkyWllLWGo0X25xZUlId3lWSy03N21xaVdYX3M40gHWAUFVX3lxTE5qTXY5d1M1VTBBSXFhZHlaem9yVl9uMDJ6X3pZeGZzM1U3UlRzMnl1ME14cTRRR2Y3dk5NTnRJUGwxVEMwdy11SURsd21uSmppOXFFQXdraW5XaU5aWnc0TUR3TWs4NHRaTmRoWjlfU1Zhb0dZaFdsZjRPVTNWV1BhZ0dId05YQzZOT01pNlZ6VjNNWUlxamtoY2l1X2M0OVZDWXNBWlBPOTNha2RpQ3ZGcHFseExJZUJzRTRMcVpvTmhhTHlIQkVYSEd6TW1tbW1VcXZzQkE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Internacional x Coritiba ao vivo: acompanhe o jogo pelo Campeonato Brasileiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYmEyZGlFNGk0UERzUjZoaGJpcnp1T3JUWkkxd056LWtvb0VxVTV6dTBUUzByYkV3NTk4YlN2R1hHWWVZUEVEMy1yYUY3WTBJeWRsRG10RHVJTE1JY1VxQnVyVUFTdDc4OTlEbEJmaGVaSDA2NmJjaVlWTnJxOFM5MmkzWktXc0ltZ09qOENXRG9LZ3Awa2tFcDd4VWJWYUJYelBaRjhUNjhYSE9NY3c5djZ4VkFhVVVkNkxsUUpaNE9mVHNveEdQN2xmaFdZcmZha0RoWWdCQzIxUHA1Z3c?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-10-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Corinthians x Santos: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxON1FfeHY2N3hydFVUZzFEZ0t2TFRYZVNkWDBTNkFBVHp6VTBVMjFKYmNHdUFaekNHN29aaDVJU005MmJoVDd4cjBXdVRVOHNiTkprcFE3ZEJZOXoxa0l4NzE0QTduQm01MXJ0dERxRWwxSVdqRG52cFB0V013cjFGNjNJSDBMdURLZHBwZGpxWUV4dUdFd1NTWS1FWmFZWEd2Mlk5MExVVkJMcHhvWnpUaVRYUU1USUpncFRNaUE4TXVld9IB0AFBVV95cUxQdEM2ZGtLVDROYkJvU1lpWEFVUWNrUmZIT3JiT09adDJudV9obTE0YTh6SmZWX2RIcmV3R3RxbHFlMUg5Z3ktUVZnbm80Q2JsdF92QzB2S0daWGVtUHJlMWZ5V0Fqa2lkd1V0OVR5T2VBTWdZbWlKdTcyY0hlSlc3TkVqVjFmbDREOTdfZnJZNU5uc1BmdzB1eU9kcHoyOGUwb3Z3cWtRV0EyTjZ5dXViME43UEdLSzhWQ0VJQ3ExZlYzajVGbWhoOGhwTWNzYXRM?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-10-28T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Palmeiras x Bahia: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ1g3UlVRY1lDWWE0Z3E4QW9XXzBKYUY5NkZUSFctX3pfS3o4Qi0yYnVYZE5TbXN3MV81MDlqclJDclhROEJmaXVfTlkxelpFUGoxMlZ5cW5ONGNDWU5jZHZYd1Zvc21VWVJCOWtfNkZWMlFGX1JfYkxWVGV4UXM5VHlxdHhMdk8tYXI1a3o0WUs4bE5zdGt4d1F4Y04zRzhjWU8wZmgtdXN4NUtkZW12YVl1bFduV2Y1b1ZwRVJ30gHMAUFVX3lxTE52NTdFSjNYVXB5THBpOVBhTGt6bkU2NjBtWkRPYl80WnppVExYRm45R2dBWlhIWXRLcDg4M2RRak5oVTVhWk1ZcWoxOTVadDRBZVVobzZpVk8wYy1QZERkR3BwYkFoWmFtR2stVDRCYm9aNUFQeERXaE45Rm4xcE5Za05paU4xa3pYaUxOeHVkazNlRmVnZ01YbFRGZjdFaFhLSTlYd1cyVmp4TXJDQlBBZy1yYWc3YlExbl9ReTZHUFlRNmVrbkVWSGhBUg?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-10-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: assista à transmissão do último eclipse lunar de 2023",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de eclipse lunar, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON3AteEg5ZmtRcWo0Rk9wV0d6ZElSRktIRl9RYUc1SG1HaENMLURZRFNEVjBwMmx1U2l6NTRsdFVsejdPNFVQdEpsVzEycVQ5d05TRjc3bkdieHNfUDlJekQtcnF0cnpGQXFQbnJqV2ZzODhETmh6a0dGVm5lYkd2NVE2bkxWcEZNR3hfTFlOMmY1X1NieHN1S0JWU0RSUQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-10-28T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Zambelli armada faz 1 ano com obsessão de Bolsonaro e fantasma vivo de Janones",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Fantasma vivo' é expressão política, não a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQWhCbENSdlh1Y01UamgwWWlyajJJQi1hb3o1emwyVVhpVnE4SkkyRzNsRGw3UEZfRTZvNG8ta3RlV1pmaU1Tby1tNXg0eUNDeDdiYlZ0RklpOVUtZDQ5blBSMXhIMzJ6Rk5VWlZWQUxtdnhGMVBrZG5NX2lqeThTZXgtT05rclpjWVlNRlB5YUQzYklKVHhYNU5XWVVzX1RLTFJxMFBZX2FwbGVZOHFSMWt6bzl4NlN6eGlrVkExYVNYWndMcVlN0gHMAUFVX3lxTE5JUDhkQUlzWU10MnVLcnctQ05weWt1VThRQ0Jsc0N0SU9POVFCRVhkS3FrLTBIV1g5Yk9kSEJ5c1pKLXV0R05IMUZzYXFYbjlkazV5b0ZMR042TGlUQnBmWVFRZ2l2M1NHTExMZFVKVy1ScE43YTZ3VDZPUktvY25nRUo0bW9iQ3U3U3BjZUJpU0lvQlcwZnluQXVyaVRwLVFVOG5rdXh0ZmlNc0dxUzZEWm9oY3JJbkRHYjFpcHZpYTNYaFlMejZqMWRJYQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-10-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Fortaleza x LDU ao vivo: acompanhe a final da Copa Sul-Americana",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de final de futebol, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWi1jc3lIUEQwQmhXNEl2cDJjRWt4ZkN1UzBCUGdQVE9Od19SUk5HYnNHRF85cS10RlRqUU5yeGx2eDk2enNXT1g2UlR0YTBDYVR3WDNvUlk3YlRYNGZlRU4zX2pUaDliMTF4ZFFnV243VUtuNkl0cFhjcDA3Zk82Y3NGM2RvX05ndVNEWU1DUWRVN054SjJFTW4wSDdIWlM2MF9ONjBMN2M1MmZsOHF3Z0QzLVIwUHl1b2c?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-10-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Barcelona x Real Madrid ao vivo: acompanhe o jogo de LALIGA",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNWpKbV83Mkx6R0c2bXlJbzBuWU5lcTlPcVBTcGhMMDU0Uno0RG5mWjJyU2xNQktJM3Fmc19FcHI4SC1xU2QxeUpqWE1ZOHhwUXhVcWwydk1iSzh6WlpsTFFVSlBGTjFPaUxaY1ZUR0NzOWcyczVrZjRidTZSRUJET1V4UnJFUFNVOVZ1NnF2N2Z4YTV5dlVWd09RUngtbjdoRXg5dUtja2FnUnN1SGVXZURpNnhWanQ1MVpSell3UGVkV1Rjenc?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001371,
+    "calls": 3,
+    "input_tokens": 6914,
+    "output_tokens": 1360
+   },
+   "latency_s": 24.56
+  }
+ }
+}

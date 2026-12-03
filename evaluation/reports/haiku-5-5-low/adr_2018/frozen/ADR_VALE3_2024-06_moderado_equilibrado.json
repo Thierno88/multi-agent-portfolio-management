@@ -1,0 +1,371 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (61,56) está logo acima da SMA 20 (61,03) e da SMA 50 (62,88) fica 2,1% abaixo, enquanto a SMA 200 (66,90) está 8,0% acima do preço, indicando tendência de médio/longo prazo ainda negativa. O MACD mostra cruzamento de alta recente e histograma positivo (0,1538 vs -0,013 há 5 pregões), mas o MACD segue abaixo da linha de sinal e o RSI em 48,5 é neutro. A força relativa vs. Ibovespa é negativa no mês (-4,07%) e positiva em 63 dias (+4,23%), e o volume do último pregão ficou 21,9% abaixo da média de 20 dias. Sinais mistos, com recuperação de curto prazo sem confirmação de tendência, sustentam recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-06-27",
+      "content": "Fechamento 61,56 está 0,87% acima da SMA 20 (61,03), mas 2,10% abaixo da SMA 50 (62,88) e 7,99% abaixo da SMA 200 (66,90): tendência de médio/longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD -0,5493 abaixo da linha de sinal -0,7031 com histograma 0,1538 e cruzamento altista nos últimos 5 pregões; histograma era -0,013 cinco dias antes, sinal de melhora de momento ainda inicial."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI(14) em 48,5, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Retorno relativo vs. Ibovespa de -4,07% em 21 dias e +4,23% em 63 dias, perda recente de força frente ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-06-27",
+      "content": "Preço 61,56 a 21,6% abaixo da máxima de 52 semanas (78,55) e 3,7% acima da mínima (59,36); volume 21,9% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000887,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 947
+   },
+   "latency_s": 7.35
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-06-28",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 5 de 8 critérios aprovados, mas a regra de decisão aponta venda. Os grupos são: qualidade 2/3 (dividendos e crescimento do LPA passam; estabilidade dos lucros falha por prejuízo em 2019), balanço 0/2 (capital circulante 1.276 abaixo de 1.75 e dívida de longo prazo de R$ 62.464 mi acima do limite de R$ 20.560 mi) e preço 2/2 (P/L de 3,43 contra limite de 11,9 e P/VP de 1,34). Como nenhum critério de balanço passa e a estabilidade dos lucros falha, a regra leva a venda, apesar do preço atraente. O lucro líquido caiu 58,36% no último exercício e a receita caiu 8,14%, o que pesa, mas não configura colapso, pois a empresa segue lucrativa com geração de caixa forte (conversão de 1,65). Por isso não apliquei desvio à regra. A rentabilidade do dividendo de 11,33% atrai para o objetivo equilibrado, mas não supera as falhas de balanço. A Selic em 10,50% está no percentil 48 da sua faixa de 10 anos, portanto o limite de P/L é neutro. O balanço publicado há 127 dias (exercício 2023) também limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Índice de liquidez corrente 1,276 contra mínimo de 1,75: falha, indicando capital circulante apertado para o perfil defensivo moderado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de R$ 62.464 mi contra limite de R$ 20.560 mi pelo capital de giro: falha, com alavancagem de longo prazo acima do limite."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "Lucro positivo em 6 de 7 exercícios, com prejuízo em 2019: falha no critério de estabilidade dos lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-06-28",
+      "content": "P/L sobre média de 3 anos do LPA de 3,43 contra limite de 11,9 (Selic 10,50%): aprovado com margem ampla."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,36% no último exercício e receita caiu 8,14%; LPA foi de 20,67 (2022) para 9,15 (2023), sinal de desaceleração recente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-06-28",
+      "content": "Dividend yield de 12 meses de 11,33%, P/VP de 1,34 e alavancagem dívida líquida/EBITDA de 0,62: dividendos fortes e balanço líquido controlado, mas com dívida bruta de longo prazo elevada."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001578,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1639
+   },
+   "latency_s": 8.99
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-06-28",
+    "signal": "sell",
+    "confidence": 0.5,
+    "rationale": "O net_weighted está em -0.125, acima do limiar de venda por sentimento (-0.25), então a decisão vem de uma notícia negativa relevante de hoje: a pressão do presidente Lula para que a Vale assuma ações de reparação às vítimas do rompimento de barragens em MG, com risco de passivos e custos, o que aciona a condição de notícia corporativa grave negativa do dia. O sinal é limítrofe: há apenas uma notícia desse tipo, sem múltiplas fontes, e a ação do governo é mais pressão do que intervenção formal. A virada do dia pesa: net_today é -0.333 contra net_previous de +0.5 (shift -0.833), com as notícias positivas de ontem (acordo de licenças ambientais de Onça Puma e Sossego) sendo substituídas hoje por neutras e uma negativa. Foram 5 notícias relevantes (3 hoje), e as duas vendas da PT Vale Indonésia são neutras e de impacto limitado.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = -0.125; net_today = -0.333; net_previous = 0.5; shift_today_vs_previous = -0.833; relevant_news = 5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-06-28",
+      "content": "Lula cobra ação da Vale sobre vítimas do rompimento de barragens em MG (negative, company): pressão do presidente gera risco de passivos e custos"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=12]",
+      "date": "2024-06-27",
+      "content": "Vale assina acordo para restabelecer licença ambiental das minas Onça Puma e Sossego (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-06-28",
+      "content": "Vale conclui venda de fatia na PT Vale Indonesia para MIND ID (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "company_negative_today = 1; counts_today: positive 0, neutral 2, negative 1, irrelevant 7"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000647,
+       "calls": 1,
+       "input_tokens": 1621,
+       "output_tokens": 969
+      },
+      "decision": {
+       "usd": 0.001919,
+       "calls": 3,
+       "input_tokens": 12867,
+       "output_tokens": 1264
+      },
+      "total": {
+       "usd": 0.002565,
+       "calls": 4,
+       "input_tokens": 14488,
+       "output_tokens": 2233
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 15,
+      "n_classified": 15,
+      "truncated": false,
+      "net_weighted": -0.125,
+      "net_today": -0.333,
+      "net_previous": 0.5,
+      "shift_today_vs_previous": -0.833,
+      "relevant_news": 5,
+      "relevant_today": 3,
+      "relevant_previous": 2,
+      "company_negative_today": 1,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 1,
+       "irrelevant": 7
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Lula cobra ação da Vale sobre vítimas do rompimento de barragens em MG",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Pressão do presidente sobre a Vale por reparação às vítimas do rompimento de barragens gera risco de passivos e custos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUFRUcEU3eFp5OGxabkJKeFlhQ3NUQzJaMGhSSDFLNzhSQ3Z2QURWV2cwY2pha01VS1RxNGxRclAwWm1QNFB1VnZkUmR4QnNxd0VjZlNiY0dVSFhXRFMxUDRWeDhMU1h5Vl85ZUFVcHd5ZF8xRFhXbkhSY29iZlhnTm1jM0NPOXlfbGVmMG1pYkxNV0JuX3Azd2dRcENwS180RzdDM2dhQjlDWF92TGd0VFE3cTl3MU1jeEJ0ZmxnbnBHU1E?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Vale conclui venda de fatia na PT Vale Indonesia para MIND ID",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Venda de participação minoritária na PT Vale Indonesia é operação de porte limitado com impacto pouco relevante para a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcnhJblAzZlFKdmMyNjJEQmFrTGJzeVZ4UHIzMGx2SGNfZ0t2V1J6RlV3OG5mRl9FQ3ByMkZ1NXhjemcxZmxrdHpxM2JiOTktQ0ExUTE4OVNWYk9IaDE3aUV0c3pyVkJnTGxwZlVvWlEzS2otQWUyRnk2Y0VtcHZwN3RZaHhQeGJWV3V6dFZGU0xKMm9mdTFIZ1FjWm9nc1JocFHSAacBQVVfeXFMTkJHbm54eTJ5SnN1bUlPN0szTkVpVlZrdUFMc2V6UVFQT3BFZUM3QUo0a2FxdzM3Wl9PVWlXNjVsQllpc0ZUb3NyUU5vSl82TWlGTzMxX1k0eTBmU1RKTHQxeUl2ZEFCUVd2djBTTE1RazA0NWJoelpDTmZRTkxSdGlnVHZfUURfS19laHByZHFTVEhqRkhMZFBucDFuaC1EUWsyMmFvSG8?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena comprar ações da Magalu (MGLU3)?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Trata de Magalu (MGLU3); o nome Vale aparece apenas na expressão 'vale a pena'.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLVpVb21ELV9XZGVMdUFtam1UamI4eVZtZXJEOU10MzJjY0ZmRGdYendPSktMSGFBbWxuZEt2Zlk0OXRoTHdCWnRVbklkUnlDamlZWDBLRFdvcjdIVlEtSk94eGhuVWdwSUxvM3RvbVNEeEExd1N6ZERhX282dlhEM0lOYjlGNWU0XzJIMGJyNUXSAZYBQVVfeXFMUDlBSWJuaHNTTUFPczJwSjZQOHVfMk04Y0JXOEI1OG5aZ29BTDJTOXoyeW1QNHBTN2VDSjljLTUzYUpNeHBNTm1NVFA2aWsyYmVpMHMzR2JKQkgwV0pBM185SENoUHQ4c0FQcXFYdTlXSGlIMk5jNGp6TE93d0duTW5qRUs2TVBLUkR0MkNUUGlKcGRCanRB?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "UOL",
+       "title": "'Vale Tudo': Taís Araujo aceita convite da Globo e será protagonista do remake da novela",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia de novela; 'Vale Tudo' é nome de programa, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNX1hvaVRUTk04NUdvR1JHa1paejlZcnA1cGpRd3djMGZjU3FCS0FzdkMwdldvZFhMUktnMWRYSFpkSTRSUDZid1UydDV1NnctUGJ5MUxudzZRYlcyRzF3N1NGY195Vk40dGxqVGozUm5pcGN3WW1WY1pSYkZySlY2YjVqR19tMG1yTmFCbjZJbEd2Zm10dFU2T25KQU14MjdLRE1YVDFHVC1aNllGOGU2eGF1eTJfYVRwSTdOUWVVN3pRMmRlZHJNTldpRXhDSXRjMW5v0gHYAUFVX3lxTFB3YUJrVnZfTU53czhsUEJSSTdLNnFpRW50SmhfZWVuUkJOU1dxQXNwTnB3UGpFbXNfZVNSNDNsdEd2YUNTZEtxbkVOMkx4Q1BaR1V3ZzN5UTQxS0V0RmYzMDIxREgxOTdvX2VjVVZ4dWd4NjJRWVRLVWJKbFRjOUVZd0tSVW90UE9XLUF0N3VuM1d1NWRVTWFSU0Ezc3ZpY0pPZy1McWZvSlI1RmxMaDRNcFpjcHN0RUhFNlRJeGptN0t4bDIyQlcyVUJFcmVCTXR3Y0ZrWEg1Zg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vale conclui venda de participação na PT Vale Indonésia",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mesma venda de participação na PT Vale Indonésia, sem efeito material claro sobre a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOekRGQVVwUWRsaFJic1JQaTROWWdQREh2bzYwT0RCa0hrU21vVTA1TlpkNndIbW1rN1RnVGRKLTNUbjljeDduLVlabEctSWVwdDFrWmRhd0hUZmMtNzdNTDBuY0J0ekI4S01UUlkydU0xUkRDUzg0c3BLVjRLOFVzcEZ3Sm5zNTY1djFfT0hpQTY2TElRc1J6NVdraEJmemhaNUExWWFZVFdGSHY2QXFld0F2Z9IBwgFBVV95cUxOQlVwVHZjdTN0aDlld3IxRG54SHVlREtVeDBzMWFkenhDeDJJUzdQWDFPU0NicVI2WjUtY19NMXlHT3pNd2g1bEdLbWFVRWhDX3VMQnJkVk1jT09oY3F4emttVlEwd1F1OFZ6dFFXOFhZc2FGeDhOOHBjMWxSVWJqdnQ0NUQ5cU5XSVZRUmFjY1RKREgtajZjM0VxdmZVa2N4TjFJVUlTQnpkMVk4OTdQUTBKYXVoLW1NTXNqRS1iMEVLZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Exame",
+       "title": "POCO X6 Pro vale a pena? Veja detalhes do celular e ficha técnica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Review de celular; a expressão 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcUU5TGRWTzllY1ZaZnZUek9iM3piU3lESUN1d25WM1Y2MnhLeVdUTk1UWk55VFhtLTNpQm5WZDFpaVhTMHlPaEhLVUNXX2RQRVRHUGlSVE5ra3oyUFFGTXp1QUx3bmdRbVFaOXFOYnNHWWRkMUNSYUJhQW1UMFIzSlVaY2t3NHlkdjRDbDR4ZVpIUU5RLXM0SGtQdk9YbndMYlF1aldR?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Redmi Note 13 vale a pena? Veja preço, detalhes e ficha técnica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Review de celular; a expressão 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZ05TX1lBaHBLRXhSc0Z0WkI2R3hvR0pYWkFQaVdzV2NxaW9fN1d0T3dCOGVadm5JclNQc2VpYjk4UGdfMDB2V3l1ci0zM1U5THdmYmNiemc3U2ViQjhuTnZ1QkQxMFFRYWV3WGxxNGdBRWVsQ1RxZkE4eVJqMWZkTGN2NnZ5UnNlM0w1aVRNVExYdm14U296M2RTQjZwSExIVHc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Moto G84 5G vale a pena? Veja preço, detalhes e ficha técnica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Review de celular; a expressão 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNE1vMnhLN3N2Ylc0MWxLZHA0TFItS3NDMFVMTHp6bGNrUHhfcWxGaFJDbjI0amxtekNLM0xJMjJPZlRaMVY3eU5uYUxvYW5uY21ZcHE1WnZtblFoU2hJU2Y4NWNZRzJCRmhBUmxYOWlRbmIxZEtxbHdPYXBGczNXS20tOF9JbE43?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Redmi 13C vale a pena? Veja preço, detalhes e ficha técnica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Review de celular; a expressão 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX2F6b1NkRHFERC1lc3BJYWJyNVZRN0xSZTI0UmZCa25HRFhOVlR3TUtpMElUV2VGYkFjWVdvQVlDcjFlVnBYSm1VX0t0dGRZMEg2dVhURnRxYjVpS3NzRmlnaVVncE1vVXY3bElyb04yU3V5YW1WdVFuc2xWM3licWpqd21ZY0VVU3ZLVVluLWpBalBCVTlMS2wtTEc?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Exame",
+       "title": "Samsung Galaxy A55 vale a pena? Veja preço, detalhes e ficha técnica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Review de celular; a expressão 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc1RPQXN6LUs0aVdtampuNXdMdlhRWGcySkQ4dDJFb3ZfQUUxaVV5U0Ffc00xcmNyRTBnUkZsNjlaQlF2NUE0VkYwUjV5aXpwWWRnZnpZNVdpUWhnalhVZnNGU0duWkpjWXF2emtzSjh6eE5lOG5maHlPd1M4alhtaEtxaVdsb0pRY1JrTDEzbTRQcjNXZUZaVzhuUlNjMFR6SmhwYnFnZ1A?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Carajás: o sonho ‘impossível’ que colocou a Vale no cenário global",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria histórica sobre a trajetória da Vale em Carajás, sem fato novo para o preço.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOOUZBbUZfakwwanNHNTR6WlJ3NzlzWVZsSTN0cE55VzZaRWNwbXp3Y19kU1d4S2RFSmZiRlpiZi1NbkhZUkluaDRpTVJqYXE1NjQteEJzWUNVRjB3aGVuazB6RjVpamhhYXNrY3NfRk9La0tXU1paemJnZUtMWnNiYTJCaUF5VDNRbG5ueGVBX2RwMFlQV1JMSVVxSWhYUV9LSV90WHlwdkVCbE10SUQ5bno4TnlqOEoybGNLVF9rNEpQelNnRFhNX01LZUVyWHN50gHfAUFVX3lxTE9QZEhzemtuSkFmd1RoQS16TDdwWjZobzFoM1E1MkdEYWdXOVRSenk1WC1xdnh3dUFQR3dRdE10dlJ6LXlZbktUX2xvRE1UZG9jUHI1RnlrMnc1bEVpWlJqa1Zvc1JiXzNGLWx4T2k2aWMtNGNVbVd4cF9HZEJRdUtsaUhfUmVuSGxMR2xDa0lVV2pORE9Qa0hRQlJOSjdrdEl5dUc4ZW5vRmNjWmM1dk1HY3pocjJMajFLVVZYRDEySmt1QWxBTVlXZU1hQW1qcmp4azdQTzloTTVJN0dVdzA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Vale assina acordo para restabelecer licença ambiental das minas Onça Puma e Sossego",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Acordo para restabelecer licenças ambientais de minas destrava operações e reduz risco regulatório da Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaUZMSmlYX3pxWWpxOEFYNjhFaXJwSmZWb3l4bEZuN2I2VDRmNHJWVHlHQ05Hd3ZQSFVPM0tPajVsYWw2N25uZkREckNWeEF3dmtDbW5YSnBfWGFvYnFWSC11OElsc2kzODlhbnJqdFhjSkNHTGRHZF9COXJrekk4SnVsSmlhVGZQM3hUX182V3RocWlhM0U0Ykhac1lYZUxPVnFzelRYY2dzd1FBSENTSmY0dnJkUWNoNWZqLTRtclRjd0NJbVdiOGUyX2E2WjA1Mm9nRS1VTTBGQdIB6AFBVV95cUxQRk4wRGJVRVpqeERWRTQxV2RhT0RTNkVaZ2VleHhpal9KRmVCY2V6MXpmLVROa2F5ZXBaQy0tUDdLeVBjTzlIUG9IR2pCbC1vdzhIRkJTZlJZTUVmbDdYR3JfTDBMdkplNmloOEx3RHdzcXBUR1Q2Y1lzR01neWplQVBGWEVxRklickNnOXVya0g0WTI5WUVtbUZ6NWtaSkZLRjR0U3dySGdIUkZWVUpwcXJQSV9BY0pOVXB5R2pHX2dRZDJTMUpGTjE1cWhGN1FWVHVaeHR4QVNrTFFUbG1SQjJjV2p5Z0JC?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "8BitDo Ultimate ou Gamesir G7: qual opção vale a pena investir para Xbox?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Comparação de controles de videogame; 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVjVwc1dTYVBLMm4tTGxLTHlid0xqQkZRb3FhVUNidEx5dXRkOHI4RVp1YzBqbzJRMDVxS29mYldId2pKWXFXTlg4bGp6eDl4bEUyZDBiRVdrN3ZCYUxuOEFDLXlpby1yYmRWN3ZPNXF3NjhlWDczRDF1OE9Ba1lQbUI0TmRpRTAyWTlUUXdZeVB0TlRMaUZTWWlKRERRdmRYbDhXSWlYYmhHUdIBrwFBVV95cUxNLUd5R09OOFlEMmxVX01ZSGdFUF9XLVF0Y2hDUGsyeUU0MDRURnlBSXVnT0cySjRhZW10dWJ4dXl2WWR2NFVFTkVCbFhYaTgyRGw0cUs0MnVGTDBTWE9HNGFsMHJlcWltS09YUkFoTHJEcUlMVkM0QXR0SmZfdFNNem9OVUhDZ0V1aEhDbUo2VjNYeC13SFpESVRoTEo5OC03V0V2dzFXUm9Ca3dRdzdR?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Redmi Note 13 Pro vale a pena? Veja detalhes do celular, preço e ficha técnica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Review de celular; a expressão 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZVV3aTRRN3FXaGNVTXpITEVKYlc2bGtKM3JuQ3o2cVQxTUYtWnhid3hlYllPLW83Sk1LV0JiOVY4REo5eTJ3S05GcDN6NnVWaW9iZk1RZFRBclBvMGs5SjRkS19CcDRXdFI2NE44SmVpLURPbWtsbGRfRFpuZVhvNDJ4YXdHN01YN3JTVGJLNnE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-06-26T04:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Nubank adquire startup de brasileiros no Vale do Silício para avançar em IA",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Refere-se ao Vale do Silício, nome geográfico sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbFB3UFhXRmdHSkJQTkVPdUY5Wm1DdlFocFZodTZpZTVJTlRCZE1ZRHVxcjgtdnVwbUVxTEVsWFdZY0M4blBvbVVRWlFsOG9kU0w0a0VIbnJWOWFSRUIxazBvZkNvVU1nZjN4dnJ4ZEZHbmpDaTdoZ3N5VThGODZyQ0hyS1ZSWDJYZFgxSWNWM1RZdUJuWjNUbUE1emlCc2djLWhjVTR5ejVvQU9YdDJTRkdhNmR6dHUzLVdz0gHPAUFVX3lxTFB2dGNyNEowTDFjQzFxU09nT2plWjhoWDV1a1hDWkY1eVZJVEtBd3VMclZBZ25mMi03VmE2UXdwX3RxbVZ3SUwtSHVzRDNlOG5tV2NDYnVFZXZhenlDNldLOC1vMUl6dEZXRm9KRG1zWmdvQmNQZ0wzSVYtUWJETFF4RTZRc2dCTWNURk1jblNVNVU0Uk5jcEEtVllwWVF4eXFHQmdHOG1DVkJ2NHZ2dHZGOVlqQl8tX2syS1ptMmU1MEFjX05jU09TZzVEaXVvRQ?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.002565,
+    "calls": 4,
+    "input_tokens": 14488,
+    "output_tokens": 2233
+   },
+   "latency_s": 21.09
+  }
+ }
+}

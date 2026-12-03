@@ -1,0 +1,218 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de 36,65 está abaixo das médias móveis de 20, 50 e 200 dias (distâncias de -3,39%, -2,14% e -3,39%, respectivamente), indicando tendência de curto prazo enfraquecida. O RSI(14) de 38,03 está em zona de fraqueza sem sinal de sobrevenda, e o MACD segue abaixo da linha de sinal, com histograma negativo e ampliando-se em relação a 5 dias atrás. A ação também sob-performa o Ibovespa em 21 e 63 dias (-6,26% e -12,95%). O volume do último pregão ficou 42,2% abaixo da média de 20 dias, o que reduz a convicção de uma reversão imediata. Em conjunto, os sinais são majoritariamente negativos, mas a proximidade da mínima de 52 semanas e da média de 50 dias indica risco de suporte, o que sustenta confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2024-07-30",
+      "content": "Fechamento 36,65 está 3,39% abaixo da SMA 20 (37,94), sinal de tendência de curto prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI(14) em 38,03, zona de fraqueza sem sobrevenda clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD -0,1241 abaixo da linha de sinal 0,0624; histograma -0,1865 contra -0,0397 cinco dias antes, momentum negativo se acentuando."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Retorno relativo ao Ibovespa de -6,26% em 21 dias e -12,95% em 63 dias, desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2024-07-30",
+      "content": "Volume de 16,04 milhões, 42,2% abaixo da média de 20 dias, sem confirmação de volume para movimentos de alta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000855,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 884
+   },
+   "latency_s": 5.57
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-07-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá sell pela regra. Os critérios de preço passam (P/L sobre média de 3 anos de 3,45 contra limite de 11,90 com Selic a 10,5%, e P/VP de 1,25), e a qualidade tem 2 de 3 aprovações (dividendos e crescimento do LPA). O grupo de balanço tem 0 de 2: liquidez corrente de 0,96 contra mínimo de 1,75 e dívida de longo prazo acima do limite do capital de giro. Como o balanço zerou e a estabilidade de lucros falhou (prejuízo em 2017), a regra de venda é acionada. Não vejo um colapso nos lucros que justifique desviar da regra: o lucro de 2023 caiu 33,8%, mas continua positivo, com FCF de 155.381 e dividend yield de 17,5%. Por isso, o sinal é de venda pela regra, com confiança moderada, dado o forte apelo de dividendos para o objetivo equilibrado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-07-31",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Pela regra, compra exige balanço com pelo menos 1 aprovação; venda ocorre com balanço 0 e estabilidade de lucros reprovada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-03-08",
+      "content": "Liquidez corrente de 0,9582 contra mínimo de 1,75 para o perfil moderado: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-03-08",
+      "content": "Dívida de longo prazo de R$ 247.281 milhões contra limite de -R$ 7.191 milhões pelo capital de giro: reprovado, pois o capital de giro é negativo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-03-08",
+      "content": "Lucro positivo em 6 de 7 exercícios; prejuízo em 2017. Critério reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-07-31",
+      "content": "P/L sobre média de 3 anos de 3,45, P/VP de 1,25 e dividend yield 12 meses de 0,1752 a preço de R$ 37,05. Valuation atrativo, mas o balanço reprova."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-03-08",
+      "content": "Lucro líquido caiu 33,8% e receita caiu 20,2% no último exercício; CAGR de receita em 3 anos de 0,2346. Desaceleração recente, sem colapso."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001501,
+    "calls": 2,
+    "input_tokens": 7630,
+    "output_tokens": 1476
+   },
+   "latency_s": 8.76
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é 1.0, mas há apenas 1 notícia relevante (abaixo do mínimo de 2) e nenhuma notícia de empresa séria, então a regra manda manter (hold) com confiança limitada. Não há notícias relevantes hoje (relevant_today = 0, net_today = null) até o corte das 10:00; a única notícia relevante é de ontem (30/07), um relatório do BB Investimentos com upside de quase 30% e tom positivo, com peso 0.5. Não há notícia negativa de empresa hoje, portanto não há gatilho de venda. A leitura é fraca, pois o sinal vem de uma única fonte, e a notícia é de recomendação de corretora, que tende a já estar parcialmente precificada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-07-30",
+      "content": "BB Investimentos \"extrai\" quase 30% de upside para ação da Petrobras (NeoFeed) - sentiment positive, relevance company, weight 0.5, n_sources 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_today = null; net_previous = 1.0; shift_today_vs_previous = null; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000178,
+       "calls": 1,
+       "input_tokens": 993,
+       "output_tokens": 157
+      },
+      "decision": {
+       "usd": 0.000941,
+       "calls": 2,
+       "input_tokens": 5419,
+       "output_tokens": 799
+      },
+      "total": {
+       "usd": 0.001119,
+       "calls": 3,
+       "input_tokens": 6412,
+       "output_tokens": 956
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 1.0,
+      "net_today": null,
+      "net_previous": 1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "BB Investimentos \"extrai\" quase 30% de upside para ação da Petrobras",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Relatório de corretora com upside de quase 30% sugere recomendação de compra e avaliação favorável da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFZ3UGhINHVxbm80Qms4U0pXUEtaQWVCYWpoMlFUWlNaMjR1Q0FhRllfM2ZUSDNTR2l0cHktYWhBWTh5RWtXeTRLdU1OOEIxOHRXenM1bUNValE3aDZGdUdFTjByMzNsWnZhMU9wWW03Y3FhZTN3clBuZlZqY0RydkhaRjducGdJMXUwbzB0d2NDdFZGQkUwNVdWMGE0XzA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "Bora Investir",
+       "title": "Agenda de dividendos e JCP: VALE3, CXSE3, PETR4 e mais destaques de agosto para quem busca pagamento de proventos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Agenda de proventos com muitos tickers; a Petrobras é citada apenas em lista, sem fato novo sobre a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxOdzQ0VFBUQXotTk9KeFpsNG1mOVROSkpmM2JKaW5HY3dxNUFTXzRDQlZtOHN3cFhGMmg2QzlXd1MzVjl2X1N3dDFuYlQzWkxWR1dFbXlBeXIxOFkzRjMyWE1fQXNKQUN3UVhjSUp2c3FvN1VTNUtGNXZ1cHA3RmlCUGhaeGxVRnM4U3VJeE5qTU5lcDZOdHVUbWh3UklpVkZEMmxCeDlJMkJHLU1rZHZEX0xyMVFsbFZGTFpSRnZWUDM2TmdGbkZnZDNPZThraXVtVG1sME9JWDVnYjBPQjBMWW9RY3hXd2VDelR0WDBqWjlCUjBuV3h2aUlxdG5ITU93N2xtUWlDNmtvdXhCWTB5S1AwX1Q?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001119,
+    "calls": 3,
+    "input_tokens": 6412,
+    "output_tokens": 956
+   },
+   "latency_s": 14.65
+  }
+ }
+}

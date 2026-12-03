@@ -1,0 +1,197 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-09-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é levemente positiva, com o preço acima das médias de 20, 50 e 200 dias e a 3,5% da máxima de 52 semanas. Porém, o MACD sofreu cruzamento de baixa nos últimos 5 pregões e o histograma está negativo e em queda frente a 5 dias atrás, sinalizando perda de momentum de curto prazo. O RSI em 52,8 é neutro, sem sobrecompra nem sobrevenda. A força relativa frente ao Ibovespa é positiva no curto prazo (21d) mas negativa em 126 dias, e o volume recente está apenas um pouco acima da média. Sinais mistos levam a uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-09-28",
+      "content": "Preço de 43,33 está 6,28% acima da SMA 200 (40,77), indicando tendência de longo prazo positiva."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-09-28",
+      "content": "MACD 0,4344 abaixo da linha de sinal 0,4499, histograma -0,0155 (era 0,2784 há 5 dias) com cruzamento de baixa recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-09-28",
+      "content": "RSI(14) de 52,8, zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-09-28",
+      "content": "Retorno 21d excedeu o Ibovespa em 3,59%, mas em 126d ficou 4,88% abaixo, mostrando força recente com desempenho de médio prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2023-09-28",
+      "content": "Preço a 3,5% abaixo da máxima de 52 semanas (44,90), próximo da resistência; volume 25% acima da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000836,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 845
+   },
+   "latency_s": 5.19
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 7 critérios avaliados. Qualidade 2/2 (lucro positivo em 7 exercícios e dividendos em 5 anos), balanço 0/2 (liquidez corrente de 0.78 e dívida de longo prazo acima do limite de capital de giro) e preço 1/2 (P/VP de 1.05 passa, mas P/L de 14.45 excede o limite de 9.80 com a Selic em 12.75%). O P/L falhar impede a compra pela regra, e a sell não se aplica porque o critério de estabilidade de lucros passa. O lucro líquido caiu 34,5% em 2022, o que pesa contra a qualidade, mas não é um colapso que justifique desviar da regra. Para o objetivo equilibrado, o dividend yield de 5,73% sustenta a tese de renda. O critério de crescimento do LPA ficou sem dados suficientes, pois há apenas 6 anos de LPA. Manter a posição e aguardar melhora de lucro e de liquidez.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-02-15",
+      "content": "Qualidade 2/2, balanço 0/2, preço 1/2 (P/VP passa, P/L falha). Pela regra, o sinal fica em hold."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-09-29",
+      "content": "P/L sobre a média de 3 anos de 14.45 contra limite de 9.80 com Selic de 12.75% (percentil 69% em 10 anos). Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-15",
+      "content": "Liquidez corrente de 0.78 contra mínimo de 1.75. Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-15",
+      "content": "Lucro líquido caiu 34,5% no último exercício, com receita crescendo 9,1%. Margem líquida de 8,5% e ROE de 5,9%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-09-29",
+      "content": "Dividend yield de 12 meses de 5,73% e P/VP de 1,05. Suporte para a tese de renda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2023-02-15",
+      "content": "Insufficient_data: apenas 6 anos de LPA disponíveis. Não é reprovação."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001367,
+    "calls": 2,
+    "input_tokens": 7585,
+    "output_tokens": 1217
+   },
+   "latency_s": 7.9
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-09-29",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000141,
+       "calls": 1,
+       "input_tokens": 928,
+       "output_tokens": 96
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000141,
+       "calls": 1,
+       "input_tokens": 928,
+       "output_tokens": 96
+      }
+     },
+     "news_cutoff": "2023-09-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-09-28T04:00-03:00",
+       "source": "Estadão",
+       "title": "Meta e Ray-Ban lançam óculos que fazem transmissão ao vivo pelo Facebook",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A manchete trata de óculos da Meta e Ray-Ban; a expressão 'ao vivo' não tem relação com a Vivo (VIVT3).",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOaTBQWjMtRmJkcWNJel9ZVE1BR1R3YmVFcTBheG1TeDVUSk0ya21nZ0w2TWdpbHBvUzJwOUZobXgxYXFYRU1BNnF0UDNsUTh5akcyZHN3ZXQzNDZMWDk1OUdwY19BNnlqbDk5UmhVcS1qSTNiSmhKQUQxWVFfd2k3dm1Mb01aaFhxZXU2dy0wUG1XaEp4U01GZWlabEFwMGpua3poSmlzV3hkR2pUQ3JibmJ6a9IBuAFBVV95cUxPdXBtWlpxWjZfakdRM0dBMUhXc1hyWWdXNTF0NUF1SEdyUXVBNUJJUS1TSk0xUHRGZHg0NXFWUEw1UVhSckZjaG1TeVhOQUNzbzEtTjVxaGUtcFBWbm4wMXVPVk00d1FpX19yeHh2MnRNOVNzYWx0WDM5c1ZuY1NIWFdHZHhENzQxZVJ2eldPMk91VnViNDVoWTBUT3d3dmF1ZG95MV9aM25qYV9jdV9DSmVybEVSZGpB?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-09-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000141,
+    "calls": 1,
+    "input_tokens": 928,
+    "output_tokens": 96
+   },
+   "latency_s": 10.33
+  }
+ }
+}

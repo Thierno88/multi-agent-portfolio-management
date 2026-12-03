@@ -1,0 +1,240 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-05-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico da VALE3 está misto: o preço está ligeiramente acima da SMA 50 (63,00) e abaixo das SMA 20 (64,72) e SMA 200 (67,21), o que indica tendência de curto prazo fraca e de longo prazo negativa. O MACD cruzou para baixo nos últimos 5 pregões e o histograma se contraiu para -0,2348, sinalizando perda de momentum, enquanto o RSI em 42,27 está neutro-fraco, sem sobrevenda. Por outro lado, a força relativa frente ao Ibovespa é positiva no período de 21 dias (0,0261), e o volume está levemente abaixo da média de 20 dias, sem sinal de venda forte. Diante desses sinais conflitantes, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-05-29",
+      "content": "Preço de 63,24 está 5,91% abaixo da SMA 200 (67,21), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2024-05-29",
+      "content": "Preço está 0,38% acima da SMA 50 (63,00), praticamente sobre a média, sinal neutro de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-05-29",
+      "content": "MACD 0,3342 abaixo da linha de sinal 0,5689; histograma em -0,2348 (era 0,1405 há 5 pregões) com cruzamento bearish recente, indicando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-05-29",
+      "content": "RSI(14) em 42,27, zona neutra-fraca sem sobrevenda, sem sinal de reversão imediata."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-05-29",
+      "content": "Retorno relativo de 21 dias de +2,61% frente ao Ibovespa, mas 126 dias em -11,99%, mostrando força recente em meio a fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2024-05-29",
+      "content": "Volume de 16,5 mi está 8,51% abaixo da média de 20 dias, sem confirmação de movimento vendedor forte."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000894,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 961
+   },
+   "latency_s": 6.88
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-05-31",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham dá 5 de 8 critérios aprovados, com quality 2/3, balance 0/2 e price 2/2. O P/L sobre a média de 3 anos (3,49 contra limite de 11,9 com Selic de 10,5%) e o P/VP (1,36) passam, e o histórico de dividendos e o crescimento do LPA também passam. Porém, o critério de liquidez corrente (1,276 contra 1,75) e o de dívida de longo prazo frente ao capital de giro (62.464 contra 20.560 R$ milhões) falham, e a estabilidade de lucros falha por prejuízo em 2019. Pela regra, a combinação de balance 0/2 com falha em earnings_stability aciona venda, e o rubrica não exige desvio. A queda recente do lucro (-58,4% no ano) e do LPA (de 20,67 para 9,15) reforça a leitura, apesar do dividend yield de 11,1%, que o objetivo de renda valoriza mas não supera a regra. Os dados são de 99 dias atrás (balanço de 2023), o que aumenta a incerteza.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de R$ 62.464 milhões contra limite de R$ 20.560 milhões pelo capital de giro (falha); balance 0 de 2 aprovados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Liquidez corrente de 1,276 contra mínimo de 1,75 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "6 de 7 anos com lucro; prejuízo em 2019 (falha)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-05-31",
+      "content": "P/L sobre média de 3 anos de 3,49 contra limite de 11,9 (Selic 10,5%, percentil 47% da faixa de 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,4% no ano e receita caiu 8,1%; LPA de 2021 a 2023 foi de 24,18, 20,67 e 9,15."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-05-31",
+      "content": "Dividend yield de 12 meses de 11,1%, P/VP de 1,36 e ROE de 20,3%; geração de caixa livre de R$ 36.459 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001484,
+    "calls": 2,
+    "input_tokens": 7588,
+    "output_tokens": 1450
+   },
+   "latency_s": 7.73
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-05-31",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "O net_weighted da VALE3 é 0.0 e há apenas 1 notícia relevante nos últimos dias, de contexto neutro (lista de ações do Ibovespa abaixo do valor patrimonial, classificada como mercado). Não há notícias relevantes hoje (net_today nulo), e as demais 3 notícias foram classificadas como irrelevantes. Com pouca informação relevante, não há sinal de compra ou venda pelo sentimento. A decisão é manter, com baixa confiança.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-05-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-05-29",
+      "content": "23 ações do Ibovespa negociam abaixo do valor patrimonial: o que vale comprar? (neutral, market, weight 0.15)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000242,
+       "calls": 1,
+       "input_tokens": 1070,
+       "output_tokens": 270
+      },
+      "decision": {
+       "usd": 0.000773,
+       "calls": 2,
+       "input_tokens": 5431,
+       "output_tokens": 459
+      },
+      "total": {
+       "usd": 0.001015,
+       "calls": 3,
+       "input_tokens": 6501,
+       "output_tokens": 729
+      }
+     },
+     "news_cutoff": "2024-05-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 3
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-05-30T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Milei está no Vale do Silício para tornar a Argentina potência em inteligência artificial",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'Vale' aparece apenas como Vale do Silício, sem relação com a mineradora.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMFJFTWVyYWUwaTZaNi02dGRHUy1BOVBLcnFSUDFuSmdjSDBMdzFTQ1I3aDFJOFJWa1phWmxKelhPNUZIbDdEZTZDY0Q0b1MwOEF4UjRtNjh6QzduZHVVRHNmUEQ2a3hYcUkyX3pReHBnamZ1Mms2a2swMy1SWVllVjFDMUUwcnRsR3FIVmpnM3pFN2xDTmRaNnluemxZQlozMnRnQTl2N1dmckxBMVYwUXd4XzNNWGM3T3RtRXRoNA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-05-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Vale a pena investir em renda variável no exterior?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' não se refere à empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQnpxSFMwOWpydWh4X2F6OFNZQVV5NUQ3OHkybU1za1IwbWVvLUpIMHhoTllRUVlXaUQ1ZTd4SFkyTWV5UmgxOE96VzcycExhN0RYN19sU2FxUWNCdXpxd3JlWXgzaERZbk15NnZJRzdjajhwR01LX1h3YV9QNHNQX3M1dmhfRFJpcDBpNXRBOTgtblF4?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Trens para Santos, Vale do Paraíba, Campinas e Sorocaba: veja os projetos da gestão Tarcísio para SP",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Vale do Paraíba é uma região geográfica, não a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPV1AzUWh5Yi1lUUlTS3dHSnp3UUVidzd3bW54TDFyS3VPYjNMX2RUak45dVBjaTllYVlBQ0ZSRnBycm93OTZ6bWlyRGRqN1FrbHE2WjNWT2ZKOEtMenV1RkNxSHVMcVVoWURpV2luZWxOTkd4TVJkYjY0cUlGbVpzR1hRWVJ3ajNLSklBclFJMk1IRDAxYlhEcF9WS2NNYnJkUkJkMzFpdWk2d2RZN3FXRmMtSDZzNkxhMG51N1Z5OGk1bDRTLUJRTEhGZGp4X0Ja0gHWAUFVX3lxTFBNWTRmVTl0Y281YzN4UGFDTW83bHNCejlmQmlERW1OV1dOaktOX05tcGQ0aEUyUWpMNU5xOUFabVdDTEppZ1RqeTFlQVpGcHZjTkszVVVFY3hCTHRkWkZ5ZEloZk92ZFBrX1pkMUo5UW1GdTB5TmNOY2MwdTctNVIwdno3a1hZdDdjNVl3NFFOTGZDU21uMlJMMnFqLXJCNkdQVE5DR3FNaGVHU29YSHNpdTdWV2lzZExPVmZEb19rSW9pRUdhbVR2ekhVZWJaTFl3MnBuNkE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-05-29T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "23 ações do Ibovespa negociam abaixo do valor patrimonial: o que vale comprar?",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Lista ampla de ações do Ibovespa abaixo do valor patrimonial; a Vale pode estar incluída, mas não é o foco.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTGFsdDdjMU5LeGZ5RkRMOE1tbXJNczIzY1BaMXEyT2dsMFoxRFFZaURaOVRmVko1akVaOUhialltTV9DQTIwZWVCU2hpbUlFbXlaY3BiTnNVZl92M1o2Nl9mLW5rWTRwYV9xZm80enhFUGNGSlZTNk1uVEU4UldKYXFGb3BHX0VIUWgzU2d1SGdOcFpuc1Y3Mm5rRkdaTGJXUDJQMWtTbWNiNEdtR1ZKb1M5R0JGZ9IBuwFBVV95cUxOcC0wd0NzWHo3ZzZRUUQ0ekFFQmZpTGV1R1JVcS1Jb2NrajhEM2F3dmFzOFlLRDdNay1rbVNtYVZ2YXdoU05QbDFRNEplTDg1VnBEYWRzcWVvMDRlUXR6Q3hnRlRKNnhrNXllckZ4TjdhT2dMU3NHV093em02S0d0RDJudC1mSVdNdFlxTkw2Y2haSGQ5VDhWSU56TS1CMzBvekl2d0tEWDE4R3I3ZlBxZ3ZDdXhYMTFJQ3pj?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-05-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001015,
+    "calls": 3,
+    "input_tokens": 6501,
+    "output_tokens": 729
+   },
+   "latency_s": 15.21
+  }
+ }
+}

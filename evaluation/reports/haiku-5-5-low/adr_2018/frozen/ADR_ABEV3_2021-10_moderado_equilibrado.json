@@ -1,0 +1,266 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2021-10-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-10-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de 16,70 está acima das médias móveis de 20, 50 e 200 dias (16,02 e 16,29 nas de 50 e 200), sinalizando tendência de alta de curto e médio prazo. O RSI de 65,82 mostra momentum positivo sem estar em sobrecompra extrema, e o histograma do MACD ampliou de 0,0462 para 0,1297, indicando aceleração. A força relativa frente ao Ibovespa é forte nos períodos de 21, 63 e 126 dias, e o volume do último pregão (2,39 vezes a média de 20 dias) confirma o movimento. Como ponto de atenção, a ação está 15,91% abaixo da máxima de 52 semanas e o MACD segue abaixo da linha de sinal, o que limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2021-10-28",
+      "content": "Fechamento 4,22% acima da SMA 50 (16,02), indicando tendência de alta de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2021-10-28",
+      "content": "RSI(14) em 65,82, momentum positivo sem sobrecompra extrema."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2021-10-28",
+      "content": "MACD -0,076 abaixo da linha de sinal -0,2058, mas histograma subiu de 0,0462 (5 dias atrás) para 0,1297, indicando aceleração altista."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2021-10-28",
+      "content": "Força relativa vs. Ibovespa de 12,17% em 21 dias e 13,38% em 63 dias, desempenho superior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2021-10-28",
+      "content": "Volume de 2,39 vezes a média de 20 dias no pregão de alta de 9,72%, confirmando o movimento."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2021-10-28",
+      "content": "Preço 15,91% abaixo da máxima de 52 semanas (19,86), espaço limitado para ganhos sem resistência."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000868,
+    "calls": 2,
+    "input_tokens": 4133,
+    "output_tokens": 909
+   },
+   "latency_s": 6.35
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-10-29",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 3 de 8 critérios aprovados. Qualidade está em 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5 anos, mas crescimento do LPA de -5,6% sem atingir os 20% exigidos). Balanço está em 0/2: o índice de liquidez corrente é 1,06 (mínimo 1,75) e a dívida de longo prazo de R$ 2.053,5 mi excede o limite de R$ 1.957,9 mi pelo capital de giro. Preço está em 0/2: o P/L sobre a média de 3 anos é 23,1 contra limite de 16,1 com Selic a 7,75% (percentil 48% em 10 anos, neutro), e o P/VP é 3,5 contra limite de 2,0. Como o P/L falha e nenhum critério de preço passa, a regra de compra não se aplica. A regra de venda também não se aplica, pois a estabilidade de lucros passa. O quadro operacional é forte (margem EBIT de 27,3%, geração de caixa livre de R$ 14.163 mi, caixa líquido), mas o preço não oferece margem de segurança para o investidor defensivo, por isso a recomendação é manter. O objetivo equilibrado dá peso aos dividendos (yield de 2,93%), mas isso não basta para mudar a regra.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2021-10-29",
+      "content": "P/L sobre média de 3 anos de 23,1 contra limite de 16,1 (Selic 7,75%): reprovado; o preço está caro para o critério de Graham."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2021-10-29",
+      "content": "Qualidade 2/3 (estabilidade de lucros e dividendos aprovados, crescimento do LPA reprovado), balanço 0/2, preço 0/2."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2020-12-31",
+      "content": "Liquidez corrente de 1,06 contra mínimo de 1,75: reprovado, sinal de capital de giro apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2021-10-29",
+      "content": "P/VP de 3,50 contra limite de 2,0 (P/L x P/VP de 80,9 contra limite de 32,3): reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2020-12-31",
+      "content": "Fluxo de caixa livre de R$ 14.163 mi, conversão de caixa de 1,66 e dívida líquida negativa (-0,67x EBITDA): geração de caixa e balanço líquido sólidos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2021-10-29",
+      "content": "Dividend yield de 12 meses de 2,93% e ROE de 16,5%; dados do balanço com publicação em 2021-02-25 (246 dias de defasagem)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001468,
+    "calls": 2,
+    "input_tokens": 7596,
+    "output_tokens": 1416
+   },
+   "latency_s": 7.98
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2021-10-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é 0,846, bem acima do limiar de 0,25, e não há notícia negativa de empresa hoje. Hoje não há notícias relevantes (relevant_today = 0), então o sinal vem inteiramente das notícias de ontem e anteontem, sem virada de direção (net_today é nulo). São 5 notícias relevantes, quatro positivas, a maioria sobre o balanço do 3º trimestre (lucro de R$ 3,7 bi, receita e volume recordes), com coberturas de fontes distintas. Como não há notícia nova hoje e o resultado já é conhecido, parte do efeito pode estar precificada, por isso a confiança fica moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2021-10-29",
+      "content": "net_weighted = 0.846; relevant_news = 5; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2021-10-28",
+      "content": "Ambev (ABEV3) lucra R$ 3,7 bi com aumento de vendas; Veja o vídeo com o balanço detalhado (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2021-10-28",
+      "content": "Ação da Ambev dispara após forte alta de receitas e volume recorde no 3º tri (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2021-10-28",
+      "content": "A Ambev nunca vendeu tanta cerveja. A Heineken deu uma ajudinha (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2021-10-27",
+      "content": "Após Ambev, Heineken avalia aumentar preço das cervejas no Brasil (positive, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000288,
+       "calls": 1,
+       "input_tokens": 1139,
+       "output_tokens": 349
+      },
+      "decision": {
+       "usd": 0.000995,
+       "calls": 2,
+       "input_tokens": 6142,
+       "output_tokens": 761
+      },
+      "total": {
+       "usd": 0.001283,
+       "calls": 3,
+       "input_tokens": 7281,
+       "output_tokens": 1110
+      }
+     },
+     "news_cutoff": "2021-10-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": 0.846,
+      "net_today": null,
+      "net_previous": 0.846,
+      "shift_today_vs_previous": null,
+      "relevant_news": 5,
+      "relevant_today": 0,
+      "relevant_previous": 5,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 4,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2021-10-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Ambev (ABEV3) lucra R$ 3,7 bi com aumento de vendas; Veja o vídeo com o balanço detalhado",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Lucro de R$ 3,7 bi com aumento de vendas é resultado trimestral forte para a Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1PaXhnd0lNMkpNSGFsMlpwaHlLc3UyczNsQTB0bl81ZkxxVl9pZlZFSW1sWkdNa0ZHa2dqY0tZY1NTNVdTUmd2WVVLclRKSWVSdExuajk5MU5HOGNPa3VZSGhrclFDT0ZVSTBCWHFPUHd6aWU3VUxN0gF8QVVfeXFMTVVBdndnUmNLeTkyUTY0dHN2dFJTZFliaV83clo5aU4yTk1Cd3ZGWU40TUdNZVNxUzJXWHJnS2hKc1gzWlJOcGlROXo0Y2RTcDFvTjExUU5wM2U3YXRnRVZaVjNvSXp4MnF3cWk4YW5hNk85MEU4QVdxVW5YRA?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-10-28T04:00-03:00",
+       "source": "VEJA",
+       "title": "A Ambev nunca vendeu tanta cerveja. A Heineken deu uma ajudinha",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Volume recorde de vendas de cerveja da Ambev é notícia operacional favorável, embora o texto mencione a Heineken.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSkJiR0RyTENKZW5jXzNSazdiSEZhdjhFVDkwb1Brb0Z1RGFMZGVLbmpzaGczVTVLd3Exd3FRNGh2YzZ3MUVrVy01d09GNlZFZ0pCWEQ3MlNScERVQWVQZlJuMmd5cjExRDBzSjJmN0ZZbUdwczBlVDZGaDJVTEs0dUREX0pjNFktOE1kaFFrMTFQZmF3LUF0RGExVFdSbDdtWVRmQ0plbVkybU5mTnlTZGNB?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-10-28T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Ação da Ambev dispara após forte alta de receitas e volume recorde no 3º tri",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Alta de receitas e volume recorde no 3º trimestre são dados positivos de resultado da Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZmxWR0NscGhINW96eERBQkFxaVE1ZEhMRVpqUDc1U2xyWXN1Wm04UkxSYzA2RmppcVVMMmpjYkpBaWlPS1NDN2NlMVUwRDRfTW44a1NkWDlkYTZ0X28xa1RyRUU5Mml3VDVpTVZsRUNaNUsyZ1ZaYnNPb3R6QUdJLUVFak1nVjNDY0lNa1FHSnBsUjR3Q0Fka1FoN3RqVUdEMFpRekhpdE1QXzRjSGFJSzFDbW95WWMtalRpZExTdUJDNmVuN1hGcg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2021-10-27T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Após Ambev, Heineken avalia aumentar preço das cervejas no Brasil",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Concorrente avaliando reajuste de preços sugere ambiente de preços favorável ao setor, afetando a Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPOW1Va0hWeDBiQnkxN3B6dkN6VXN1aldvZk5NTnFmd0o2RFBXdjhzdWdfS25fdVNPYno5dzlZZXFQcWc4bmhkaHhSZlV0U245Ynp5MjBmTmwyMVZpdlR0U0VSTi1aM2RxaUxsNW5seHBUMWxObWE1S0ZXRzBYV2ZKOXRJZ2ZWQmZIQkNSUGhMRE9GU1d2a2JlTHdkWEUzS1cxdDIzTjRNT2o1cHgyaERlVXZsN1B2ZGtHVWUtdW5obUlYX1VWb21SRF9nckEwNlQ3OWZ5YlFGMDQ1MjNEQUZN0gHuAUFVX3lxTE9yUVBxQmRIZ0ZXekQ2SC1KY01rNl9OVkN0YlBaTWpHSkJTQURtbDBtWXNfWDhVaEVudC1mTE1oZEJJUTI0XzZJckJhSWdSMDBEdE5udWdGZU1RYkgyV2xKQ09xUlBIQnNJYXlfOU5qQ2R3aXJRMl9YaUNieXdyUkRwYTlIeVVtZVo3c1h4bEp2bktNQjNnUGZzRHVid1lINTBSM3YzMWtqdnNfOGpWTWtsV00ybWxvSjhWbkZjLXdCMmFnMmUyemlvX2tCYXhmZnhNLXVraDBUdE8tYzJrNWh4Z1d3VTNwQVdaQWlBdmc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2021-10-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Ambev lança sua primeira cerveja orgânica no Brasil",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Lançamento de produto orgânico é notícia de portfólio com impacto financeiro pequeno e incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZdmZLWTFKRkxDU2pFampVbGl2TVcxcTNnYVpnVGZpbWNuMnNTTndpZERqZ2dveWZ4T3JjcjZDTENfT3cwSVBQR2xmZHFTZURpTkZYZEVZNE5sUjVfa2JQdUZQWlJpcncyWU1lcF9OWjlNUy1oaGxkTzV3bHV3Zw?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2021-10-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001283,
+    "calls": 3,
+    "input_tokens": 7281,
+    "output_tokens": 1110
+   },
+   "latency_s": 15.12
+  }
+ }
+}

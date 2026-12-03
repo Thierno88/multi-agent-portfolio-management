@@ -1,0 +1,234 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-02-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (13,45) está acima das médias de 20 e 50 dias (13,01 e 13,41), o que indica recuperação de curto prazo, e o RSI de 62,7 mostra momentum positivo sem sobrecompra. O histograma do MACD ampliou de 0,0017 para 0,0768 e o MACD segue abaixo da linha de sinal, sinal de melhora ainda em fase inicial. Por outro lado, o preço está 3,48% abaixo da SMA de 200 dias (13,93), a força relativa frente ao Ibovespa é negativa em 63 e 126 dias, e o volume do último pregão ficou 46,7% abaixo da média de 20 dias. Os sinais são mistos, por isso a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-02-28",
+      "content": "Fechamento 13,45 está 3,37% acima da SMA20 (13,01) e 0,31% acima da SMA50 (13,41), mas 3,48% abaixo da SMA200 (13,93): tendência de curto prazo positiva, longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-02-28",
+      "content": "RSI(14) em 62,7: momentum positivo, ainda abaixo da zona de sobrecompra de 70."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-02-28",
+      "content": "MACD -0,0543 abaixo da linha de sinal -0,1311; histograma subiu para 0,0768 (era 0,0017 há 5 pregões), melhora de momentum sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-02-28",
+      "content": "Força relativa vs Ibovespa: +0,97% em 21 dias, mas -3,23% em 63 dias e -17,10% em 126 dias, desempenho persistentemente inferior ao índice no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-02-28",
+      "content": "Volume de 34,5 mi vs média de 20 dias de 22,5 mi (0,53x); volatilidade anualizada 21d 13,93% vs 63d 22,06%, com preço a 14,77% da máxima de 52 semanas (15,78)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000881,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 935
+   },
+   "latency_s": 6.86
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-02-29",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, a ação ABEV3 fica em HOLD. Qualidade é forte (3/3: lucro positivo em 7 exercícios, 5/5 anos com dividendos e crescimento de LPA de 35,7%), e a empresa tem caixa líquido e geração de caixa sólida. Porém o grupo de preço falha em 0/2 (P/L sobre média de 3 anos de 15,84 contra limite de 11,11 com Selic a 11,25%; P/VP de 2,44 acima de 2,0) e o grupo de balanço também é 0/2 (liquidez corrente de 0,93 e dívida de longo prazo acima do limite do capital de giro). Como não há critério de preço aprovado, a regra de compra não é atendida. A regra de venda também não se aplica, pois a qualidade tem 3 aprovações e a estabilidade de lucros passa. O objetivo equilibrado valoriza o dividend yield de 5,65%, mas isso não compensa o preço acima do limite. O último balanço publicado tem 364 dias, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-02-29",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2. Sem critério de preço aprovado, a regra de compra não é atendida; a de venda também não, porque a qualidade tem 3 aprovações."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-02-29",
+      "content": "P/L sobre média de LPA de 3 anos = 15,84 contra limite de 11,11 (Selic 11,25%, percentil 58% da faixa de 10 anos). Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-02-29",
+      "content": "P/VP = 2,44 contra limite de 2,0; P/L x P/VP = 38,7 contra limite de 22,2. Reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-02-29",
+      "content": "Média de LPA 2021-2022 de 0,86 frente a 0,64 em 2016-2017, crescimento de 35,7%, acima do mínimo de 20%. Aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-03-02",
+      "content": "Dividend yield 12 meses de 5,65%; ROE de 17,28%; FCF de R$ 14.109,1 milhões; conversão de caixa de 1,43. Forte geração de caixa e bom retorno ao acionista."
+     },
+     {
+      "source": "get_fundamental_snapshot.latest_filing",
+      "date": "2023-03-02",
+      "content": "Último balanço publicado referente a 2022-12-31, com 364 dias desde a publicação. Dados possivelmente defasados em relação à data de análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001441,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1363
+   },
+   "latency_s": 7.66
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-02-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O net_weighted é -0,333, abaixo do limiar de venda de -0,25, com 3 notícias relevantes, todas de hoje e todas sobre a própria companhia. Não há notícias de dias anteriores (net_previous nulo), então não há virada de tendência a considerar. Duas das três notícias são negativas: a redução do lucro da Ambev e a perda de volume e de participação de mercado. A única positiva, o crescimento do Zé Delivery, não compensa o peso dos negativos. A confiança fica moderada porque o volume de notícias é pequeno, cada uma tem fonte única e o net está relativamente perto do limiar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-02-29",
+      "content": "net_weighted = -0.333; net_today = -0.333; relevant_news = 3; company_negative_today = 2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-02-29",
+      "content": "O que explica a redução do lucro da Ambev (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-02-29",
+      "content": "Com perda de volume e share, Ambev aumenta aposta em Spaten, Corona e Original (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-02-29",
+      "content": "Na Ambev, o Zé Delivery chega a 5,7 milhões de clientes ativos e cresce no tíquete (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000205,
+       "calls": 1,
+       "input_tokens": 1016,
+       "output_tokens": 206
+      },
+      "decision": {
+       "usd": 0.000966,
+       "calls": 2,
+       "input_tokens": 5764,
+       "output_tokens": 779
+      },
+      "total": {
+       "usd": 0.001171,
+       "calls": 3,
+       "input_tokens": 6780,
+       "output_tokens": 985
+      }
+     },
+     "news_cutoff": "2024-02-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": -0.333,
+      "net_today": -0.333,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 3,
+      "relevant_today": 3,
+      "relevant_previous": 0,
+      "company_negative_today": 2,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 2,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "sell",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-02-29T05:00-03:00",
+       "source": "Bloomberg Línea Brasil",
+       "title": "Na Ambev, o Zé Delivery chega a 5,7 milhões de clientes ativos e cresce no tíquete",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Crescimento de clientes ativos e do tíquete no Zé Delivery indica expansão de negócio da Ambev.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPR0VtenJDd1VGSHVMd05iNDlMUGU0UmVYcE5sQmZJMHhuUjFwYmJ2cHh1NE9BWGNvRjF2ZWtzZlB5THZCS3U3ZXFoTEJ3VW0weXZpNDNKcDg2OGREVHFSTWdjdUFGRzFhb1Yxa3ZXWkVPem9jR0I3cmdxMnZTSHJHNDcwUmNaTVpMLXpQR2tJeDY0N2dVSUZ2SWFqSjI2T044TERjeE5yZ0U4LTlraFg2Q281bEhwYjZHNWhZN1FsMUtQQdIB1gFBVV95cUxPTkwwUFRNU0pEeGFKeG8tcTNVbTYyU1hLQ0ZDUTBiakNzNVQ3MThDY0VIX2lXc3ZHb1dqSDdpWk1ES0s5VUd6dTZQTDFkU1NRbmhfR0xLbC1rZVJGNGlSMUlWSHlRWF92R05nanI1Qy1pNVl1dDhCdTg3UlY1M2h3T0JhWGQtT3RGMUZCNVNkcWxZLTV6TFNvY2pxYklGMHgxaU9OeFBfWVB3Z0ZlM0FVeFFIcjlDUk5pN3NqZjlFTjEtc25qV0s0SERzRElhSkRnNWhhSUNn?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-02-29T05:00-03:00",
+       "source": "VEJA",
+       "title": "O que explica a redução do lucro da Ambev",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Redução do lucro da Ambev é notícia negativa sobre resultados da própria companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUldvcFQ5UUJoRFBtZk85VWo4V3NoTU44SGxQYmpQQkJRR29vMnZ1SElxNGtQVWlaakY2V0ZBd0ZfeHlmaXdfTnNyUVFVV3BTRWpJaVg0TkFiYmpmT1NhSTY1NkJNNmhYM0M2WkRMbW5Ia0tCb3JBTWx3Sjd5dVEzMFE3Zjk3SFM5REVkWlNIcGtOMFNoeFE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-02-29T05:00-03:00",
+       "source": "Exame",
+       "title": "Com perda de volume e share, Ambev aumenta aposta em Spaten, Corona e Original",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Perda de volume e de participação de mercado da Ambev é sinal negativo, mesmo com aposta em marcas premium.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVkxHYnJ1SWtWY3ZrLVM4T2RNQlFyZjhfcXJDYWNVR3htZFZjdjROVTVDNGttVkRzdWpNTndGdF9qb3N2LUpjenhYVXVDWmg3ZlhMSjZxRkVYZ3RTYmVZd3VXT1A5aHVvNnNkbEU0bVlBNW1iMnU0cXMwaDRMN0tsY0RXM2puZHhCUU92dGNITmNuaENCaW9ickRENDFQSE94RWV5c0NEaw?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-02-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001171,
+    "calls": 3,
+    "input_tokens": 6780,
+    "output_tokens": 985
+   },
+   "latency_s": 22.17
+  }
+ }
+}

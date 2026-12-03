@@ -1,4 +1,8 @@
-"""Testes do checklist de Graham (graham.py): cada critério nos estados pass/fail/insufficient/NA."""
+"""Testes do checklist de Graham (graham.py): cada critério nos estados pass/fail/insufficient/NA.
+
+Limites do perfil padrão (conservador, adaptado ao mercado brasileiro): liquidez >= 1,25;
+dívida LP <= 125% do capital de giro; P/L <= max(1,0 / Selic, 10).
+"""
 
 from dataclasses import replace
 
@@ -45,7 +49,7 @@ def by_name(i):
 def test_strong_company_passes_everything():
     result = by_name(inputs())
     assert {c.status for c in result.values()} == {graham.PASS}
-    assert graham.summary(list(result.values()))["score"] == "8 de 8 avaliados"
+    assert graham.summary(list(result.values()))["score"] == "7 de 7 avaliados"
 
 
 def test_size():
@@ -53,16 +57,16 @@ def test_size():
 
 
 def test_current_ratio():
-    c = by_name(inputs(annual=annual(current_assets=[390.0] * 10)))["current_ratio"]
-    assert c.status == graham.FAIL and c.value == pytest.approx(1.95)
+    c = by_name(inputs(annual=annual(current_assets=[240.0] * 10)))["current_ratio"]
+    assert c.status == graham.FAIL and c.value == pytest.approx(1.2)
     empty = annual().drop(columns=["current_assets"]).assign(current_assets=np.nan)
     assert by_name(inputs(annual=empty))["current_ratio"].status == graham.INSUFFICIENT
 
 
 def test_debt_vs_working_capital():
-    # capital de giro = 500 - 200 = 300
-    assert by_name(inputs(annual=annual(long_term_debt=[301.0] * 10)))["debt"].status == graham.FAIL
-    assert by_name(inputs(annual=annual(long_term_debt=[300.0] * 10)))["debt"].status == graham.PASS
+    # capital de giro = 500 - 200 = 300; limite = 125% x 300 = 375
+    assert by_name(inputs(annual=annual(long_term_debt=[376.0] * 10)))["debt"].status == graham.FAIL
+    assert by_name(inputs(annual=annual(long_term_debt=[375.0] * 10)))["debt"].status == graham.PASS
 
 
 def test_earnings_stability_one_loss_fails():
@@ -78,14 +82,9 @@ def test_earnings_stability_short_history_is_insufficient():
     assert c.status == graham.INSUFFICIENT and c.years_covered == 7
 
 
-def test_dividend_record():
-    gap = pd.Series(1.0, index=[y for y in range(2010, 2024) if y != 2016])
-    c = by_name(inputs(dividends_by_year=gap))["dividend_record"]
-    assert c.status == graham.FAIL and "2016" in c.detail
-    late = pd.Series(1.0, index=range(2018, 2024))  # histórico começa depois de 2014
-    assert by_name(inputs(dividends_by_year=late))["dividend_record"].status == graham.INSUFFICIENT
-    none = inputs(dividends_by_year=pd.Series(dtype=float), dividends_source="none")
-    assert by_name(none)["dividend_record"].status == graham.INSUFFICIENT
+def test_no_dividend_criterion():
+    # removido na adaptação ao mercado brasileiro (dividendo mínimo obrigatório por lei)
+    assert "dividend_record" not in by_name(inputs())
 
 
 def test_eps_growth():
@@ -99,10 +98,16 @@ def test_eps_growth():
 
 
 def test_pe_limit_follows_selic():
-    # LPA médio dos 3 últimos = 1.7 -> P/L = 10 / 1.7 = 5.9
-    assert by_name(inputs(selic=0.20))["pe_ratio"].status == graham.FAIL   # limite 5
-    c = by_name(inputs(selic=0.02))["pe_ratio"]                            # limite 50 (Selic 2%)
+    # LPA médio dos 3 últimos = 1.7 -> com preço 20, P/L = 11.8
+    c = by_name(inputs(price=20.0, selic=0.02))["pe_ratio"]                # limite 50 (Selic 2%)
     assert c.status == graham.PASS and c.threshold == pytest.approx(50)
+
+
+def test_pe_limit_has_a_floor_when_selic_is_high():
+    # Selic 20%: 1,0 / 0,20 = 5, mas o piso do conservador é 10
+    ok = by_name(inputs(selic=0.20))["pe_ratio"]                           # P/L 5.9
+    assert ok.status == graham.PASS and ok.threshold == pytest.approx(10)
+    assert by_name(inputs(price=20.0, selic=0.20))["pe_ratio"].status == graham.FAIL  # P/L 11.8
 
 
 def test_pe_with_losses_fails():
@@ -126,7 +131,7 @@ def test_missing_price_makes_valuation_insufficient():
 
 def test_group_scores():
     groups = graham.summary(graham.evaluate(inputs(price=None)))["groups"]
-    assert groups["quality"] == {"passed": 3, "evaluated": 3, "of": 3, "text": "3/3"}
+    assert groups["quality"] == {"passed": 2, "evaluated": 2, "of": 2, "text": "2/2"}
     assert groups["price"]["text"] == "n/a"  # sem preço: nada avaliado
 
 
@@ -137,27 +142,27 @@ def test_profiles_are_progressively_looser():
     c, m, a = (graham.get_profile(n) for n in ("conservador", "moderado", "arrojado"))
     assert c.current_ratio_min > m.current_ratio_min > a.current_ratio_min
     assert c.earnings_years > m.earnings_years > a.earnings_years
+    assert c.debt_to_wc_max < m.debt_to_wc_max < a.debt_to_wc_max
     assert c.pe_multiplier < m.pe_multiplier < a.pe_multiplier
+    assert c.pe_floor < m.pe_floor < a.pe_floor
 
 
 def test_aggressive_profile_accepts_what_conservative_rejects():
-    # liquidez 1,6; prejuízo há 8 anos; dividendos só nos últimos 3 anos
+    # liquidez 1,0; prejuízo há 8 anos
     income = [100.0] * 10
     income[2] = -5.0
-    i = inputs(annual=annual(current_assets=[320.0] * 10, net_income=income, long_term_debt=[50.0] * 10),
-               dividends_by_year=pd.Series(1.0, index=range(2021, 2024)))
+    i = inputs(annual=annual(current_assets=[200.0] * 10, net_income=income))
     cons = {c.name: c.status for c in graham.evaluate(i, graham.get_profile("conservador"))}
     aggr = {c.name: c.status for c in graham.evaluate(i, graham.get_profile("arrojado"))}
     assert cons["current_ratio"] == graham.FAIL and aggr["current_ratio"] == graham.PASS
     assert cons["earnings_stability"] == graham.FAIL and aggr["earnings_stability"] == graham.PASS
-    assert cons["dividend_record"] == graham.INSUFFICIENT and aggr["dividend_record"] == graham.PASS
 
 
 def test_aggressive_pe_limit_is_looser():
-    # P/L = 10 / 1.7 = 5.9; Selic 20%: conservador limite 5, arrojado 7,5
-    assert by_name(inputs(selic=0.20))["pe_ratio"].status == graham.FAIL
-    aggr = {c.name: c for c in graham.evaluate(inputs(selic=0.20), graham.get_profile("arrojado"))}
-    assert aggr["pe_ratio"].status == graham.PASS and aggr["pe_ratio"].threshold == pytest.approx(7.5)
+    # P/L = 20 / 1.7 = 11.8; Selic 20%: conservador limite 10 (piso), arrojado 15 (piso)
+    assert by_name(inputs(price=20.0, selic=0.20))["pe_ratio"].status == graham.FAIL
+    aggr = {c.name: c for c in graham.evaluate(inputs(price=20.0, selic=0.20), graham.get_profile("arrojado"))}
+    assert aggr["pe_ratio"].status == graham.PASS and aggr["pe_ratio"].threshold == pytest.approx(15)
 
 
 def test_aggressive_growth_compares_single_years():
@@ -174,5 +179,5 @@ def test_unknown_profile():
 
 def test_financial_company_not_applicable():
     result = graham.evaluate(inputs(is_financial=True))
-    assert len(result) == 8 and {c.status for c in result} == {graham.NOT_APPLICABLE}
+    assert len(result) == 7 and {c.status for c in result} == {graham.NOT_APPLICABLE}
     assert graham.summary(result)["score"] == "nenhum critério avaliável"

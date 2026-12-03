@@ -1,0 +1,245 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 73,45 está acima das médias móveis de 20, 50 e 200 dias, o que mantém a tendência de curto e médio prazo positiva. Porém, o MACD apresentou cruzamento de baixa nos últimos 5 pregões e o histograma caiu de 0,5854 para -0,1895, sinalizando perda de momentum. O RSI de 57,82 está em zona neutra-positiva, sem sobrecompra. A ação está 25,27% abaixo da máxima de 52 semanas e teve desempenho inferior ao Ibovespa nos últimos 21 dias (-0,026), com volume 37,77% abaixo da média de 20 dias. Com sinais mistos, a recomendação é manter com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-11-29",
+      "content": "Close 73,45 acima da SMA20 (72,74, +0,98%), SMA50 (68,95, +6,52%) e SMA200 (71,37, +2,91%): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 1,6852 abaixo da linha de sinal 1,8747; histograma -0,1895 ante 0,5854 cinco dias atrás, com cruzamento de baixa recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) de 57,82: zona neutra-positiva, sem sinal de sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-11-29",
+      "content": "Retorno relativo de -2,60% em 21 dias contra o Ibovespa, mas +8,99% em 63 dias: desempenho recente fraco."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-11-29",
+      "content": "Preço 25,27% abaixo da máxima de 52 semanas (98,29); volume do dia 37,77% abaixo da média de 20 dias, sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000839,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 851
+   },
+   "latency_s": 6.9
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado e o objetivo equilibrado, a regra do checklist de Graham dá venda: o grupo de preço está forte (2/2, com P/L de 4,44 sobre a média de 3 anos contra limite de 10,2 com Selic em 12,25%, e P/VP de 1,70), mas o grupo de equilíbrio está zerado (0/2: capital de giro de 1,12 contra mínimo de 1,75 e dívida de longo prazo de 63.778 contra limite de 8.957,5), e a estabilidade de lucros falha (6 de 7 anos com lucro, prejuízo em 2019). O grupo de qualidade está em 2/3, com histórico de dividendos (5/5) e crescimento do LPA aprovados. Como a regra de venda é acionada pela combinação de balanço zerado com falha na estabilidade de lucros, mantenho o sinal mesmo com dividend yield de 8,61% e ROE de 48,95%, que pesariam a favor do objetivo de renda. O lucro de 2022 caiu 20,87% e a receita caiu 22,83%, o que reforça a cautela. Os dados mais recentes têm 287 dias desde a publicação, então o balanço de 2023 pode mudar a leitura.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-16",
+      "content": "Índice de liquidez corrente de 1,1177 contra mínimo de 1,75 (exercício 2022-12-31): falha, o capital de giro é fraco para o perfil moderado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-16",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957,5 milhões pelo capital de giro: falha no grupo de equilíbrio (0/2)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-02-16",
+      "content": "6 de 7 exercícios com lucro, com prejuízo em 2019: falha no critério de estabilidade de lucros."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-11-30",
+      "content": "P/L sobre média de 3 anos do LPA de 4,4353 contra limite de 10,2041 com Selic de 12,25% (percentil 0,65 da faixa de 10 anos): aprovado com folga."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no último exercício, com CAGR de receita de 3 anos de 15,08%: a tendência recente é de queda."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-02-16",
+      "content": "Dívida líquida / EBITDA de 0,39 e dívida líquida / patrimônio de 0,21, sinais de alavancagem líquida moderada apesar do capital de giro fraco; geração de caixa com conversão de 0,61 e FCF de R$ 30.017 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001528,
+    "calls": 2,
+    "input_tokens": 7591,
+    "output_tokens": 1537
+   },
+   "latency_s": 8.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é -1.0, mas há apenas 1 notícia relevante em toda a janela (relevant = 1), e ela é de mercado, não de empresa; por isso a regra de poucas notícias prevalece e o sinal é hold, não sell. Hoje (30/11) não há nenhuma notícia relevante: as 3 notícias de hoje foram classificadas como irrelevantes por usarem 'vale' como verbo ou expressão ('vale a pena'), e a verificação confirmou que não tratam da Vale. A única notícia relevante é de 29/11, negativa e de mercado, sobre preocupações com o setor imobiliário chinês e a demanda por minério de ferro, com peso de apenas 0.25. Não há virada de sentimento para considerar, pois net_today é nulo, e a confiança é baixa por falta de notícias suficientes.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-11-30",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2023-11-29",
+      "content": "Vale (VALE3): ações caem com preocupações no setor imobiliário chinês, label negative, relevance market, weight 0.25"
+     },
+     {
+      "source": "get_headlines.headlines[id=1]",
+      "date": "2023-11-30",
+      "content": "Imóvel como investimento: vale a pena comprar para alugar?, label neutral, relevance irrelevant (expressão 'vale a pena' sem relação com a Vale)"
+     },
+     {
+      "source": "get_headlines.headlines[id=3]",
+      "date": "2023-11-30",
+      "content": "Mansão de Clodovil pode ser demolida, após 6 anos; veja quanto vale o imóvel, label neutral, relevance irrelevant (uso de 'vale' como verbo)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000237,
+       "calls": 1,
+       "input_tokens": 1049,
+       "output_tokens": 265
+      },
+      "decision": {
+       "usd": 0.001471,
+       "calls": 3,
+       "input_tokens": 9473,
+       "output_tokens": 1048
+      },
+      "total": {
+       "usd": 0.001709,
+       "calls": 4,
+       "input_tokens": 10522,
+       "output_tokens": 1313
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "Bora Investir",
+       "title": "Imóvel como investimento: vale a pena comprar para alugar?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão \"vale a pena\" sem relação com a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVlVrcUhZbmFqOHZyZTNVbjJRanZLNDJHZk9Ec2ZMc25oZEpMV3V5NVZvZUFOV052RlphUTYtWTJWS0RQbnJLa2Jtb3hOZEpWbjBTTzlzdDRab3NRUTYyMzhQWl9Xc1R2R2JmS0pSMTdiTnN6OUtTMnUxS2dBZWk1RHVBZURiN18wdVAzYzBYNElsRl9yaUJHeWwzbXJzYi1WVGtsZTQ4T0I0MVBSZEYxLVFKaGYteHJVbjJtY1R6cmh3QnJq?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "NeoFeed",
+       "title": "Brasil pode entrar na Opep+. Mas vale a pena?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão \"vale a pena\" sem relação com a empresa Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTWVlcnhCRnlnX1FGcWpNV3RRZVJ4dU0tb1FwUXJzcnlvbjR2UFpCYVRhdjdkUHc1anhtaFRfOW5sYXh0bjNHTkg5TW83M1pFUnFGcG1TMW9qM093bVRjc1FZOHV0LWhnM24zMVU1c055U0dKMjd3TlRKQWZMbFZfbg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "Exame",
+       "title": "Mansão de Clodovil pode ser demolida, após 6 anos; veja quanto vale o imóvel",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso da palavra \"vale\" como verbo, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUGtQbHJIYnNiR21zaDdjMjFFQWczdk11bDlGUWc5NHk4djhGbHduVmlGOFpJRmp6SlZaUGRHV2ltamhhS3dmblkxcHl0dmhfUVpXZVJWSE1IX3VGWEFxbUNMOWdhT3VUMHdtT084MzRyZVBGR0JmcXVWVG5SbUpNSDVPbHpkOVVvd1hweXZ4THV1UUVNSThPakNjTzRJUFg3a3FOYTY2RHU?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "Estadão",
+       "title": "Vale (VALE3): ações caem com preocupações no setor imobiliário chinês",
+       "sentiment": "negative",
+       "relevance": "market",
+       "note": "Queda das ações ligada às preocupações com o setor imobiliário chinês, que reduzem a demanda por minério de ferro e afetam a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONTFxQU9HcUUzU2NFcWhOTTZaZjBkVG9kWlFGMWFxc1FHOFppb2t6OW1pNVBXajRSenFodjFHQ3B2RDdNNl9wVEpoQ0lNZnRIQnUzem1QRGFvYi13cUVET1hLb29VNzBvWTZrVExtcFhtUnY3ZHBCZm80SHdEQk9xUDVzdE8wY3NBTy1MZzFzRkRkZWZxM0s4TTU4RU5HZ1B4WmZTakFKVlotQnJSQnVRazZYdlUzSG85?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001709,
+    "calls": 4,
+    "input_tokens": 10522,
+    "output_tokens": 1313
+   },
+   "latency_s": 19.07
+  }
+ }
+}

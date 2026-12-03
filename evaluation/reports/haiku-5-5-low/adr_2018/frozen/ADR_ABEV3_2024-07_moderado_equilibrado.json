@@ -1,0 +1,197 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 11,64) está praticamente sobre as médias de 20 e 50 dias (distância de 0,19% e 0,78%), mas abaixo da SMA de 200 dias (-7,87%), o que mantém a tendência de longo prazo negativa. O RSI de 49,8 está neutro e o MACD (0,0788) segue acima da linha de sinal (0,0639), com histograma em expansão (0,015 ante 0,051 cinco pregões antes), o que sugere momentum ligeiramente positivo mas perdendo força. A ação ainda está 24,66% abaixo da máxima de 52 semanas e teve retornos negativos em 126 e 252 dias, enquanto a força relativa de 21 dias frente ao Ibovespa é levemente positiva (0,52%). Sinais mistos levam a recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-07-30",
+      "content": "Close de R$ 11,64 com distância de +0,19% sobre SMA 20 (11,62) e +0,78% sobre SMA 50 (11,55); -7,87% abaixo da SMA 200 (12,63), indicando tendência de longo prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-07-30",
+      "content": "RSI de 49,8, em zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-07-30",
+      "content": "MACD 0,0788 acima da linha de sinal 0,0639; histograma 0,015 ante 0,051 cinco pregões antes, com momentum positivo porém em desaceleração; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-07-30",
+      "content": "Força relativa de 21 dias de +0,52% e de 63 dias de -4,37% frente ao Ibovespa, desempenho misto no curto e médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.returns",
+      "date": "2024-07-30",
+      "content": "Retorno de 126 dias de -12,15% e de 252 dias de -22,3%; preço 24,66% abaixo da máxima de 52 semanas (R$ 15,45)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 916
+   },
+   "latency_s": 5.31
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados: qualidade 3/3, balanço 0/2 e preço 0/2. A regra de compra exige pelo menos 1 critério de preço aprovado e P/L passando, o que não ocorre: o P/L sobre a média de 3 anos é 13,16 contra limite de 11,90 com Selic de 10,50% (percentil 49% da faixa de 10 anos), e o P/VP é 2,28 contra limite de 2,0. Os critérios de liquidez corrente (0,89 vs 1,75) e dívida de longo prazo também falham. Não há gatilho de venda, pois a qualidade (lucro positivo em 7 anos, dividendos em 5 anos, crescimento do LPA) está sólida e o balanço líquido é caixa líquido. O dividend yield de 6,29% e o FCF de R$ 18.707 milhões sustentam a tese de renda, mas o preço já não é barato pelo critério de Graham; a decisão é manter.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-07-31",
+      "content": "Qualidade 3/3 (earnings_stability, dividend_record, eps_growth aprovados); balanço 0/2; preço 0/2 - não atinge a regra de compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-07-31",
+      "content": "P/L sobre média de LPA de 3 anos = 13,16 vs limite 11,90 (1,25/Selic com Selic 10,50%): reprovado, preço acima do teto."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-07-31",
+      "content": "P/VP = 2,28 vs limite 2,0; P/L x P/VP = 30,0 vs limite 23,8: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente = 0,89 vs mínimo 1,75: reprovado (balanço de 2023-12-31, publicado em 2024-02-29)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-02-29",
+      "content": "Dividend yield 12m = 6,29%; ROE = 17,74%; margem líquida = 18,19%; crescimento de receita YoY = 0,04%; FCF = R$ 18.707 milhões; caixa líquido de R$ 12.835 milhões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001286,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1054
+   },
+   "latency_s": 6.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-07-31",
+    "signal": "hold",
+    "confidence": 0.15,
+    "rationale": "O net_weighted da ABEV3 é 0.0, com apenas 1 notícia relevante (de empresa), de ontem, classificada como neutra. Não há notícias relevantes hoje (net_today nulo), e a única notícia é um programa social sem impacto financeiro claro. Pela regra, com menos de duas notícias relevantes e sem notícia séria negativa da empresa, a recomendação é manter, com baixa confiança. Não há virada de sentimento a considerar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-07-31",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-07-30",
+      "content": "Plano de inclusão produtiva da Ambev capacita 500 mil com foco em mulheres negras e entregadores (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000127,
+       "calls": 1,
+       "input_tokens": 920,
+       "output_tokens": 70
+      },
+      "decision": {
+       "usd": 0.000766,
+       "calls": 2,
+       "input_tokens": 5420,
+       "output_tokens": 448
+      },
+      "total": {
+       "usd": 0.000893,
+       "calls": 3,
+       "input_tokens": 6340,
+       "output_tokens": 518
+      }
+     },
+     "news_cutoff": "2024-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-07-30T04:00-03:00",
+       "source": "Exame",
+       "title": "Plano de inclusão produtiva da Ambev capacita 500 mil com foco em mulheres negras e entregadores",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre programa social da Ambev, sem impacto financeiro claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbEpNemItOG9ldWp0WndYYm9tdE5WNmtPNFZKb1hsejBaaUZFV2RMN2FJQ1I5RDFFQTE2THNKU25GOHhFTUMxaUExZ3BZclQ4MFdtQ1V3VWFZY2UwMmI0ZzlVSk5Pb1N5MXpMUjVVcUJvc1ZTZUJicm9uYjdTY2c0NlFPNk9TcERWRzlWdC1yMGFDbnJfeXFLWVhIbVlER3UzdWlIc1VNdjIwVmVKQU5uNXIxUEtHRWlYTUV3?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000893,
+    "calls": 3,
+    "input_tokens": 6340,
+    "output_tokens": 518
+   },
+   "latency_s": 13.42
+  }
+ }
+}

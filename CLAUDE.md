@@ -169,13 +169,18 @@ Calculado em Python; cada critério retorna valor, limite, passou/falhou/dados i
 | Critério | Conservador (defensivo) | Moderado | Arrojado (empreendedor) |
 |---|---|---|---|
 | Tamanho | no universo top 50 | idem | idem |
-| Liquidez corrente | ≥ 2,0 | ≥ 1,75 | ≥ 1,5 |
-| Dívida LP / capital de giro | ≤ 100% | ≤ 105% | ≤ 110% |
+| Liquidez corrente | ≥ 1,25 | ≥ 1,0 | ≥ 0,8 |
+| Dívida LP / capital de giro | ≤ 125% | ≤ 150% | ≤ 200% |
 | Lucro positivo | 10 anos | 7 anos | 5 anos |
-| Dividendos | 10 anos | 5 anos | último ano |
 | Crescimento do LPA | +1/3 em 10 anos (médias 3a) | +20% em 7 anos (médias 2a) | último ano > 5 anos antes |
-| P/L (LPA médio 3 anos) | ≤ 1,0/Selic | ≤ 1,25/Selic | ≤ 1,5/Selic |
+| P/L (LPA médio 3 anos) | ≤ máx(1,0/Selic; 10) | ≤ máx(1,25/Selic; 12) | ≤ máx(1,5/Selic; 15) |
 | P/VP | ≤ 1,5 ou P/L×P/VP ≤ 1,5/Selic | ≤ 2,0 ou ≤ 2,5/Selic | ≤ 2,5 ou ≤ 3,75/Selic |
+- **Adaptação ao mercado brasileiro (03/12/2026):** liquidez e dívida afrouxadas (os limites do
+  livro reprovavam ~75% das grandes da B3, de capital intensivo); piso no limite de P/L (com a
+  Selic, taxa de curto prazo, em 10–15%, 1,25/Selic reprovava quase o mercado todo); critério de
+  dividendos removido (dividendo mínimo obrigatório pela Lei das S.A.: passava em ~94% dos casos).
+  Grupo quality = lucro positivo + crescimento do LPA; rubrica: buy com quality ≥ 1, sell com
+  quality = 0 (equivalente à anterior, em que dividendos quase sempre passavam).
 - Base de LPA ≤ 0 no crescimento reprova; lucro médio ≤ 0 no P/L reprova.
 - Placar por grupo (quality / balance / price) e rubrica de decisão sobre os grupos no
   prompt; o LLM segue a rubrica e só desvia com motivo explícito. Escala de confiança

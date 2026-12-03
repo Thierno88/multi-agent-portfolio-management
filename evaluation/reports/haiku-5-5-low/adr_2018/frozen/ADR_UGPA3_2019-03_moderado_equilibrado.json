@@ -1,0 +1,185 @@
+{
+ "ticker": "UGPA3",
+ "as_of_date": "2019-03-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2019-03-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento (R$ 21,84) está abaixo das médias móveis de 20 e 50 dias (SMA 20 em R$ 23,91 e SMA 50 em R$ 24,84), o que indica tendência de curto e médio prazo negativa, mesmo mantendo-se 1,5% acima da SMA 200 (R$ 21,51). O MACD (-0,7419) segue abaixo da linha de sinal (-0,4229), com histograma negativo e ampliando a divergência em relação a 5 dias atrás. O RSI de 31,86 está próximo da zona de sobrevenda, o que sugere que uma recuperação técnica de curto prazo é possível, mas ainda não há sinal de reversão. A força relativa contra o Ibovespa é negativa nos últimos 21 e 63 dias (-10,05% e -16,91%), e a volatilidade anualizada de 21 dias é de 31,56%. Em conjunto, os sinais predominantemente baixistas sustentam uma visão de venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2019-03-28",
+      "content": "Fechamento de 21,84 está 8,68% abaixo da SMA 20 (23,91) e 12,10% abaixo da SMA 50 (24,84), mas 1,51% acima da SMA 200 (21,51): tendência de curto e médio prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2019-03-28",
+      "content": "MACD -0,7419 abaixo da linha de sinal -0,4229; histograma -0,319 contra -0,0662 cinco pregões antes, sem cruzamento recente: momentum baixista ampliando."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2019-03-28",
+      "content": "RSI(14) em 31,86, próximo da zona de sobrevenda (30), indicando enfraquecimento do momentum com possível alívio de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2019-03-28",
+      "content": "Retorno relativo ao Ibovespa de -10,05% em 21 dias e -16,91% em 63 dias: desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2019-03-28",
+      "content": "Volume de 14,3 milhões no último pregão, 0,81 da média de 20 dias com alta de 1,94% no dia: sem confirmação de volume para a recuperação."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.00091,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 993
+   },
+   "latency_s": 7.11
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2019-03-29",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham atende à regra de compra: o P/L sobre a média de 3 anos (8,38 contra limite de 19,23 com Selic em 6,50%) passa, assim como o P/VP (1,22). Os grupos ficaram em qualidade 3/3, balanço 1/2 e preço 2/2. Qualidade é sólida, com lucro positivo em 7 de 7 anos, dividendos em 5 de 5 anos e crescimento do LPA de 20,08%, no limite exigido. O balanço é o ponto fraco: a dívida de longo prazo (R$ 12.932 milhões) excede o limite pelo capital de giro (R$ 10.369 milhões), embora o índice de liquidez corrente de 2,56 passe. O lucro líquido caiu 26,93% em 2018 e o dívida líquida/EBITDA está em 3,12, o que reduz a margem de segurança, mas não configura colapso que justifique desviar da regra. A confiança é moderada por causa dessa queda recente e do balanço alavancado.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2019-02-20",
+      "content": "Qualidade 3/3, balanço 1/2, preço 2/2; a regra de compra exige P/L aprovado, pelo menos 1 critério de preço, pelo menos 2 de qualidade e pelo menos 1 de balanço, todos atendidos."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2019-03-29",
+      "content": "P/L sobre média de 3 anos de 8,38 contra limite de 19,23 (Selic 6,50%, percentil 0,10 da faixa de 10 anos): valuation barato e critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2018-12-31",
+      "content": "Dívida de longo prazo de R$ 12.932,2 milhões contra limite de R$ 10.368,7 milhões pelo capital de giro: critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2018-12-31",
+      "content": "Crescimento do LPA de 0,2008 (limite 0,20) entre 2012-2013 (2,09) e 2017-2018 (2,51): aprovado, mas no limite."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2018-12-31",
+      "content": "Lucro líquido caiu 26,93% no ano e o LPA de 2018 foi 2,12 contra 2,91 em 2017; receita cresceu 13,36%, indicando queda de margem."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2018-12-31",
+      "content": "Dívida líquida/EBITDA de 3,12 e dívida líquida/patrimônio de 0,86; liquidez corrente de 2,56 e dividend yield de 12 meses de 0,0263."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001459,
+    "calls": 2,
+    "input_tokens": 7643,
+    "output_tokens": 1390
+   },
+   "latency_s": 8.99
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "UGPA3",
+    "as_of_date": "2019-03-29",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre UGPA3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2019-03-29",
+      "content": "0 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      }
+     },
+     "news_cutoff": "2019-03-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 0,
+      "n_classified": 0,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\UGPA3\\2019-03-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "latency_s": 7.96
+  }
+ }
+}

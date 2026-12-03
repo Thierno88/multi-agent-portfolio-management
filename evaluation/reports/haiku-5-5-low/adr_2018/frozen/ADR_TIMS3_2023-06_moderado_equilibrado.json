@@ -1,0 +1,197 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2023-06-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 14,52) está praticamente sobre a SMA 20 (-0,17%) e acima das SMA 50 (+2,24%) e SMA 200 (+13,02%), o que mantém a tendência de médio e longo prazo positiva. Porém, o MACD apresentou cruzamento de baixa nos últimos 5 pregões, com histograma negativo (-0,0876) após ser positivo há cinco sessões, e o RSI em 52,34 está neutro. A força relativa frente ao Ibovespa é negativa nos últimos 21 dias (-7,6%) e 63 dias (-3,74%), e o volume da última sessão ficou 29% abaixo da média de 20 dias. Esses sinais conflitantes sugerem manter a posição, sem convicção clara de compra ou venda no horizonte de cerca de 4 semanas.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-06-29",
+      "content": "Preço de 14,52 está 13,02% acima da SMA 200 (12,85), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-06-29",
+      "content": "MACD 0,0872 abaixo da linha de sinal 0,1748, histograma -0,0876 e cruzamento de baixa nos últimos 5 pregões, sinal de momentum enfraquecendo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-06-29",
+      "content": "RSI(14) em 52,34, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-06-29",
+      "content": "Retorno em relação ao Ibovespa de -7,6% em 21 dias e -3,74% em 63 dias, indicando desempenho relativo fraco no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-06-29",
+      "content": "Volume de 4,15 milhões na última sessão, 29% abaixo da média de 20 dias (5,85 milhões), sem confirmação de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000849,
+    "calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 871
+   },
+   "latency_s": 6.31
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-06-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham reprova TIMS3 com 1 de 5 critérios avaliados aprovados. Grupo de qualidade 1/3 (apenas dividend_record passou; earnings_stability e eps_growth sem dados suficientes), grupo de balanço 0/2 (current_ratio e dívida reprovados) e grupo de preço 0/1 (P/L de 21,885 contra limite de 9,09 com Selic de 13,75%, percentil 87% da faixa de 10 anos). Como nenhum critério de preço passou e a qualidade tem no máximo 1 aprovação, a regra indica venda. O objetivo equilibrado valoriza o dividend_yield de 11,48%, mas isso não compensa a falha de preço e balanço, então a regra prevalece. A confiança é moderada porque três critérios estão sem dados suficientes e o lucro de 2022 ainda não se traduz em margem líquida positiva no snapshot.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-06-30",
+      "content": "P/L sobre média de LPA de 3 anos de 21,885 contra limite de 9,0909 (1,25 / Selic 13,75%); reprovado. Com Selic no percentil 87% da faixa de 10 anos, o limite já é apertado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-02-09",
+      "content": "Índice de liquidez corrente de 0,7901 contra mínimo de 1,75 no exercício 2022; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-02-09",
+      "content": "Dívida de longo prazo de R$ 3.704,9 milhões contra limite de -2.891,3 milhões pelo capital de giro negativo; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.dividend_record",
+      "date": "2023-02-09",
+      "content": "Dividendos pagos em 5 de 5 anos; aprovado e único critério de qualidade atendido."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-06-30",
+      "content": "Dividend yield de 12 meses de 0,1148 e LPA dos últimos 3 anos de 0,08 (2020), 1,22 (2021) e 0,7 (2022); o LPA oscila muito, o que reduz a confiança no P/L médio."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2023-02-09",
+      "content": "Fluxo de caixa livre de R$ 4.698,6 milhões e dívida líquida/EBITDA de 0,02, o que mostra geração de caixa forte, mas não resolve a reprovação de preço e liquidez."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001445,
+    "calls": 2,
+    "input_tokens": 7530,
+    "output_tokens": 1384
+   },
+   "latency_s": 9.03
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-06-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre TIMS3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-06-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 925,
+       "output_tokens": 82
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000133,
+       "calls": 1,
+       "input_tokens": 925,
+       "output_tokens": 82
+      }
+     },
+     "news_cutoff": "2023-06-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-06-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "‘Onde está Tim Lopes?’: jornalista ganha docsérie no Globoplay dirigida pelo filho",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O nome Tim Lopes refere-se a um jornalista, não à operadora TIM, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOdWRORks1ZmM0VlZXUnpuR3Q5ZFV6QU9Ca2xOT09RMzhKMzBVNW83eC1WYmRXNWdGdjFDa2Z6VGZESC10dm5OaTN1Sjhiek1pakFHdXNaSUhRQ25OVHR5d0ZWVU93SHRIQktMWXBwWW16Nmxsb1dwanlCNWkwQjNNbEV6SWJCeDRyWHJDYnVBeFpXWVJQWGhVeG1falZQMnFCb2xpdjRYc0RlV0w4RUVVMU11ek8wVWpTclFmUXZuSklNczlERnBrd0ZUZ2xGWVRPTGRnSGZwaFJHM3PSAeoBQVVfeXFMT0o3aGNkbVlKSW1WVmJXbnVMZzV5MlczcG5ISDdFQWxRLWFlZ3ZBdF9xYWM5YUlRLUVMMHF1RWRGZGFQQWJMWHp5QUFERGpZSldOLTI0cmFnVDFaRDRSUXdDeGg2dkRaUjdFZ0E1anhCV2FTNmx3MmhrdkF1ZV9JTUZNelNHcHRBZ0o0all0VTFDZmFqVUM3X1l6UW1UVC1LTU1kdE92YjFJZ2dzYzlYeXRzaXJGdGt0Tnh2NVY5QnlPQmRCT1c2Y1dhNkQwNnpZSE56RUxGVndMakhyOU9xdlMtR3p6WUc0UW1B?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2023-06-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000133,
+    "calls": 1,
+    "input_tokens": 925,
+    "output_tokens": 82
+   },
+   "latency_s": 9.75
+  }
+ }
+}

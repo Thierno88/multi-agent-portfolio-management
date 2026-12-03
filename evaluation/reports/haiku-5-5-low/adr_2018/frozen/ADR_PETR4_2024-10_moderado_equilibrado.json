@@ -1,0 +1,305 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-10-31",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 35,85 está abaixo das médias móveis de 20, 50 e 200 sessões (-2,9%, -3,8% e -6,4%), configurando tendência de baixa de curto e médio prazo. O RSI de 38,29 está em zona de fraqueza, sem sinal de sobrevenda, e o MACD segue abaixo da linha de sinal, com histograma negativo, embora em recuperação em relação a cinco sessões atrás (-0,105 contra -0,172). A força relativa contra o Ibovespa é negativa em 21, 63 e 126 dias, o que reforça o viés vendedor. O volume está ligeiramente abaixo da média de 20 dias, sem sinal de reversão clara, por isso a recomendação é venda com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-10-30",
+      "content": "Fechamento de R$ 35,85, 6,39% abaixo da SMA 200 (R$ 38,30), indicando tendência de longo prazo enfraquecida."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-10-30",
+      "content": "RSI de 38,29, abaixo de 50, indicando momentum fraco sem chegar à zona de sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-10-30",
+      "content": "MACD de -0,3775 abaixo da linha de sinal (-0,2723); histograma negativo em -0,1052, porém menos negativo que -0,172 cinco sessões antes."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-10-30",
+      "content": "Retorno relativo ao Ibovespa de -1,63% em 21 dias, -3,47% em 63 dias e -12,42% em 126 dias, mostrando desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-10-30",
+      "content": "Preço de R$ 35,85 a 16,51% da máxima de 52 semanas (R$ 42,94) e 8,5% acima da mínima (R$ 33,04); volume 3,75% abaixo da média de 20 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000855,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 884
+   },
+   "latency_s": 6.33
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 5 de 8 critérios avaliados, sem dados insuficientes. Qualidade: 2/3 (histórico de dividendos e crescimento do LPA aprovados; estabilidade de lucros reprovada por prejuízo em 2017). Balanço: 0/2, com capital circulante abaixo do mínimo e dívida de longo prazo acima do limite pelo capital de giro. Preço: 2/2, com P/L de 3,34 contra limite de 11,63 (Selic 10,75%, percentil 54% em 10 anos) e P/VP de 1,21. A regra exige pelo menos 1 aprovação em balanço para compra, e esse grupo está zerado, então o sinal não é compra. A venda também não se aplica, porque preço e qualidade têm aprovações suficientes. O objetivo equilibrado favorece a tese de dividendos (dividend yield de 17,8%), mas a queda de 33,8% no lucro líquido e de 20,2% na receita no último exercício, além de um balanço pressionado (dívida líquida/EBITDA de 0,86), impede elevar a convicção. A análise usa o balanço de 2023, publicado há 237 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-10-31",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. A compra exige pelo menos 1 aprovação em balanço, que não ocorre, então o sinal é manutenção."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-10-31",
+      "content": "P/L sobre média de 3 anos de 3,343 contra limite de 11,628 com Selic de 10,75%; critério aprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-12-31",
+      "content": "Liquidez corrente de 0,9582 contra mínimo de 1,75; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-12-31",
+      "content": "Dívida de longo prazo de 247.281 (R$ milhões) contra limite de -7.191 pelo capital de giro; reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-12-31",
+      "content": "Dividend yield de 12 meses de 0,1782, P/VP de 1,21 e ROE de 0,3337. Retorno ao acionista alto, mas o lucro cai 33,84% no ano."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-12-31",
+      "content": "Receita com queda de 20,16% no ano e lucro líquido com queda de 33,84%, embora a CAGR de receita de 3 anos seja de 23,46%; o último exercício mostra fraqueza."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001431,
+    "calls": 2,
+    "input_tokens": 7629,
+    "output_tokens": 1336
+   },
+   "latency_s": 8.36
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-10-31",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0,102, abaixo do limiar de 0,25 para compra e longe do -0,25 para venda, então a regra indica hold. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e todo o fluxo é de ontem e anteriores (relevant_previous = 8); por isso não há virada de sentido a considerar. Entre as notícias de ontem, há duas negativas de empresa sobre licenças do Ibama para a Margem Equatorial, contrapostas a dois inícios de produção de plataforma positivos; as notícias de dividendos e produção trimestral são neutras a positivas e já mais antigas. Sem notícia séria negativa hoje, o sinal fica em hold com sentimento misto.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-10-31",
+      "content": "net_weighted = 0.102; net_today = null; net_previous = 0.102; relevant_news = 8; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-10-30",
+      "content": "Técnicos do Ibama indicam veto a pedido da Petrobras para extração na Margem Equatorial do Amazonas (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-10-30",
+      "content": "Ibama volta a negar licença à Petrobras (negative, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-10-30",
+      "content": "Petrobras inicia produção de plataforma Duque de Caxias no campo de Mero (positive, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=5]",
+      "date": "2024-10-29",
+      "content": "Petrobras (PETR4): de olho em dividendos, XP eleva preço-alvo (positive, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.00042,
+       "calls": 1,
+       "input_tokens": 1334,
+       "output_tokens": 573
+      },
+      "decision": {
+       "usd": 0.001048,
+       "calls": 2,
+       "input_tokens": 6617,
+       "output_tokens": 772
+      },
+      "total": {
+       "usd": 0.001468,
+       "calls": 3,
+       "input_tokens": 7951,
+       "output_tokens": 1345
+      }
+     },
+     "news_cutoff": "2024-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 9,
+      "n_classified": 9,
+      "truncated": false,
+      "net_weighted": 0.102,
+      "net_today": null,
+      "net_previous": 0.102,
+      "shift_today_vs_previous": null,
+      "relevant_news": 8,
+      "relevant_today": 0,
+      "relevant_previous": 8,
+      "company_negative_today": 0,
+      "company_negative_previous": 2,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 3,
+       "neutral": 3,
+       "negative": 2,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras inicia produção de plataforma Duque de Caxias no campo de Mero",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Início de produção de plataforma no campo de Mero aumenta a capacidade de produção da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMWdzMUlHY0Z2cFIwNkVGbGlEWXU2QUxhcm16REZnU3ZoVThXV19uUGQtWnNUWXllR0F6SHdLN1NLSEFEbURydDVONUV2bUdzbHZyTXc5d3RacFNGZ3lsV1d0dEc4Um1lUk9JR090WDdIOUdzTkkxSEVfX0J4SXJuZk1SYWxsYW9KLXN0STR5dDRDNHVjZk5HUzJZUU9VSzZVYV9iY3JxeV9WQk5HWkxnMNIBtgFBVV95cUxOM2lYdEVrRXdDZU5oTTdLQm5UMVBVSTZIcGlrazZLaC1EajJSSTNKMkd1a1RUTEExR2ZBbG83dkZiRlVlQV8tZjh4YUNCSjBxRlZfMWtmQ1FsZnFRVzFzcmlnekREa0FGM3lqNnl0Y2lhUDVDMVJLbms4X0Z2b1lTZ1pJNmo0M1NsXzJUckxhYzNnQmJ5cE05aGlDa1dyYldrSlBoRVhWOHZoand0VHpXWHN1N2lQZw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Ibama volta a negar licença à Petrobras",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Nova negativa de licença ambiental do Ibama atrasa projetos da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0pjcVU4MUprN0NQUGZWRzJRbDZ1Yms3R0ZHdi1NV3VFTkdyUzJsaE9kZGZ2OHZFVHpBN0tVdGcwM1p4Wmw3RGJVTjBnRFdpQ0ZKTGdwMGtqLTBYUVpCVFZCeEMyWmoxeFF3Vk5JLUdRZVpFLVNuNkppWUJXS3NoWXcwbE9keVFTZTZvbHdheFdmUnh3NUtKYVpTSVdGQdIBrAFBVV95cUxQNzE2U3dDb0NuYXZGZ0RaZnF3MWpaTzlFZHNtaHhhZ2xjYXRkR3dDR1kxVDVHRnY5T0lfb3haNWU1dlh5V2dWWHN2TzlPMHFaOE00amYxMHpIVlFldmZxbVA4NHQwRjVFSmhlSjVLNmJoczFMR3hHOFM3c2tPbFNRbmZHSmx2SWU2Z0tQWGxQUGNUMnJzeFNOZnAwQTNKXzhPM2JJa1Q0S3VJQ0ts?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Técnicos do Ibama indicam veto a pedido da Petrobras para extração na Margem Equatorial do Amazonas",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Parecer técnico contrário ao pedido da Petrobras para exploração na Margem Equatorial é risco para novos projetos.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQW1TcG0zRGI5eV9pTmptLUF0YlpBWldOcUkzUzFtUjhEMk5CN0c3X20weWZ0WGt2VEJYaW9uSExUaWdPdm5KUVQ1aHoycS1YakwxdXdIOWNxS0Q5TWNvRXpWU0VjUUZpbkt2eEtybTZBMEVIUUducVlQd1djSzV2VktwRENWZ1VzQklUSFY2aFllMGlReXfSAZsBQVVfeXFMTWdJZG9uOWtfdF8yVWxzZTBEa2ZqeC1nTkRTSXBUYnVEME1OYmZOUmRTUDdheF9WSHh5NGxXZDlxd29zeV9NSEljZUJBaUZfV3pVLUlxVzFubF9MZXFHMk0xMTYtaUF2Ynd4REFzTHBLUHBNRUEyc1FiOC1hcnI3THcwMzVJcGF6NktwSFdMcWZKMlpLY0x4RWpUUjQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Petrobras inicia produção na plataforma Marechal Duque de Caxias",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Início de produção na plataforma Marechal Duque de Caxias é avanço operacional da Petrobras.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQlBILWZRNG84ZnUteGlrZDF1WVYtRnBfaGxCX2tDMWdGZGdmcE85d0RDdHpHZS1TUU1md1R0ekU1bHBPeXFwX3JaNFhrT1RJZ0dISHdQNERQb2ZWSGNuOFh4bW51Z0QzWkdFbUNzbGJxY1M0RERBa3dLSlpYTkM2RnB2LTUyc1RieEV6VWFSMzlncWRpallxbFJPUllWcTkySEdkY2FhT3hXYWdTWXJ5YVltVW1xajdXRDRuNtIBywFBVV95cUxPak1PZTIyNHZkTkxjWjA0cTlFLTRKZU43Q2tuUmwwemY3d3d1TWdWQVhwLUFkTlRFbFlyMW1KUWZXVzYxTWFLbGtNOVZxTzJTTC1Nam1zSzBEMThTbkhnN0tBa3Z1ZDBrYlFVeXdySFUyMGFzUDJlZTJsREhvX2F3WGpMbnFfUTNXNGl0RmFlNThLREx0LS1LSnVTQzdkeDR6eWhmdnhzUlhuRW5PYXNDNXh3RFFfSWRpbnBGQmcxLXFXdnZTMlpyc19Ldw?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4): de olho em dividendos, XP eleva preço-alvo",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Elevação de preço-alvo por analista com foco em dividendos é positiva para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWDlqVzV2T0xNYlZTTHN0VVNPSHpmN0s4bFNNX0dXQlpMcTJ4aXVORndOLUpJTUpNNGdDN1ctUnZMbkMyUHF0Z0dRSTgtS0RqdnFUblktVXo0YjBsUUFXQlNrWU51Xzl4UXhfWlBVSnJjQnpGRFlGT1o3eUwxOWJWR1JRak_SAYoBQVVfeXFMTzc2WTN2NmtTLXc2YTFESldHWkxFSnV0RVp4Wm94NExDV0RIdDYwWWdic1FWMm9YT19sZ0JnZ1F3OC04ZkZ5MEk5aElFNmdFT2lVeUNKZzNqNjU0MmRKcEg2eTM1eGtTanpwendEN0J4RHVWMkdxVk0xRDZESEh2UG44Y1RQOWRHbUNR?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras reports production of 2.7M barrels of oil in 3rd quarter",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Relato de produção trimestral dentro do esperado, sem indicação clara de surpresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRGFjakl2S205MlNzbE1zMF9lNG1wUEk4QXNiZ3BpTWJXakQwclFMNkl1Y2RfY0NnX0lYVjV6MUJjamFMbTZXbU9XZFg2RXd5OEtNaGNNX1pBZWVsOFM4Tll1Q3I3SG9TaHZsQ0pHWE1MUEpJeHN2U2FkUmZ0MTIwNF92aHY1dS13dzdUbFdzeDh1Y3oxSnFOS0FsOGtiRFZaU21Udy1OaExCR0ZOcDRDNmtwQTlIWDEy?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "Estadão",
+       "title": "Quanto custam 100 ações da Petrobras (PETR4)?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Matéria de cotação simples sobre o preço de 100 ações, sem fato novo da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVW54eVZPMXEwZjhmOEtHWXBhV2VJbS01dTEtZ3V1WmxlR1k5al9uaFlQdC1lZGpPUmpXT3ZVb0dJNkdLSmgzRVlfZmJmWnV3bVFBNDhkQW9RcERKQ0F2NEVNU0JrOEE3S0NVTXhTRHF2NG03Z2V5YjFra1ZYcmNyWEktZ1EtMjhINUpmNUxNaHNxVlRFNl84WNIBngFBVV95cUxQOHE4Ym95c1dmel96S29IYmx1b0VTVDlTdTFZS3EtQm1sTTVzNVF0NXN5RjYzc3ZxZFVSdVpoTTRIekNFMlZXX2s4ZkZrUkV4bnN6UVZDcUc0Mjlia2hCOGJBNmdMWWMtbDBmeHJTODhEelNhbVdGc1dFYUhta250WFlTckdqRWY0MzNpVzdVbUlhMzZpdXNsOHZVOER4Zw?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-10-29T04:00-03:00",
+       "source": "Money Times",
+       "title": "Santander (SANB11) e Petrobras (PETR4) roubam a atenção do mercado; veja o que esperar do Ibovespa (IBOV)",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Manchete de agenda de mercado citando Petrobras entre outros destaques, sem fato específico.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPVXo4d292ZHdqbGtvTnFRb0VHYWk3NU5SUGZXLU5TRnNWQnhWYWVuNjhRV3ZhYmJVNkJSZ3ZZbFFqM3RrNnY5eXNHUEVfTk5mdnJNT0htYS1RZTFKZlR2Z3R4bUg3UVZMRjRVeHdlZU5BOVRZU2kxbFlfOVlxZEdKc3hpckxMeUxiLVhua0VwNHZaNFpmSnF6R2dXamdvS1BqV25MY24xZl9pZUxxMUk0RW9hcmtWZUdYdG9STVRsTnhpVGdjT0NRaHhpRDhiajQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-10-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras produz 2,7 milhões de barris de petróleo no 3º trimestre",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mesmo relato de produção do 3º trimestre em português, sem indicação clara de surpresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc0dENkpuQ2NQaElESjVNYjc5ZXlIWWx2TlNlaXVpSFFDWkVIV2lkem5pX1hSdzJ4NllqTzBGQ0tvWVFyNE55LTMxSmN1M0NsNTZFZldqS211SHAwaWVPNnRvWjctTlV6X0h1Y2FSdEkyaGd1dzNmbHBYZ0luU29pTTF4V055akZvSGFndlN1NU13Ylg2c3M5S0FzaS1URFREb2JMVmd5VjROdDNIUGZnUldkRnRBR3ZsLTJ3TUd2ZGQ?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001468,
+    "calls": 3,
+    "input_tokens": 7951,
+    "output_tokens": 1345
+   },
+   "latency_s": 16.2
+  }
+ }
+}

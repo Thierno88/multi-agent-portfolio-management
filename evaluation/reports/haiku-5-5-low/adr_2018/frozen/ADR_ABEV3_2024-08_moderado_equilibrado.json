@@ -1,0 +1,295 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2024-08-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço (R$ 12,86) está acima das médias móveis de 20, 50 e 200 dias, sinalizando tendência de alta de curto e médio prazo, e o RSI em 63,59 indica momentum positivo sem sobrecompra. Por outro lado, o MACD cruzou para baixo nos últimos 5 pregões, com histograma negativo (-0,016) após leitura positiva de 0,0549 cinco dias antes, o que sugere perda de força do movimento. O volume do último pregão ficou 35% abaixo da média de 20 dias, e a força relativa frente ao Ibovespa é neutra nos 63 dias (-0,14%), sem vantagem clara. Os sinais estão mistos, então a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-08-29",
+      "content": "Close 12.86 está 1,46% acima da SMA20 (12,67), 7,10% acima da SMA50 (12,01) e 2,08% acima da SMA200 (12,60): tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-08-29",
+      "content": "RSI(14) de 63,59: momentum positivo, sem sobrecompra clara."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-08-29",
+      "content": "MACD 0,3016 abaixo da linha de sinal 0,3176; histograma -0,016 (era 0,0549 há 5 dias) com cruzamento baixista recente: perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-08-29",
+      "content": "Volume de 17,87 mi é 35% abaixo da média de 20 dias (27,50 mi); pregão de baixa de -0,69% com volume fraco."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-08-29",
+      "content": "Retorno vs Ibovespa: +4,48% em 21 dias, mas -0,14% em 63 dias e -1,93% em 126 dias: força relativa recente sem tendência consistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000843,
+    "calls": 2,
+    "input_tokens": 4137,
+    "output_tokens": 859
+   },
+   "latency_s": 5.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. O checklist de Graham dá 4 de 8 critérios aprovados: qualidade 3/3 (lucro positivo em 7 anos, dividendos em 5 anos, crescimento do LPA de 57%), balanço 0/2 (current ratio de 0.89 contra mínimo de 1.75; dívida de longo prazo acima do limite de capital de giro), preço 0/2 (P/L de 14.49 contra limite de 11.90 com Selic a 10.5%; P/VP de 2.51 e P/L x P/VP de 36.4 acima do limite de 23.8). Pela regra, a falta de critério de preço aprovado e de balanço impede a compra; a qualidade operacional e o dividend yield de 5.72% sustentam a manutenção em hold, não venda. O snapshot mostra fluxo de caixa forte (conversão de 1.7x, FCF de R$ 18.707 milhões) e caixa líquido, mas o lucro líquido cresceu apenas 0.3% no último ano e o balanço apresentado tem 183 dias de defasagem.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-08-30",
+      "content": "P/L sobre média de LPA de 3 anos = 14.49 contra limite de 11.90 (Selic 10.5%, percentil 50% da faixa de 10 anos); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2024-08-30",
+      "content": "P/VP = 2.51 (limite 2.0) e P/L x P/VP = 36.4 (limite 23.8); reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-29",
+      "content": "Current ratio = 0.89 contra mínimo de 1.75 no exercício 2023; reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2024-02-29",
+      "content": "Média do LPA 2022-2023 (0.92) vs. 2017-2018 (0.58): crescimento de 57.2%, acima do mínimo de 20%; aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2024-08-30",
+      "content": "Dividend yield de 12 meses = 5.72%, com ROE de 17.74% e FCF de R$ 18.707 milhões."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-29",
+      "content": "Crescimento de receita YoY = 0.04% e de lucro líquido YoY = 0.3%; crescimento recente estagnado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001306,
+    "calls": 2,
+    "input_tokens": 7595,
+    "output_tokens": 1094
+   },
+   "latency_s": 6.53
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2024-08-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0, abaixo do limiar de compra (0.25) e acima do de venda (-0.25), portanto a regra indica hold. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), e as 8 notícias relevantes são de dias anteriores, todas neutras, sobre a troca de CEO (anúncio de Carlos Lisboa como novo presidente a partir de 2025). Como não há notícia negativa de empresa hoje nem mudança de direção entre hoje e os dias anteriores, não há ponto de virada. Confiança moderada-baixa porque o fluxo é neutro e o sinal não traz direção.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-08-30",
+      "content": "net_weighted = 0.0; net_today = null; net_previous = 0.0; relevant_news = 8; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-08-28",
+      "content": "Ambev anuncia Carlos Lisboa como novo presidente a partir de 2025 (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=9]",
+      "date": "2024-08-27",
+      "content": "Ambev anuncia troca de CEO depois de 5 anos (neutral, company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000426,
+       "calls": 1,
+       "input_tokens": 1298,
+       "output_tokens": 593
+      },
+      "decision": {
+       "usd": 0.000946,
+       "calls": 2,
+       "input_tokens": 6579,
+       "output_tokens": 576
+      },
+      "total": {
+       "usd": 0.001372,
+       "calls": 3,
+       "input_tokens": 7877,
+       "output_tokens": 1169
+      }
+     },
+     "news_cutoff": "2024-08-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 9,
+      "n_classified": 9,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 8,
+      "relevant_today": 0,
+      "relevant_previous": 8,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 8,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-08-29T04:00-03:00",
+       "source": "Exame",
+       "title": "Projetando R$ 28 milhões de faturamento, startup que atende Ambev e Gerdau criará ‘fábrica de robôs’",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Ambev é citada apenas como cliente de uma startup, sem impacto direto relevante para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYkRCMkhRcUstUDFURjFVM0M2ZFlRSGgwdXJMS0hlUHBXUEZVQUFrQ05rNHFjTEt2SWZoRUtRSTNyMXplS2ktZE5jZkF2M0FIZS1zUzdhbzY3ZjZkR21PSGloN3hpS3FHdll1V3AwXzRIMEI1OGNsRWhfNkt2R3R3bzNwb2FLaVR4SzdmN2pNdFRjNDdXVjJjTko5YTlwWF8yY0JsWWY1UjZfVWdianBNOFlzMm1CS2U3c3V4bnYwc2M?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "NeoFeed",
+       "title": "Troca de CEO pega Ambev em momento decisivo",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de CEO é fato relevante para a empresa, mas o título não indica se o efeito é positivo ou negativo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVjRCTlVBNzRZMVdDRHlQempVX2lCdXQwUEh6bTEzOHdxczR1b0U0Z0pvSHMzZUxwS3JKMUNmV2RMODBZU1JUbjkxMXBfSGJCVEJGajZyaU1NYUF4MF9sMTVNSURWWmk5ODZScHlTdkNkaVhNTzBEd2l2Mm1DSGZpb3F3?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-28T04:00-03:00",
+       "source": "Folha de S.Paulo",
+       "title": "Ambev anuncia Carlos Lisboa como novo presidente a partir de 2025",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de novo presidente da Ambev, sem sinal claro de efeito positivo ou negativo sobre a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbERqanY4Skh0WXJibWE0aVZ4VUJzTDl6VEhpYklFaHJ5dVZraHVZRTR6aXdmajV6TzhOdFZkUmphUDRBN1RYVUlJZlV0bnZ3MDg2SmVZdGxDLTRtc2NhNFFjUmxHeEdDSDFiN0M0WmxmT3ZsVXR4WTVmamJfUjAxUFpXb24xWkhWdGh3RXVib2VsMlRXMUdDN3BJeE1OdHZXTlhiQ2RXbHI2SVo4TXBOcTltRi1IY1dr0gG-AUFVX3lxTE1PYzczYmU3UUNXbHBBdzBxOUtlckRVemZoVlZQRjlIY3NpMDZ0Ul9KX2ktczBYbGNhWEp2eTFHV1pvWXVZSGVFcFMyMkdhVTlJQWo1RUlYQ0JmcGhQWFlZZ1BfN2ZtS2I4T2loaHg0YkhGUldWUHRtY2Nyb28xcFZkWnB2RktqbUZHQlVjNW80UWo5TWt5cl9DM2x0eG9IZHpHNkVLSjd4YlZ4c3R6SFZ5U1dCM1hxZElPT2NubGc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Carlos Lisboa vai comandar a Ambev",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre a nomeação de Carlos Lisboa para comandar a Ambev, sem conotação clara.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE14dTFyY1JFNDFUcW5mRkdlelNYODEyU1ZUTV9vUlY2RGtJMmpsTGdlWGxQMUNVNnhWY0dzWVp5WDI2anNYRlREU3BnWUhDZGx2TkNvLUgySGRBdmNCYVpwYjUyNUo4cFlLdnZRTQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Carlos Lisboa será novo presidente da Ambev a partir de 2025",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Confirma a nomeação de novo presidente, mudança de gestão sem efeito claro indicado.",
+       "n_sources": 2,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVjhHSHR1TmhtVHNFdWg3eFhsMmFGdmJrSjN5a0o3T3AzQmM2RXhRa0gtejRpZTRJMGUxOG1rYVBsN0hMaERibzltYXAtWDFqZGUxcHNaTXlNX3NFdi1fM0JhdWdwZHByUzdMNU13emZmUUgwMWtHMUF2YVdLSFBieVQ0dVZmZzZfUHZIU2M2V3Z5SHpUaXh3b0R4LUNDVHp5Y295SDU5VHRrSnhK?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Exame",
+       "title": "Ambev anuncia troca de CEO depois de cinco anos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de CEO após cinco anos; mudança de gestão sem sinal de valor direcional.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNWt5T3ZBR3YwcmZabksyQ2FuWkxFVXJlcFVrOWxaZERRZm1TUUtUNWEwRWduM0NQYzY5WElGdTZYR3R4MnFKTHpHS3FNX2JOZ1h1YXliYXY4MTVrSjFxR0dDYnFFMVZkNzZLR1B5N0V1RldKMUFXbWFfOVlXeHg0ZDN1dzdtS05r?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ambev anuncia Lisboa como CEO; Jereissati assume AB InBev América Central",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Anúncio de novo CEO com mudança também em outra função, sem efeito claro para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbkYtbGJyTUtaUkpfYXliYzhoWkJJWFZPbGpZZWsyTEYzdnNOdEVad2pwc0dTZ0ZkSXA2a1NWelRQVXo5dFdmMEtEbTREWFhwVXJJZFluWGVLaDBtU3VUcjVsZlBRVXhKbnI0Njl0RmJQMnNpd0RiQ2FveXd2bWpYVUJKRXVMNTlDVDRydnV1Sml1akZlR1ZwdFpvVkljQk9YQjJ1S1c2YnJ2Z9IBrwFBVV95cUxQc0FwYkNfNzRBWWYtQ0NXTmZNdlhybFVDWEpSZUQ3WlRxaTc1VndxNXdIUVZIUXVjaEFaZC02SUJ3cGYzX1E1Wkp1aDduY0k1eEVsdjVjbWRwc192cVp6eklocTZLOENEVURSMDV3cjlvaXNxZTFiZVpONGtocWNzVVc3UXp1amNzdmdZR2E4eFR1SHp3R0ZNaVdLcnEzX0drMkFrcXNJcnFkRzdPY3Bn?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "InvestNews",
+       "title": "Ambev anuncia troca de gestores; Jereissati Neto deixará cargo de CEO sul-americano",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de gestores e saída de executivo, sem indicação clara de impacto positivo ou negativo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYXQ2dVI0OTY2UW9XZzI2bVZ2SWVRalpCdHg3Q0tzTHU0NmRJRGo0aVlydU9UNTNkUU5uZXAycXp2NFlWWDdUakhvb2UtVlREN1N5a0pOaktCbnpGdmJwR1lPc1J4TmszTE9JZjBhU1FVWjN3ekZ4cC00V0VMT1lfM09Bdll1M3J1QXB5WnNMeTVXOTZFN2dGanNXdmNrRW9VbVNtZnJzWdIBrAFBVV95cUxPWUFyOHgzejZiQ3kxWDduQWpSdF81eFRQMEJXdVNGMTR1b05aTWxGak9pbnBqOGhfemRBSy1ac09wNkRweTRnS2ZDbUtfMkQwNVUzY1RLQ0FpZ3V3bzhiUXFwUnJhdFNwZTlLVDltTEdDLTYtcVBnaVFwRkh3dkVPbktVdENHZ2FJRTNKZ3llcFFXTkgzTk1lWVlmbTNrMlpUUWdXU3hoUnBUanp1?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-08-27T04:00-03:00",
+       "source": "Poder360",
+       "title": "Ambev anuncia troca de CEO depois de 5 anos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de CEO após cinco anos, notícia de gestão sem conotação direcional clara.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONXNVbXdFZXJlQ0Mwa3ZHc2lfV1YyX0FuRm03cGttQ190ZnRHMWpfVHE4RnZaV1hVektJMVhQZXVjeUlkNGFtM09qZVhKUXVXeFZOazFHMGJNRzhOYkpzQVV2bGxHN3ZmSG13el9adEFmUmhWMEpFVzZsQXpDTDR4dU5rZFVrcWZiQi1qdXFxcVo?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2024-08-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001372,
+    "calls": 3,
+    "input_tokens": 7877,
+    "output_tokens": 1169
+   },
+   "latency_s": 15.26
+  }
+ }
+}

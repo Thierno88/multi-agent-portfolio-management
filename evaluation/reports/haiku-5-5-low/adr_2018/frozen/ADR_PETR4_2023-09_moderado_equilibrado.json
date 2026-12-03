@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-09-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-09-29",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é positiva, com o preço acima das médias de 20, 50 e 200 dias (SMA 200 em 27,53, distância de 0,2515) e força relativa vs. Ibovespa de 0,0858 em 21 dias. Porém, o MACD mostra cruzamento de baixa nos últimos 5 pregões, com histograma negativo (-0,0371) após ter estado positivo (0,0095 cinco pregões antes), o que sinaliza perda de momentum de curto prazo. O RSI em 62,19 está em zona firme, mas ainda não sobrecomprado, e o preço está 10,26% abaixo da máxima de 52 semanas, sem confirmação de rompimento. Volume do último pregão 31,77% abaixo da média de 20 dias, reforçando a falta de convicção; o conjunto de sinais é misto, o que sugere manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-09-28",
+      "content": "Preço de 34,45 está 25,15% acima da SMA 200 (27,53), indicando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-09-28",
+      "content": "MACD 0,6702 abaixo da linha de sinal 0,7073, histograma -0,0371 com cruzamento de baixa nos últimos 5 pregões, sinalizando perda de momentum."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-09-28",
+      "content": "RSI(14) em 62,19, zona de força sem sobrecompra, sem sinal de exaustão."
+     },
+     {
+      "source": "get_technical_snapshot.pct_from_52w_high",
+      "date": "2023-09-28",
+      "content": "Preço 10,26% abaixo da máxima de 52 semanas (38,39), sem rompimento confirmado."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-09-28",
+      "content": "Retorno 21d excede Ibovespa em 8,58%, força relativa recente positiva."
+     },
+     {
+      "source": "get_technical_snapshot.volume_vs_avg_20d",
+      "date": "2023-09-28",
+      "content": "Volume de 30,765 milhões está 31,77% abaixo da média de 20 pregões, sem confirmação de alta."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000874,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 922
+   },
+   "latency_s": 5.4
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-09-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados. Preço ficou forte (2/2: P/L 4,47 abaixo do limite de 9,80 com Selic em 12,75%, P/VP 1,235 e P/L x P/VP 5,5 abaixo de 19,6), mas qualidade ficou em 1/3 (só o histórico de dividendos passou; a estabilidade de lucros falhou por prejuízos em 2016 e 2017 e o crescimento de LPA falhou por LPA inicial negativo) e balanço em 0/2 (liquidez corrente 0,9959 e dívida de longo prazo acima do limite do capital de giro). Pela regra, a condição de venda é atendida (balanço sem aprovação e estabilidade de lucros reprovada), e não há colapso recente de resultados que justifique desvio: o lucro de 2022 cresceu 76,56% e o ROE é 49,96%. Por isso mantenho a recomendação de venda com confiança moderada, reconhecendo que a leitura é mais influenciada por histórico e alavancagem de ciclo do que por deterioração atual. A cobertura de dividendos é forte (yield 12m de 22,38%), o que pesa a favor do objetivo de renda, mas não altera a regra. O balanço de referência é de 31/12/2022, publicado há 211 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-09-29",
+      "content": "P/L sobre média de 3 anos do LPA = 4,47 contra limite de 9,80 (Selic 12,75%, percentil 0,69 em 10 anos); critério aprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "Lucro positivo em 5 de 7 exercícios, com prejuízos em 2016 e 2017; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente = 0,9959 contra mínimo de 1,75; critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2023-03-02",
+      "content": "Dívida de longo prazo de R$ 233.053 milhões contra limite de R$ -713 milhões pelo capital de giro; critério reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-03-02",
+      "content": "Lucro líquido cresceu 0,7656 no ano e receita 0,4166; crescimento recente forte, o que não sustenta a tese de colapso."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-09-29",
+      "content": "Dividend yield 12m = 0,2238 e P/VP = 1,24 no preço de decisão de R$ 34,50."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001509,
+    "calls": 2,
+    "input_tokens": 7618,
+    "output_tokens": 1495
+   },
+   "latency_s": 10.42
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-09-29",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0.455, acima do limiar de 0.25 para compra, e não há notícia negativa de empresa hoje. Não há notícias relevantes hoje (relevant_today = 0), então o sinal vem inteiramente das notícias de dias anteriores, sem comparação com o dia atual (net_today é nulo). São 2 notícias relevantes: uma positiva de mercado sobre o petróleo em alta, com peso 0.25, e uma neutra da empresa sobre a alta das ações sem motivo específico, com peso 0.3. Como a leitura depende de mercado e de uma notícia neutra, e não de fatos novos da empresa, a confiança fica moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-09-29",
+      "content": "net_weighted = 0.455; relevant_news = 2; relevant_today = 0; company_negative_today = 0; net_previous = 0.455"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-09-28",
+      "content": "Petróleo atinge valor recorde no ano e pressiona a Petrobras (positive, market, weight 0.25)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-09-27",
+      "content": "Petrobras (PETR4): ações fecham em alta e se destacam no Ibovespa (neutral, company, weight 0.3)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000206,
+       "calls": 1,
+       "input_tokens": 1011,
+       "output_tokens": 209
+      },
+      "decision": {
+       "usd": 0.000992,
+       "calls": 2,
+       "input_tokens": 5577,
+       "output_tokens": 868
+      },
+      "total": {
+       "usd": 0.001197,
+       "calls": 3,
+       "input_tokens": 6588,
+       "output_tokens": 1077
+      }
+     },
+     "news_cutoff": "2023-09-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.455,
+      "net_today": null,
+      "net_previous": 0.455,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-09-28T04:00-03:00",
+       "source": "Poder360",
+       "title": "Petróleo atinge valor recorde no ano e pressiona a Petrobras",
+       "sentiment": "positive",
+       "relevance": "market",
+       "note": "Alta do petróleo a recorde costuma beneficiar a receita da Petrobras, embora o título diga que pressiona a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQzBKTklCajVHaDBKemNLNWJoNVZqR2xNdFcwWE9GUVlTaWRBWVg0Zno1aHZQZlJCamM5Nzg4NzBxa2RoeEVTRENNQWxZaVdKdmVoZFBtbEZld1hNcGVpb05iSXg5ckc3cXZTakhzSDFGSnlmclp4ZzlwS3FjbGdRcEtka01HZjc4SWVUTmZET0VUN3BjREFkNlBQY2JhU1k?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Petrobras (PETR4): ações fecham em alta e se destacam no Ibovespa",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Notícia sobre alta da ação sem motivo específico informado para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdzJFOEs1cjd5dldwZl9KVjNyVHR1ckpmdVNJUFNudWliZzctY0xnQ2JBaXdCTGNpd3Z2cTBkYmZ0VlBsZ0ROcmtsVEJuMzJVdllUYmkxSUZJN2c2XzN3YjNLb0o1c2JPSm1WaGd3eGlrOHZxX2NqN2ZHOGZPMVFITFBqdXlNSE1nSmNQN2dmV1FmdVQ0WXlFbXdENUtfbEwtelZUOFh6RnJsY3pXSTBR0gG0AUFVX3lxTE5NTkJwNFB3M0tnVVo1bzJ0UG1ndXo5ZkQ1Q0ltR0hoVVlxeE9oNUZJbkFwdXI4UlljUFI2UDc5RXVBVjk4VVBNcV9DQUdfZnA4VEM4cjItbFM3b28wYTU5MFhkczdwWlhZV3Y4VHlYaGZxV0RCNFFQejRITzl2VDF1YnlnVUZUOWJtNVpSdTE3THJHbkdjcXRveFRpbFlCeW5uZlpQaFZiRkNBRzlPMm9ZbWh4YQ?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-09-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Na esteira da Petrobras, uma multinacional quer conectar as pontas da energia eólica",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A Petrobras aparece só como referência de uma multinacional do setor eólico, sem impacto direto na companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbGJwODRYSGlnU1VVRDBHdWxxWEJTSDNVM2lud1FYNGRNUE5VVEQ3T3ZhdmQxckhBRHdtN1BsakJ2YVNWUFViTDFjT2lFcEhPaFZLNS1QRFpnMUxuRFZyT1oyc2Q5ODJDUFZBZGQ1aUpHWEQtLWJVVzR4Z2QtOElDanNsZWduZW5ZNUlicFFDbFYxQmpldkp4dnNxTkhSdXZQaFFlM2c4bzlncFF1dkdFZ2daelBRWURNRXpBZUxBc9IBxAFBVV95cUxQVERId0NvMGt4bkxHOXhfcHl2S3BlQjlaQWtqNDg2SjNSMmRQMDFRcnV2N3RhM1ZINWZsR1FZakl2eG1LeVRzWHJBZVhFcjFhUXNJY1BkU1Z3N2QxcmtHbE1POGxkMTFma2p5aVdmSGZKb0lhV1RYY29BTk9TaEtJMXpabW5PLTd5OW1XYWw4UklhRzhhcnktRDNaOHhnQWVYQUdETWxCb2tfSkVWS2tkUWQ1bnNwNzIwSmRFRndJeVBNU3dK?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-09-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001197,
+    "calls": 3,
+    "input_tokens": 6588,
+    "output_tokens": 1077
+   },
+   "latency_s": 17.18
+  }
+ }
+}

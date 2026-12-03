@@ -1,0 +1,213 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2020-07-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O quadro técnico está misto: o preço está praticamente na média de 20 dias (distância de 0,18%) e acima da SMA 50 (4,67%), mas ainda 5,55% abaixo da SMA 200, o que mantém a tendência de médio prazo fraca. O MACD teve cruzamento altista nos últimos 5 pregões e o histograma voltou a ficar positivo, porém com margem mínima, e o RSI em 52,24 é neutro. A sessão de 30/07 teve queda de 3,96% com volume quase o dobro da média de 20 dias, sinal de pressão vendedora, e a ação ainda underperformou o Ibovespa em 21 e 126 dias. Sem confirmação clara de tendência, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2020-07-30",
+      "content": "Preço de 14,55 está 0,18% acima da SMA 20 (14,52), 4,67% acima da SMA 50 (13,90) e 5,55% abaixo da SMA 200 (15,41): tendência de curto e médio prazo positiva, mas abaixo da média de longo prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-07-30",
+      "content": "MACD 0,2928 vs. sinal 0,2832, histograma 0,0096 (positivo, ante -0,0307 cinco pregões antes) com cruzamento altista recente: momento melhorando, mas com força ainda pequena."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-07-30",
+      "content": "RSI(14) em 52,24: zona neutra, sem sinal de sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2020-07-30",
+      "content": "Queda de 3,96% no dia (abertura 15,80, mínima 14,53) com volume de 108,4 mi, 1,997 vez a média de 20 dias: pressão vendedora relevante após a alta recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-07-30",
+      "content": "Desempenho relativo vs. Ibovespa de -7,83% em 21 dias, -2,13% em 63 dias e -12,76% em 126 dias: ação perdendo para o índice no médio prazo."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000881,
+    "calls": 2,
+    "input_tokens": 4140,
+    "output_tokens": 933
+   },
+   "latency_s": 7.22
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-07-31",
+    "signal": "buy",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado, o checklist de Graham dá 6 de 8 critérios avaliados, e a regra de compra é atendida: o P/L sobre a média de 3 anos (23,15) fica abaixo do limite de 55,6 com Selic a 2,25%, e o P/L x P/VP (86,2) passa no limite de 111,1 mesmo com P/VP de 3,72 acima de 2,0. Grupos: qualidade 2/3 (lucro positivo em 7/7 anos e dividendos em 5/5, mas crescimento do LPA falhou com -4,04%), balanço 1/2 (dívida de longo prazo dentro do limite de capital de giro, mas liquidez corrente de 1,10 abaixo de 1,75) e preço 2/2. O objetivo equilibrado favorece a compra pelo dividend yield de 3,31% e pela geração de caixa (conversão de 1,56 e dívida líquida negativa), mas o crescimento fraco do LPA e o balanço com liquidez apertada limitam a convicção. O balanço de 2019 tem 155 dias de defasagem. A confiança fica em 0,65 por ser uma decisão de regra atendida com sinais mistos.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2020-07-31",
+      "content": "P/L sobre média de 3 anos de LPA = 23,15 contra limite de 55,56 (Selic 2,25%, percentil 1% da faixa de 10 anos): passa com folga, embora a Selic muito baixa torne o limite pouco exigente."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2020-07-31",
+      "content": "P/VP = 3,72 acima do limite simples de 2,0, mas P/L x P/VP = 86,2 abaixo do limite de 111,1: passa pela regra combinada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.eps_growth",
+      "date": "2020-07-31",
+      "content": "Média do LPA de 2 anos caiu de 0,76 (2013-2014) para 0,72 (2018-2019), variação de -4,04% frente a exigência de +20%: falha."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2019-12-31",
+      "content": "Liquidez corrente de 1,10 contra mínimo de 1,75: falha, embora a dívida de longo prazo (2.409,7) esteja dentro do limite de capital de giro (2.740,6)."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2020-02-27",
+      "content": "Dividend yield de 12 meses de 3,31%; ROE de 19,62%; margem EBIT de 30,52%; conversão de caixa de 1,56 e dívida líquida de -8.852,4 (negativa, caixa líquido)."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2020-02-27",
+      "content": "Crescimento da receita de 4,71% no ano e CAGR de 3 anos de 4,87%; lucro líquido +6,85% no ano, mostrando recuperação recente apesar da estagnação do LPA de 7 anos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001475,
+    "calls": 2,
+    "input_tokens": 7598,
+    "output_tokens": 1430
+   },
+   "latency_s": 11.47
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2020-07-31",
+    "signal": "hold",
+    "confidence": 0.3,
+    "rationale": "O net_weighted é -1.0, mas ele vem de uma única notícia relevante de empresa, publicada ontem (2020-07-30), sobre custos mais altos com vendas de latas no 2º trimestre. Não há nenhuma notícia relevante hoje (relevant_today = 0, net_today nulo), e o net_previous também é -1.0, então não há virada de sinal no dia. Com apenas 1 notícia relevante, a leitura de sentimento é fraca. Pela regra, a falta de notícia séria de empresa hoje leva a hold, com confiança baixa. A notícia menciona possível aumento de preços como atenuante, o que reduz o peso do sinal negativo.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-07-31",
+      "content": "net_weighted = -1.0; relevant_news = 1; relevant_today = 0; relevant_previous = 1; company_negative_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-07-30",
+      "content": "Ambev: Vendas maiores de cerveja em latas elevam custos no 2º tri e empresa avalia aumento de preços (negative, company, weight 0.5, n_sources 1)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000174,
+       "calls": 1,
+       "input_tokens": 970,
+       "output_tokens": 153
+      },
+      "decision": {
+       "usd": 0.001012,
+       "calls": 2,
+       "input_tokens": 5438,
+       "output_tokens": 936
+      },
+      "total": {
+       "usd": 0.001185,
+       "calls": 3,
+       "input_tokens": 6408,
+       "output_tokens": 1089
+      }
+     },
+     "news_cutoff": "2020-07-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": -1.0,
+      "net_today": null,
+      "net_previous": -1.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 1,
+       "irrelevant": 1
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Ambev: Vendas maiores de cerveja em latas elevam custos no 2º tri e empresa avalia aumento de preços",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Custos maiores no segundo trimestre pressionam margens da Ambev, embora a possível alta de preços atenue o impacto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNYU00ODkzUzduRmtJa2NkODhlVHRvS1pqX19kS0FQYXhGWnVKdVk1X3NFUlpHT05rbmcxQkp5bEJRVjNuUGlGalY5LUExTEVXQnhaZkVfRnppcW0xOU1HV3A0dVAzdGJxVTlmXzJEY3hkYXlkbThBdWpGSmhEUGVfTHRVZWZUdWZkbDUyY0czd2MzOVlYVFA4NFZybUFpMWRSVmZTb1N5SHh0eTF4cm5HNExQRWxKQkFObDduMEhDVlBVZmRaV3EtaHdXbVhOUHVWS2hlakcyV05BX1NNNGxfa0FXTjRDMmphZ0NRT3BMM1ZDUlVTTkxibnJaVzB2cXJzWC1OSjBnalYyOHpKUzIzZ0tQT1dnYTTSAaYCQVVfeXFMTmxpWXhZQkxxUENKR0dFWWNpbFpSTWNzd3lmX3dBbVU4dHF0cl9SbkRwMmNYaFZUTHhORUVCdmd2eURncnpEN3R2YmUwNTJiQXpuS0dCdjRJQjdoRFBXQS1wWldYT0stZVRNY2ZCMEV5LWk5N1ZaVnI2bHEtOU5LQUNCbmpuM2VPcTFSQ3lLcnl3RjhydFNibmZxVmRWa2ZvQURZYl83VHlTRkRxV3E1VjhoZWdGMFlpckhxZXZVSFJpcmNyTGVjY09LdEQxZ1NncWRTT0lmb0NLNjY2TTY1QllEeHp4NXJwWDQ2clEwTTY4d2NQeE13MVpGTkFKNVVIUlJlUFNfcGRLY2FJRURvOFpkZm5lY0o5T0dCaWQ2ODBKUjBKR2tn?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2020-07-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Natura, Boticário e Ambev têm política consistente de governança",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A Ambev é citada de passagem em uma comparação de governança com outras empresas, sem fato específico sobre ela.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNb2FfcW1WS05DUnZ3YTdybW1WOHY4djNsNmltNGVfMS1TQTAtUzhFdTZTRnkxMUplQU5neW1XZTV6alhtemJwRTBCRnlxYVpSYlhVelpyV3J3bnItYk5hTHZBLWZaN2E3VGFXV2dWVmZkaEk2aVlLTEVEV3FrUVJWNFh4eGVabTgwbUM5SEh2VEZOc2ZiTS1OTm9VaktLOXJYemdkZkJXbzB3dnFjbUJFa1dCU1EwZzJVMkpFQnFB0gHMAUFVX3lxTFB3MFN5ZHNrQW1rQzBVbmc5S1lOLVRZY2hQdDMwQ1ZZTUQwTEcxaE9IT0xMdTNkaFl0cFFiNmFsSjhPc0FpT0pyaWFPY2N1OUFkT2I0QWJ4ejlveXJUY3VCdW5xU0tlNWtMU2xOcmU5RG5tYWZpSTVPNjdmOTRDS0ZqOFJnOFBQeFZCTmRRUl9JcXpZa0tGa1NaMEdubGdwSFVkNUhfR0kwUnZkbG5WUE1jMG9GWDQzX3FwNWE3T3ZnRWd1TUJfSEJ0S0llMg?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2020-07-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001185,
+    "calls": 3,
+    "input_tokens": 6408,
+    "output_tokens": 1089
+   },
+   "latency_s": 16.68
+  }
+ }
+}

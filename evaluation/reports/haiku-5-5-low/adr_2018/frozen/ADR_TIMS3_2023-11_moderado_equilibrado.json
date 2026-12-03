@@ -1,0 +1,202 @@
+{
+ "ticker": "TIMS3",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.55,
+    "rationale": "A tendência de médio e longo prazo é positiva: o preço está acima das médias móveis de 20, 50 e 200 dias, com a SMA 200 bem abaixo do preço, e a força relativa frente ao Ibovespa é positiva nos períodos de 21, 63 e 126 dias. O RSI em 64,84 ainda não está em sobrecompra, mas o MACD perdeu força, com histograma negativo e ampliando a queda em relação a cinco pregões atrás, sinalizando possível perda de momentum de curto prazo. Além disso, o volume do último pregão ficou 43,96% abaixo da média de 20 dias, o que reduz a confirmação do movimento de alta. O preço está a apenas 2,96% da máxima de 52 semanas, então a relação risco-retorno para uma nova compra é limitada no curto prazo; o cenário misto sugere manter a posição.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-11-29",
+      "content": "Preço de 17,05 está 19,31% acima da SMA 200 (14,29), confirmando tendência de longo prazo de alta."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 0,3693 abaixo da linha de sinal 0,398, histograma negativo de -0,0288 (ante -0,0165 há 5 pregões), indicando perda de momentum sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) em 64,84, em zona firme de alta mas abaixo de 70, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-11-29",
+      "content": "Volume de 6,70 milhões versus média de 20 dias de 11,95 milhões: queda de 43,96%, pouca confirmação do movimento."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2023-11-29",
+      "content": "Fechamento a 2,96% abaixo da máxima de 52 semanas (17,57), próximo ao topo da faixa."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov.63d",
+      "date": "2023-11-29",
+      "content": "Força relativa de 9,35% sobre o Ibovespa em 63 dias, indicando desempenho superior ao índice."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000893,
+    "calls": 2,
+    "input_tokens": 4132,
+    "output_tokens": 959
+   },
+   "latency_s": 5.87
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-11-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Pelo perfil moderado, o checklist de Graham reprova a TIM S.A. no preço: P/L sobre a média de 3 anos de 25,56 contra limite de 10,20 com Selic a 12,25% (percentil 65 da década), e P/VP não pôde ser avaliado. Grupo preço 0/1 avaliado, qualidade 1/3 (só o histórico de dividendos passou; estabilidade de lucros e crescimento do LPA ficaram sem dados suficientes), balanço 0/2 (liquidez corrente 0,79 e dívida LP acima do limite de capital de giro). Pela regra, sem critério de preço aprovado e qualidade com no máximo 1 aprovação, o sinal é venda. O objetivo equilibrado pesa o dividend yield de 9,7%, mas isso não sobrepõe a regra; a alavancagem líquida baixa (0,02x EBITDA) e o FCF de R$ 4.698,6 milhões são pontos positivos que reduzem a convicção. A última demonstração publicada tem 294 dias, o que limita a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-11-30",
+      "content": "P/L sobre média de LPA de 3 anos = 25,56 vs limite 10,20 (Selic 12,25%, percentil 65 da década): reprovado no critério de preço."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-11-30",
+      "content": "Qualidade 1/3 (dividendos aprovados; estabilidade e crescimento de LPA sem dados suficientes), balanço 0/2, preço 0/1 avaliado: regra de venda acionada."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente 0,79 vs mínimo 1,75: reprovado. Dívida LP de R$ 3.704,9 milhões acima do limite de -2.891,3 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-11-30",
+      "content": "Dividend yield 12 meses de 0,097 (9,7%) com preço de decisão R$ 17,04; LPA 2020 0,08, 2021 1,22, 2022 0,70."
+     },
+     {
+      "source": "get_fundamental_snapshot.cash_flow",
+      "date": "2022-12-31",
+      "content": "Geração de caixa forte: fluxo de caixa operacional R$ 9.429,1 milhões, capex R$ 4.730,4 milhões, FCF R$ 4.698,6 milhões; dívida líquida/EBITDA 0,02."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2022-12-31",
+      "content": "Crescimento de receita 0,1923 no ano e CAGR de 3 anos de 0,0741; margem EBIT 0,1468."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001483,
+    "calls": 2,
+    "input_tokens": 7529,
+    "output_tokens": 1461
+   },
+   "latency_s": 9.45
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "TIMS3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre TIMS3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-11-30",
+      "content": "1 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 910,
+       "output_tokens": 88
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000135,
+       "calls": 1,
+       "input_tokens": 910,
+       "output_tokens": 88
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 1
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Tim Burton celebra fim das gravações de \"Beetlejuice 2\"",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O nome 'Tim' aparece apenas como sobrenome do diretor Tim Burton, sem relação com a TIM Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbzJPSkxIXzVwcHZwdnJDWkJmNmhxT3pycnpVZ2Rkd0RzdVg5Zm5qOUt2SDUxMkpHWGw3OTU0aVA4WjdRLWJlWGdsQVRJbWhtYnpmYTBUUmVWYzRjNzk5MDFVaVJMN3hUVllDMWxacDlCeWVyUXBIRWw1OXphc2tLVGRoTFZxT000Z1RDcU5sSkItYUZ6czlPcVg3RUp1dkk?oc=5",
+       "days_ago": 0
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\TIMS3\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000135,
+    "calls": 1,
+    "input_tokens": 910,
+    "output_tokens": 88
+   },
+   "latency_s": 10.03
+  }
+ }
+}

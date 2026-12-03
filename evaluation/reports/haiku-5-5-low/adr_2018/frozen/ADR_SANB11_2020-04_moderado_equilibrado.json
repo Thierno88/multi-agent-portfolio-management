@@ -1,0 +1,207 @@
+{
+ "ticker": "SANB11",
+ "as_of_date": "2020-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O preço está acima da SMA 20 (25,22) e o RSI em 52,35 é neutro, com histograma do MACD positivo e em expansão, o que sugere uma recuperação de curto prazo. No entanto, o preço segue abaixo das SMA 50 (29,34) e SMA 200 (39,69), a tendência de médio e longo prazo permanece de baixa, e o desempenho relativo ao Ibovespa é negativo em todos os horizontes. A volatilidade anualizada acima de 80% reforça a incerteza, então o quadro técnico é misto e não justifica compra nem venda firme.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2020-04-29",
+      "content": "Fechamento de 27,09 está 7,42% acima da SMA 20 (25,22), sinal de recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2020-04-29",
+      "content": "Fechamento 7,67% abaixo da SMA 50 (29,34), mantendo tendência de médio prazo fraca."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2020-04-29",
+      "content": "Fechamento 31,74% abaixo da SMA 200 (39,69), tendência de longo prazo de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2020-04-29",
+      "content": "RSI(14) em 52,35, zona neutra, sem sobrecompra ou sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2020-04-29",
+      "content": "MACD -1,0504 abaixo da linha de sinal -1,4604; histograma positivo de 0,41 ante 0,2957 cinco pregões antes, com momentum melhorando, porém MACD ainda negativo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2020-04-29",
+      "content": "Retorno relativo ao Ibovespa de -9,63% em 21 dias, -8,48% em 63 dias e -18,18% em 126 dias, underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.volatility_annualized",
+      "date": "2020-04-29",
+      "content": "Volatilidade anualizada de 80,65% em 21 dias e 83,66% em 63 dias, risco elevado."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000879,
+    "calls": 2,
+    "input_tokens": 4128,
+    "output_tokens": 933
+   },
+   "latency_s": 6.71
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2020-04-30",
+    "signal": "buy",
+    "confidence": 0.4,
+    "rationale": "Perfil moderado e objetivo equilibrado. O checklist de Graham não se aplica a bancos, então todos os critérios ficaram como não aplicáveis e os grupos de qualidade, balanço e preço não têm pontuação. A decisão se baseia apenas em lucro por ação, dividendos e valuation. O LPA subiu de 2,38 (2017) para 3,37 (2018) e 4,40 (2019), e o P/L sobre a média de 3 anos é 7,72, com dividend yield de 10,06% em 12 meses, o que sugere preço atrativo com boa remuneração ao acionista. O Selic de 3,75% está no piso da série de 10 anos, o que deixa o limite de P/L (33,3) muito folgado e pode inflar o preço justo; a confiança é limitada por ser empresa financeira e porque o dividend yield de 12 meses pode não se repetir.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.company",
+      "date": "2020-04-30",
+      "content": "Empresa financeira (Bancos): todos os 8 critérios marcados como not_applicable; grupos de qualidade, balanço e preço sem pontuação avaliável."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.pe_on_3y_avg_eps",
+      "date": "2020-01-29",
+      "content": "P/L sobre o LPA médio de 3 anos = 7,72 (earnings yield 3 anos = 0,1295) ao preço de decisão de 26,11."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.eps_last_3y",
+      "date": "2020-01-29",
+      "content": "LPA: 2017 = 2,38; 2018 = 3,37; 2019 = 4,40, mostrando tendência de crescimento consistente."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2020-04-30",
+      "content": "Dividend yield 12 meses = 0,1006 (10,06%), indicando forte remuneração em dividendos; sustentabilidade a verificar."
+     },
+     {
+      "source": "get_graham_checklist.selic",
+      "date": "2020-04-30",
+      "content": "Selic = 0,0375, percentil 0,01 da faixa de 10 anos (mínimo 0,0375; máximo 0,1425); limite de P/L = 33,3, muito folgado por juros baixos."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001376,
+    "calls": 2,
+    "input_tokens": 7113,
+    "output_tokens": 1329
+   },
+   "latency_s": 8.54
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "SANB11",
+    "as_of_date": "2020-04-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Há apenas 1 notícia relevante no janela de análise, de 2020-04-28 (dois dias atrás), classificada como neutra: divulgação do lucro de R$ 3,8 bilhões no 1T20 sem sinal claro de melhora ou piora. O net_weighted é 0,0 e não há notícias relevantes hoje (net_today é nulo), portanto não há base para compra ou venda. Pela regra de poucas notícias relevantes (menos de 2), a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2020-04-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2020-04-28",
+      "content": "Santander (SANB11) registra lucro de R$ 3,8 bilhões no 1T20 - neutral, company, weight 0.3"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000143,
+       "calls": 1,
+       "input_tokens": 923,
+       "output_tokens": 101
+      },
+      "decision": {
+       "usd": 0.000771,
+       "calls": 2,
+       "input_tokens": 5451,
+       "output_tokens": 451
+      },
+      "total": {
+       "usd": 0.000913,
+       "calls": 3,
+       "input_tokens": 6374,
+       "output_tokens": 552
+      }
+     },
+     "news_cutoff": "2020-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 1,
+      "n_classified": 1,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2020-04-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Santander (SANB11) registra lucro de R$ 3,8 bilhões no 1T20",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Divulgação de resultado trimestral do próprio Santander; lucro de R$ 3,8 bi não traz sinal claro de melhora ou piora sem comparação com o período anterior.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUUc2VFRMM2wzMURzR24zSGpGdVdUNmEzWjVHUS1xTS0walJzQXFxZlpFVTlEYVA2UHJfY1R4MHpua0N4cUN4WW1hOVRoMDNNTlhzTkhKMjAyNXZ3Zmx6T0Zfdk8tdS12ZkJiU1FjQTd1ZTBiYWpFV2pJalhVejNFZEI5ZEk5bDlBRGwydGo1SEdrUW5t0gGaAUFVX3lxTE1VWmo5di0tZlRqRmo4ZE9OM3hjMHVNRVRuMkVYVVItNG53VkZBLTdyNGNNb09qd2g3MHFkd1pkQ0VFdjVyRDJ2c2tRYk5ETDlBaW0yZWE5akp4TGRuUWhTTThISzN1WjZLd1daY0tmX2hjZ3FWcjdoN1pPemlxNko0QkttQ2locmJWcW1zSENmd0JRVFFZVFJHaGc?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\SANB11\\2020-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000913,
+    "calls": 3,
+    "input_tokens": 6374,
+    "output_tokens": 552
+   },
+   "latency_s": 15.11
+  }
+ }
+}

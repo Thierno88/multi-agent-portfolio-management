@@ -1,0 +1,245 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-09-30",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento (R$ 36,11) está abaixo das médias móveis de 20, 50 e 200 dias, com todas as distâncias negativas, o que indica tendência de baixa de médio prazo. O RSI de 39,25 está abaixo de 50 e o MACD segue abaixo da linha de sinal, embora o histograma tenha se contraído de -0,2263 para -0,0889, sinal de perda de força da queda. A força relativa contra o Ibovespa é negativa em todos os horizontes (-5,75% em 21 dias e -12,6% em 63 dias), reforçando a fraqueza. Como os dados mais recentes são de 27/09/2024 e os sinais de momentum ainda estão negativos, a visão é de venda com confiança moderada, sem sinal claro de reversão.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-09-27",
+      "content": "Fechamento de 36,11 está 2,91% abaixo da SMA20 (37,19), 3,56% abaixo da SMA50 (37,44) e 5,82% abaixo da SMA200 (38,34), indicando tendência de baixa."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI(14) em 39,25, abaixo de 50, mostrando momentum enfraquecido sem atingir sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD -0,4199 abaixo da linha de sinal -0,331; histograma -0,0889 ante -0,2263 cinco pregões antes, com contração da pressão vendedora e sem cruzamento nos últimos 5 pregões."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Retorno relativo ao Ibovespa de -5,75% em 21 dias e -12,6% em 63 dias, desempenho inferior ao índice."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-09-27",
+      "content": "Preço a 15,91% abaixo da máxima de 52 semanas (42,94) e 11,83% acima da mínima (32,29); volume do dia 6,35% acima da média de 20 pregões."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000863,
+    "calls": 2,
+    "input_tokens": 4127,
+    "output_tokens": 900
+   },
+   "latency_s": 5.67
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-09-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Pelo perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham dá 5 de 8 critérios aprovados. Preço é o ponto forte: P/L sobre média de 3 anos de 3,37 (limite 11,63 com Selic em 10,75%, percentil 53% da década) e P/VP de 1,22 passam, resultando em 2/2 no grupo preço. Qualidade fica em 2/3, com dividendos (5/5 anos) e crescimento do LPA aprovados, mas a estabilidade de lucros falha (6/7 anos, prejuízo em 2017). Balanço fica em 0/2: current ratio de 0,96 (mínimo 1,75) e dívida de longo prazo de 247.281 acima do limite de capital de giro. Como não há aprovação em balanço e a estabilidade de lucros falha, a regra aponta venda, apesar do preço atrativo. O lucro de 2023 caiu 33,8% e a receita 20,2%, o que reforça a cautela, embora o dividend yield de 17,68% e o FCF de 155.381 sejam sólidos. A confiança é moderada porque o balanço do último balanço publicado tem 206 dias e não reflete 2024.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2024-09-30",
+      "content": "Grupos: qualidade 2/3, balanço 0/2, preço 2/2. Como balanço zera e estabilidade de lucros falha, a regra aponta venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-09-30",
+      "content": "P/L sobre média de 3 anos = 3,37 contra limite de 11,63 (Selic 10,75%, percentil 53% em 10 anos): aprovado com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt and current_ratio",
+      "date": "2024-03-08",
+      "content": "Current ratio 0,958 (mínimo 1,75) e dívida LP de 247.281 contra limite de -7.191 pelo capital de giro: ambos reprovados."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-03-08",
+      "content": "Lucro positivo em 6 de 7 anos; prejuízo em 2017 reprova o critério."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-03-08",
+      "content": "Receita -20,2% e lucro líquido -33,8% no ano; ROE de 33,4% e margem líquida de 24,3% ainda sólidos."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-09-30",
+      "content": "Dividend yield 12 meses de 17,68%; FCF de 155.381 e conversão de caixa de 1,73 sustentam a distribuição, mas o balanço usado é de 31/12/2023 (206 dias)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001478,
+    "calls": 2,
+    "input_tokens": 7630,
+    "output_tokens": 1430
+   },
+   "latency_s": 9.81
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O net_weighted é 0,227, logo abaixo do limiar de 0,25 para compra, e não há notícia corporativa negativa hoje, portanto não se aplica venda. Há 4 notícias relevantes: 2 hoje e 2 nos dias anteriores. Houve virada de sinal: net_today é 0,667 e net_previous é -0,714, e o sinal de hoje, impulsionado pela recomendação positiva do BTG, é o que inclina o caso limítrofe para o lado positivo. A notícia corporativa mais forte é a recomendação do BTG; a troca de diretores da PBio após operação do Ministério Público (ontem) é negativa mas pesa pouco no net. Como o net está próximo do limiar e uma das notícias de hoje é apenas de mercado, mantenho hold com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-09-30",
+      "content": "net_weighted = 0.227; net_today = 0.667; net_previous = -0.714; shift_today_vs_previous = 1.381; relevant_news = 4; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-09-30",
+      "content": "‘Petrobras é o papel que faz mais sentido em commodities’, diz BTG — positive, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-09-30",
+      "content": "Ibovespa volta a cair, pressionado pela queda da Petrobras (PETR3; PETR4); Vale (VALE3) segue em alta — neutral, market, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-09-29",
+      "content": "Petrobras substitui presidente e diretores da PBio Após operação do Ministério Público — negative, company, peso 0.5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000267,
+       "calls": 1,
+       "input_tokens": 1101,
+       "output_tokens": 314
+      },
+      "decision": {
+       "usd": 0.00106,
+       "calls": 2,
+       "input_tokens": 6008,
+       "output_tokens": 919
+      },
+      "total": {
+       "usd": 0.001327,
+       "calls": 3,
+       "input_tokens": 7109,
+       "output_tokens": 1233
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 4,
+      "n_classified": 4,
+      "truncated": false,
+      "net_weighted": 0.227,
+      "net_today": 0.667,
+      "net_previous": -0.714,
+      "shift_today_vs_previous": 1.381,
+      "relevant_news": 4,
+      "relevant_today": 2,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 1,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 1,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "‘Petrobras é o papel que faz mais sentido em commodities’, diz BTG",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Analista do BTG destaca a Petrobras como o papel que mais faz sentido no setor de commodities, uma recomendação favorável.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWEZTOTUyYVlrU29HTVpRTHROYXVoSE50SlZPaHQySV9kb1BwNnpBUDc4bkcwV182Y3pQTW5xNFZRMlZieWlBY3lfMXpISUNRWml2aFByc094TGIxVzFMZW9qU0pYTlc2UVVEaGtiRW0yNGFEYlJ6M2JQVTRfcVpGcEpLMHZFcThuM1RlcGZkN3pZM05NdWZyOUFsZGVkQUREeXFsdkw1UEktQTBkSDFQYkhrQdIBwgFBVV95cUxPeHZfOUZkR0xuSExwTkNTNHJqWXEzRWFUdnRIcTRsRVBEaGppU3hKMy15MGFlWDkyWnBpUmM4Wkx0enpJRUNaX1k0Z0xIRUtUQkdBSkxFYUJVUmVyYUMzRFNUc3F1d01ENGp1UVRiZndiUjg0UW8zc243aVQzQTAwcE53Nm5PYmQ1Unl5Zjc4aTZ3bGs4aTM1RnlzTm95THpSS2swX1g4SExnRXc5M244SkNyVlI4QXN5d21GVGRQQ2xFZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa volta a cair, pressionado pela queda da Petrobras (PETR3; PETR4); Vale (VALE3) segue em alta",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Matéria sobre o Ibovespa com muitos tickers; a queda da Petrobras é apenas um fator de pressão do índice, sem motivo específico para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYTNyR0ZYeUJBcnFSY1REcEloanRUNEdpWE9NWWVDd0VIRUwzSjVCS0ZoaXBUNkJpc1V2b1BqMFM3aWtBdHZCQ0JQV3hhNFRlM3VhTXpqNmduMHVrWHM1cFJUYW5ldDlIalBUOXB1aXItVkpkSmdveUpob2FYSkwteEdaRVlYMEdRRnAwM0d2Ym9VdVphWHFCSHdUOTdKVTdTRmhEU1NhZ1JodTF6bEdRcVVtMDFhVjloeE5DLXd6b25BZTdtNjN5QmV3X3VYZ9IB0wFBVV95cUxNb0pudEJWQ2plaGFONW9RNWN5ZlkxVGtCdXY3STFwSV9Sb2dFTDhYM3NHcUQwYWVVNlJrZHlHeUlxU1M1S1ozVl9RSVJwZmtDWEFHbWgxMWpjZXAzZTRid1ZxeWUyMktQWjExZXFoSEFYaFlSU0txdVhMbFRiSm9EdGZ1VlVBbTZoaDRuN2N1TU5neGM1NUxOdllmLWtwV0hCSDk5QXRWOXZsN014M1o1U0tvX2xMTkxwbGVMcXVQbUZ0T3ZjbjJZSm9DMGpKaFkxV0M0?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-09-29T04:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Petrobras substitui presidente e diretores da PBio Após operação do Ministério Público",
+       "sentiment": "negative",
+       "relevance": "company",
+       "note": "Troca de presidente e diretores de subsidiária após operação do Ministério Público, o que sinaliza problema de governança.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQ0xTS2FlX3BNM09ZcF9xTEFveFFNejB2bkl0YW1BcDRYNjQwY1c0VVNqMWZVRTZzREkyMU55dWJlZEJNLW1tWnVvX1dFZ2FUWHM1OXg4Z0R0cm55eU9vcG52QmFfOU9TNHBBMFNrbnRsTllMMmF0X2pfeHJRRElPeW4wUEkwdHdkUVBNVHBYNEF4RkU0NGtORldqdVB1WXI3aEdrUVdGSGN3WVg4X3lPbFQxaXMtaF9MU0pnU3ozSFlfWTJDdzJsUFAxNG9vemxpNFVWTFl3?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Americano é condenado por subornar funcionários da Petrobras em esquema milionário de informações\nprivilegiadas",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Condenação de terceiro que subornou funcionários da Petrobras; a empresa é vítima do esquema e não há impacto direto relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxON3VYNkVNRnAyVjVIMTZTd2pZdG1OWTRfNEszTVBQQTJpZjBsQktCTEdGYTVUMjBlUkJ6ell1Mm5uLVhIZFJoY0I4d19seVBTN3JpMzEyMU1aUnFlbDBYTVk3NjF5WmJoQXFOZ3p6aGd0cnV3cDVPd1E3bDlod0dxYkRYNVF5dEJDd0Z5bEQxMFplQ3VZelk1YzEzOE9WOWRWbVNMQWJ4clZ6NHdqdnVOQWZELTZINXM4RFZOVzJtcDFpTlJNLVpyaU9hSnhESmlPbFhGTmhlSV9rUEtRWWpNVWJNZVRzWnBCVUJBcTRYNHVOazhOUnFLZnNFcXJqS03SAY4CQVVfeXFMUGItUXNIeUxwT09iYWR4cFNIbWtWOXJuSnJFa1dXNFZGN1laMExCbVBKUlBma21nUk9IXzNoQk4wdzh6RkZwdDc1SE9iS0FZM01URVd1eHUwcjhMXzZ0ZnhsTVVESkhpd3JPS0xSSWxUeTViejl5TEhnd3lUbC1ON1N5el9mNHlKd2pyMV9yX0RzT2RHd2JpRUtqaUZYUEIzSDMzUTJKRV9hYnlhRnJ2dTNJUjkxS2tNSGNmSlFXTUtseXk1cWJXNXl4cmRHSGw4N1BETFJEVUdfN21aMmxpNnFXbXo2UlBVQmpKNmZ0bjRpOTFTOTUtekpHWWdVUzY2TW9lMC15N0ljR3o4cHl3?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001327,
+    "calls": 3,
+    "input_tokens": 7109,
+    "output_tokens": 1233
+   },
+   "latency_s": 24.85
+  }
+ }
+}

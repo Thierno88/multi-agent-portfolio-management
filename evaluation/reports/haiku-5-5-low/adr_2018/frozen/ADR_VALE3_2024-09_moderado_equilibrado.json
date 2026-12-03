@@ -1,0 +1,415 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-09-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de 63,96 está acima das médias móveis de 20, 50 e 200 dias, o que sinaliza tendência de alta de curto prazo, e o MACD (0,9785 contra sinal de 0,2268) com histograma em expansão reforça o momentum positivo. Porém, o RSI de 71,2 indica sobrecompra, o que aumenta o risco de realização de lucros no curto prazo. Além disso, a ação está 18,57% abaixo da máxima de 52 semanas e teve retorno relativo negativo contra o Ibovespa em 63 dias (-4,73%) e 126 dias (-0,8%), enquanto o ganho de 21 dias (+10,29% vs. Ibovespa) é positivo. Como os sinais estão mistos entre tendência e sobrecompra, a recomendação é neutra com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-09-27",
+      "content": "Preço de 63,96 está 0,5% acima da SMA 200 (63,64), indicando que o preço está apenas na média de longo prazo, sem folga clara de tendência."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-09-27",
+      "content": "RSI(14) em 71,2, acima de 70, indicando sobrecompra e possível correção de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-09-27",
+      "content": "MACD 0,9785, sinal 0,2268, histograma 0,7517 (vs. 0,096 há 5 sessões), momentum positivo e em expansão, sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.price.pct_from_52w_high",
+      "date": "2024-09-27",
+      "content": "Preço está 18,57% abaixo da máxima de 52 semanas (78,55), com espaço para recuperação mas tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-09-27",
+      "content": "Retorno relativo de +10,29% em 21 dias, mas -4,73% em 63 dias e -0,8% em 126 dias frente ao Ibovespa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000857,
+    "calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 888
+   },
+   "latency_s": 5.24
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-09-30",
+    "signal": "sell",
+    "confidence": 0.7,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 5 de 8 critérios aprovados. Os grupos são: qualidade 2/3 (dividendos e crescimento do LPA passam, estabilidade de lucros falha por prejuízo em 2019), balanço 0/2 (capital de giro de 1,28 contra mínimo de 1,75 e dívida de longo prazo acima do limite pelo capital de giro) e preço 2/2 (P/L sobre média de 3 anos de 3,63 contra limite de 11,63 com Selic de 10,75%, e P/VP de 1,42). A regra de venda é acionada porque nenhum critério de balanço passa e a estabilidade de lucros falha, apesar do preço atrativo. O lucro líquido caiu 58,4% no último exercício e o balanço publicado tem 221 dias, o que reforça a cautela. O rendimento de dividendos de 10,97% e a geração de caixa livre de 36.459 milhões são pontos positivos para o objetivo equilibrado, mas não superam a regra. A decisão se baseia no checklist; a única exceção seria uma recuperação de lucros, que os dados não mostram.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.groups",
+      "date": "2024-09-30",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Nenhum critério de balanço passa e earnings_stability falha, o que aciona a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Índice de liquidez corrente de 1,276 contra mínimo de 1,75 no exercício 2023-12-31; reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de 62.464 milhões contra limite de 20.560 milhões pelo capital de giro; reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "Lucro positivo em 6 de 7 exercícios (prejuízo em 2019); reprova."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-09-30",
+      "content": "P/L sobre média de 3 anos de 3,63 contra limite de 11,63 (Selic 10,75%, percentil 53% em 10 anos); aprova."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Variação do lucro líquido de -58,4% e da receita de -8,1% no último exercício; ROE de 20,3% e dividend yield de 10,97%."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001406,
+    "calls": 2,
+    "input_tokens": 7589,
+    "output_tokens": 1295
+   },
+   "latency_s": 7.35
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-09-30",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted está em -0,04, próximo de zero e bem acima do limiar de venda (-0,25), e não há o que dispare compra (exige 0,25). Hoje o net_today é 0,0 e o net_previous é -0,1, com shift de +0,1, ou seja, o fluxo de hoje é um pouco menos negativo que o dos dias anteriores, mas sem direção clara. Há 6 notícias relevantes (2 hoje, 4 nos dias anteriores), todas neutras em empresa, sem nenhuma negativa de empresa hoje; a notícia de hoje sobre a troca de presidente (Novo presidente assume Vale em cenário favorável, mas pressão política é desafio) é neutra, com efeito líquido incerto. A única negativa é de mercado (dívida pública pelos gastos fora da meta), com peso baixo. Sem sinal direcional forte, a recomendação é manter.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-09-30",
+      "content": "net_weighted = -0.04; net_today = 0.0; net_previous = -0.1; shift_today_vs_previous = 0.1; relevant_news = 6"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=4]",
+      "date": "2024-09-30",
+      "content": "Novo presidente assume Vale em cenário favorável, mas pressão política é desafio (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-09-30",
+      "content": "Ibovespa volta a cair, pressionado pela queda da Petrobras; Vale (VALE3) segue em alta (neutral, market)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=6]",
+      "date": "2024-09-29",
+      "content": "Gustavo Pimenta assume como CEO da Vale na terça-feira, para mandato de três anos (neutral, company)"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=14]",
+      "date": "2024-09-27",
+      "content": "Queimadas, enchentes, vale-gás: gastos fora da meta fiscal aceleram aumento da dívida pública (negative, market)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000766,
+       "calls": 1,
+       "input_tokens": 1863,
+       "output_tokens": 1159
+      },
+      "decision": {
+       "usd": 0.001057,
+       "calls": 2,
+       "input_tokens": 6283,
+       "output_tokens": 858
+      },
+      "total": {
+       "usd": 0.001823,
+       "calls": 3,
+       "input_tokens": 8146,
+       "output_tokens": 2017
+      }
+     },
+     "news_cutoff": "2024-09-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 19,
+      "n_classified": 19,
+      "truncated": false,
+      "net_weighted": -0.04,
+      "net_today": 0.0,
+      "net_previous": -0.1,
+      "shift_today_vs_previous": 0.1,
+      "relevant_news": 6,
+      "relevant_today": 2,
+      "relevant_previous": 4,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 2
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 3,
+       "negative": 1,
+       "irrelevant": 11
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "UOL",
+       "title": "'Vale Tudo': Globo convida Paulo Vieira para viver papel que revelou Otávio Muller em remake",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção ao nome 'Vale' em novela da Globo, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOazdvaDB3YXFFRTdQcFZETTRDWFpJQ3FWeUI1SElIWTF0ZmNhX0VmbUlFY1hfUnJrZEVjYWtkbHBfczVPd2h2SXVyV0lEX29ncjB6ckVvSGVxSkYwVnJ0Sl9hWlpEa0ZpVWJPU3FwVjdxX29vZFloc1lEUElYSHFTeGY5RGk5QXNpUHBnclZKVk1GRUh3QkMyeTNqQmZETFRQM0pfMkhYc3YyUUJIbW1MeVZMTjdUTFFaaldKeXlWZFROX1ZvM2EwV3VIVDdIc0xpbWVkNUlEWUgxakE2SWVXWXV5Z1BoM09sQkHSAe8BQVVfeXFMUDMzUzMyNFQwTzRxcW1zYWExYW9HeldVRWRMWjc2R2t1UFF5ejBDMjdHYW5YeDNFU0NPaTJXa2xQUHRORUczNFEzZUdSeHdEWjBmYTg0VF8wTWVLM0xZYzliMUZqQXhwTmQxR0JqRWVZSHNEa3h3X3l2M0RSeTViZVVPUTVPdjE4QWoyWlctR2NwS0RFVUZ5bUt2aGhlZC1pbGhJV21lV2xyTUxzWjgzWk5oeVV3VkI0b2ZOVVgxYzVnMEc1aU9PRmRnMDVPWkMtTXlkaVNSdDI2ZXZjX2JFRXdtVU13RWpSdzJ1LVpaRVk?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "X vale quase 80% menos do que Elon Musk pagou pelo Twitter, aponta análise",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Uso da palavra 'vale' como verbo, sem relação com a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVzVQSGJEcnJOcVBEQzJBYk44T1RFbEFrdnpkcXI3UV9FSDVQV2xPTzJHeEk5RENKamhnZU5RMkpYek15Y3o2aF9Dd2dhdDRzS1dSYm5QOEJpbThsQUlEYzgyb09pbVlfbG9DYkFYcEFhb2Zha1hrUlRKanI2M0F0Q1BTRTJ0NGxtREJjeGlmS2t4cGF2bHU0cmdEOFBiMWFRRXhuZdIBqgFBVV95cUxPRGh2aFdmTzNLTFowS1lGX3hHdjgwN1NKekpMeE1SWEpsVjREdV9xY3hmMGtUTDNMMllDZnFqQ2pPZWdKenlJSC1QNUYzUW9wUk5leEpTNzJEa0FnQUl2Sno2RHhOMzl2bmJjZTNkdHdOSm5VVFdFZDQtR2tqV21fM3Rfa3liMEhiTnZkZVZqb0RVcjdWZVZ4aHRlYm4wZjU4dk5XRHRPeUJlZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa volta a cair, pressionado pela queda da Petrobras (PETR3; PETR4); Vale (VALE3) segue em alta",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Resumo de mercado com múltiplos tickers; Vale aparece em alta sem motivo específico da empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYTNyR0ZYeUJBcnFSY1REcEloanRUNEdpWE9NWWVDd0VIRUwzSjVCS0ZoaXBUNkJpc1V2b1BqMFM3aWtBdHZCQ0JQV3hhNFRlM3VhTXpqNmduMHVrWHM1cFJUYW5ldDlIalBUOXB1aXItVkpkSmdveUpob2FYSkwteEdaRVlYMEdRRnAwM0d2Ym9VdVphWHFCSHdUOTdKVTdTRmhEU1NhZ1JodTF6bEdRcVVtMDFhVjloeE5DLXd6b25BZTdtNjN5QmV3X3VYZ9IB0wFBVV95cUxNb0pudEJWQ2plaGFONW9RNWN5ZlkxVGtCdXY3STFwSV9Sb2dFTDhYM3NHcUQwYWVVNlJrZHlHeUlxU1M1S1ozVl9RSVJwZmtDWEFHbWgxMWpjZXAzZTRid1ZxeWUyMktQWjExZXFoSEFYaFlSU0txdVhMbFRiSm9EdGZ1VlVBbTZoaDRuN2N1TU5neGM1NUxOdllmLWtwV0hCSDk5QXRWOXZsN014M1o1U0tvX2xMTkxwbGVMcXVQbUZ0T3ZjbjJZSm9DMGpKaFkxV0M0?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-09-30T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Novo presidente assume Vale em cenário favorável, mas pressão política é desafio",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de presidente com cenário favorável, mas pressão política é desafio; efeito líquido incerto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcFpoNWxrM3huUDBKcmJwOVdJblh0YnoyUnBNcDZMQUdFQmxKSXlISWdvWHVLOTNENmNwbkczOEp0M0ZSOXVNNUFZOWh3UU5MdmJTZVhQXzY0aUU1SmJveHRaMEZkdHR1ZzdGLVozOWZKSFRacUxrdjlmTW94c3czenIwZWNUMlVuQnZ4c2FOeTUzZXlKbmhDOGllaGlRUEtPSjZWUHRiVk5VV041cUVzeHczRDlMNl9iQ0lNa2lKYTZDV2Zwa0tFdkYzbXJnMUJjbzJz?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-09-29T13:28-03:00",
+       "source": "Estadão",
+       "title": "Thiago Do Vale: perfil e propostas nas Eleições 2024",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Homônimo candidato em eleições, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbVVEbE5LVElXamdfTU05WXpOSXFuZ00yQ1dFV0NfY08wby1wcmZDQU9nVm5nNmpxX2lMTl9LTUM1U3FPSWQ3bS11S1RTd3VQeFhRaGgwTE1DR0w3SE5NNGdVLW1UbUdGX251dGpoRkw2MDBUcVVQNFUtaTVBcERzM3hSdGVxVUt2cjVYWU5kRTB4MDZ2SGc2alBVbkU1QQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-09-29T04:00-03:00",
+       "source": "Valor Econômico",
+       "title": "Gustavo Pimenta assume como CEO da Vale na terça-feira, para mandato de três anos",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mudança de CEO com mandato definido; notícia administrativa esperada, sem impacto claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUXFTRnNGRTlVb2NrNktnZXVyNWQtRTRHbjZaVzlUZFAxTVM3YVVrZUxEaVNHcjhRXzE5WElsY3gwQ285cEktMVdiQmhTWURSUGhXNGV5N0FlbXp5N0w1em9SbjZxQnZEYy1PWDcxMGdiSkRReDkwMTlCYmo0SWE2Y01YSF9MNi1fRHMyeGVUNHBQcEItSGdZNlVZdzBhUUVIR1V4WHR6NUxCWXo0MkEteFdQaHdTTENNWWhzR3lkbnpVakhmaGQ3M0VRS3RuNUlxV3fSAeABQVVfeXFMTkp4NTVjZ1BmQXFGaGZYMmFWd1VPS2RMZ1d1TTctdDktSVY1WnJTT3gwanFOY3l5RnJBOWVQY2dmaThnVFo5c2RidWpSajRQNW14U2hLRFEyd1lFNkM0dzhSb0JEbjRZbTNRS0tjQ1A5azNGWWh6cmpLUU9CRXlyd1dnVmhWY0RZMTVHNXFIY0dpT2trWEhMdFpaRVNLQ2luS3lyZXVGWnZ5eWNwdFNCS3h5Vm05QmpPWW5RcTUxOXVaZW8wbW1uNXgwbGEzU3VPTC1IX2UyQVBPSmVsZEVhVjc?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-09-28T04:00-03:00",
+       "source": "UOL",
+       "title": "'Vale Tudo': Fernanda Torres diz 'não' para novela e Debora Bloch será Odete Roitman",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre novela, o nome 'Vale' é apenas parte do título.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQS2JWc3IwNTNJTk1DN1BjMmZRR2NUc3o4MkZNYU9OVHAwU3hJU3RyWktDTE5LRmVVVlhnU09TRVFoYjFNbVRBOGVadDRRM3VtMHU2c0xXRlItUkZnTjVkS00wcF9JVnE4VGhhUW1HOERUa1Q1WC01dFlwX1p6bEVhUlJuWXJRTEhwaG9NUUs1WThBT0l5bGNTVUVPQ1VwYUJKMkNfRV9DYnF5UkZRVWJBM0NwalU1YUJCZUpRRjlxcjBQVUVtVnRGYVZzMTdMTXRPM3plMTdFTnFhU0to0gHiAUFVX3lxTE4zak81ZmlZcU82MDRUck9IMnBRTTVPc0xkblNvU3hYY3doUkJnZGFEOUc2Y0R1MFE1eWtDLTVyWE51NzhPMkR2Uk8xZkF3ZzFMcnNzbk5RbkthMzhTWnZ0MUJYLTFTUXhhOTlmZjQ0cjRjWmNnS0J6Umw1eVZCV2NweWQ0YnliRmt1ZGJVZUtEd3ZnQldpWjlwbkxTNzJjM2Z2QkNfZDFSTWU0U1JZX2Nfc3o3d29uV0JnU2lMU1N3dzhVd3FoOG5nSko1dDRaVU1ncEl6eEVUdnczbzRQRGRLTFE?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-09-28T01:28-03:00",
+       "source": "Estadão",
+       "title": "Eddy Vale Pai De Três Autistas: perfil e propostas nas Eleições 2024",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Homônimo candidato em eleições, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVEdlY09tdmh3Z2lvS2V3U0E5WjIzaUIwVVo4UHp4ZHd2WmwtUHFoYzZfRkxBRXRpTTk4QXZwV09GaW1hdDRuS3QwOUxJU0F5TWJySXM5b0xCbVR6c0RMbnFHYUVXYzhucnNubHlfU1oyMFBkYzhZM3VHSHdKTFFSTDdwWjBXcUM2d2tBRExYU3NSMzY3S3dpYnQtXzlsMTROeEw1aWdUYmVjVWt2QlJUeUotbDhfcmc?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2024-09-27T23:06-03:00",
+       "source": "Estadão",
+       "title": "Welton Do Vale Do Sol: perfil e propostas nas Eleições 2024",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome de candidato com 'Do Vale' por coincidência, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbzRmVzFLZWZqYlNvcVExUW1UMVlCZkx6cUVEOXFuMGNXRUNSTnZHbF9DSVdpWGlxRTJrN3NOT2xpTWEydjJ6ZW84bVpqLWgtZjFJYVFNaDNrS1AtckM1ZGR0V09RR3VjT0dReHVISFg2aWlzdk0tWWpnTjNZY210R05ncFN0WHFRYjZST25mU3FlUXFCNHQ4b1Q0NkRHSmlTSVVyQjQ2LS1tWmJ6MUE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T13:06-03:00",
+       "source": "Estadão",
+       "title": "Artur Vale: perfil e propostas nas Eleições 2024",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Homônimo candidato em eleições, sem relação com a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRm1wWDlSckZscXNWN0ZnbFdlemQ2MzE3bndsLUxxR19ja1c2X1luUDBHUTROSDNXSFZKQV80WlNqbFRDQzJUcjdscWNrOVBqdGlheU1mcTV1WENQeHdVZlFlUXl3dmNqaGhSZTVvYUFxdF9NQWlJV0x6dDY5bzlBOGhJbjBYSDJoaVhZd1EzNXE3TzU0azZJYjg1TE16LUhxbU1oUDFweVVnc2VQRWwtdndQSlI?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Belo Vale (MG): veja os candidatos a prefeito e a vereador e seus números",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome de cidade e eleições municipais, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOc2VqYVl1OGhBdFlYVGxibmVCUFd3MTF0RVZqbVZuOFpvcy1lUDJ2UmZFd3F1dUMyeFUwMjlfZTdBYnBxVVBlemZzUlNEVlh3TWVNX3BUZF9BNVBjdHRvMXAxT2t3UVlrLXZwNFA5Sm5oVW85NTh4ZDlQVGRjcGhOWTlDVGFSWjNLOVExQVR2VjF6RXZXMkRJWEV4Ym9Ec0RuLU0tUGhvRGhvQdIBrwFBVV95cUxPY2FPdFc4NW9ra2dYeTd1V0YxZnVQOFJDcHI2d25UbHZJOGlmb1lfQUlEanFNLWpJcjVUNElXRzZLdWpYNGwxM2d3aU5INXUyWTFkM3ROTFVVTEt0TVRJaU1jVGloTmJ0ZEVlbUR5NG5RWkVPV1lPbGVlSXpUYTBvekpiNXdUSjFZLTBWeTZYTHI4V3NubGdEZkxfalNIRnZxVXNzTklTWVJzRkhERkpF?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "VEJA",
+       "title": "Uma nova era na Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre nova fase da empresa, sem fato concreto que indique impacto direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9admg2cDRFNW00RkMtZExhM2FRWkZDNHBJUmNvVExrcUFCMHlXZWdsTXJBbml0WWthOUVYaHZXck1va3hha3VXNERDeVo2eDlVNjgyVGxnU3VyazZEODZUZGFSZktkQzQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "UOL",
+       "title": "'Vale Tudo': Globo fecha equipe de roteiristas do remake de novela; saiba quem estará",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre novela, o nome 'Vale' é apenas parte do título.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNenUwalM3aGhIY0lWZDAyellNTjI4cUVEMExJYnBwMlRwb3NMdGt5NGpNdG16VUQ2QW9hS2JGeWMzSmZHTGNLZlFWTlhpeGFnVVZpQXUtMktjRWVkYlFDa0QycXRIVWQxbm52ZV9OUkR1MlgzYm9jSERkTERSNFNPM2JxdGtGbkdoSDFiVHZfWmNMVGtGN1hSTGUzQ3NuUnF4V2JvT2hkZFRfMzl3UmtNb2dLUFZPVmJHd2pHcWRETFdETjUweTh4aG1IMEIwWFExQ0w0WkljSHh0YWI3U0pj0gHkAUFVX3lxTE5EelBXb3h2RUZScE4tWTJnLW9mZTlXM1ZYTjJTa3FYazNfVVRlM28xMVZBTUpsekF0MmsxWEZham1LTXZQMFBBSnQwbTQySW9kOUp2MW43ZTlyNTA4SzNaZDdhclRNd2swMHlYUDNfVWZsajEzaWd3ejQwOUg1RmRTQXBsQnAzZEU5bjA3R1diUXpKOFlVSUxkWWNhLWg3VjRpSXlzMG5VOXFOSXlDNGdVZl9neUU2UUtWNnhKT2IwX3ZhWDVHa01sY0VCNjV5Smp6dzk4ZHk0Q3ZnZkNjNWgwMXB2bQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Queimadas, enchentes, vale-gás: gastos fora da meta fiscal aceleram aumento da dívida pública",
+       "sentiment": "negative",
+       "relevance": "market",
+       "note": "Gastos fora da meta fiscal elevam a dívida pública, afetando o cenário macro e o mercado.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNNGpCSlZDMzZCX2ViVUFkeTZSd3I5U3BnZW5QVWF2LWM0TVFyZ0V1X0xiMDBQaFQ1Q3N0cXZrTnU4Qmd5RmZTenF1SGdXQWZab1ZhaWdwTmU1UTd3OE80OHIyRmZkSUg0TzFRakNiNEE2UVh4NzJZSENxVndyc0ZueGVLc0Z4YmxkY0J1azJfODdDQmY3b1A4RHNkRnVoNTl1R1I5QnJiSC1LWlFCSGFBRlpPX1IwTkRjb2FpV1M4bWkxVVhmejhTOGhHcUJIZE5PbmVrZUI2clBOZmxob1Q2ZWxPUdIB8gFBVV95cUxQdk1jQm9LRFV5TUw0bW9kWklIZ3hxV19jSjFFNkNpbG81ZE5xMGJadzVIRXR5ZHZIRjdGV3Q2dGVRWVBOVGhCZDJZbkN2SFcybWIzR2FubW8zdUVUbFg5bkZXc21OYUx5ak1kRDE3cjdsZjkxS2l3Z0d1UGtobUswUjFGQXNoeU5VaTkzMnMzNHVSQ1lzRzgyQ1FVNjRyRmYwX1RZU3JoWXRaU3N3MGw0OWtHVmh4TWxoM0JnTWhIRi1ramdwYXM3S1NVTUg0Q2N0TVByWFVEZ1c3R0Q3MXVid0hnN2poSWVqSkJKY3Fuemc2QQ?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "São José Do Vale Do Rio Preto (RJ): veja os candidatos a prefeito e a vereador e seus números",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome de cidade e eleições municipais, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOY1dUTl9GVmNSOW1VVm01eVpqVVZCUFdaQVZsZDlPSnZNZVRjWl92cGF2OXhyZUFma0dVdDBLakc1Um9ndVJtLVJHX0o2UDdBajhlVWczdVZXSHZaZ2tMNHlyam1vSEVpVU1tT1puaDBYa2hJRFVHUUdTMVRJUjgzMXdnYmRONm9mRTBfX3BOYlpNT1ptM1g2X2Vnc2FpVG12RjV4cUVEYUhIa2tBRnlQbjNKUmROT19kWndtd0xiYUVjdVB50gHKAUFVX3lxTE1vNTRibG9zWlJYR3ZnZzZyQTFYYnh2RnlYUG5wZ1QzYVJsby1qYV9JZFMtamUybVRyM2JSSW5BcE9GcElpcmhJWEM3Z1dVbHd6ME13SUd5bGFYQmZaZGJDWHBRZUYwSU5VLUxBT0FzYi1oYU9ZbmJjVEpSaVIwdWNzOHRPdEMydEd1X1IxYk9EbGJFcWY5TTVKVndtQ1I0X1FKTFNrUkVkWmJvMzVuR3N1YkZXV0FtaVB0MkJwbzFTNExIZjdDZFplZ0E?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "VEJA",
+       "title": "‘Não recebi telefonema com indicação política’, diz presidente do conselho da Vale",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Declaração do presidente do conselho negando indicação política; tranquiliza mas não traz fato novo relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVGFMSGVsUmY5eFFTbTZEYmw4MVMwd3pTYVU0aUQ0Q1c2WWV0SXRUeGsyWUdqSV94NFI5X0tqdWNMVjZVMHFsd3c0R3daYTVLeHFNUUJ2QkJKOWRROHVyWDNZNGxkMW9OZWNQNVZkMVFqeHZwenFZVTdxel90ZENUNFAtbnNuSDI4d1ZYaFVyMG13VTFob1FPNDlLSE1ELVJ0U3dreDJfSElLWDYycE5mVzE4a1d6Zw?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Trizidela Do Vale (MA): veja os candidatos a prefeito e a vereador e seus números",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome de cidade e eleições municipais, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN1RoTGNiRHFHcDRIZFc2ZUhHMVRzbGEwRlR0cy0tcHVhUnNvd0d1UTJJV0I0NWJ3a19RbUd4aGtPeUlkMjQ5M1hPZUpOY25BVVpJRnZLcHpkWllMZU5DWlI4NkJNenFUam1Jbk9Ua1ZQSEZMdjBNZU1OSl9ud09PNjFpYmdPbzNfamlpeTVhcHJtcUZGSE0xMGw3T2x5ZTM5TmZtbDQwNHF0RHZjLU9oeTJMbljSAboBQVVfeXFMTy1DRk5MUDhlODhTRUZHLVhVSThZckJDTFNpYmR0bmZSSnZ1TzBtUElwVjVGXzZaaUttdmVGMWI0enJfam4xVlZwZFRaanBjZ0NmUkNIYmV0MlpDS0M4WVYyRUdRdlkxdXVhTW85VWdBRW9IOWpDSWhfY0M4OHAwMGhvWHdvcTJRZl9CRVFsTUc0MV83LWRRZW5mR1ptZmpZY1VtX3lMZmpCWmpXVDVDZ2I5d2JIV0prcFRB?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale Do Sol (RS): veja os candidatos a prefeito e a vereador e seus números",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Nome de cidade e eleições municipais, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX1k5WjBKRmZhVHR3cHU2R1lHV201Q19pcUVoMlROd2pNd2ZQVGgtN015S21ROWU3dnN2cENuaHhtYzBIYlhHYVcyYzVmdk5FdGRPU3VlQURBLTBseEYzUnVYUlNIR3Fyak1DczdqTTlmOFFtbWNfd3dYZExyenVFdm9MRl9NMW0xdUdtOFJsOVhiUlRkdnl6aGVXVGUzSmV6Q21sZWNvLUNGeDhO0gGyAUFVX3lxTFA3MzJoX3kxLWZEMXNoWmNsQjd2ZmRqcVdpRWRHWTFMdndqZDlyb1lzOGV4WF9GdFdfTTVteTVtaE5yYVBveVZwdkFiQTdrdElsUE83cl9sTjJWM1FSWnB1dlRQRG9VaUl5aWp1S3V5dFpEUlB4eW4xUEM3b3ZPM1hMbm1BWnFTYi1VT3Zpem1KWE11dHozX2xHZWdiQlZWOXZFTm1IR0t3TDk2enY0VjZrWEE?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2024-09-27T04:00-03:00",
+       "source": "Estadão",
+       "title": "Vale a pena ter uma caixa de som Aiwa? Veja 7 modelos da marca em promoção",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Promoção de caixas de som, o termo 'vale a pena' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOX2djSVlpemsxQ01sVVhKOEkzM3ZrQXFDMjhxaXJBZjgzUHAzUzdHanBwQ1RGdVlYdnJTalM1aU5vamxndlNPbHlSUVF1aWFORGpUWHJ1MGFnZjR5aDMwMnE0N3k4QkhuTmZ5YnBsS0JNU24yc1lWOFBwcHpvaU1OVE5lVUFSd0puMUk1XzgzaEVENHVTTXBHMnN1LVZaeC1tclNkVFhXd2pYdGRsZWFJcDlWVjB5MkY1N3hr0gHAAUFVX3lxTE51c3VJaUt4VjVoR2ZyVlppR2ZOcXFMYzlYZVZ5MDUxQTRjczJ2Y2ZwVF9ib1FROUlQUGJoMWpJUzBiaW5qa282aFM2b1hjVVU3dWdGcVFtdW9CbjhFQjlmbTV2YmFDN3JSQk9KSG1fdXEzeVI3SUxBQmxYZmlBV1F2aU8yVU1VUmNfdHl5anB6bUNBb0xqSW1mak95QXZvSnNhcEwxQmU3blM4OUlRdVRINzJIeHdaQXBkb2F6ZzN4ZA?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-09-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001823,
+    "calls": 3,
+    "input_tokens": 8146,
+    "output_tokens": 2017
+   },
+   "latency_s": 20.6
+  }
+ }
+}

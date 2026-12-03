@@ -1,0 +1,223 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2023-10-31",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-10-31",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo segue positiva, com o preço acima das médias móveis de 50 e 200 dias, mas a curto prazo há sinais de enfraquecimento: o preço está abaixo da SMA de 20 dias, o MACD sofreu cruzamento de baixa recente com histograma negativo e o RSI está neutro em 48,73. O volume do último pregão ficou bem abaixo da média de 20 dias, o que reforça a falta de convicção no movimento. A força relativa frente ao Ibovespa continua forte nos horizontes de 63 e 126 dias, mas o cenário de curto prazo é misto, o que sustenta uma recomendação de manutenção com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-10-30",
+      "content": "Fechamento de 35,08 está 1,33% abaixo da SMA20 (35,55), mas 2,88% acima da SMA50 (34,10) e 21,88% acima da SMA200 (28,78): tendência de médio/longo prazo positiva, curto prazo fraco."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-10-30",
+      "content": "MACD 0,5519 abaixo da linha de sinal 0,8012, histograma -0,2493 (era +0,1423 cinco dias atrás) com cruzamento de baixa nos últimos 5 pregões: momentum perdendo força."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-10-30",
+      "content": "RSI(14) em 48,73: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.price.volume_vs_avg_20d",
+      "date": "2023-10-30",
+      "content": "Volume de 31,3 milhões no último pregão, 45,3% abaixo da média de 20 dias (57,3 milhões): falta de convicção na queda recente."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-10-30",
+      "content": "Força relativa vs. Ibovespa de +20,48% em 63 dias e +43,86% em 126 dias, mas apenas +4,59% em 21 dias."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000852,
+    "calls": 2,
+    "input_tokens": 4134,
+    "output_tokens": 878
+   },
+   "latency_s": 7.94
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-10-31",
+    "signal": "sell",
+    "confidence": 0.55,
+    "rationale": "Pelo perfil moderado, o checklist de Graham dá 4 de 8 critérios aprovados. O grupo de preço está forte (2/2: P/L de 4,535 contra limite de 9,80 com Selic em 12,75%, e P/VP de 1,25), mas a qualidade ficou em 1/3 (só o histórico de dividendos passou; a estabilidade de lucros falhou por prejuízos em 2016 e 2017, e o crescimento do LPA não pôde ser calculado por LPA inicial negativo) e o equilíbrio ficou em 0/2 (liquidez corrente de 0,9959 e dívida LP acima do limite pelo capital de giro). Pela regra, sem critério de balanço aprovado e com a estabilidade de lucros reprovada, o sinal é sell. Há um conflito com os dados recentes: o lucro de 2022 cresceu 76,6%, o ROE é de 49,96% e o fluxo de caixa livre é de R$ 205.754 milhões, o que não caracteriza colapso de resultados, então não há justificativa forte para me afastar da regra; por isso a confiança é moderada. O objetivo equilibrado favorece a PETR4 pelo dividend yield de 22,06%, mas isso não supera a regra. O balanço publicado há 243 dias também merece atenção.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-10-31",
+      "content": "Qualidade 1/3, equilíbrio 0/2, preço 2/2. Pela regra, equilíbrio sem aprovação combinado com estabilidade de lucros reprovada aciona o sinal sell."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-03-02",
+      "content": "Lucro positivo em 5 de 7 exercícios (reprovado); prejuízos em 2016 e 2017, por isso o critério exige 7/7."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2023-03-02",
+      "content": "Liquidez corrente de 0,9959 contra mínimo de 1,75 (reprovado)."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-10-31",
+      "content": "Preço sobre média de LPA de 3 anos de 4,535 contra limite de 9,8039 (Selic 12,75%, percentil 0,69 em 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-03-02",
+      "content": "Crescimento do lucro líquido de 76,56% no ano e da receita de 41,66%; o ROE é de 49,96%, o que indica que os resultados recentes são fortes."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-03-02",
+      "content": "Dívida líquida / EBITDA de 0,61 e dívida líquida / patrimônio de 0,62; a alavancagem é moderada apesar da liquidez corrente abaixo de 1."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001637,
+    "calls": 2,
+    "input_tokens": 7618,
+    "output_tokens": 1750
+   },
+   "latency_s": 10.88
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2023-10-31",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted ficou em 0.667, acima do limiar de 0.25 para compra, e não há notícia corporativa negativa hoje. A notícia de hoje é positiva (contrato com a Subsea 7 para o campo Mero 4), enquanto a de ontem era neutra (queda das ações sem motivo relevante), então o fluxo melhora em relação aos dias anteriores (shift de +1.0). Há apenas 2 notícias relevantes, ambas da empresa, e uma delas é de um único veículo, por isso a confiança é moderada.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-10-31",
+      "content": "Subsea 7 fecha contrato com Petrobras (PETR4) para desenvolver campo Mero 4 de petróleo no Brasil — positive, company, peso 1.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-10-30",
+      "content": "Petrobras (PETR4): ações fecham o dia em queda — neutral, company, peso 0.5"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "net_weighted = 0.667"
+     },
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-10-31",
+      "content": "net_today = 1.0; net_previous = 0.0; relevant_news = 2; company_negative_today = 0"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000175,
+       "calls": 1,
+       "input_tokens": 972,
+       "output_tokens": 156
+      },
+      "decision": {
+       "usd": 0.000949,
+       "calls": 2,
+       "input_tokens": 5616,
+       "output_tokens": 774
+      },
+      "total": {
+       "usd": 0.001124,
+       "calls": 3,
+       "input_tokens": 6588,
+       "output_tokens": 930
+      }
+     },
+     "news_cutoff": "2023-10-31T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.667,
+      "net_today": 1.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 1.0,
+      "relevant_news": 2,
+      "relevant_today": 1,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 1,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-10-31T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Subsea 7 fecha contrato com Petrobras (PETR4) para desenvolver campo Mero 4 de petróleo no Brasil",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Contrato da Petrobras com a Subsea 7 para desenvolver o campo Mero 4 é uma notícia de negócio que tende a ser vista como positiva.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeHZfV3pheEhZdmJhRlUwR2lYQzFyUUxzSmQwUUljRGpfMHB5WlpkQ1VRWklVeWZxY0FTM0pnZHN0NGZHcVpTM093T0prSVFzb0prUmFMTlBRTDlHSXkwTDl3Q0htVVZ1Y2J1SnhhczNsVGpUbEVpZ0owOGRhX2F0cm5yMHI2LUpkT1AzdVF3dnVUNmgwMm1saC1RVmJDT0FQdzVBUTBOeF9JX3JYOUNZOFdrY2kyS2hUVHpsVzZyMXBfVS0ySUhmOU0wdXphMkXSAdQBQVVfeXFMTTFZRlNldVAxZ3QzeENHUTNBWEZrSW5iTHRqbEtHMDZyQUQtejlNa3E0YXFoMlZRSDdTZW9qYkhDZXYzWE1JWlhhRHE0SmxGTXlvVmpUU0k2dGFSenM1YlRxWXJBSy1yc0FWLVBicFRqSnNpUGxuOWZLaUl6YUxVNHFYT1dpMzJfNC1walN2MTgtdUMwNXdDa0pMVXV1Z1BqSGwtbTkxTTNwME1rRDFXVWFBZTNDZ01oZVdfTFF2WENhdUhFTkFOd0o2Zm1UdUp3QnN1d0Q?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-10-30T04:00-03:00",
+       "source": "Estadão",
+       "title": "Petrobras (PETR4): ações fecham o dia em queda",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Manchete apenas informa queda das ações sem motivo relevante para a empresa, então é neutra.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeWxHODJ5Zmo4cmdmWko2dkdnbmFzUFRTeXRHVjNCTFlkMmFCdnllRFZxeHp6NWJ0b1M4ZHZ2X2hZUTVYQTh4cHlfRVJsN1hNMkI0M0J4aFNIanFFVVI4SmluN2ctTUtUNUlPZWwtekRwN3JJZ19GVUdZTjZhSXpLVkxPM2VCT0hkN1FCMDNfS2lIMV9vcVlySlpZXzBrV0tPUExnaWdQNVVULTF4TkhlbXNrMNIBuAFBVV95cUxQUWZTRThPYlF3RTZrM0ljMDJ0aFVldjZrcHpBMkVyRFJHTzJjRzl4U1RaVGdqQ1dsUVQ4enNJZEtGTl9rZ1dzRHc3QVRiQVFzd3ctcnpkekN0cUt4UGZJUW5wOFQwTElZOEpJUkk0S0swbVAxU0pFdGxjeXladmY1X19kM1ZPZWM2Q204Rk9ORmNnbjNpdDhUVFFNeTdPRW5WVXdvYXdFMWVTOTE5YjlZd2NHdmVpNFBE?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2023-10-31_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001124,
+    "calls": 3,
+    "input_tokens": 6588,
+    "output_tokens": 930
+   },
+   "latency_s": 14.49
+  }
+ }
+}

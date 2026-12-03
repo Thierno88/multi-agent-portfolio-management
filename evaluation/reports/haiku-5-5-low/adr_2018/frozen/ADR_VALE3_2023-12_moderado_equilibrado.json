@@ -1,0 +1,262 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-12-29",
+    "signal": "buy",
+    "confidence": 0.6,
+    "rationale": "O preço de fechamento de R$ 77,20 está acima das médias móveis de 20, 50 e 200 sessões (SMA20 em R$ 74,37, SMA50 em R$ 71,88 e SMA200 em R$ 70,11), indicando tendência de alta de médio e longo prazo. O MACD (1,2903) está acima da linha de sinal (1,0285) com cruzamento altista recente nos últimos 5 pregões e histograma positivo e em expansão, o que reforça o momentum. O RSI de 68,1 já está perto de sobrecompra, o que limita o potencial de curto prazo. A força relativa frente ao Ibovespa é fraca no período de 21 dias (-0,97%) e o preço está 21,46% abaixo da máxima de 52 semanas, o que sugere cautela; o conjunto favorece compra com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-12-28",
+      "content": "Fechamento de 77,20 está 3,81% acima da SMA20, 7,40% acima da SMA50 e 10,11% acima da SMA200, indicando tendência de alta em todos os horizontes."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 1,2903 acima da linha de sinal 1,0285, histograma 0,2618 (era -0,0573 há 5 dias) com cruzamento altista recente, sinal de momentum positivo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) em 68,1, em território próximo de sobrecompra, sugerindo espaço limitado para novas altas no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo de -0,97% em 21 dias e +0,25% em 63 dias frente ao Ibovespa; desempenho recente abaixo do índice no último mês."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Preço 21,46% abaixo da máxima de 52 semanas (98,29) e 26,56% acima da mínima (61,00); volume 18,5% abaixo da média de 20 dias, sem confirmação forte de volume."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000871,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 915
+   },
+   "latency_s": 5.82
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-12-29",
+    "signal": "sell",
+    "confidence": 0.6,
+    "rationale": "Perfil de risco moderado, objetivo equilibrado. Pelo checklist, o grupo de preço está 2/2 (P/L sobre LPA de 3 anos de 4,63 abaixo do limite de 10,64 com Selic de 11,75%, e P/VP de 1,78 abaixo de 2,0), e a qualidade está 2/3 (dividendos 5/5 e crescimento do LPA aprovados, estabilidade dos lucros reprovada por prejuízo em 2019). O grupo de balanço está 0/2: liquidez corrente de 1,12 (mínimo 1,75) e dívida de longo prazo de 63.778 contra limite de 8.957,5 pelo capital de giro. Como nenhum critério de balanço passa e a estabilidade de lucros falha, a regra aponta venda. Não há colapso de resultados que justifique desviar da regra: o lucro líquido caiu 20,9% no ano, mas a margem líquida ainda é de 42,4% e o ROE de 48,95%. O dividend yield de 7,87% é atraente para o objetivo de renda, porém não compensa a fragilidade do balanço segundo a regra. A confiança é moderada porque o preço é barato e o balanço operacional é forte, mas o último balanço publicado tem 316 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-12-29",
+      "content": "Qualidade 2/3, balanço 0/2, preço 2/2. Balanço sem nenhum critério aprovado somado à reprovação em estabilidade de lucros dispara a regra de venda."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente de 1,1177 contra mínimo de 1,75: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-12-31",
+      "content": "Dívida de longo prazo de R$ 63.778 milhões contra limite de R$ 8.957,5 milhões pelo capital de giro: reprovado."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-12-28",
+      "content": "P/L sobre LPA médio de 3 anos de 4,6264 contra limite de 10,6383 (Selic 11,75%, percentil 62% em 10 anos): aprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-12-28",
+      "content": "Dividend yield de 12 meses de 0,0787, P/VP de 1,78 e LPA de 2022 de 20,67 contra 24,18 em 2021."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-02-16",
+      "content": "Receita caiu 22,83% e lucro líquido caiu 20,87% no último exercício publicado; margem líquida ainda de 0,4235 e ROE de 0,4895."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001538,
+    "calls": 2,
+    "input_tokens": 7597,
+    "output_tokens": 1557
+   },
+   "latency_s": 8.41
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted é 0.0 e não há nenhuma notícia relevante de hoje até o corte (10:00), já que net_today é nulo e relevant_today é 0. As duas notícias relevantes são de dias anteriores e ambas foram classificadas como neutras: uma análise técnica sobre as perspectivas da Vale para 2024 e um relato do Ibovespa em que a Vale aparece apenas como uma das que puxaram ganhos, sem motivo específico para a empresa. Não há sinal de compra ou venda no fluxo de notícias, e a confiança é baixa porque o volume de notícias relevantes é pequeno. A decisão fica com a análise técnica e fundamentalista.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_weighted = 0.0; net_today = null; net_previous = 0.0; relevant_news = 2; relevant_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-12-27",
+      "content": "Análise técnica: O que esperar das ações da Vale (VALE3) em 2024? - neutral, company, weight 0.3"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2023-12-26",
+      "content": "Ibovespa hoje: índice sobe com ganhos de Vale (VALE3) e Petrobras (PETR4) - neutral, market, weight 0.1"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000321,
+       "calls": 1,
+       "input_tokens": 1170,
+       "output_tokens": 408
+      },
+      "decision": {
+       "usd": 0.000927,
+       "calls": 2,
+       "input_tokens": 5602,
+       "output_tokens": 733
+      },
+      "total": {
+       "usd": 0.001248,
+       "calls": 3,
+       "input_tokens": 6772,
+       "output_tokens": 1141
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 6,
+      "n_classified": 6,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 4
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "InfoMoney",
+       "title": "Análise técnica: O que esperar das ações da Vale (VALE3) em 2024?",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Análise técnica sobre as perspectivas da Vale para 2024 sem sinal claro de impacto direto.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOb25aR3lJRHhXNzZZZDZmREkzdTAteGRQVXdQNnQ3dVFBYmRPR21ETE93UGdiZmZXckZJekNVeFlIWFB5NGRRSk8tUW82cE5BQlBOQjRJMml1RmF2em44cWxQQlliN0pQbGtDRmpNTE5hRWJDLUFOcXVVRHpMUlRvQ0R0U3V6WjU0bUJERkt6eVlwY05RNnlicU9zSkVFVXA5WEHSAacBQVVfeXFMTmVpTzZMeDZqeGp6U09NTTE5MmNDTmhZRUR6aFZqVUNSRzhaRXcyX1pWaFZfMktiY2JBeENvT3NnbXgzaTNqY0dyTjdlLW5oYzBIbFFwZFJBY2M2VjhIb0RiRDhSZXNndWZqa2MzRFJhcUtTZnYxQnlUNjNMdjYtai1WZ3UtZjVubmY2VXRCNk9ZZHhxWDYyQVRueWdrT09mZW52TTM5R28?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-27T05:00-03:00",
+       "source": "Exame",
+       "title": "Ar-condicionado 12000 BTU vale a pena? Veja modelos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A expressão 'vale a pena' refere-se a aparelhos de ar-condicionado, não à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ005UG5JQmRvdldXZGRFZ3J5NFktVlRZRnJLeERRXzNEa3VEczZzbV9zQlJZTk9KdGdGWElhdFplbTlPM3dwUUFqQVEwbW5CWXRicXQ4UmlKMFRLQS0wMERPNURsMFIzUm9Ic1pGaUxTUy1CWXVBWnVGTHh3bDVud2pHaUg?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "Estadão",
+       "title": "Ibovespa hoje: índice sobe com ganhos de Vale (VALE3) e Petrobras (PETR4)",
+       "sentiment": "neutral",
+       "relevance": "market",
+       "note": "Relato do Ibovespa com a Vale citada entre as que puxaram ganhos, sem motivo específico para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc1BOZVNwQzNCc1V3bFdkNVppUEVFUlJWLUtqcEt0YlAtUnVrQUJsWVF5Q0tsZ3p6RWg3QU05ZHVLUU01U1A4OGNoaVlFcm42Mkp5dUZnZGprVVp0UDNCRHplanFDSFlsMUwyaU9NY2RNY3pZWWdyR3FhamlYOEp3YkpYYWY1eHlQNm9la21LU3I0TTRfdzkyVmFnVEI0akxQOGVtSTFRcGdVaVZmUHhpeUZ3SWpNWWhX0gG-AUFVX3lxTE43NVR1dk1LV3J3OTlUS2hHSTdVSG9HT0FiaGcyTUU3LVQ3ajBuZHdfLXEzTjdQalFhQmFaOTRYQU5qRUxfR3pvcS0tMUVwUDVyNWxvekRyRUgwaGFJaEpyTV9IWnM5YUhETVJrR2d3NEloQzF6czFIVmN4STZGaXFwVUlmbldBMGNWWXNkWFRfQkYtbGhZeXd0N1FGVlFKUkxhTWpGSk1OdnUxVWw0a2VFQTlzRWtrd0NRZVd5WWc?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "InvestNews",
+       "title": "Selic em queda: Renda Fixa vale a pena em 2024, mas exige nova estratégia - InvestNews",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' sobre renda fixa, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUmxLUEdrVW1GWXpLaDFxaHJWMEdta2hNZ2swX3V6b3AyUF94UERnQWU0OHBQR2R0aGo1SFhlTDg5WFFoM2dGeUZUT21fSlY1TXVHTXRWdUxwMWxvVld0c2FOVnk3Q3RtazhiWnpqaDh1cjF3SXUyOGJ0TllEdkFvTGxOelBtN0tMdTNjVXlRUFRxd1JwSFJldkE0MXZ6ZFVBdUFTVTFmbE5XM05JdUdTODFtb2XSAboBQVVfeXFMTUpmaWdhM0ZoT2wwMi14MFZoazRSUXI5WEJmWlQ0STJYX1YzenZOUGRJeTJtc2RlMW5ZRFl5NGV1aE52cHdHZFU0cnBEOS1BTUpMUUtYMUZDa3hUX0p6V2h6UlFOa0hjRXhVbVBNNkpFZkRFQjhVRWNtOVpKWUdLSkc4NU9qMXNxWkFaTERDMFN6d3E2RUphVEZydTVQVlFWa1pVY2hUVjEzNk9mYlpWYmk2d3lPYmJueFlB?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "Money Times",
+       "title": "Essa construtora é a preferida para 2024; vale a pena investir?",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale a pena' sobre uma construtora, sem relação com a Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWDRmMHJZQVo0QXlDRDhfSnZ4MnFtN0pEV2VoVUw5NWlUcElOelFtV05ibUoxQWVFSF84czNTNkVsTWE2c3FneUxSVXMzOU5hV3Myei0xWDcwX0pIaFp5aFZZZ0I5eXN5YWY0a2tNRjRxRExCb0xsUFFiNTBhOE5iV1gwUFpYV1pmcUpNWUZQWGVqbUNEdmxN?oc=5",
+       "days_ago": 3
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Flamengo: elenco de 2024 vale mais de R$ 750 milhões; veja valores",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Expressão 'vale' refere-se ao valor do elenco do Flamengo, não à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSFdWNGZ6SUlEZlpZMU9DT3UteWJhRllFeXpaQVBrZWZ2TWRLWFNaVktjeGduRElveV9VbTJUaGN3dUJJNURiUTBTWjhTYkFwTzRoYVZQSDlKc21iOFgtOFR3TmlMaE12Rm45Qm1EUWtBMkZlYmJpWHJQMXhGaTRnU0lXbFhXYy1IeUcwVUI4d3A4a1A1RE9kTWMwajMwcmhqWURid3c3ZzdnelNVOWRmREJtX0ktTDBZYkRF?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001248,
+    "calls": 3,
+    "input_tokens": 6772,
+    "output_tokens": 1141
+   },
+   "latency_s": 15.48
+  }
+ }
+}

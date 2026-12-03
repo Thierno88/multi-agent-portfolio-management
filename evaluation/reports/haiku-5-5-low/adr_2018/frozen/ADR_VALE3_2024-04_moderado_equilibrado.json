@@ -1,0 +1,229 @@
+{
+ "ticker": "VALE3",
+ "as_of_date": "2024-04-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.45,
+    "rationale": "O preço de fechamento de 63,90 está acima das médias de 20 e 50 dias (62,15 e 63,19), o que sugere recuperação de curto prazo, e o RSI de 56,99 indica momentum positivo sem sobrecompra. Porém, o preço continua 5,47% abaixo da SMA de 200 dias (67,60), o MACD segue abaixo da linha de sinal e o histograma vem perdendo força (0,2596 contra 0,3966 há cinco pregões), sinais de perda de tração. A força relativa de 21 dias contra o Ibovespa (0,0564) é positiva, mas a de 63 dias (-0,0681) e a de 126 dias (-0,1209) são negativas, e o volume ficou 24,65% abaixo da média de 20 dias. O conjunto de sinais é misto, por isso recomendo manter a posição com confiança moderada.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2024-04-29",
+      "content": "Fechamento de 63,90 está 5,47% abaixo da SMA de 200 dias (67,60), indicando tendência de longo prazo ainda fraca."
+     },
+     {
+      "source": "get_technical_snapshot.sma_50",
+      "date": "2024-04-29",
+      "content": "Preço 1,12% acima da SMA de 50 dias (63,19), sinal de suporte de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-04-29",
+      "content": "RSI de 56,99, em zona neutra-positiva, sem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-04-29",
+      "content": "MACD 0,1047 abaixo da linha de sinal -0,1549? Não: sinal em -0,1549 com MACD acima dele; histograma 0,2596 abaixo de 0,3966 há 5 pregões, indicando perda de força do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-04-29",
+      "content": "Força relativa de 21 dias +5,64% vs. Ibovespa, mas 63 dias -6,81% e 126 dias -12,09%, desempenho relativo ainda fraco no médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-04-29",
+      "content": "Volume de 18,49 milhões, 24,65% abaixo da média de 20 dias (24,54 milhões), sem confirmação de volume na alta recente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000899,
+    "calls": 2,
+    "input_tokens": 4130,
+    "output_tokens": 973
+   },
+   "latency_s": 5.47
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-04-30",
+    "signal": "sell",
+    "confidence": 0.65,
+    "rationale": "Para o perfil moderado (regras intermediárias), o checklist de Graham dá 5 de 8 critérios avaliados. Quality ficou em 2/3, balance em 0/2 e price em 2/2. O P/L sobre a média de 3 anos (3,53 contra limite de 11,63 com Selic a 10,75%) e o P/VP (1,38) passam, e o preço barato não é o problema. Porém o balance falha nos dois critérios: capital de giro de 1,28 contra mínimo de 1,75 e dívida de longo prazo de 62.464 contra limite de 20.560. Como nenhum critério de balance passa e earnings_stability falha (prejuízo em 2019), a regra aponta venda. O snapshot confirma a fragilidade recente: lucro líquido caiu 58,4% no ano, receita caiu 8,1% e o LPA de 2023 (9,15) ficou bem abaixo de 2021 (24,18). Os dividendos (yield de 11,0%) e o crescimento do LPA de longo prazo são pontos favoráveis, mas não alteram a regra; a confiança é moderada porque o preço e o dividendo são atraentes.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2024-02-22",
+      "content": "Índice de liquidez corrente de 1,276 contra mínimo de 1,75 (exercício 2023-12-31): reprovado, sem folga para absorver choques de caixa."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2024-02-22",
+      "content": "Dívida de longo prazo de R$ 62.464 milhões contra limite de R$ 20.560 milhões pelo capital de giro: reprovado; o balanço não atende ao teste de solidez."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2024-02-22",
+      "content": "6 de 7 anos com lucro, com prejuízo em 2019: reprovado, o histórico de lucros não é contínuo."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-04-30",
+      "content": "P/L sobre média de 3 anos de 3,53 contra limite de 11,63 (Selic 10,75%, percentil 49% da década): aprovado com folga, preço atraente pelo lucro médio."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2024-02-22",
+      "content": "Lucro líquido caiu 58,4% no último ano e receita caiu 8,1%; LPA de 2023 de 9,15 contra 24,18 em 2021, indicando deterioração recente dos lucros."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-04-30",
+      "content": "Dividend yield de 12 meses de 11,01% e ROE de 20,31%, com geração de caixa (FCF de R$ 36.459 milhões) mantendo os dividendos, mas com alavancagem baixa (dívida líquida/EBITDA de 0,62)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001455,
+    "calls": 2,
+    "input_tokens": 7589,
+    "output_tokens": 1392
+   },
+   "latency_s": 8.56
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VALE3",
+    "as_of_date": "2024-04-30",
+    "signal": "hold",
+    "confidence": 0.25,
+    "rationale": "O net_weighted da VALE3 é 0.0, com apenas 3 notícias no total e 1 relevante, o que é insuficiente para ler um sentimento consistente. Não há notícias relevantes de hoje (relevant_today = 0, net_today nulo), e a única notícia relevante é de ontem: a proposta da Vale e BHP de acordo de R$ 127 bilhões por danos após o rompimento da barragem de Mariana, classificada como neutra, pois encerra um passivo mas tem custo relevante. Não há notícia negativa séria da empresa hoje, então a regra de venda não se aplica. Com poucas notícias relevantes, a recomendação é manter, com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-04-30",
+      "content": "net_weighted = 0.0; relevant_news = 1; relevant_today = 0; net_today = null; net_previous = 0.0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-04-29",
+      "content": "Vale e BHP propõem acordo de R$ 127 bilhões por danos após rompimento de barragem em Mariana (sentiment: neutral, relevance: company)"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000214,
+       "calls": 1,
+       "input_tokens": 1034,
+       "output_tokens": 221
+      },
+      "decision": {
+       "usd": 0.000859,
+       "calls": 2,
+       "input_tokens": 5447,
+       "output_tokens": 628
+      },
+      "total": {
+       "usd": 0.001073,
+       "calls": 3,
+       "input_tokens": 6481,
+       "output_tokens": 849
+      }
+     },
+     "news_cutoff": "2024-04-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": null,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": null,
+      "relevant_news": 1,
+      "relevant_today": 0,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-04-29T04:00-03:00",
+       "source": "O GLOBO",
+       "title": "Vale e BHP propõem acordo de R$ 127 bilhões por danos após rompimento de barragem em Mariana",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Proposta de acordo bilionário por danos de Mariana é notícia da empresa; efeito líquido é incerto, pois encerra um passivo mas tem custo relevante.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxObWdvaFBXbnFYMlJQYmNfbmdHQ0hncHhXY2NZZVBOamk1cFZsWWdZNWgtVjhEOXVzWG9ZejJoRE1vZS05YlZ5QkVmT2FtS3MtVE9OaHZBdF80dFVKZE9FM0Z6b0FNV0s3ak5HcVZ0RTNQTmVTak5DbGIxcXZ5Y0RZUmtDaVZlSmNxYkczS29MYUJxb1pBbkRZcndjeDVsclBwVnZ1TTNMRVRWS05ia2FuWlJOakVRVmh4bWlEYXg2ZHpEdnZzZ3k3bWwyX1dGSU1fQXJCclJOUVNIMEtEaXRGMFFB0gHwAUFVX3lxTFA0UTFqVmN6OHZQZmZ6NGdJZzJjam9oVTlJd1BkWl9CTGoxdGxPbWFQSDBreEFmRU9LTkF4RHZ0YkFkU1hxcTdCdW9sdUt2WVdzcWlsYkJ6VHk4UzZGV2tabC1jX29zT3NiVm9HLXpLUGpnY2dHdmRHd2NOOWs1YnJLemxLdC15elUyNkd0X1hEWHhSbUM0eGxHczNRakFnelpGQ0ljbmUwN2pKNnFzMEJCdVg3Q2drQThtQlJwR1Q1N0NpS01lMmtvUWVBaTJfMlhnY0ptN1d0dERYaFkwcElwdTBuWktLd2NsbWdxbTJ0Ng?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-04-29T04:00-03:00",
+       "source": "Valor Investe",
+       "title": "Clientes do Banco Inter poderão 'alugar' iPhone com cashback. Vale a pena? Veja comparativos",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "O termo 'Vale a pena' é expressão comum e não se refere à Vale.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQWmZsZ2FDcGt2VE8tRGRyQVlla0NhVDJoUFRSTXVKVlNDcE1rS1oySVhxOWVWV2VBZTZfWTlHcm9mcjJHSk1KaXk3MlZjaVowVXhfTFZWMzFuaVIwTHRzcGRoQ2FlNDJXRWtUTHViOFpQWEItX0t2cVBjMi1oM2dkU015VzdCQjBuNjQ3c2QyX2ExeGhOMHRVZG5LTVNRVmQ5NURRTDVpZXVJTWZBOUdFZDdQSjB1OTVXVUZ1R19VNmkzUTZpMkxHaTBWbzY1Rml5X0FoazNaY0RnNHF2eFgtbWwtelVMcFA0eVc2SURwU29iS3RadHVj0gGGAkFVX3lxTFB2YlM0aGYwa0wzX09MUkVrWW5JZHZPVWMtem0xQ1NadDA3d1M3ZmYtVmo2dnJNcnRZMnRBZ1AwZ0VjNE9VUmlLX0NRYUlxeElKdG1FdHFycTh0UDNQSEVlVTQ1eDZjY2lXV01QRWY3SE9ZeTdQM2FpZTEzOFlpX3V2bUl1Mk1xdmxFaTI5Q0ExZk1XLUpmOUJ0Mkkwd08ydzNCSkJua2k4eG1UeEZqX0QtZExkRGdZeUxILUtpTjBORjIzTHJqdW1YOEJfVkdSZWhnNUc4ZnhUMldENURiaTJ6c3BNd005aXNKTjl6Z3ZoM0d2Y1g4WFdYVXlwM0x3TWJWR08yTkE?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2024-04-27T04:00-03:00",
+       "source": "VEJA",
+       "title": "Países do Oriente Médio querem ser o novo, e trilionário, Vale do Silício",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Vale do Silício' é um nome geográfico que não tem relação com a Vale S.A.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcDV1T2swWVJPTjVjYUxBY2lmdVYzRFdfbHFQVlJEbWdMSW1oTWRnQWJXMUs2dnJ5bEZpVFYwck9CWTFQSk9CTFdWbE41X0hid0ZxdnpIZWV4YkpiSklpVTc2WEdpSmNIUUhoNHllczhMMUpWVWl2UFVqLXplNDNDY29sazJGY3AwdEVDZHhaQ3FVNjBWRlhkN0l3ckVWWXMzMG9aZDY2Qm14LUU?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VALE3\\2024-04-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001073,
+    "calls": 3,
+    "input_tokens": 6481,
+    "output_tokens": 849
+   },
+   "latency_s": 15.67
+  }
+ }
+}

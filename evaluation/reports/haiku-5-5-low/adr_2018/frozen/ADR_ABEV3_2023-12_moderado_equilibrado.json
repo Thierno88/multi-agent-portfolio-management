@@ -1,0 +1,218 @@
+{
+ "ticker": "ABEV3",
+ "as_of_date": "2023-12-29",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço de fechamento de 13,73 está abaixo da SMA 20 (14,12) e da SMA 200 (14,16), mas acima da SMA 50 (13,53), o que indica tendência de curto prazo fraca e tendência de médio prazo ainda neutra. O MACD (0,0514) segue abaixo da linha de sinal (0,1566) com histograma negativo e ampliando a queda, sinal de momentum enfraquecido, enquanto o RSI de 45,93 está em zona neutra. A força relativa contra o Ibovespa é negativa em 21, 63 e 126 dias, e o volume recente está 34% abaixo da média de 20 dias, sem confirmação de movimento. Sinais mistos sugerem manutenção, com viés levemente negativo e confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2023-12-28",
+      "content": "Preço 3,01% abaixo da SMA 200 (14,16), indicando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2023-12-28",
+      "content": "Preço 1,48% acima da SMA 50 (13,53), suporte de médio prazo ainda mantido."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-12-28",
+      "content": "MACD 0,0514 abaixo da linha de sinal 0,1566; histograma em -0,1052 contra -0,0242 cinco sessões atrás, indicando momentum de baixa em aceleração."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-12-28",
+      "content": "RSI(14) de 45,93, em zona neutra, sem sobrevenda nem sobrecompra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-12-28",
+      "content": "Retorno relativo ao Ibovespa de -5,46% em 21 dias, -12,22% em 63 dias e -24,79% em 126 dias, mostrando underperformance persistente."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-12-28",
+      "content": "Volume de 16,5 milhões, 34% abaixo da média de 20 dias (25,1 milhões), sem confirmação do movimento; preço a 12,99% abaixo da máxima de 52 semanas (15,78)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000883,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 939
+   },
+   "latency_s": 6.54
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-12-29",
+    "signal": "hold",
+    "confidence": 0.6,
+    "rationale": "Para o perfil moderado, com objetivo equilibrado, o checklist de Graham dá 4 de 8 critérios aprovados, e a regra resulta em manter. A qualidade está em 3/3 (7 anos com lucro, 5 anos com dividendos e crescimento do LPA de 35,7%), o que sustenta a empresa, mas o balanço está em 0/2 (liquidez corrente de 0,93 e dívida de longo prazo acima do limite pelo capital de giro) e o preço em 0/2 (P/L de 16,83 contra limite de 10,64 com Selic de 11,75%; P/VP de 2,59 contra limite de 2,0). Como o P/L falha e não há critério de preço aprovado, a compra não se aplica, e a venda também não, pois a estabilidade de lucros passa. O yield de dividendos de 5,32% e o fluxo de caixa livre de R$ 14.109 milhões favorecem o lado de renda, mas não bastam para contrariar a regra. A demonstração financeira usada tem 302 dias de publicação, então o dado está defasado, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-12-28",
+      "content": "P/L sobre média de 3 anos do LPA de 16,83 contra limite de 10,64 (Selic 11,75%, percentil 0,62 em 10 anos). Critério reprovado: a ação está cara frente aos juros atuais."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2023-12-28",
+      "content": "P/VP de 2,59 contra limite de 2,0; P/L x P/VP de 43,7 contra limite de 21,3. Critério reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-12-28",
+      "content": "Qualidade 3/3, balanço 0/2, preço 0/2. Regra: compra exige P/L aprovado; venda exige qualidade de no máximo 1 aprovação, o que não ocorre; portanto manter."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-12-31",
+      "content": "Liquidez corrente de 0,9328 contra mínimo de 1,75 (publicado em 2023-03-02). Reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-03-02",
+      "content": "Yield de dividendos 12 meses de 0,0532; ROE de 0,1728; geração de caixa livre de 14.109,1 milhões e conversão de caixa de 1,43. Sinal favorável ao objetivo de renda."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001375,
+    "calls": 2,
+    "input_tokens": 7603,
+    "output_tokens": 1230
+   },
+   "latency_s": 7.13
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "ABEV3",
+    "as_of_date": "2023-12-29",
+    "signal": "buy",
+    "confidence": 0.5,
+    "rationale": "O net_weighted é 0,286, acima do limiar de 0,25 para compra, mas está perto dele e vem inteiramente de notícias de dias anteriores. Não há notícias relevantes hoje (relevant_today = 0, net_today nulo), então não há virada de sentimento no dia nem notícia negativa de empresa hoje. Foram 2 notícias relevantes, ambas de empresa: uma neutra de 28/12 sobre a presença da Ambev em Cannes, sem impacto financeiro claro, e uma positiva de 26/12 sobre a estratégia de diversificação além da cerveja. A cobertura é pequena (n_sources = 1 em cada), por isso a confiança fica na faixa média.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2023-12-29",
+      "content": "net_weighted = 0.286; relevant_news = 2; relevant_today = 0; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2023-12-26",
+      "content": "A aposta da Ambev para ir muito além da cerveja (Exame) - positive, company, weight 0.2"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2023-12-28",
+      "content": "Como a Ambev fez história no festival de Cannes (Brazil Journal) - neutral, company, weight 0.5"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000164,
+       "calls": 1,
+       "input_tokens": 939,
+       "output_tokens": 141
+      },
+      "decision": {
+       "usd": 0.000988,
+       "calls": 2,
+       "input_tokens": 5566,
+       "output_tokens": 862
+      },
+      "total": {
+       "usd": 0.001152,
+       "calls": 3,
+       "input_tokens": 6505,
+       "output_tokens": 1003
+      }
+     },
+     "news_cutoff": "2023-12-29T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 2,
+      "n_classified": 2,
+      "truncated": false,
+      "net_weighted": 0.286,
+      "net_today": null,
+      "net_previous": 0.286,
+      "shift_today_vs_previous": null,
+      "relevant_news": 2,
+      "relevant_today": 0,
+      "relevant_previous": 2,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 1,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "buy",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-12-28T05:00-03:00",
+       "source": "Brazil Journal",
+       "title": "Como a Ambev fez história no festival de Cannes",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Matéria sobre ação de marketing ou presença da Ambev em Cannes, sem impacto financeiro claro.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOS1FFb0FqWnpqQ0pMbHhBNHRET01RbkpyMTJKb3p3U1hFWFhtQW9TdXUwcjV1TVZXVWp3cDgxNklrNUNnMjBLRG1yWlRBWUo2c2VvdW5wbS1fMXVZUFlBS0RXa0paV2loamU3MTlZaDZBMUVJbGNmbkJjSVVGc1czZ01IdnZ0WW1SaVhCcGpQMUE2Z19uWEs4?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-12-26T05:00-03:00",
+       "source": "Exame",
+       "title": "A aposta da Ambev para ir muito além da cerveja",
+       "sentiment": "positive",
+       "relevance": "company",
+       "note": "Estratégia de diversificação além da cerveja pode ser vista como crescimento potencial para a companhia.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQalBlN1FPaXFORWFoS3ZENG5NTGRhU0JyR25ndk15RVNFT05DZ19MMXhKbUJacHU1MWJMcEtNNkFzQ2JkRXdDeXhEY3VLV1F6TlJyanVUeXF5c1JmeVZOWDZPLU5hbXp4ek1UZDFPQUVKNXBYZ0Q1cW4tWVh5UjNJYg?oc=5",
+       "days_ago": 3
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\ABEV3\\2023-12-29_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001152,
+    "calls": 3,
+    "input_tokens": 6505,
+    "output_tokens": 1003
+   },
+   "latency_s": 14.52
+  }
+ }
+}

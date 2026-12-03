@@ -1,0 +1,274 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2023-11-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "A tendência de médio e longo prazo é firme: o preço está acima das SMAs 20, 50 e 200 (distâncias de 5,09%, 12,09% e 23,47%) e a força relativa frente ao Ibovespa é positiva em 21, 63 e 126 dias. Porém, o RSI(14) em 75,71 indica sobrecompra e o histograma do MACD caiu de 0,1603 para 0,0958, sinalizando perda de momentum de curto prazo. O preço está a apenas 0,6% da máxima de 52 semanas (52,94), o que sugere resistência próxima e um possível pullback. O volume do dia ficou 6,93% abaixo da média de 20 sessões, sem confirmação de forte pressão compradora. Diante desses sinais mistos, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2023-11-29",
+      "content": "RSI(14) de 75,71, em zona de sobrecompra, indicando momentum forte mas com risco de correção no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2023-11-29",
+      "content": "MACD 1,6876 acima da linha de sinal 1,5919, porém o histograma caiu de 0,1603 (5 dias atrás) para 0,0958, indicando desaceleração do momentum."
+     },
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2023-11-29",
+      "content": "Preço de 52,62 acima da SMA20 (50,07, +5,09%), SMA50 (46,94, +12,09%) e SMA200 (42,62, +23,47%), tendência de alta consolidada."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2023-11-29",
+      "content": "Fechamento a 0,6% da máxima de 52 semanas (52,94); volume de 2.611.100 ficou 6,93% abaixo da média de 20 sessões, sem confirmação de volume."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2023-11-29",
+      "content": "Retorno em excesso vs. Ibovespa de +6,34% (21d), +17,47% (63d) e +12,49% (126d), liderança relativa consistente."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000862,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 897
+   },
+   "latency_s": 5.38
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Pelo perfil moderado (regras intermediárias) e objetivo equilibrado, o checklist de Graham dá HOLD. Qualidade 2/2 (lucro positivo em 7 anos e dividendos em 5 anos), balanço 0/2 (capital de giro de 0,78 e dívida de longo prazo acima do limite), preço 1/2 (P/VP de 1,28 passa, mas P/L de 17,53 falha frente ao limite de 10,2 com Selic de 12,25%). Como o P/L não passa, a regra de compra não se cumpre; a regra de venda também não, pois há um critério de preço aprovado e a estabilidade de lucros passa. O crítico é o P/L, que está bem acima do limite com a Selic em patamar alto (percentil 65%). O dividend yield de 4,89% e a distribuição consistente favorecem o lado de renda, mas o lucro líquido caiu 34,5% no último exercício e o balanço está fraco. A confiança é moderada porque o último balanço publicado tem 288 dias e o crescimento de LPA (eps_growth) não pôde ser avaliado (insufficient_data).",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2023-11-30",
+      "content": "P/L sobre a média de LPA de 3 anos = 17,53 contra limite de 10,20 (Selic 12,25%, percentil 65% em 10 anos): reprovado."
+     },
+     {
+      "source": "get_graham_checklist.summary.groups",
+      "date": "2023-11-30",
+      "content": "Qualidade 2/2 (earnings_stability e dividend_record aprovados; eps_growth insufficient_data), balanço 0/2 (current_ratio 0,78 vs 1,75; dívida LP 13.281,9 vs limite -5.131,2), preço 1/2 (pb_ratio 1,28 aprovado)."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2022-12-31",
+      "content": "Lucro líquido caiu 34,53% no ano; crescimento da receita de 9,1% e CAGR de receita de 3 anos de 2,76%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2023-11-30",
+      "content": "Dividend yield 12 meses de 4,89%; ROE de 5,9%; margem líquida de 8,5%."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2022-12-31",
+      "content": "Dívida líquida / EBITDA de 0,88; dívida líquida / patrimônio de 0,25; liquidez corrente de 0,78."
+     },
+     {
+      "source": "get_graham_checklist.latest_filing",
+      "date": "2023-02-15",
+      "content": "Último balanço publicado em 15/02/2023 (exercício 2022), com 288 dias de defasagem na data da análise."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001461,
+    "calls": 2,
+    "input_tokens": 7584,
+    "output_tokens": 1405
+   },
+   "latency_s": 8.0
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2023-11-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2023-11-30",
+      "content": "8 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000394,
+       "calls": 1,
+       "input_tokens": 1304,
+       "output_tokens": 527
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000394,
+       "calls": 1,
+       "input_tokens": 1304,
+       "output_tokens": 527
+      }
+     },
+     "news_cutoff": "2023-11-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 8,
+      "n_classified": 8,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 5
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "TV Brasil transmite ao vivo neste sábado shows do Trem do Samba",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "A palavra 'ao vivo' se refere a transmissão de TV, não à Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVHdaWHNlNlhuaExWRWVVdTR6RkJaSU90YnJaNDk3bVROaGVhMWZaczZ4Y0czZWYxLUdvRF90YXpPMl9YQl9LUy1JMDlFMUxNY1kzRVgwVHJYLVVsNVRFMEFENWphVmZGb0xzeTB0ZlkyaEJXS0FJcXNVazhMN3FvbE5Ga3NtR0hDeFNIQ2JDZjRPekctQ3pJdER4alJxamRPb2hlWkFGQ0FHdF9Yc2RObm1PTVFudw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Cruzeiro x Athletico: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Ao vivo' indica transmissão de jogo, sem relação com a operadora Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRjhUdlhZOEZxSnhpUXduWDU3QUlSRHNZWVp0dF9zc1Q0NWdaMjgtSk9FRS00TEM0bWNURUpXTkhTUG9Dcl9LM1k0TUVPcVFFb3ZERkdfbS1YeXF6ekJXcC1aN2g0R3RpdzJaZ29CV2U3cHhBV2FkNV9fWE1QRXo3Y2gybjEzdEVpR0Y4YVFjSTJ2aDNqNnBOT0M2X2o5eHdNQ2RZdExLb3ZlY293V3FJNFRrYlZKNHp0S1piNUZYd2l3QdIB0AFBVV95cUxNajg3UHZnbTJlTC1RQkdkZUVTTkQxaTdXWEdhRllDRlpmZThFQTNjLW0wVzlYN3NzRVY4c19WY0hVZFFLWnkzUklwSFV5SDNPSG84LXQtYmNsNHdiZDdtTTNub2ZYM1J1V3ZyNVpPV0Y1Qk0xRDNfNjcxb3hYREpQU0tCNG9NMWFqempQU2xwR180Znp4Q2stbTBvMDVjM0lBb0t6bjRybm05YUYtRkhHaklxR2VuMHFqMGtmSEs3Z0IxcExHSXdXczRzbGdielND?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-30T05:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Grêmio vence para continuar vivo na luta pelo título do Brasileiro",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "'Continuar vivo' é expressão esportiva, não menciona a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQ243eUtDOWJieDc1ck1IN1J1amJ2c01NY1VtUE5mWUcxbDZhS1diN0JTOGlQUXoyTTRjVFpYbnRQcnN3S2tzcXJhbldrTmplM2xqek9qNXgtdWVzR19pdTgwWmZfbk03eE8zRmJNZXRua1lqTW1kVk1JTVhSZEdvZjhWQS1QWm82QTdjTHdZa09UZC1hSXNDR09iUlhtblZMVm90eDFWT0VQVkU3R29keG9IY29sbEs5dVI2ZFlOYnJHQQ?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Coritiba x Botafogo: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Menção a 'ao vivo' em transmissão esportiva, sem relação com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOM0F0QVp4YzBaQUFyRHFMWjBRNnZGa0hzdzkwV1VYWW9OV0YyWThZYUY1ekNIYmU1XzBYR29sVEVUMEQxa2c3eU1UcmRnajFKa2NwamNuaUhEVGJRYndTeEVHX1pZeVMwRXpsdGtGZmtfS1ltYVRfMTlybGkyTjE1N19Pb1FnSnBvei1tQ0V0SUZlc1NQOFY1b0ZtZnZxV3NkNHZSbjdWaDNFX1lPanZpZDlLb2ljbi1vWEc4VmlkSTjSAc8BQVVfeXFMT0dYcWRnQ1lEWm82ZFpCYWVCVXM0YnlITW5DLVl3QV9jRk1ocTRxb1ItZ2VuNGlsWEU0Ykdhbmxjck9wTFQzUnJac08xVF9PaEJoS2QwZVVaa1pQT1VQamlMVFhTQTcwTTNGbjU3WkZaMXdWUHNBWmNsRHlrcTlEWnJadUdlY3g1MU5DdWxEbmZJaVFYalo2OHZEaWkzWWtJclFoOVBLallmVHB1bHBWZnFyYWRkTXlyd2xOTVNXSjdwbUtWR001NWw4UkNwNjdZ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Bahia x São Paulo: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol; o termo 'ao vivo' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNN1JHOXdHMWwzTF9UanBQb1dIRk9IOEV0T2Q2bmpVbmRZdnZhWDhfZE14S2JxOTNabEwxa0t0QVEtZlNFckx1ZXdiWHdhZVNhbkNxNUl2eU1wd2RheG1PMnVrRGI0NFFkblcyMGs2V1VzTWFIX092Z3Jjc01IWTc3ck1Dai03OGdpd3E1bWdJbUlPT0FyUEYzSG1VSVlSRS1HelNxb1M5WjJxb0dDSW1BSkFBN2tQUk82WDRweXB30gHMAUFVX3lxTE56TnNsQ1hFZnc4RzZRdHFMUWQtdlBJU0ZPWGJxMzBpazFvSV9LMTYwOWtzSU1nUkFJeDBwcUh6U2trZ2xybGZRQncxRW1udjNlQzRhbkJUQ1FSMTA1NExCYnZWaW1uclVhTnMzbFQ5czFDbDFxWDdjSl9WX29mS3lQSDQ1ckdfNDRYZEpwNjlFdkdPdHQwRmFqRGVlci1uVTV0OF9mcmlWUzVnWnF6ZjZBclRPSUZwZ0w4NmZidWZ2RVZqMXVrMXhXbDM5Zg?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-29T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Flamengo x Atlético-MG: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol; o termo 'ao vivo' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNU3NjTEpjcC1tS2VDc1VpY1NTQjhnTmU0V3MwR1VpSnRpUHN5cnhMNlhvQ19ER0EtcWQ0ZU14S042V0lGUThWQ3RBWHdmazc1c1ltOXdPbjNjSzBGdzkycm1hWWVOMVhtRDlGT1RuOTJXVm0zQ2hFb2RfcjdHOW5JbEt4X1h3V3hJVXhla19aa0xXU3dyRVdXUUJRcGIza0xnRzNiclRnMHRhT3hUTkluQzNfcWptRWNjeVRDQUNLTFVVOEpj0gHTAUFVX3lxTE9TVHBzaVBVSHJhNWZHVG50X21tS00weXAxNWR1amQySzZGbHB1TF82d1Z0cko1UFlraDRGTUp1VGoyWHFodEsxOFlOZ3puSXVzRXRWN3RFUlJHYlRGLVdGR1NnVmtVVnhzMUdhamczR1hMS0h0WWh5ZVlGYmlDbWVKc3NidDNjSHktNlJnY1J2N01oNVJueTRibVRkYVRKVjRnYU5hR2lrdTFvRVpnQjk4bGp1ZmFlWW5PaHpINkFrempmZTdDakpXemlETTdGVkhmd2M?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "O GLOBO",
+       "title": "Vasco x Corinthians: onde assistir ao vivo ao jogo do Brasileirão",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de jogo de futebol; o termo 'ao vivo' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTTZCSEdfU2ZwOGVDLU1kYS1PZXg2Qm0xdHV4a0hOV2g5SXpsWFlNUFRBakVCVlF6cE91NkJUTHdNanEtQlFwd016b210ZGY2WGZ6MFJrWGpjV3AzY0NPOWlXenhnZTRkNENSSmFTRHZIUTFpbG9XV1FOVTFQOXRNcDBBZURfdTZoZjlfUFI3SGZtdmZQM1hFXzBwLThnOGNzdHFUNzYtdkZBZkI0WWtua0phLTRVN29IQS1meFFEazPSAc8BQVVfeXFMUEdLcGg0S3E1WDZYUzZWR0I0SHlJOS1tdlMyMFZ4ZHVMamM4cm9PTjZtOE9GWWxiaXBVakQwLWpZR1BkVGpVUmtGcDdtZDQtMjdvem1Rakt4Yngza1hqU0VCcjVweHZzelUwZF83ZmVaTFNwVF90VmZtX0dySTlEcFBrY1A3bFNWQmp2Z3NXRTdTWmhZVmJvY3lwQmM5U0tFWnpXYTNrdzU0akZLVFY0ZXg0TTdud3pFOUVBRDMxX05oMzFxVHYxdTVrZDhLcjhr?oc=5",
+       "days_ago": 2
+      },
+      {
+       "published": "2023-11-28T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Argentina x Alemanha ao vivo: acompanhe a semifinal da Copa do Mundo Sub-17",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Transmissão de semifinal de futebol; o termo 'ao vivo' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNNExjRGVnMHkyazlyMkJlMFAwaXB3emJUQS1PMHdCMFRSQl96aDF3ZWlFeUJ3c2NOa3R6cGJRLXJJX1BZS2NVUjVOalVsT1lxTk1jUW1NcUlTTWlBdUJEVllqdUNQMU9HWkVjclh1S2lWc2FVRm5lWmFCY2E4QnhPLW9lamdvdFdhVFROV2lTNFBKRUg0cFFiNXZxMFZwMHNPVmFLZENWQlRuZjJCdS1YdUZteHA0Sm9nSHpmRjZ1Nzd0N0N4cU1IRTF0cEJ6cmhIMWhqMFB0UHNySHc?oc=5",
+       "days_ago": 2
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2023-11-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000394,
+    "calls": 1,
+    "input_tokens": 1304,
+    "output_tokens": 527
+   },
+   "latency_s": 13.11
+  }
+ }
+}

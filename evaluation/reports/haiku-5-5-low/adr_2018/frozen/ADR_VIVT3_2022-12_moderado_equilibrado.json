@@ -1,0 +1,246 @@
+{
+ "ticker": "VIVT3",
+ "as_of_date": "2022-12-30",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.4,
+    "rationale": "O preço (R$ 38,35) está acima da SMA 20 (R$ 37,79) e o MACD histograma é positivo e crescente, sinais de recuperação de curto prazo. Porém, o preço segue abaixo das SMA 50 (R$ 39,07) e SMA 200 (R$ 45,17), e a tendência de médio e longo prazo permanece de baixa, com retorno de 252 dias em -20,07%. O RSI em 51,72 é neutro, sem sinal de sobrecompra ou sobrevenda. A força relativa vs. Ibovespa é positiva no curto prazo (21d) mas muito negativa em 126d, o que indica sinais conflitantes e leva a uma recomendação de manutenção com confiança baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.close_vs_sma_200",
+      "date": "2022-12-29",
+      "content": "Preço 15,09% abaixo da SMA 200 (R$ 45,17), confirmando tendência de longo prazo negativa."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_50",
+      "date": "2022-12-29",
+      "content": "Preço 1,83% abaixo da SMA 50 (R$ 39,07), indicando fraqueza de médio prazo."
+     },
+     {
+      "source": "get_technical_snapshot.close_vs_sma_20",
+      "date": "2022-12-29",
+      "content": "Preço 1,49% acima da SMA 20 (R$ 37,79), sinal de recuperação de curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2022-12-29",
+      "content": "MACD -0,3035 abaixo da linha de sinal -0,4661, com histograma positivo de 0,1626 e crescente frente a 0,0984 de 5 dias atrás; sem cruzamento recente."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2022-12-29",
+      "content": "RSI(14) de 51,72, zona neutra."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2022-12-29",
+      "content": "Força relativa de +2,97% em 21 dias, mas -30,17% em 126 dias frente ao Ibovespa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000848,
+    "calls": 2,
+    "input_tokens": 4136,
+    "output_tokens": 869
+   },
+   "latency_s": 4.86
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, o checklist de Graham dá HOLD, não COMPRA. Qualidade 2/2 (lucro positivo em 7 de 7 anos e dividendos em 5 de 5 anos) e preço 1/2 (P/VP de 0.92 passa, mas P/L de 11.21 reprova frente ao limite de 9.09 com a Selic em 13.75%, no percentil 87 da década, o que torna o limite de P/L bem mais rígido). Balanço 0/2: índice de liquidez corrente de 0.94 e dívida de longo prazo acima do limite do capital de giro. A regra de compra exige P/L aprovado, e ele reprova; a regra de venda também não se aplica, pois há critério de preço aprovado e estabilidade de lucros aprovada. O critério de crescimento do LPA ficou sem dados suficientes. O dividend yield de 5.28% e o lucro líquido em alta de 30.79% sustentam o lado de renda, mas a receita cresce só 2.1% no ano e o ROE é 8.94%. O último balanço publicado tem 311 dias, o que reduz a confiança.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2022-12-29",
+      "content": "P/L sobre média de LPA de 3 anos = 11.21 contra limite de 9.09 com Selic de 13.75% (percentil 87 em 10 anos); reprova, o que bloqueia a compra."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pb_ratio",
+      "date": "2022-12-29",
+      "content": "P/VP = 0.92 (limite 2.0), aprovado; P/L x P/VP = 10.3 contra limite de 18.2."
+     },
+     {
+      "source": "get_graham_checklist.criteria.current_ratio",
+      "date": "2022-02-22",
+      "content": "Liquidez corrente = 0.94 contra mínimo de 1.75, reprovado no exercício de 2021."
+     },
+     {
+      "source": "get_graham_checklist.criteria.debt",
+      "date": "2022-02-22",
+      "content": "Dívida de longo prazo de R$ 10,027.1 milhões contra limite de R$ -1,469.2 milhões pelo capital de giro, reprovado."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation.dividend_yield_12m",
+      "date": "2022-12-29",
+      "content": "Dividend yield de 12 meses = 0.0528, sustentando o lado de renda do objetivo."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2022-02-22",
+      "content": "Crescimento da receita 2.1% no ano e 0.44% ao ano em 3 anos; lucro líquido +30.79% no ano; ROE 0.0894. Crescimento fraco da receita."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001439,
+    "calls": 2,
+    "input_tokens": 7594,
+    "output_tokens": 1360
+   },
+   "latency_s": 8.96
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "VIVT3",
+    "as_of_date": "2022-12-30",
+    "signal": "hold",
+    "confidence": 0.2,
+    "rationale": "Nenhuma notícia relevante sobre VIVT3 hoje nem nos 3 dias anteriores; sem sinal de sentimento.",
+    "evidence": [
+     {
+      "source": "data.news",
+      "date": "2022-12-30",
+      "content": "5 notícias encontradas, 0 relevantes"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000297,
+       "calls": 1,
+       "input_tokens": 1114,
+       "output_tokens": 371
+      },
+      "decision": {
+       "usd": 0.0,
+       "calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0
+      },
+      "total": {
+       "usd": 0.000297,
+       "calls": 1,
+       "input_tokens": 1114,
+       "output_tokens": 371
+      }
+     },
+     "news_cutoff": "2022-12-30T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 5,
+      "n_classified": 5,
+      "truncated": false,
+      "net_weighted": null,
+      "net_today": null,
+      "net_previous": null,
+      "shift_today_vs_previous": null,
+      "relevant_news": 0,
+      "relevant_today": 0,
+      "relevant_previous": 0,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 3
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 0,
+       "negative": 0,
+       "irrelevant": 2
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2022-12-30T05:00-03:00",
+       "source": "CNN Brasil",
+       "title": "Posse presidencial: CNN terá mais de 13 horas de programação ao vivo com cobertura especial",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Manchete sobre cobertura jornalística da posse presidencial, sem relação com a Vivo ou a Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUTQ5YmtFVEM2Y1hjc3RXTFQzaF81MHlUY05qbEpHQUFXbEczbEZzd3JsZjZUc2t6N2pnXzRmb1B0WXo4cDlDQ3d6eG80Vk5MV240T1RBSV9BYU9WYkRVYjJSS0wyWThHSVd5S2N3M0hWSENmaUtNWUdSdGZfSUxITzRNYnNyN1FTaEs3NjhoZWRoRi1jSTUwWm0xa3NYcXRZS19HUXA5ejBHQ0wxQ28zbU9NUjBmY0kxUUJVdUswd2E5UEFXbVZZTl91LWQweVZZZkE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-12-30T05:00-03:00",
+       "source": "VEJA",
+       "title": "Renata Lo Prete muda de figurino durante jornal ao vivo",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Notícia sobre apresentadora de telejornal; o termo 'ao vivo' não se refere à empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdlV5eV9WRHpHTk01c3pib2hsSWotMHIwdm5uT3BPaGlLMERCc3Y4aGV1SmRrNzdCbnJaMkV1UG9fTDA3N0h2ZG03UUo0ZUhBQXBXamVWWFRFLVRtcnJ4LXZ1RnFvd2FuVmF0S1hSc3BhdDdHdWFfME1NdVRkcnVfZS02NVFSQXBCOGFJd2wtMGRFb0RDOThhM1JobHFDOC1pNEE?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-12-30T05:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: PRF detalha procedimentos de segurança para posse de Lula",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Cobertura de segurança da posse de Lula, sem menção à Vivo ou à Telefônica Brasil.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObThsLTVrdEJndTZHaThPYWFsbi1oazRMeDJ4dzBfbHUxdWxTMWpHWmlNb0tEUmxsUzF5WG1hOWEyZXFKak5PWWlmN2dOa1RJZkloUVNrZEpydnFKb2dmQjF1cWhuNXNXbm1Pb1loRVRPU3pnRTZXb2xfelBfcWwyQ2F2Sl9SckN0NlVNQU9qTVJKLXpYazFlOGcyd01ycmpiT1c2NA?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2022-12-29T05:00-03:00",
+       "source": "Poder360",
+       "title": "Ao vivo: Lula anuncia novos ministros",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Anúncio de ministros do governo, sem relação com a empresa; 'ao vivo' apenas indica transmissão.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9lV0RSZTVGSHI1T0JPOTR5ajF5b1Mta2ZHS2RsN1UtcHNYQmZBN3lOd0FPRTRsNGZJbmNaOEZBOUJmT29Pck9iYW1md0VYeElKUXRtRHdIS2psRC1uM3VWSGJadHE2TEtqbkZabG1nTzdDVTZDQjJqUS11MFNzQQ?oc=5",
+       "days_ago": 1
+      },
+      {
+       "published": "2022-12-29T05:00-03:00",
+       "source": "Estadão",
+       "title": "Cachorra invade estúdio e aparece em transmissão ao vivo de jornal em Santa Catarina",
+       "sentiment": "neutral",
+       "relevance": "irrelevant",
+       "note": "Caso curioso em transmissão de jornal em Santa Catarina, sem vínculo com a Vivo.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNHNRRWZ6RlJVaEdZOUFxMHk0aHI2NEhONGxDWWF4QV8wTzllTmZoams5LV8yb3dGN05jd0xpUHJiM1ZKSjAwUmtDeFhUcHM4azVGcE52dmRGRDUwNHFxTVp5MHA2QjA2ejJ6cXFNSWJpc2pjdzFMLWZFUVRmS3RhcUQ0ek52WFlfb0RfanliaXBCZC1IQks0TmJtNjJPbTk4eGswdDBoSU9IVHZEM05fNVI2dUJNaTNmenBnYU930gHDAUFVX3lxTE5xejg4N1B2TmdKWnJQd0xXZEtjZHc4dHdpaDRHUmhFZjBNTHdJamk0SG5WR3VQLUtEcHZwcWJ0X3NxYTNtbVFSbmR0Xy1KVFVZYVZmSlpCNEJSQ1dubGJqRDF4endoVFl1dVJBUFVUYjU1N0lDUngtVXpqY09zZGh1emhmTVpXaXFFbW0zMTVKN3Zib0lqcXFtTGZYc2RWNXBNVXNGdzNma1ZkdG16SFV3V0t2bG9qbmw2eURaQnl6SFI0VQ?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\VIVT3\\2022-12-30_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000297,
+    "calls": 1,
+    "input_tokens": 1114,
+    "output_tokens": 371
+   },
+   "latency_s": 10.71
+  }
+ }
+}

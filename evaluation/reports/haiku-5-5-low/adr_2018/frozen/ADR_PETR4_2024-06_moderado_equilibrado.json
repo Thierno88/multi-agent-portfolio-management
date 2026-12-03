@@ -1,0 +1,234 @@
+{
+ "ticker": "PETR4",
+ "as_of_date": "2024-06-28",
+ "mode": "backtest",
+ "profile": {
+  "risk_profile": "moderado",
+  "objective": "equilibrado",
+  "notes": ""
+ },
+ "results": {
+  "technical": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "O preço de fechamento de R$ 37,71 está acima das médias de 20 e 200 sessões (SMA20 R$ 36,94; SMA200 R$ 37,46), mas abaixo da SMA50 (R$ 38,60), o que indica tendência de curto prazo positiva e médio prazo ainda misto. O MACD cruzou para cima recentemente (histograma passou de -0,0449 para 0,2474) e o RSI em 54,03 está em zona neutra, sinalizando recuperação de momentum sem sobrecompra. A força relativa vs. Ibovespa é negativa em 21 dias (-0,66%) e positiva em 63 dias (+5,82%), e o volume do dia ficou próximo da média de 20 sessões. Como os sinais estão em parte conflitantes e o preço ainda está 12,18% abaixo da máxima de 52 semanas, a recomendação é manter, com confiança moderada-baixa.",
+    "evidence": [
+     {
+      "source": "get_technical_snapshot.sma",
+      "date": "2024-06-27",
+      "content": "Fechamento de R$ 37,71: 2,07% acima da SMA20 (R$ 36,94), 2,31% abaixo da SMA50 (R$ 38,60) e 0,68% acima da SMA200 (R$ 37,46); tendência de curto prazo positiva, médio prazo misto."
+     },
+     {
+      "source": "get_technical_snapshot.macd_12_26_9",
+      "date": "2024-06-27",
+      "content": "MACD -0,3525 e sinal -0,5999, histograma 0,2474 (vs -0,0449 cinco sessões atrás) com cruzamento altista recente; momentum em recuperação, ainda abaixo da linha zero."
+     },
+     {
+      "source": "get_technical_snapshot.rsi_14",
+      "date": "2024-06-27",
+      "content": "RSI(14) em 54,03: zona neutra, sem sobrecompra nem sobrevenda."
+     },
+     {
+      "source": "get_technical_snapshot.relative_strength_vs_ibov",
+      "date": "2024-06-27",
+      "content": "Retorno relativo ao Ibovespa de -0,66% em 21 dias e +5,82% em 63 dias; desempenho recente mais fraco que o índice no curto prazo."
+     },
+     {
+      "source": "get_technical_snapshot.price",
+      "date": "2024-06-27",
+      "content": "Preço 12,18% abaixo da máxima de 52 semanas (R$ 42,94) e 34,92% acima da mínima (R$ 27,95); volume de R$ 37,7 mi ações vs média de 20 dias de 36,2 mi (4,11% acima)."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.000909,
+    "calls": 2,
+    "input_tokens": 4135,
+    "output_tokens": 991
+   },
+   "latency_s": 7.11
+  },
+  "fundamental": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.5,
+    "rationale": "Para o perfil moderado e objetivo equilibrado, a regra de Graham leva a manter. O grupo de preço passa 2/2 (P/L sobre LPA de 3 anos de 3,52 contra limite de 11,9 com Selic de 10,5%, e P/VP de 1,28), e o grupo de qualidade tem 2/3 (dividendos e crescimento do LPA passam; estabilidade de lucros falha por prejuízo em 2017). O grupo de balanço tem 0/2: o índice de liquidez corrente (0,96) e a dívida de longo prazo (247.281 contra limite de -7.191) reprovam. Como não há critério de balanço aprovado, a compra não se qualifica, apesar de o preço e os dividendos serem atraentes. A venda também não se aplica, pois o preço passa. O dividend yield de 17,17% e o ROE de 33,37% são fortes, mas a receita caiu 20,16% e o lucro líquido 33,84% no último ano, e o balanço fica fraco. A demonstração de 2023 foi publicada há 112 dias.",
+    "evidence": [
+     {
+      "source": "get_graham_checklist.groups.balance",
+      "date": "2023-12-31",
+      "content": "Balanço 0/2: current_ratio 0,9582 contra mínimo de 1,75 e dívida de longo prazo de 247.281 contra limite de -7.191 pelo capital de giro; ambos reprovam."
+     },
+     {
+      "source": "get_graham_checklist.criteria.pe_ratio",
+      "date": "2024-06-28",
+      "content": "P/L sobre média de LPA de 3 anos de 3,52 contra limite de 11,90 (Selic 10,5%, percentil 48% em 10 anos); passa com folga."
+     },
+     {
+      "source": "get_graham_checklist.criteria.earnings_stability",
+      "date": "2023-12-31",
+      "content": "Lucro positivo em 6 de 7 anos, com prejuízo em 2017; critério reprova (quality 2/3)."
+     },
+     {
+      "source": "get_fundamental_snapshot.growth",
+      "date": "2023-12-31",
+      "content": "Receita caiu 20,16% e lucro líquido caiu 33,84% no último ano; CAGR de receita em 3 anos de 23,46%."
+     },
+     {
+      "source": "get_fundamental_snapshot.valuation",
+      "date": "2024-06-28",
+      "content": "Dividend yield 12 meses de 17,17%; P/VP de 1,28; ROE de 33,37%."
+     },
+     {
+      "source": "get_fundamental_snapshot.balance_sheet",
+      "date": "2023-12-31",
+      "content": "Dívida líquida / EBITDA de 0,86 e geração de caixa livre de 155.381 com conversão de caixa de 1,73, o que sugere capacidade de sustentar dividendos apesar da liquidez corrente baixa."
+     }
+    ],
+    "details": {}
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001454,
+    "calls": 2,
+    "input_tokens": 7630,
+    "output_tokens": 1383
+   },
+   "latency_s": 7.31
+  },
+  "sentiment": {
+   "output": {
+    "ticker": "PETR4",
+    "as_of_date": "2024-06-28",
+    "signal": "hold",
+    "confidence": 0.35,
+    "rationale": "O net_weighted é 0.0, com três notícias relevantes (duas de hoje e uma de ontem), todas neutras e de natureza company. Não há notícia negativa de empresa hoje nem notícia positiva, então nenhuma condição de compra ou venda é atingida. As notícias de hoje tratam de troca de diretoria, CFO e diretor de RI, sem sinal claro para a ação, e a de ontem trata do custeio do plano de saúde, com impacto pequeno. Como a direção de hoje e de ontem é igual (zero), não há virada de sentimento a considerar.",
+    "evidence": [
+     {
+      "source": "get_sentiment_snapshot.summary",
+      "date": "2024-06-28",
+      "content": "net_weighted = 0.0; net_today = 0.0; net_previous = 0.0; relevant_news = 3; company_negative_today = 0"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=2]",
+      "date": "2024-06-28",
+      "content": "Petrobras (PETR4) confirma novo CFO e diretor de RI; veja — neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=1]",
+      "date": "2024-06-28",
+      "content": "Petrobras terá quatro mulheres na diretoria da estatal — neutral, company"
+     },
+     {
+      "source": "get_sentiment_snapshot.headlines[id=3]",
+      "date": "2024-06-27",
+      "content": "Petrobras (PETR4) altera forma de custeio do plano de saúde dos funcionários — neutral, company"
+     }
+    ],
+    "details": {
+     "cost": {
+      "classification": {
+       "usd": 0.000212,
+       "calls": 1,
+       "input_tokens": 1017,
+       "output_tokens": 220
+      },
+      "decision": {
+       "usd": 0.000891,
+       "calls": 2,
+       "input_tokens": 5781,
+       "output_tokens": 625
+      },
+      "total": {
+       "usd": 0.001102,
+       "calls": 3,
+       "input_tokens": 6798,
+       "output_tokens": 845
+      }
+     },
+     "news_cutoff": "2024-06-28T10:00-03:00",
+     "mode": "backtest",
+     "summary": {
+      "n_news": 3,
+      "n_classified": 3,
+      "truncated": false,
+      "net_weighted": 0.0,
+      "net_today": 0.0,
+      "net_previous": 0.0,
+      "shift_today_vs_previous": 0.0,
+      "relevant_news": 3,
+      "relevant_today": 2,
+      "relevant_previous": 1,
+      "company_negative_today": 0,
+      "company_negative_previous": 0,
+      "counts_today": {
+       "positive": 0,
+       "neutral": 2,
+       "negative": 0,
+       "irrelevant": 0
+      },
+      "counts_previous": {
+       "positive": 0,
+       "neutral": 1,
+       "negative": 0,
+       "irrelevant": 0
+      }
+     },
+     "rubric_signal": "hold",
+     "unclassified": 0,
+     "news": [
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Agência Brasil",
+       "title": "Petrobras terá quatro mulheres na diretoria da estatal",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mudança na composição da diretoria da estatal, sem efeito claro sobre o resultado ou o preço da ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNG1reEV1SGRCT2R3cElBellkV2VEM0NpTnpIMmlzUGtVOHYxT0F1YWw3SXVzbXhRSU9LS1JfZHJ1ckxKQWxETzJaQV96bXJOaWVnanhqR2NaMHYzTWN6bnlvWEl6OExVX1pzOGRMTVd1cXVhLVNxRkE5MU9DWlBReFNKaVRFcDg2VTlLZ2pxM3FSVjdCRFgza0dRT09ZMFhtcFp5OVNUa0p3emdUM29Vdg?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-28T04:00-03:00",
+       "source": "Suno - Investimentos Inteligentes",
+       "title": "Petrobras (PETR4) confirma novo CFO e diretor de RI; veja",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Troca de CFO e diretor de RI é notícia de gestão de rotina, sem sinal claro de valor para a ação.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPODUxV2d4bnlhQkEtek00b0Nab2Rfckl5WGhxc01KZGdzcklibUNvWjZkRnZadktrWUhTSElPY2Qyd2Q5M2tzV2xvRWprekFLMC13OHRpZEZ5QlBhVmQ0OTIxVU0xajI0aDJRLW1MMG9wWDVrcEdvcWs0R29Zd2wzY1V30gGHAUFVX3lxTE1DdERvUHVhRi1YQTY4TjA5b2hEclB6UWZrbjEydzJGRE91TVFhb25Ob25kQkFULXBqREJTUjJKNG1tVkFUTWlIVThBczJZXzNfTjczMzdXaGNTV011elBLU2x0SnNaOEltanBKaTByTGJZcTZnUERiS1FSUUdzMXdzUFkwVEdyZw?oc=5",
+       "days_ago": 0
+      },
+      {
+       "published": "2024-06-27T04:00-03:00",
+       "source": "InfoMoney",
+       "title": "Petrobras (PETR4) altera forma de custeio do plano de saúde dos funcionários",
+       "sentiment": "neutral",
+       "relevance": "company",
+       "note": "Mudança no custeio do plano de saúde dos funcionários tem impacto financeiro pequeno e incerto para a empresa.",
+       "n_sources": 1,
+       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPLUphYlFiMzU5RjZZRkdDWHYtVXV3SVpxZ05JQWdDdFRfaENVcV84N3RiVXZQYUlNWDZnM3ZSUmVKVWtkNWRvMmtRZEloYnYtVVdFTnl4QS1uZzFZWEd6MC1HUFlPcXIyTVlZRy1wcXNsLVdLdlpNTXUwbTdwa3pzQ0ZVRUR2aHZweWhPNF9NSzR5ZTZuUFZCVmtmOFlHcjktWUFRSWlHdDJYTjB0dnhjbmh6MNIBuAFBVV95cUxNMExOMmJNdGxZY21KOHpaeUhBel84ZTRsX0FkMV9XSl9acUJMWjhCa2F2WlNycGVpMFJjTkFCdXlkTEpEN3hraHhZN0FXVlNJWEJ0czJPRm03Tnh2QzduaGZZdHVrUE5ReTBpcFBHdDcxUDZTQkhZSXNheEx5bTRBdzFqVVRjTWd3dUozaWM5dEc4TnRLaVIzaEVadkszMDFhQ3cweEh4dEVNTmVqZFZRaUpPd2dUX3RY?oc=5",
+       "days_ago": 1
+      }
+     ],
+     "cache": "D:\\Programacao\\Projetos_VsCode\\TCC\\cache\\news\\PETR4\\2024-06-28_1000_backtest.json"
+    }
+   },
+   "error": null,
+   "cost": {
+    "usd": 0.001102,
+    "calls": 3,
+    "input_tokens": 6798,
+    "output_tokens": 845
+   },
+   "latency_s": 20.62
+  }
+ }
+}
