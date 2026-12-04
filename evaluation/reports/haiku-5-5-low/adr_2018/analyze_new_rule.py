@@ -1,4 +1,8 @@
-"""Avaliação da régua de Graham adaptada ao Brasil (03/12/2026) nos 706 cenários ADR 2018-2026.
+"""Avaliação da régua de Graham adaptada ao Brasil nos 706 cenários ADR 2018-2026.
+
+Régua final (03/12/2026): sem critérios de balanço (liquidez, dívida LP / capital de giro) e de
+dividendos, com piso no limite de P/L; 5 critérios (size, earnings_stability, eps_growth,
+pe_ratio, pb_ratio).
 
 Simulação sem API: o checklist é recalculado com a régua ATUAL do código (config.GRAHAM_PROFILES,
 perfil moderado) e a rubrica do prompt do fundamentalista é aplicada em Python; técnico e
@@ -26,13 +30,12 @@ from portfolio_agents.tools.fundamental import get_graham_checklist  # noqa: E40
 
 
 def rubric(st: dict) -> str:
-    """Rubrica atual do prompt (agents/fundamental.py), com quality = 2 critérios."""
+    """Rubrica atual do prompt (agents/fundamental.py): quality e price, sem balanço."""
     qp = sum(st[c] == "pass" for c in ("earnings_stability", "eps_growth"))
-    bp = sum(st[c] == "pass" for c in ("current_ratio", "debt"))
     pp = sum(st[c] == "pass" for c in ("pe_ratio", "pb_ratio"))
-    if st["pe_ratio"] == "pass" and pp >= 1 and qp >= 1 and bp >= 1:
+    if st["pe_ratio"] == "pass" and pp >= 1 and qp >= 1:
         return "buy"
-    if (pp == 0 and qp == 0) or (bp == 0 and st["earnings_stability"] == "fail"):
+    if pp == 0 and qp == 0:
         return "sell"
     return "hold"
 

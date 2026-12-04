@@ -1,9 +1,10 @@
 """Checklist de Graham ("O Investidor Inteligente") por perfil de investidor.
 
-Os mesmos 7 critérios, com limites que dependem do perfil (config.GRAHAM_PROFILES):
+Os mesmos 5 critérios, com limites que dependem do perfil (config.GRAHAM_PROFILES):
 conservador (investidor defensivo), moderado (meio-termo) e arrojado (critérios
-do investidor empreendedor + valuation mais tolerante), adaptados ao mercado brasileiro
-(balanço mais tolerante, piso no limite de P/L e sem o critério de dividendos — ver config).
+do investidor empreendedor + valuation mais tolerante), adaptados ao mercado brasileiro:
+sem os critérios de balanço (liquidez corrente, dívida LP / capital de giro) e de dividendos,
+e com piso no limite de P/L — ver config e docs/fundamental_agent.md.
 
 Cada critério devolve um Criterion com valor, limite e status:
   pass | fail | insufficient_data | not_applicable
@@ -11,7 +12,6 @@ Falta de dado NUNCA reprova (insufficient_data). Financeiras: not_applicable.
 
 O placar também é agrupado em três blocos, que a rubrica do agente usa:
   quality = earnings_stability, eps_growth
-  balance = current_ratio, debt
   price   = pe_ratio, pb_ratio
 (size fica fora dos grupos: é pré-requisito, não qualidade.)
 
@@ -30,7 +30,6 @@ from portfolio_agents.fundamentals import price_to_earnings
 PASS, FAIL, INSUFFICIENT, NOT_APPLICABLE = "pass", "fail", "insufficient_data", "not_applicable"
 GROUPS = {
     "quality": ("earnings_stability", "eps_growth"),
-    "balance": ("current_ratio", "debt"),
     "price": ("pe_ratio", "pb_ratio"),
 }
 
@@ -39,8 +38,6 @@ GROUPS = {
 class Profile:
     """Limites de um perfil (ver config.GRAHAM_PROFILES)."""
     name: str
-    current_ratio_min: float
-    debt_to_wc_max: float
     earnings_years: int
     growth_years: int
     growth_avg_years: int
@@ -100,29 +97,6 @@ def _last_n(series: pd.Series, n: int) -> pd.Series:
 def size(i: GrahamInputs, p: Profile) -> Criterion:
     rule = "estar no universo investível (top 50 por liquidez)"
     return Criterion("size", rule, PASS if i.in_universe else FAIL, value=i.in_universe)
-
-
-def current_ratio(i: GrahamInputs, p: Profile) -> Criterion:
-    rule = f"ativo circulante / passivo circulante >= {p.current_ratio_min}"
-    row = i.annual[["current_assets", "current_liabilities"]].dropna()
-    if row.empty or row.iloc[-1]["current_liabilities"] <= 0:
-        return Criterion("current_ratio", rule, INSUFFICIENT, threshold=p.current_ratio_min)
-    last = row.iloc[-1]
-    value = last["current_assets"] / last["current_liabilities"]
-    return Criterion("current_ratio", rule, PASS if value >= p.current_ratio_min else FAIL,
-                     value, p.current_ratio_min, detail=f"exercício {row.index[-1]}")
-
-
-def debt(i: GrahamInputs, p: Profile) -> Criterion:
-    rule = f"dívida de longo prazo <= {p.debt_to_wc_max:.0%} do capital de giro (ativo circ. - passivo circ.)"
-    row = i.annual[["current_assets", "current_liabilities", "long_term_debt"]].dropna()
-    if row.empty:
-        return Criterion("debt", rule, INSUFFICIENT)
-    last = row.iloc[-1]
-    limit = p.debt_to_wc_max * (last["current_assets"] - last["current_liabilities"])
-    return Criterion("debt", rule, PASS if last["long_term_debt"] <= limit else FAIL,
-                     value=last["long_term_debt"], threshold=limit,
-                     detail=f"exercício {row.index[-1]}; value = dívida LP, threshold = limite pelo capital de giro")
 
 
 def earnings_stability(i: GrahamInputs, p: Profile) -> Criterion:
@@ -194,17 +168,16 @@ def pb_ratio(i: GrahamInputs, p: Profile, pe: float) -> Criterion:
 
 
 def evaluate(i: GrahamInputs, profile: Profile | None = None) -> list[Criterion]:
-    """Os 7 critérios, na ordem do livro, com os limites do perfil."""
+    """Os 5 critérios, na ordem do livro, com os limites do perfil."""
     p = profile or get_profile()
     if i.is_financial:
-        names = ["size", "current_ratio", "debt", "earnings_stability",
-                 "eps_growth", "pe_ratio", "pb_ratio"]
+        names = ["size", "earnings_stability", "eps_growth", "pe_ratio", "pb_ratio"]
         return [Criterion(n, "", NOT_APPLICABLE,
                           detail="empresa financeira: balanço sem ativo/passivo circulante")
                 for n in names]
     pe_criterion, pe = pe_ratio(i, p)
-    return [size(i, p), current_ratio(i, p), debt(i, p), earnings_stability(i, p),
-            eps_growth(i, p), pe_criterion, pb_ratio(i, p, pe)]
+    return [size(i, p), earnings_stability(i, p), eps_growth(i, p), pe_criterion,
+            pb_ratio(i, p, pe)]
 
 
 def group_scores(criteria: list[Criterion]) -> dict:

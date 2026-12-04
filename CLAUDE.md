@@ -55,21 +55,26 @@ Ordem:
 4. ✅ Master v1 + orquestrador (`docs/master_agent.md`) — comunicação sequencial /
    hub-and-spoke com estado compartilhado; v2 (agente como ferramenta) e v3 (debate)
    ficam como experimentos
-5. Cenários + gabarito — fonte escolhida: **consenso de analistas do Yahoo** (coletor ✅,
-   `scripts/update_consensus.py`); falta montar os cenários (ticker × data da fotografia,
-   sistema em backtest) — `docs/avaliacao.md`
+5. ✅ Cenários + gabarito — gabarito principal: **consenso das corretoras nos ADRs**
+   (ratings datados, `dataset/adr_ratings.db`), 11 empresas × último dia útil de cada mês,
+   **jan/2018–out/2026 = 706 cenários**, perfil moderado, backtest. O consenso mensal do Yahoo
+   para a B3 (`scripts/update_consensus.py`) fica como fonte secundária (só desde jul/2026).
 6. ✅ Pasta `evaluation/` (separada do sistema): cenários + gabarito, executor retomável
    (`master_only` com pareceres congelados / `full`), `stats.py` (KS por permutação, K1, K2).
-   E1 consistência pronto, **não executado** (~US$ 1,64; aprovar custo antes de `--run`).
-   E2 validade pronto (só análise, sem API): acurácia ± desvio entre rodadas, IC bootstrap,
-   kappa, permutação, baselines, KS/Wasserstein/JS entre metades de seeds, nº mínimo de rodadas.
-   Modelos dos experimentos em `evaluation/config.py` (independente do `main.py`).
-   Faltam: critérios de robustez fixados antes de rodar, relações metamórficas entre perfis
+   Métricas: acurácia, acurácia balanceada, **kappa** (principal), IC por bootstrap por ação,
+   baselines/ablação, KS (K4), Wasserstein, Jensen-Shannon; teste de permutação da acurácia e
+   Spearman saíram da metodologia (02/12/2026). **Teto humano:** uma corretora contra o consenso
+   das outras = acurácia 53,8%, kappa 0,19.
+   Resultados (`evaluation/reports/haiku-5-5-low/adr_2018/`, `docs/avaliacao.md`): sistema com a
+   régua original (real, LLM) 52,5% / kappa +0,03 (sempre hold: 56,2%); com a **régua de Graham
+   adaptada** (simulação sem API): fundamentalista 56,7% / kappa +0,16, sistema 56,7% / +0,05,
+   KS buy × sell D = 0,33. Melhora concentrada em 2024–2026.
+   Faltam: **repetições do master** (K1, K2, média ± desvio; ~US$ 0,60 por repetição nos 706),
+   confirmar a régua nova com o LLM (~US$ 1,80), relações metamórficas entre perfis.
 7. Ablações (chaves no `config`) e RAG / injeções de conhecimento.
-   Em estudo (29/10/2026, `docs/avaliacao.md`): **H1** master hierárquico (ação pelo
-   fundamentalista, momento por técnico + sentimento) e **H2** régua do fundamentalista
-   mais próxima da dos analistas. Simulação sem API: só Graham (moderado) ≈ 22% de acurácia
-   vs. 13,5% do sistema, kappa ≈ 0 nos dois. Analistas dizem buy em 71%; Graham, em 10%.
+   Diagnóstico atual: o gargalo é o **limiar do master** (score ≥ +0,30): o fundamentalista
+   diz buy em 225 de 706 casos, o sistema em 43. Em estudo: **H1** master hierárquico (ação
+   pelo fundamentalista, momento por técnico + sentimento) ou limiar fixado antes de medir.
 (O agente de risco entra depois do master.)
 
 Fora do escopo: retorno financeiro como métrica, backtest de carteira, RAG histórico
@@ -169,20 +174,20 @@ Calculado em Python; cada critério retorna valor, limite, passou/falhou/dados i
 | Critério | Conservador (defensivo) | Moderado | Arrojado (empreendedor) |
 |---|---|---|---|
 | Tamanho | no universo top 50 | idem | idem |
-| Liquidez corrente | ≥ 1,25 | ≥ 1,0 | ≥ 0,8 |
-| Dívida LP / capital de giro | ≤ 125% | ≤ 150% | ≤ 200% |
 | Lucro positivo | 10 anos | 7 anos | 5 anos |
 | Crescimento do LPA | +1/3 em 10 anos (médias 3a) | +20% em 7 anos (médias 2a) | último ano > 5 anos antes |
 | P/L (LPA médio 3 anos) | ≤ máx(1,0/Selic; 10) | ≤ máx(1,25/Selic; 12) | ≤ máx(1,5/Selic; 15) |
 | P/VP | ≤ 1,5 ou P/L×P/VP ≤ 1,5/Selic | ≤ 2,0 ou ≤ 2,5/Selic | ≤ 2,5 ou ≤ 3,75/Selic |
-- **Adaptação ao mercado brasileiro (03/12/2026):** liquidez e dívida afrouxadas (os limites do
-  livro reprovavam ~75% das grandes da B3, de capital intensivo); piso no limite de P/L (com a
-  Selic, taxa de curto prazo, em 10–15%, 1,25/Selic reprovava quase o mercado todo); critério de
-  dividendos removido (dividendo mínimo obrigatório pela Lei das S.A.: passava em ~94% dos casos).
-  Grupo quality = lucro positivo + crescimento do LPA; rubrica: buy com quality ≥ 1, sell com
-  quality = 0 (equivalente à anterior, em que dividendos quase sempre passavam).
+- **Adaptação ao mercado brasileiro (03/12/2026) — 5 critérios em vez dos 8 do livro:**
+  critérios de **balanço removidos** (liquidez corrente e dívida LP / capital de giro reprovavam
+  ~75% das grandes da B3, de capital intensivo; mesmo afrouxada, a dívida reprovava 72% porque o
+  capital de giro é pequeno ou negativo — alavancagem fica só como contexto no snapshot);
+  **piso no limite de P/L** (com a Selic, taxa de curto prazo, em 10–15%, 1,25/Selic reprovava
+  quase o mercado todo); **dividendos removidos** (dividendo mínimo obrigatório pela Lei das S.A.:
+  passava em ~94% dos casos). Rubrica: buy = P/L passa, ≥ 1 de price e quality ≥ 1;
+  sell = nenhum de price e nenhum de quality; hold = o resto.
 - Base de LPA ≤ 0 no crescimento reprova; lucro médio ≤ 0 no P/L reprova.
-- Placar por grupo (quality / balance / price) e rubrica de decisão sobre os grupos no
+- Placar por grupo (quality / price) e rubrica de decisão sobre os grupos no
   prompt; o LLM segue a rubrica e só desvia com motivo explícito. Escala de confiança
   explícita no prompt.
 - Financeiras (bancos, seguradoras): "Graham não aplicável"; o LLM as julga só por LPA,

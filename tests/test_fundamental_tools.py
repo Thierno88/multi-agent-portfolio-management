@@ -62,7 +62,7 @@ def fake_base(tmp_path, monkeypatch):
 def test_checklist_is_complete_and_json_serializable():
     out = tools.get_graham_checklist("ALFA3", AS_OF)
     json.dumps(out)
-    assert len(out["criteria"]) == 7
+    assert len(out["criteria"]) == 5
     assert out["latest_filing"]["fiscal_year_end"] == "2023-12-31"  # 2024 ainda não publicado
     assert out["selic"]["rate"] == 0.105
     assert out["decision_price"] == {"value": 10.0, "date": "2024-06-03", "type": "open"}
@@ -71,7 +71,6 @@ def test_checklist_is_complete_and_json_serializable():
 def test_checklist_values():
     crit = {c["name"]: c for c in tools.get_graham_checklist("ALFA3", AS_OF)["criteria"]}
     assert crit["earnings_stability"]["status"] == "pass"   # 10 anos de lucro
-    assert crit["current_ratio"]["value"] == 2.5             # 500 / 200
     assert crit["pe_ratio"]["value"] == 10.0                 # 10 / LPA médio 1.0
     assert crit["pe_ratio"]["status"] == "pass"              # limite max(1/0,105 = 9,5; piso 10) = 10
     assert crit["pe_ratio"]["threshold"] == 10.0

@@ -1,7 +1,7 @@
 """Ferramentas do agente fundamentalista: montam os dados prontos para o LLM.
 
 Três ferramentas, todas determinísticas e point-in-time:
-  get_graham_checklist     -> os 7 critérios de Graham + placar + contexto da Selic
+  get_graham_checklist     -> os 5 critérios de Graham + placar + contexto da Selic
   get_fundamental_snapshot -> valuation, rentabilidade, crescimento, dívida, caixa
   get_financial_history    -> até 10 exercícios das linhas principais
 
@@ -169,9 +169,6 @@ def _criterion(c: graham.Criterion) -> dict:
     d = graham.to_dict(c)
     d["value"] = num(d["value"]) if isinstance(d["value"], float) else d["value"]
     d["threshold"] = num(d["threshold"]) if isinstance(d["threshold"], float) else d["threshold"]
-    if c.name == "debt" and isinstance(c.value, float):  # valores em R$: mostra em milhões
-        d["value"], d["threshold"] = millions(c.value), millions(c.threshold)
-        d["detail"] += " (R$ milhões)"
     return d
 
 
@@ -180,7 +177,7 @@ def _criterion(c: graham.Criterion) -> dict:
 
 def get_graham_checklist(ticker: str, as_of_date: date,
                          profile: str = config.DEFAULT_RISK_PROFILE) -> dict:
-    """Os 7 critérios de Graham com os limites do perfil, placar por grupo e contexto da Selic."""
+    """Os 5 critérios de Graham com os limites do perfil, placar por grupo e contexto da Selic."""
     ctx = load_context(ticker, as_of_date)
     p = graham.get_profile(profile)
     criteria = graham.evaluate(graham_inputs(ctx), p)
@@ -292,11 +289,10 @@ TOOLS = [
         "description": (
             "Evaluates Benjamin Graham's stock-selection checklist (adapted to Brazil) for a B3 "
             "stock, with thresholds set by the investor's risk profile, using only data published "
-            "before the analysis date: size, current ratio, long-term debt vs. working capital, "
-            "years of positive earnings, EPS growth, P/E vs. Selic (with a floor), and P/B (or "
-            "P/E x P/B). Each criterion has status pass, fail, insufficient_data (missing data - "
+            "before the analysis date: size, years of positive earnings, EPS growth, P/E vs. "
+            "Selic (with a floor), and P/B (or P/E x P/B). Each criterion has status pass, fail, insufficient_data (missing data - "
             "NOT a failure) or not_applicable (financial companies). The summary groups the "
-            "criteria into quality, balance and price scores. Also returns the decision price and "
+            "criteria into quality and price scores. Also returns the decision price and "
             "the Selic context. Call this first."
         ),
         "input_schema": {"type": "object", "properties": {"ticker": _TICKER},

@@ -297,6 +297,95 @@ valem mais que poucas empresas em muitas datas: a amostra efetiva é ≈ o nº d
 - `rubric_signal` (Python) ≈ master (LLM). Sem indício de memória do LLM: 2024–25 vai pior
   que 2026. O sentimento fica sem notícia relevante em 50–72% das datas antigas.
 
+### Coleta versionada dos ratings (26/11/2026)
+
+`scripts/update_adr_ratings.py` grava os eventos em `dataset/adr_ratings.db` (versionado):
+importou os 700 eventos congelados do `events.json` do adr_2anos e acrescenta só eventos
+novos (evento gravado nunca muda, mesmo que o Yahoo altere o histórico). Cobertura:
+09/02/2012 a 11/11/2026, 701 eventos. Corretoras mais frequentes: Barclays, JP Morgan,
+Goldman Sachs, UBS, BofA, Morgan Stanley. O `events.json` do adr_2anos continua sendo o
+gabarito exato das rodadas (copiado em `reports/.../adr_2018/events.json`).
+
+### Extensão para jan/2018–out/2026: 706 cenários (03/12/2026) — resultado principal
+
+Tudo versionado em `evaluation/reports/haiku-5-5-low/adr_2018/`: `run_adr.py` (execução),
+`runs.jsonl` + `frozen/` (pareceres congelados), `run.log`, `analyze.py` (análise conjunta →
+`summary.json`, `per_scenario.csv`) e `analyze_new_rule.py` (régua nova → `summary_new_rule.json`).
+
+- **Desenho:** o mesmo do teste de 2 anos, só mudando o período (jan/2018–out/2024, 492 cenários
+  novos com ≥ 2 corretoras; 410 meses sem gabarito). Time completo em Haiku, `master_only`,
+  1 repetição, perfil moderado/equilibrado. 45 min, **US$ 1,94**, 0 erros. Somado ao adr_2anos:
+  **706 cenários** (397 hold, 248 buy, 61 sell), ~US$ 2,80 no total.
+- **Correção registrada:** simulações anteriores (26/11) chamavam o checklist com o sistema em
+  modo `live`, ou seja, com a **cotação de hoje** para datas passadas (look-ahead no P/L e no
+  P/VP). Corrigido com `config.set_run_mode("backtest")`; só valem os números desta seção.
+
+| Previsor (706 cenários) | Acurácia [IC 95% por ação] | Acur. bal. | Kappa | buy/hold/sell |
+|---|---|---|---|---|
+| Sempre hold | 56,2% [47–66%] | 33,3% | 0,00 | 0/706/0 |
+| Sistema, régua original (master LLM, **real**) | 52,5% [43–64%] | 35,3% | +0,03 | 15/624/67 |
+| Consenso em Python, régua original (real) | 52,8% | 35,5% | +0,03 | 15/627/64 |
+| Só técnico (real) | 47,5% | 37,3% | +0,04 | 69/504/133 |
+| Só fundamentalista, régua original (real) | 40,5% | 29,3% | −0,01 | 72/439/195 |
+| Só sentimento (real) | 50,1% | 33,0% | +0,01 | 84/558/64 |
+| **Só fundamentalista, régua adaptada (sim.)** | **56,7%** [48–64%] | **39,3%** | **+0,16** | 225/461/20 |
+| **Sistema, régua adaptada (sim.)** | **56,7%** [49–65%] | 35,4% | +0,05 | 43/651/12 |
+| **Teto humano** (1 corretora vs. consenso das outras) | 53,8% | 50,8% | **+0,19** | — |
+
+(sim.) = simulação sem API: checklist recalculado com a régua adaptada e rubrica do prompt
+aplicada em Python; técnico e sentimento congelados; decisão final = consenso em Python
+(que nas execuções reais empatou com o master); confiança do fundamentalista = mediana do LLM.
+
+| Distribuições | Score médio buy/hold/sell | KS buy × sell | Wasserstein | JS |
+|---|---|---|---|---|
+| Régua original (real) | −0,03 / −0,05 / −0,07 | D = 0,05 (p = 0,43) | 0,23 | 0,15 |
+| Régua adaptada (sim.) | +0,11 / +0,02 / +0,01 | **D = 0,33 (p < 0,001)** | 0,14 | 0,13 |
+
+| Kappa por período | 2018–19 | 2020–21 | 2022–23 | 2024 | 2025–26 |
+|---|---|---|---|---|---|
+| Sistema, régua original (real) | −0,08 | −0,01 | +0,02 | +0,11 | +0,07 |
+| Fundamentalista, régua adaptada (sim.) | −0,12 | +0,09 | −0,01 | +0,56 | +0,34 |
+| Sistema, régua adaptada (sim.) | −0,05 | −0,11 | +0,07 | +0,16 | +0,12 |
+
+**Leitura:**
+1. **Com a régua original, o sistema fica no nível do acaso** (kappa +0,03, abaixo de "sempre
+   hold" em acurácia). Mais dados não melhoraram o sistema; deixaram a conclusão mais firme.
+2. **O sinal de ordenação do teste de 2 anos não se sustentou:** KS buy × sell de D = 0,39
+   (214 cenários, 2024–26) para D = 0,05 nos 706 — era específico do período recente.
+3. **A régua adaptada é a maior melhora medida:** o fundamentalista chega a kappa +0,16, perto
+   do teto humano (0,19), e o sistema volta a separar buy de sell (KS D = 0,33). A melhora se
+   concentra em 2024–2026; em 2018–2023 fica perto do acaso. A régua foi definida por argumento
+   (setores de capital intensivo, Selic de curto prazo, Lei das S.A.), mas parte da intuição veio
+   de olhar 2024–26: 2018–2023 funciona como teste fora da amostra.
+4. **O gargalo passou a ser o master:** o fundamentalista diz buy em 225 casos, o sistema em 43.
+   Técnico e sentimento (quase sempre hold) diluem o voto e o score não chega a +0,30.
+5. **Sem sinal de memória do LLM:** os períodos antigos, com certeza no treino, são os piores.
+6. **Perfil arrojado** (simulado): praticamente não muda o resultado (kappa do sistema +0,05 →
+   +0,06; do fundamentalista sem balanço, +0,15 → +0,10).
+
+### Concordância entre as corretoras (teto humano)
+
+Mesma regra do gabarito, em cada cenário: cada corretora ativa vira buy/hold/sell.
+
+| Período | Cenários | Corretoras/cenário | Pares que concordam | Unanimidade | Alfa de Krippendorff | 1 corretora vs. outras: acurácia / kappa |
+|---|---|---|---|---|---|---|
+| nov/2024–out/2026 | 215 | 4,4 | 49,9% | 23% | +0,12 | 51,6% / +0,12 |
+| jan/2018–out/2026 | 706 | ~4,5 | 53,0% | — | — | 53,8% / +0,19 |
+| jan/2013–out/2026 | 1.053 | 4,5 | 47,5% | 26% | +0,13 | 52,2% / +0,17 |
+
+A tarefa é ambígua até para especialistas: o kappa de um analista individual contra os colegas
+(~0,19) é a referência realista para o sistema. Parte da discordância vem de notas antigas
+(janela de 12 meses). Só ~4–5 corretoras por cenário porque a fonte registra **eventos**
+(mudança de nota, início de cobertura); janelas maiores ganham pouco (18 meses: 4,9; 24: 5,5).
+
+### Próximos passos da avaliação
+
+1. Repetições do master sobre os pareceres congelados (K1, K2, média ± desvio): ~US$ 0,60 por
+   repetição nos 706 cenários.
+2. Confirmar a régua adaptada com o LLM (fundamentalista + master reais): ~US$ 1,80.
+3. Limiar do master ou H1 (master hierárquico), com a regra fixada antes de medir e 2018–2023
+   como período de teste.
+
 ## Cenários e gabarito
 
 Um **cenário** = perfil do investidor (`risk_profile`, `objective`) + as entradas dos agentes

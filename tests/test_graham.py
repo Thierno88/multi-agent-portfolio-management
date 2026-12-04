@@ -1,12 +1,11 @@
 """Testes do checklist de Graham (graham.py): cada critério nos estados pass/fail/insufficient/NA.
 
-Limites do perfil padrão (conservador, adaptado ao mercado brasileiro): liquidez >= 1,25;
-dívida LP <= 125% do capital de giro; P/L <= max(1,0 / Selic, 10).
+Régua adaptada ao mercado brasileiro: sem critérios de balanço e de dividendos; no perfil
+padrão (conservador), P/L <= max(1,0 / Selic, 10).
 """
 
 from dataclasses import replace
 
-import numpy as np
 import pandas as pd
 import pytest
 
@@ -49,24 +48,18 @@ def by_name(i):
 def test_strong_company_passes_everything():
     result = by_name(inputs())
     assert {c.status for c in result.values()} == {graham.PASS}
-    assert graham.summary(list(result.values()))["score"] == "7 de 7 avaliados"
+    assert graham.summary(list(result.values()))["score"] == "5 de 5 avaliados"
 
 
 def test_size():
     assert by_name(inputs(in_universe=False))["size"].status == graham.FAIL
 
 
-def test_current_ratio():
-    c = by_name(inputs(annual=annual(current_assets=[240.0] * 10)))["current_ratio"]
-    assert c.status == graham.FAIL and c.value == pytest.approx(1.2)
-    empty = annual().drop(columns=["current_assets"]).assign(current_assets=np.nan)
-    assert by_name(inputs(annual=empty))["current_ratio"].status == graham.INSUFFICIENT
-
-
-def test_debt_vs_working_capital():
-    # capital de giro = 500 - 200 = 300; limite = 125% x 300 = 375
-    assert by_name(inputs(annual=annual(long_term_debt=[376.0] * 10)))["debt"].status == graham.FAIL
-    assert by_name(inputs(annual=annual(long_term_debt=[375.0] * 10)))["debt"].status == graham.PASS
+def test_no_balance_sheet_criteria():
+    # removidos na adaptação ao mercado brasileiro (capital intensivo, capital de giro negativo)
+    names = set(by_name(inputs()))
+    assert not names & {"current_ratio", "debt"}
+    assert "balance" not in graham.summary(graham.evaluate(inputs()))["groups"]
 
 
 def test_earnings_stability_one_loss_fails():
@@ -140,21 +133,18 @@ def test_group_scores():
 
 def test_profiles_are_progressively_looser():
     c, m, a = (graham.get_profile(n) for n in ("conservador", "moderado", "arrojado"))
-    assert c.current_ratio_min > m.current_ratio_min > a.current_ratio_min
     assert c.earnings_years > m.earnings_years > a.earnings_years
-    assert c.debt_to_wc_max < m.debt_to_wc_max < a.debt_to_wc_max
     assert c.pe_multiplier < m.pe_multiplier < a.pe_multiplier
     assert c.pe_floor < m.pe_floor < a.pe_floor
 
 
 def test_aggressive_profile_accepts_what_conservative_rejects():
-    # liquidez 1,0; prejuízo há 8 anos
+    # prejuízo há 8 anos
     income = [100.0] * 10
     income[2] = -5.0
-    i = inputs(annual=annual(current_assets=[200.0] * 10, net_income=income))
+    i = inputs(annual=annual(net_income=income))
     cons = {c.name: c.status for c in graham.evaluate(i, graham.get_profile("conservador"))}
     aggr = {c.name: c.status for c in graham.evaluate(i, graham.get_profile("arrojado"))}
-    assert cons["current_ratio"] == graham.FAIL and aggr["current_ratio"] == graham.PASS
     assert cons["earnings_stability"] == graham.FAIL and aggr["earnings_stability"] == graham.PASS
 
 
@@ -179,5 +169,5 @@ def test_unknown_profile():
 
 def test_financial_company_not_applicable():
     result = graham.evaluate(inputs(is_financial=True))
-    assert len(result) == 7 and {c.status for c in result} == {graham.NOT_APPLICABLE}
+    assert len(result) == 5 and {c.status for c in result} == {graham.NOT_APPLICABLE}
     assert graham.summary(result)["score"] == "nenhum critério avaliável"
